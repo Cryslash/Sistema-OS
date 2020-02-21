@@ -1,0 +1,178 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data;
+
+namespace Interface_UI
+{
+    class Cfg_BLL
+    {
+        Cfg_DAL cfg = null;
+
+        //Usuários
+        public void Gravar_UsuarioDAL(Modelo_Login modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Gravar_Usuario(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public bool Usuario_IndisponivelDAL(string s)
+        {
+            cfg = new Cfg_DAL();
+            if (cfg.Usuario_Indisponivel(s) == true)
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+        public void Atualizar_Senha_UsuarioDAL(Modelo_Login modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Atualizar_Senha_Usuario(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }            
+        }
+
+        //Serviços
+        public DataTable Encher_Tabela_ServicosDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                DataTable tabela = cfg.Encher_Tabela_Servicos();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public int Buscar_Servico_IDDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                int i = cfg.Buscar_Servico_ID();
+                return i;                
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Gravar_ServicoDAL(Modelo_Servico modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Gravar_Servico(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Atualizar_ServicoDAL(Modelo_Servico modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Atualizar_Servico(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Apagar_ServicoDAL(int i)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Apagar_Servico(i);
+            }
+            catch(Exception erro)
+            {
+                throw erro;
+            }
+        }
+        //Categoria
+        public int Buscar_Categoria_IDDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                int i = cfg.Buscar_Categoria_ID();
+                return i;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public DataTable Encher_Tabela_CategoriaDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                DataTable tabela = cfg.Encher_Tabela_Categoria();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Gravar_CategoriaDAL(Modelo_Categoria modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Gravar_Categoria(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Atualizar_CategoriaDAL(Modelo_Categoria modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Atualizar_Categoria(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Apagar_CategoriaDAL(int i)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Apagar_Categoria(i);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+    }
+}

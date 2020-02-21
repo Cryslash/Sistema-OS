@@ -1,0 +1,110 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Security.Cryptography;
+using System.Windows.Forms;
+
+namespace Interface_UI
+{
+    public partial class fLogin : Form
+    {
+
+        public fLogin()
+        {
+            InitializeComponent();
+        }
+
+        public string Criptografar_Md5Hash(string s)
+        {
+            MD5 md5hash = MD5.Create();
+            byte[] data = md5hash.ComputeHash(Encoding.UTF8.GetBytes(s));
+            StringBuilder sBuilder = new StringBuilder();
+
+            for (int i = 0; i < data.Length; i++)
+            {
+                sBuilder.Append(data[i].ToString("x2"));
+            }
+            return sBuilder.ToString();
+        }
+
+        //--------- Botões ---------\\
+        private void btnLogar_Click(object sender, EventArgs e)
+        {
+            Modelo_Login mlogin = new Modelo_Login();
+            Login_DAL acesso = null;
+
+            try
+            {
+                acesso = new Login_DAL();
+                mlogin = acesso.Acesso_Login(tbNome.Text);
+                
+                if (tbNome.Text == mlogin.Nome && Criptografar_Md5Hash(tbSenha.Text) == mlogin.Senha)
+                {
+                    DialogResult = DialogResult.OK;
+                }
+                else
+                {
+                    MessageBox.Show("Verifique as Informações.", "Mensagem do Sistema",
+                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
+            catch (Exception erro)
+            {
+                MessageBox.Show("Erro ao logar." + erro);
+            }
+        }
+
+        private void btnSair_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        //--------- Eventos ---------\\
+        private void tbNome_Enter(object sender, EventArgs e)
+        {
+            if (tbNome.Text == "nome")
+            {
+                tbNome.Text = "";
+                tbNome.ForeColor = Color.Black;
+            }
+        }
+
+        private void tbNome_Leave(object sender, EventArgs e)
+        {
+            if (tbNome.Text == "")
+            {
+                tbNome.ForeColor = Color.LightGray;
+                tbNome.Text = "nome";
+            }
+        }
+
+        private void tbSenha_Enter(object sender, EventArgs e)
+        {
+            if (tbSenha.Text == "senha")
+            {
+                tbSenha.UseSystemPasswordChar = true;
+                tbSenha.Text = "";
+                tbSenha.ForeColor = Color.Black;
+            }
+        }
+
+        private void tbSenha_Leave(object sender, EventArgs e)
+        {
+            if (tbSenha.Text == "")
+            {
+                tbSenha.UseSystemPasswordChar = false;
+                tbSenha.ForeColor = Color.LightGray;
+                tbSenha.Text = "senha";
+            }
+        }        
+
+        private void fLogin_Load(object sender, EventArgs e)
+        {
+            btnLogar.Focus();
+        }        
+    }        
+}

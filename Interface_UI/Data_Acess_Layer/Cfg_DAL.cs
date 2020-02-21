@@ -1,0 +1,279 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data.SqlClient;
+using System.Data;
+
+namespace Interface_UI
+{
+    class Cfg_DAL
+    {
+        string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+        SqlConnection conexao = null;
+
+        // Usuários
+        public void Gravar_Usuario(Modelo_Login modelo)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("INSERT INTO Acesso (Usuario,Senha,Nivel)" +
+                                                      " VALUES(@user,@pass,@nivel) ",conexao);
+                qrComando.Parameters.AddWithValue("@user", modelo.Nome);
+                qrComando.Parameters.AddWithValue("@pass", modelo.Senha);
+                qrComando.Parameters.AddWithValue("@nivel", modelo.Nivel);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public bool Usuario_Indisponivel(string s) //Retorna true para Usuário indisponivel.
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT 'Usuario' FROM Acesso WHERE Usuario = @user", conexao);
+                qrComando.Parameters.AddWithValue("@user", s);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                int num = 0;
+                while (dados.Read())
+                {
+                    num++;
+                }
+                conexao.Close();
+                if (num == 0)
+                {
+                    return false;
+                }
+                else
+                {
+                    return true;
+                }                
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Atualizar_Senha_Usuario(Modelo_Login modelo)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Acesso SET Senha = @pass WHERE Usuario = @user", conexao);
+                qrComando.Parameters.AddWithValue("@pass", modelo.Senha);
+                qrComando.Parameters.AddWithValue("@user", modelo.Nome);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        // Serviços
+        public DataTable Encher_Tabela_Servicos()
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Servico as 'Serviço', Valor FROM Servicos", conexao);
+                DataTable tabela = new DataTable();
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public int Buscar_Servico_ID()
+        {
+            try
+            {
+                int id = new int(); 
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT TOP 1 ID FROM Servicos ORDER BY ID DESC", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    id = Convert.ToInt32(dados["ID"]);
+                }
+                conexao.Close();
+                return id;
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+        public void Gravar_Servico(Modelo_Servico modelo)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("INSERT INTO Servicos (ID, Servico, Valor) " + 
+                    "VALUES(@id, @servico, @valor)", conexao);
+                qrComando.Parameters.AddWithValue("@id", modelo.Id);
+                qrComando.Parameters.AddWithValue("@servico", modelo.Servico);
+                qrComando.Parameters.AddWithValue("@valor", modelo.Valor);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+        public void Atualizar_Servico(Modelo_Servico modelo)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Servicos SET Servico = @servico, Valor = @valor WHERE ID = @id ", conexao);
+                qrComando.Parameters.AddWithValue("@servico", modelo.Servico);
+                qrComando.Parameters.AddWithValue("@valor", modelo.Valor);
+                qrComando.Parameters.AddWithValue("@id", modelo.Id);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }            
+        }
+        public void Apagar_Servico(int id)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("DELETE FROM Servicos WHERE ID = @id ", conexao);
+                qrComando.Parameters.AddWithValue("@id", id);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+        // Categoria
+        public int Buscar_Categoria_ID()
+        {
+            try
+            {
+                int id = new int();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT TOP 1 ID FROM Categoria ORDER BY ID DESC", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    id = Convert.ToInt32(dados["ID"]);
+                }
+                conexao.Close();
+                return id;
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+        public DataTable Encher_Tabela_Categoria()
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Categoria, ChkList as 'CheckList' FROM Categoria", conexao);
+                DataTable tabela = new DataTable();
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Gravar_Categoria(Modelo_Categoria modelo)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("INSERT INTO Categoria (ID, Categoria, ChkList) " +
+                    "VALUES(@id, @categoria, @chklist)", conexao);
+                qrComando.Parameters.AddWithValue("@id", modelo.ID);
+                qrComando.Parameters.AddWithValue("@categoria", modelo.Categoria);
+                qrComando.Parameters.AddWithValue("@chklist", modelo.ChkList);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+        public void Atualizar_Categoria(Modelo_Categoria modelo)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Categoria SET Categoria = @categoria, ChkList = @chklist WHERE ID = @id ", conexao);
+                qrComando.Parameters.AddWithValue("@categoria", modelo.Categoria);
+                qrComando.Parameters.AddWithValue("@chklist", modelo.ChkList);
+                qrComando.Parameters.AddWithValue("@id", modelo.ID);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Apagar_Categoria(int id)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("DELETE FROM Categoria WHERE ID = @id ", conexao);
+                qrComando.Parameters.AddWithValue("@id", id);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+    }
+}

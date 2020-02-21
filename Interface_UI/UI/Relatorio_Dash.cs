@@ -1,0 +1,140 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
+
+namespace Interface_UI
+{
+    public partial class Relatorio_Dash : Form
+    {
+        public Relatorio_Dash()
+        {
+            InitializeComponent();
+        }
+        Relatorio_BLL relatorio = null;        
+
+        private List<string> Ultimos_Seis_Meses()
+        {
+            List<string> lista = new List<string>();
+
+            for (int i = 0; i <= 5; i++)
+            {
+                lista.Add(DateTime.Now.AddMonths(-i).ToString("MMM/yy")); //"MM/yyyy"
+            }
+            return lista;
+        }
+        private void Encher_Paineis()
+        {
+            relatorio = new Relatorio_BLL();
+            lbConcluidos.Text = relatorio.Painel_RelatoriosDAL("Concluido");
+            lbCancelados.Text = relatorio.Painel_RelatoriosDAL("Cancelado");
+            lbSemConserto.Text = relatorio.Painel_RelatoriosDAL("Sem Conserto");
+            lbTotalEntradas.Text = "0";
+            lbReceita.Text = "0";
+        }
+        private void Desenhar_Grafico_Servico_Mes()
+        {
+            relatorio = new Relatorio_BLL();
+            DataTable tabela = relatorio.Grafico_Top_five_ServicosQTD_MesDAL();
+            foreach (DataRow row in tabela.Rows)
+            {
+                chtServicosMes.Series["Servicos"].Points.AddXY(row["Serviço"], row["QTD."]);
+            }
+            try
+            {
+                chtServicosMes.Series["Servicos"].Points[0].Color = Color.CornflowerBlue;
+                chtServicosMes.Series["Servicos"].Points[1].Color = Color.Orange;
+                chtServicosMes.Series["Servicos"].Points[2].Color = Color.OrangeRed;
+                chtServicosMes.Series["Servicos"].Points[3].Color = Color.SteelBlue;
+                chtServicosMes.Series["Servicos"].Points[4].Color = Color.LightGray;
+            }
+            catch { }
+        }
+        private void Desenhar_Grafico_Servicos_Lucrativos_Mes()
+        {
+            relatorio = new Relatorio_BLL();
+            DataTable tabela = relatorio.Grafico_Servicos_Lucrativos_MesDAL();
+            foreach (DataRow row in tabela.Rows)
+            {
+                chtServicosLucrativos.Series["Servicos"].Points.AddXY(row["Serviço"], row["Valor"]);
+            }     
+        }
+        private void Desenhar_Grafico_Top_Five()
+        {
+            relatorio = new Relatorio_BLL();
+            DataTable tabela = relatorio.Grafico_Top_Five_ServicosDAL();
+            foreach (DataRow row in tabela.Rows)
+            {
+                string valor = "R$ " + row["Valor"].ToString();
+                chtTopServicos.Series["Servicos"].Points.AddXY(row["Serviço"], valor);
+            }
+        }
+        private void Desenhar_Grafico_Top_Five_QTD()
+        {
+            relatorio = new Relatorio_BLL();
+            DataTable tabela = relatorio.Grafico_Top_Five_Servicos_QTDDAL();            
+            foreach (DataRow row in tabela.Rows)
+            {                
+                chtTopServicosQTD.Series["Servicos"].Points.AddXY(row["Serviço"], row["QTD."]);
+            }
+            try
+            {
+                chtTopServicosQTD.Series["Servicos"].Points[0].Color = Color.CornflowerBlue;
+                chtTopServicosQTD.Series["Servicos"].Points[1].Color = Color.Orange;                
+                chtTopServicosQTD.Series["Servicos"].Points[2].Color = Color.OrangeRed;
+                chtTopServicosQTD.Series["Servicos"].Points[3].Color = Color.SteelBlue;
+                chtTopServicosQTD.Series["Servicos"].Points[4].Color = Color.LightGray;
+            }
+            catch { }
+        }
+        private void Desenhar_Grafico_OS()
+        {
+            relatorio = new Relatorio_BLL();
+            List<string> lista = Ultimos_Seis_Meses();            
+            string[] emissao = relatorio.Grafico_Qtd_OS_Ultimos_Seis_MesesDAL();
+            string[] conserto = relatorio.Grafico_Consertos_Ultimos_Seis_MesesDAL();
+          
+            Series serie2 = new Series();
+            serie2.ChartType = SeriesChartType.Area;
+            serie2.Name = "Consertadas";
+            serie2.Color = Color.SkyBlue;
+            serie2.BorderWidth = 3;            
+            chtAberturaOS.Series.Add(serie2);
+
+            for (int i = 0; i <= 5; i++)
+            {
+                chtAberturaOS.Series["Emitidas"].Points.AddXY(lista[5-i], emissao[5-i]);
+                chtAberturaOS.Series["Consertadas"].Points.AddXY(lista[5-i], conserto[5-i]);
+            }            
+        }
+        private void Desenhar_Grafico_Receita()
+        {
+            List<string> lista = Ultimos_Seis_Meses();
+            relatorio = new Relatorio_BLL();
+            string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesDAL();
+
+            for (int i = 0; i <= 5; i++)
+            {
+                chtReceita.Series["Receita"].Points.AddXY(lista[5-i], s[5-i]);
+            }            
+        }        
+        private void Relatorio_Dash_Load(object sender, EventArgs e)
+        {
+            Desenhar_Grafico_Servico_Mes();
+            Desenhar_Grafico_Servicos_Lucrativos_Mes();
+            Desenhar_Grafico_OS();
+            Desenhar_Grafico_Top_Five();
+            Desenhar_Grafico_Receita();
+            Desenhar_Grafico_Top_Five_QTD();
+            Encher_Paineis();
+            lbTotalEntradas.Text = relatorio.Painel_Total_EntradasDAL();
+            lbReceita.Text = "R$ "+ relatorio.Painel_ReceitaDAL();
+        }
+             
+    }
+}

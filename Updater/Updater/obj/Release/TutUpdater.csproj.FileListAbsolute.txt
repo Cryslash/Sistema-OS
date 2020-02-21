@@ -1,0 +1,12 @@
+C:\Users\Matthiee\Desktop\TutUpdater\TutUpdater\bin\Release\TutUpdater.dll
+C:\Users\Matthiee\Desktop\TutUpdater\TutUpdater\bin\Release\TutUpdater.pdb
+C:\Users\Matthiee\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.UI.frmUpdater.resources
+C:\Users\Matthiee\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.csproj.GenerateResource.Cache
+C:\Users\Matthiee\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.dll
+C:\Users\Matthiee\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.pdb
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\bin\Release\TutUpdater.dll
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\bin\Release\TutUpdater.pdb
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.UI.frmUpdater.resources
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.csproj.GenerateResource.Cache
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.dll
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\TutUpdater.pdb

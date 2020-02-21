@@ -1,0 +1,7 @@
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\Updater.csproj.GenerateResource.Cache
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\bin\Release\Updater.dll
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\bin\Release\Updater.pdb
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\Updater.dll
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\Updater.pdb
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\Updater.UI.frmUpdater.resources
+C:\Users\Crystofher Lins\Desktop\TutUpdater\TutUpdater\obj\Release\Updater.csprojResolveAssemblyReference.cache

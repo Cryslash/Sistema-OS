@@ -1,0 +1,294 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Data;
+using System.Data.SqlClient;
+using System.Collections;
+
+namespace Interface_UI
+{
+    class Relatorio_DAL
+    {
+        string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+        SqlConnection conexao = null;
+
+        //Consultas Gráficos
+        public DataTable Grafico_Top_five_Servicos() //chtTopServicos
+        {
+            try
+            {
+                DataTable tabela = new DataTable();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.', SUM(s.Valor) as Valor " +
+                                                      "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID "+
+                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) AND os.Situacao = 'Concluido' "+
+                                                      "GROUP BY s.Servico ORDER BY COUNT(2) DESC", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public DataTable Grafico_Servicos_Lucrativos_Mes() //chtServicosLucrativos
+        {
+            try
+            {
+                DataTable tabela = new DataTable();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.', SUM(s.Valor) as Valor " +
+                                                      "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID " +
+                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP) " +
+                                                      "AND os.Situacao = 'Concluido' GROUP BY s.Servico ORDER BY COUNT(2) DESC", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public DataTable Grafico_Top_five_Servicos_QTD() //chtTopServicosQTD
+        {
+            try
+            {
+                DataTable tabela = new DataTable();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.' " +
+                                                      "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID "+
+                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) AND os.Situacao = 'Concluido' "+
+                                                      "GROUP BY s.Servico ORDER BY COUNT(2) DESC", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public DataTable Grafico_Top_five_ServicosQTD_Mes() //chtServicosMes
+        {
+            try
+            {
+                DataTable tabela = new DataTable();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.' " +
+                                                      "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID " +
+                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) " + 
+                                                      "= YEAR(CURRENT_TIMESTAMP) AND os.Situacao = 'Concluido' GROUP BY s.Servico ORDER BY COUNT(2) DESC ", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Grafico_Qtd_OS_Ultimos_Seis_Meses() //chtAberturaOS
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                DataTable tabela = new DataTable();
+                SqlDataAdapter dados = new SqlDataAdapter();
+                string[] s = new string[7];
+                SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS", conexao);
+                dados.SelectCommand = qrComando;
+                conexao.Open();             
+                dados.Fill(tabela);
+                int n = 0;
+                foreach (DataRow row in tabela.Rows)
+                {
+                    DateTime data = Convert.ToDateTime(tabela.Rows[n]["DataAbertura"]);
+                    for (int i = 0; i <= 5; i++)
+                    {
+                        if (data.Month == DateTime.Now.AddMonths(-i).Month)
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 1);                            
+                        }
+                        else
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 0);
+                        }
+                    }
+                    n++;
+                }
+                conexao.Close();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Grafico_Consertos_Ultimos_Seis_Meses() //chtAberturaOS
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                DataTable tabela = new DataTable();
+                SqlDataAdapter dados = new SqlDataAdapter();
+                string[] s = new string[7];
+                SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS WHERE Situacao = 'Concluido' ", conexao);
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                int n = 0;
+                foreach (DataRow row in tabela.Rows)
+                {
+                    DateTime data = Convert.ToDateTime(tabela.Rows[n]["DataAbertura"]);
+                    for (int i = 0; i <= 5; i++)
+                    {
+                        if (data.Month == DateTime.Now.AddMonths(-i).Month)
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 1);
+                        }
+                        else
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 0);
+                        }
+                    }
+                    n++;
+                }
+                conexao.Close();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Grafico_Balanco_Ultimos_Seis_Meses() //chtReceita
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, s.Valor FROM ServicoOS sos, Servicos s, OS os "+
+                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluido' "+
+                                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
+                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluido' ",conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                DataTable tabela = new DataTable();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                string[] s = new string[7];
+                int n = 0;
+                foreach (DataRow row in tabela.Rows)
+                {
+                    DateTime data = Convert.ToDateTime(tabela.Rows[n]["UltimaAlteracao"]);
+                    for (int i = 0; i <= 5; i++)
+                    {
+                        if (data.Month == DateTime.Now.AddMonths(-i).Month)
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + Convert.ToInt32(tabela.Rows[n]["Valor"]));
+                        }
+                        else
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 0);
+                        }
+                    }
+                    n++;
+                }
+                conexao.Close();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            } 
+        }
+        //Consultas Painel
+        public string Painel_Relatorios(string s)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT COUNT(os.ID) as 'qtd' FROM OS os WHERE os.Situacao = @situacao AND "+
+                                                      "MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP) ", conexao);
+                qrComando.Parameters.AddWithValue("@situacao", s);
+                string stg = null;
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    stg = Convert.ToString(dados["qtd"]);
+                }
+                conexao.Close();
+                return stg;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string Painel_Total_Entradas()
+        {
+            try
+            {
+                string s = "0";
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT COUNT(os.ID) as 'qtd' FROM OS os WHERE MONTH(os.DataAbertura) = "+
+                                                      "MONTH(CURRENT_TIMESTAMP) AND YEAR(os.DataAbertura) = YEAR(CURRENT_TIMESTAMP)", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();                
+                while (dados.Read())
+                {
+                    s = Convert.ToString(dados["qtd"]);
+                }
+                conexao.Close();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string Painel_Receita()
+        {
+            try
+            {
+                decimal i = new decimal();
+                DataTable tabela = new DataTable();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, s.Valor FROM ServicoOS sos, Servicos s, OS os "+
+                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluido' "+
+                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP) "+ 
+                                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE ios.OSID = os.ID AND os.Situacao = 'Concluido' "+
+                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP)", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);                
+                foreach(DataRow row in tabela.Rows)
+                {
+                    i = i + Convert.ToDecimal(row[1]);
+                }
+                conexao.Close();
+                return Convert.ToString(i);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+    }
+}
