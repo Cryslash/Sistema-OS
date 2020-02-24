@@ -237,7 +237,7 @@
         AAAASUVORK5CYII=
 </value>
   </data>
-  <data name="btnCadastrar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnTrocarConfirmar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAe5JREFUWEft
         l+1RwkAQhlMCJVCCJdCBlGAH0gF0IB1IJ9KBdKAdaAfxfS67TCD3KfGHMzwzOxz7ednbJNDd+Vf0fb+U
@@ -251,7 +251,7 @@
         x+TO39F1P9uDFzV4uEGvAAAAAElFTkSuQmCC
 </value>
   </data>
-  <data name="btnTrocarConfirmar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnCadastrar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAe5JREFUWEft
         l+1RwkAQhlMCJVCCJdCBlGAH0gF0IB1IJ9KBdKAdaAfxfS67TCD3KfGHMzwzOxz7ednbJNDd+Vf0fb+U

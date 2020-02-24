@@ -117,54 +117,7 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
-  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>828, 5</value>
-  </metadata>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
-  <data name="btnReset.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
-        wwAADsMBx2+oZAAAAVBJREFUOE+d0ssqhVEYh/GNkJwGDiOHKJQcEhMZOiRFMZCJEYoBA1EMZKQQAwNy
-        DjkmigEzLsANmLgBV+F59rePxW7nX79a693ft9da77dC/0w5XrEdnv0jW2jFtZMWTCDXSRqpwR6GMG7h
-        BZOYRwN6kCqHqMQZCi1c4gm96MYC/koT1lGMEwvRuP1sdKHEQkKsL+MCH6iHR+5HUq4wjUdUWIhkBb5g
-        OuHKXyi1EE0+bIwZwFgwDD/0DM/tJ7Phpg53wTCeI6zCfpTBrdsfd7QIX3aRY7ThAEWIJQOeLw+NuIcP
-        mlG44hRqsYFPxJKJPszCB3eQdMZIRnCKTexbiCYL7/AuuAPjjtZQHZ4lx350BMN4CuD9HkQzbjAMk4No
-        kz23v/0aG+e/f6PdArF2Dj+h2YULpIzNe4Cf7w3eUjODuWCYXqrg5fLy3GIJCQmFfgAuaDSmDyw/rgAA
-        AABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="btnOrcamento.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAKpJREFUWEft
-        kNENgCAMRBnBERzdEdzAVRzBDbCVpx/6IUViAulLmtDSOy4Ex2mCWAns7KD/DHZ20BcbIPcAHQWgffR3
-        uO4wgBXkHQWgffR3uO4wgBXkDQf4Cu/nB2C/GGwuGDcYgDYbZFUCbEkSB0ZZoFEunZzHNIoro3dkeU6a
-        uEhlh5Dd6VCho/SszKy9I8ua+vyFGqiX6TfPEPoTq1QpqlUP2+OO8x8h7ITEbKcRLCcKAAAAAElFTkSu
-        QmCC
-</value>
-  </data>
-  <metadata name="ID.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="Servico.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <metadata name="CValor.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-    <value>True</value>
-  </metadata>
-  <data name="btnVoltar3.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAGFJREFUWEft
-        1rENgDAQA0CPxAiMks1gQ9ggeSS7oY4MCJ/0RdzYZRAxSweWusanF8uPul63Mva4le+MPVKecsYeKf9f
-        +YUDTg7YGHtlhGSEZIRkhLxxhPdTKhzxzLc8PgwYAiGYWr6GpesAAAAASUVORK5CYII=
-</value>
-  </data>
-  <data name="btnAvancar3.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAFlJREFUWEft
-        lrEJwDAMBH+UjJCRvaGzgaMHCdKmkSG5gy+s5q60AN6ypNPLZy8hPmIzty1ixBYRRBREFEQURJhHwNUe
-        gBx5nntA/ku5P6UW98sLi7fJ4YNIN769l6X4gpjdAAAAAElFTkSuQmCC
-</value>
-  </data>
   <data name="btnVoltar.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAGFJREFUWEft
@@ -196,6 +149,53 @@
 </value>
   </data>
   <data name="btnAvancar_2.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAFlJREFUWEft
+        lrEJwDAMBH+UjJCRvaGzgaMHCdKmkSG5gy+s5q60AN6ypNPLZy8hPmIzty1ixBYRRBREFEQURJhHwNUe
+        gBx5nntA/ku5P6UW98sLi7fJ4YNIN769l6X4gpjdAAAAAElFTkSuQmCC
+</value>
+  </data>
+  <data name="btnReset.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAABGdBTUEAALGPC/xhBQAAAAlwSFlzAAAO
+        wwAADsMBx2+oZAAAAVBJREFUOE+d0ssqhVEYh/GNkJwGDiOHKJQcEhMZOiRFMZCJEYoBA1EMZKQQAwNy
+        DjkmigEzLsANmLgBV+F59rePxW7nX79a693ft9da77dC/0w5XrEdnv0jW2jFtZMWTCDXSRqpwR6GMG7h
+        BZOYRwN6kCqHqMQZCi1c4gm96MYC/koT1lGMEwvRuP1sdKHEQkKsL+MCH6iHR+5HUq4wjUdUWIhkBb5g
+        OuHKXyi1EE0+bIwZwFgwDD/0DM/tJ7Phpg53wTCeI6zCfpTBrdsfd7QIX3aRY7ThAEWIJQOeLw+NuIcP
+        mlG44hRqsYFPxJKJPszCB3eQdMZIRnCKTexbiCYL7/AuuAPjjtZQHZ4lx350BMN4CuD9HkQzbjAMk4No
+        kz23v/0aG+e/f6PdArF2Dj+h2YULpIzNe4Cf7w3eUjODuWCYXqrg5fLy3GIJCQmFfgAuaDSmDyw/rgAA
+        AABJRU5ErkJggg==
+</value>
+  </data>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>828, 5</value>
+  </metadata>
+  <data name="btnOrcamento.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAKpJREFUWEft
+        kNENgCAMRBnBERzdEdzAVRzBDbCVpx/6IUViAulLmtDSOy4Ex2mCWAns7KD/DHZ20BcbIPcAHQWgffR3
+        uO4wgBXkHQWgffR3uO4wgBXkDQf4Cu/nB2C/GGwuGDcYgDYbZFUCbEkSB0ZZoFEunZzHNIoro3dkeU6a
+        uEhlh5Dd6VCho/SszKy9I8ua+vyFGqiX6TfPEPoTq1QpqlUP2+OO8x8h7ITEbKcRLCcKAAAAAElFTkSu
+        QmCC
+</value>
+  </data>
+  <metadata name="ID.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="Servico.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <metadata name="CValor.UserAddedColumn" type="System.Boolean, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
+    <value>True</value>
+  </metadata>
+  <data name="btnVoltar3.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAGFJREFUWEft
+        1rENgDAQA0CPxAiMks1gQ9ggeSS7oY4MCJ/0RdzYZRAxSweWusanF8uPul63Mva4le+MPVKecsYeKf9f
+        +YUDTg7YGHtlhGSEZIRkhLxxhPdTKhzxzLc8PgwYAiGYWr6GpesAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnAvancar3.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAFlJREFUWEft
         lrEJwDAMBH+UjJCRvaGzgaMHCdKmkSG5gy+s5q60AN6ypNPLZy8hPmIzty1ixBYRRBREFEQURJhHwNUe
@@ -437,7 +437,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAAAq
-        HQAAAk1TRnQBSQFMAgEBBQEAAXABAgFwAQIBQAEAAUABAAT/AQkBAAj/AUIBTQE2AQQGAAE2AQQCAAEo
+        HQAAAk1TRnQBSQFMAgEBBQEAATgBAwE4AQMBQAEAAUABAAT/AQkBAAj/AUIBTQE2AQQGAAE2AQQCAAEo
         BAABAQIAAYADAAEBAQABCAYAAYAYAAGAAgABgAMAAoABAAGAAwABgAEAAYABAAKAAgADwAEAAcAB3AHA
         AQAB8AHKAaYBAAEzBQABMwEAATMBAAEzAQACMwIAAxYBAAMcAQADIgEAAykBAANVAQADTQEAA0IBAAM5
         AQABgAF8Af8BAAJQAf8BAAGTAQAB1gEAAf8B7AHMAQABxgHWAe8BAAHWAucBAAGQAakBrQIAAf8BMwMA
@@ -572,7 +572,7 @@
         AAEAAAD/////AQAAAAAAAAAMAgAAAFdTeXN0ZW0uV2luZG93cy5Gb3JtcywgVmVyc2lvbj00LjAuMC4w
         LCBDdWx0dXJlPW5ldXRyYWwsIFB1YmxpY0tleVRva2VuPWI3N2E1YzU2MTkzNGUwODkFAQAAACZTeXN0
         ZW0uV2luZG93cy5Gb3Jtcy5JbWFnZUxpc3RTdHJlYW1lcgEAAAAERGF0YQcCAgAAAAkDAAAADwMAAAB4
-        HAAAAk1TRnQBSQFMAgEBBQEAAXABAgFwAQIBQAEAAUABAAT/AQkBAAj/AUIBTQE2AQQGAAE2AQQCAAEo
+        HAAAAk1TRnQBSQFMAgEBBQEAATgBAwE4AQMBQAEAAUABAAT/AQkBAAj/AUIBTQE2AQQGAAE2AQQCAAEo
         BAABAQIAAYADAAEBAQABCAYAAYAYAAGAAgABgAMAAoABAAGAAwABgAEAAYABAAKAAgADwAEAAcAB3AHA
         AQAB8AHKAaYBAAEzBQABMwEAATMBAAEzAQACMwIAAxYBAAMcAQADIgEAAykBAANVAQADTQEAA0IBAAM5
         AQABgAF8Af8BAAJQAf8BAAGTAQAB1gEAAf8B7AHMAQABxgHWAe8BAAHWAucBAAGQAakBrQIAAf8BMwMA
@@ -696,9 +696,6 @@
         Ev8BwAEDCf8BgAEAAR8d/wHgAQABPx3/AfgBAf//A/8L
 </value>
   </data>
-  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>828, 5</value>
-  </metadata>
   <metadata name="fcaServicoBindingSource.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
     <value>643, 5</value>
   </metadata>

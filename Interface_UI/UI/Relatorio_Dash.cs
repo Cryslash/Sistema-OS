@@ -135,6 +135,6 @@ namespace Interface_UI
             lbTotalEntradas.Text = relatorio.Painel_Total_EntradasDAL();
             lbReceita.Text = "R$ "+ relatorio.Painel_ReceitaDAL();
         }
-             
+            
     }
 }

@@ -30,30 +30,30 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Relatorio_Dash));
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea1 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend1 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series1 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title1 = new System.Windows.Forms.DataVisualization.Charting.Title();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea2 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend2 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series2 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title2 = new System.Windows.Forms.DataVisualization.Charting.Title();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea3 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend3 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series3 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title3 = new System.Windows.Forms.DataVisualization.Charting.Title();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea4 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend4 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series4 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title4 = new System.Windows.Forms.DataVisualization.Charting.Title();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea5 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend5 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series5 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title5 = new System.Windows.Forms.DataVisualization.Charting.Title();
-            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea6 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
-            System.Windows.Forms.DataVisualization.Charting.Legend legend6 = new System.Windows.Forms.DataVisualization.Charting.Legend();
-            System.Windows.Forms.DataVisualization.Charting.Series series6 = new System.Windows.Forms.DataVisualization.Charting.Series();
-            System.Windows.Forms.DataVisualization.Charting.Title title6 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea13 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend13 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series13 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title13 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea14 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend14 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series14 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title14 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea15 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend15 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series15 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title15 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea16 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend16 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series16 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title16 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea17 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend17 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series17 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title17 = new System.Windows.Forms.DataVisualization.Charting.Title();
+            System.Windows.Forms.DataVisualization.Charting.ChartArea chartArea18 = new System.Windows.Forms.DataVisualization.Charting.ChartArea();
+            System.Windows.Forms.DataVisualization.Charting.Legend legend18 = new System.Windows.Forms.DataVisualization.Charting.Legend();
+            System.Windows.Forms.DataVisualization.Charting.Series series18 = new System.Windows.Forms.DataVisualization.Charting.Series();
+            System.Windows.Forms.DataVisualization.Charting.Title title18 = new System.Windows.Forms.DataVisualization.Charting.Title();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.pictureBox4 = new System.Windows.Forms.PictureBox();
             this.pictureBox3 = new System.Windows.Forms.PictureBox();
@@ -141,7 +141,7 @@
             // pictureBox4
             // 
             this.pictureBox4.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox4.Image")));
-            this.pictureBox4.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox4.Location = new System.Drawing.Point(4, 13);
             this.pictureBox4.Name = "pictureBox4";
             this.pictureBox4.Size = new System.Drawing.Size(63, 62);
             this.pictureBox4.TabIndex = 1;
@@ -151,7 +151,7 @@
             // pictureBox3
             // 
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
-            this.pictureBox3.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox3.Location = new System.Drawing.Point(4, 13);
             this.pictureBox3.Name = "pictureBox3";
             this.pictureBox3.Size = new System.Drawing.Size(63, 62);
             this.pictureBox3.TabIndex = 1;
@@ -161,7 +161,7 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Location = new System.Drawing.Point(4, 13);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(63, 62);
             this.pictureBox1.TabIndex = 1;
@@ -172,7 +172,7 @@
             // 
             this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
-            this.pictureBox2.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox2.Location = new System.Drawing.Point(4, 13);
             this.pictureBox2.Name = "pictureBox2";
             this.pictureBox2.Size = new System.Drawing.Size(63, 62);
             this.pictureBox2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -235,7 +235,7 @@
             // pictureBox5
             // 
             this.pictureBox5.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox5.Image")));
-            this.pictureBox5.Location = new System.Drawing.Point(6, 4);
+            this.pictureBox5.Location = new System.Drawing.Point(13, 31);
             this.pictureBox5.Name = "pictureBox5";
             this.pictureBox5.Size = new System.Drawing.Size(63, 62);
             this.pictureBox5.TabIndex = 1;
@@ -247,7 +247,7 @@
             this.panel1.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel1.Location = new System.Drawing.Point(0, 0);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(791, 60);
+            this.panel1.Size = new System.Drawing.Size(1171, 60);
             this.panel1.TabIndex = 0;
             // 
             // metroTabControl1
@@ -260,7 +260,7 @@
             this.metroTabControl1.Location = new System.Drawing.Point(0, 60);
             this.metroTabControl1.Name = "metroTabControl1";
             this.metroTabControl1.SelectedIndex = 0;
-            this.metroTabControl1.Size = new System.Drawing.Size(791, 540);
+            this.metroTabControl1.Size = new System.Drawing.Size(1171, 708);
             this.metroTabControl1.Style = MetroFramework.MetroColorStyle.Orange;
             this.metroTabControl1.TabIndex = 1;
             this.metroTabControl1.Theme = MetroFramework.MetroThemeStyle.Light;
@@ -276,12 +276,13 @@
             this.metroTabPage1.Controls.Add(this.panel5);
             this.metroTabPage1.Controls.Add(this.panel7);
             this.metroTabPage1.Cursor = System.Windows.Forms.Cursors.Default;
+            this.metroTabPage1.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.metroTabPage1.HorizontalScrollbarBarColor = true;
             this.metroTabPage1.HorizontalScrollbarHighlightOnWheel = false;
             this.metroTabPage1.HorizontalScrollbarSize = 10;
             this.metroTabPage1.Location = new System.Drawing.Point(4, 38);
             this.metroTabPage1.Name = "metroTabPage1";
-            this.metroTabPage1.Size = new System.Drawing.Size(783, 498);
+            this.metroTabPage1.Size = new System.Drawing.Size(1163, 666);
             this.metroTabPage1.TabIndex = 0;
             this.metroTabPage1.Text = "        Esse Mês   ";
             this.metroTabPage1.VerticalScrollbarBarColor = true;
@@ -290,77 +291,77 @@
             // 
             // chtServicosMes
             // 
-            chartArea1.AxisX.IsLabelAutoFit = false;
-            chartArea1.AxisX.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea1.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea1.AxisX.MajorGrid.Enabled = false;
-            chartArea1.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea1.AxisX.TitleFont = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea1.AxisY.IsLabelAutoFit = false;
-            chartArea1.AxisY.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea1.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea1.AxisY.MajorGrid.Enabled = false;
-            chartArea1.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea1.AxisY.TitleFont = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea1.Name = "ChartArea1";
-            this.chtServicosMes.ChartAreas.Add(chartArea1);
-            legend1.Enabled = false;
-            legend1.Name = "Legend1";
-            this.chtServicosMes.Legends.Add(legend1);
-            this.chtServicosMes.Location = new System.Drawing.Point(-4, 232);
+            chartArea13.AxisX.IsLabelAutoFit = false;
+            chartArea13.AxisX.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea13.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea13.AxisX.MajorGrid.Enabled = false;
+            chartArea13.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea13.AxisX.TitleFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea13.AxisY.IsLabelAutoFit = false;
+            chartArea13.AxisY.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea13.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea13.AxisY.MajorGrid.Enabled = false;
+            chartArea13.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea13.AxisY.TitleFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea13.Name = "ChartArea1";
+            this.chtServicosMes.ChartAreas.Add(chartArea13);
+            legend13.Enabled = false;
+            legend13.Name = "Legend1";
+            this.chtServicosMes.Legends.Add(legend13);
+            this.chtServicosMes.Location = new System.Drawing.Point(84, 248);
             this.chtServicosMes.Name = "chtServicosMes";
-            series1.ChartArea = "ChartArea1";
-            series1.Color = System.Drawing.SystemColors.ControlDarkDark;
-            series1.CustomProperties = "LabelStyle=Bottom";
-            series1.Font = new System.Drawing.Font("Century Schoolbook", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            series1.IsValueShownAsLabel = true;
-            series1.LabelForeColor = System.Drawing.Color.White;
-            series1.Legend = "Legend1";
-            series1.Name = "Servicos";
-            this.chtServicosMes.Series.Add(series1);
-            this.chtServicosMes.Size = new System.Drawing.Size(395, 270);
+            series13.ChartArea = "ChartArea1";
+            series13.Color = System.Drawing.SystemColors.ControlDarkDark;
+            series13.CustomProperties = "LabelStyle=Bottom";
+            series13.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            series13.IsValueShownAsLabel = true;
+            series13.LabelForeColor = System.Drawing.Color.White;
+            series13.Legend = "Legend1";
+            series13.Name = "Servicos";
+            this.chtServicosMes.Series.Add(series13);
+            this.chtServicosMes.Size = new System.Drawing.Size(455, 330);
             this.chtServicosMes.TabIndex = 78;
             this.chtServicosMes.Text = "chart1";
-            title1.Font = new System.Drawing.Font("Century Schoolbook", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            title1.ForeColor = System.Drawing.Color.OrangeRed;
-            title1.Name = "Title1";
-            title1.Text = "Serviços Mais Solicitados (qtd.)";
-            this.chtServicosMes.Titles.Add(title1);
+            title13.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            title13.ForeColor = System.Drawing.Color.OrangeRed;
+            title13.Name = "Title1";
+            title13.Text = "Serviços Mais Solicitados (qtd.)";
+            this.chtServicosMes.Titles.Add(title13);
             // 
             // chtServicosLucrativos
             // 
             this.chtServicosLucrativos.BackColor = System.Drawing.Color.Transparent;
-            chartArea2.BackColor = System.Drawing.Color.Transparent;
-            chartArea2.Name = "ChartArea1";
-            this.chtServicosLucrativos.ChartAreas.Add(chartArea2);
-            legend2.BackColor = System.Drawing.Color.White;
-            legend2.Font = new System.Drawing.Font("Century Schoolbook", 7F);
-            legend2.ForeColor = System.Drawing.Color.OrangeRed;
-            legend2.IsDockedInsideChartArea = false;
-            legend2.IsTextAutoFit = false;
-            legend2.MaximumAutoSize = 40F;
-            legend2.Name = "Legend1";
-            legend2.TitleFont = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chtServicosLucrativos.Legends.Add(legend2);
-            this.chtServicosLucrativos.Location = new System.Drawing.Point(392, 232);
+            chartArea14.BackColor = System.Drawing.Color.Transparent;
+            chartArea14.Name = "ChartArea1";
+            this.chtServicosLucrativos.ChartAreas.Add(chartArea14);
+            legend14.BackColor = System.Drawing.Color.White;
+            legend14.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F);
+            legend14.ForeColor = System.Drawing.Color.OrangeRed;
+            legend14.IsDockedInsideChartArea = false;
+            legend14.IsTextAutoFit = false;
+            legend14.MaximumAutoSize = 40F;
+            legend14.Name = "Legend1";
+            legend14.TitleFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chtServicosLucrativos.Legends.Add(legend14);
+            this.chtServicosLucrativos.Location = new System.Drawing.Point(630, 248);
             this.chtServicosLucrativos.Name = "chtServicosLucrativos";
-            series2.ChartArea = "ChartArea1";
-            series2.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
-            series2.Font = new System.Drawing.Font("Century Schoolbook", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            series2.IsValueShownAsLabel = true;
-            series2.LabelForeColor = System.Drawing.Color.White;
-            series2.Legend = "Legend1";
-            series2.Name = "Servicos";
-            series2.YValuesPerPoint = 2;
-            this.chtServicosLucrativos.Series.Add(series2);
-            this.chtServicosLucrativos.Size = new System.Drawing.Size(395, 270);
+            series14.ChartArea = "ChartArea1";
+            series14.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
+            series14.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            series14.IsValueShownAsLabel = true;
+            series14.LabelForeColor = System.Drawing.Color.White;
+            series14.Legend = "Legend1";
+            series14.Name = "Servicos";
+            series14.YValuesPerPoint = 2;
+            this.chtServicosLucrativos.Series.Add(series14);
+            this.chtServicosLucrativos.Size = new System.Drawing.Size(455, 330);
             this.chtServicosLucrativos.TabIndex = 77;
             this.chtServicosLucrativos.Text = "chart1";
-            title2.Font = new System.Drawing.Font("Century Schoolbook", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            title2.ForeColor = System.Drawing.Color.OrangeRed;
-            title2.Name = "Title1";
-            title2.Text = "Serviços Mais Lucrativos (R$)";
-            this.chtServicosLucrativos.Titles.Add(title2);
+            title14.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            title14.ForeColor = System.Drawing.Color.OrangeRed;
+            title14.Name = "Title1";
+            title14.Text = "Serviços Mais Lucrativos (R$)";
+            this.chtServicosLucrativos.Titles.Add(title14);
             // 
             // panel4
             // 
@@ -368,20 +369,20 @@
             this.panel4.Controls.Add(this.label2);
             this.panel4.Controls.Add(this.pictureBox5);
             this.panel4.Controls.Add(this.lbReceita);
-            this.panel4.Location = new System.Drawing.Point(61, 67);
+            this.panel4.Location = new System.Drawing.Point(154, 67);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(251, 91);
+            this.panel4.Size = new System.Drawing.Size(291, 125);
             this.panel4.TabIndex = 76;
             // 
             // label2
             // 
             this.label2.AutoSize = true;
             this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("Century Schoolbook", 15F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(80, 12);
+            this.label2.Location = new System.Drawing.Point(92, 28);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(147, 46);
+            this.label2.Size = new System.Drawing.Size(154, 50);
             this.label2.TabIndex = 3;
             this.label2.Text = "Receita Obtida\r\nesse Mês:";
             // 
@@ -390,7 +391,7 @@
             this.lbReceita.AutoSize = true;
             this.lbReceita.Font = new System.Drawing.Font("Microsoft Sans Serif", 14F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbReceita.ForeColor = System.Drawing.Color.White;
-            this.lbReceita.Location = new System.Drawing.Point(81, 62);
+            this.lbReceita.Location = new System.Drawing.Point(93, 85);
             this.lbReceita.Name = "lbReceita";
             this.lbReceita.Size = new System.Drawing.Size(20, 24);
             this.lbReceita.TabIndex = 0;
@@ -402,31 +403,31 @@
             this.panel2.Controls.Add(this.label14);
             this.panel2.Controls.Add(this.pictureBox2);
             this.panel2.Controls.Add(this.lbCancelados);
-            this.panel2.Location = new System.Drawing.Point(556, 42);
+            this.panel2.Location = new System.Drawing.Point(825, 38);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(165, 66);
+            this.panel2.Size = new System.Drawing.Size(242, 91);
             this.panel2.TabIndex = 75;
             // 
             // label14
             // 
             this.label14.AutoSize = true;
             this.label14.BackColor = System.Drawing.Color.Transparent;
-            this.label14.Font = new System.Drawing.Font("Century Schoolbook", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label14.ForeColor = System.Drawing.Color.White;
-            this.label14.Location = new System.Drawing.Point(71, 13);
+            this.label14.Location = new System.Drawing.Point(79, 17);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(86, 32);
+            this.label14.Size = new System.Drawing.Size(99, 40);
             this.label14.TabIndex = 3;
             this.label14.Text = "Núm de O.S \r\nCanceladas:";
             // 
             // lbCancelados
             // 
             this.lbCancelados.AutoSize = true;
-            this.lbCancelados.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbCancelados.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbCancelados.ForeColor = System.Drawing.Color.White;
-            this.lbCancelados.Location = new System.Drawing.Point(135, 45);
+            this.lbCancelados.Location = new System.Drawing.Point(194, 60);
             this.lbCancelados.Name = "lbCancelados";
-            this.lbCancelados.Size = new System.Drawing.Size(16, 17);
+            this.lbCancelados.Size = new System.Drawing.Size(20, 24);
             this.lbCancelados.TabIndex = 0;
             this.lbCancelados.Text = "0";
             // 
@@ -436,31 +437,31 @@
             this.panel3.Controls.Add(this.label10);
             this.panel3.Controls.Add(this.pictureBox4);
             this.panel3.Controls.Add(this.lbTotalEntradas);
-            this.panel3.Location = new System.Drawing.Point(374, 42);
+            this.panel3.Location = new System.Drawing.Point(576, 38);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(165, 66);
+            this.panel3.Size = new System.Drawing.Size(242, 91);
             this.panel3.TabIndex = 72;
             // 
             // label10
             // 
             this.label10.AutoSize = true;
             this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.Font = new System.Drawing.Font("Century Schoolbook", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.Color.White;
-            this.label10.Location = new System.Drawing.Point(71, 13);
+            this.label10.Location = new System.Drawing.Point(79, 17);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(86, 32);
+            this.label10.Size = new System.Drawing.Size(99, 40);
             this.label10.TabIndex = 4;
             this.label10.Text = "Núm. de O.S\r\nEmitidas:";
             // 
             // lbTotalEntradas
             // 
             this.lbTotalEntradas.AutoSize = true;
-            this.lbTotalEntradas.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbTotalEntradas.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbTotalEntradas.ForeColor = System.Drawing.Color.White;
-            this.lbTotalEntradas.Location = new System.Drawing.Point(136, 45);
+            this.lbTotalEntradas.Location = new System.Drawing.Point(195, 60);
             this.lbTotalEntradas.Name = "lbTotalEntradas";
-            this.lbTotalEntradas.Size = new System.Drawing.Size(16, 17);
+            this.lbTotalEntradas.Size = new System.Drawing.Size(20, 24);
             this.lbTotalEntradas.TabIndex = 0;
             this.lbTotalEntradas.Text = "0";
             // 
@@ -470,31 +471,31 @@
             this.panel5.Controls.Add(this.label15);
             this.panel5.Controls.Add(this.pictureBox3);
             this.panel5.Controls.Add(this.lbSemConserto);
-            this.panel5.Location = new System.Drawing.Point(556, 123);
+            this.panel5.Location = new System.Drawing.Point(825, 135);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(165, 66);
+            this.panel5.Size = new System.Drawing.Size(242, 91);
             this.panel5.TabIndex = 73;
             // 
             // label15
             // 
             this.label15.AutoSize = true;
             this.label15.BackColor = System.Drawing.Color.Transparent;
-            this.label15.Font = new System.Drawing.Font("Century Schoolbook", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label15.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label15.ForeColor = System.Drawing.Color.White;
-            this.label15.Location = new System.Drawing.Point(70, 13);
+            this.label15.Location = new System.Drawing.Point(78, 17);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(90, 32);
+            this.label15.Size = new System.Drawing.Size(111, 40);
             this.label15.TabIndex = 3;
             this.label15.Text = "Sem Conserto\r\nno Período:";
             // 
             // lbSemConserto
             // 
             this.lbSemConserto.AutoSize = true;
-            this.lbSemConserto.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbSemConserto.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbSemConserto.ForeColor = System.Drawing.Color.White;
-            this.lbSemConserto.Location = new System.Drawing.Point(135, 45);
+            this.lbSemConserto.Location = new System.Drawing.Point(194, 60);
             this.lbSemConserto.Name = "lbSemConserto";
-            this.lbSemConserto.Size = new System.Drawing.Size(16, 17);
+            this.lbSemConserto.Size = new System.Drawing.Size(20, 24);
             this.lbSemConserto.TabIndex = 0;
             this.lbSemConserto.Text = "0";
             // 
@@ -504,31 +505,31 @@
             this.panel7.Controls.Add(this.label1);
             this.panel7.Controls.Add(this.pictureBox1);
             this.panel7.Controls.Add(this.lbConcluidos);
-            this.panel7.Location = new System.Drawing.Point(374, 123);
+            this.panel7.Location = new System.Drawing.Point(576, 135);
             this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(165, 66);
+            this.panel7.Size = new System.Drawing.Size(242, 91);
             this.panel7.TabIndex = 74;
             // 
             // label1
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Font = new System.Drawing.Font("Century Schoolbook", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(71, 13);
+            this.label1.Location = new System.Drawing.Point(79, 17);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(88, 32);
+            this.label1.Size = new System.Drawing.Size(108, 40);
             this.label1.TabIndex = 2;
             this.label1.Text = "Consertos no \r\nPeríodo:";
             // 
             // lbConcluidos
             // 
             this.lbConcluidos.AutoSize = true;
-            this.lbConcluidos.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbConcluidos.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbConcluidos.ForeColor = System.Drawing.Color.White;
-            this.lbConcluidos.Location = new System.Drawing.Point(134, 45);
+            this.lbConcluidos.Location = new System.Drawing.Point(193, 60);
             this.lbConcluidos.Name = "lbConcluidos";
-            this.lbConcluidos.Size = new System.Drawing.Size(16, 17);
+            this.lbConcluidos.Size = new System.Drawing.Size(20, 24);
             this.lbConcluidos.TabIndex = 0;
             this.lbConcluidos.Text = "0";
             // 
@@ -539,12 +540,13 @@
             this.metroTabPage2.Controls.Add(this.chtTopServicos);
             this.metroTabPage2.Controls.Add(this.chtReceita);
             this.metroTabPage2.Cursor = System.Windows.Forms.Cursors.Arrow;
+            this.metroTabPage2.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.metroTabPage2.HorizontalScrollbarBarColor = true;
             this.metroTabPage2.HorizontalScrollbarHighlightOnWheel = false;
             this.metroTabPage2.HorizontalScrollbarSize = 10;
             this.metroTabPage2.Location = new System.Drawing.Point(4, 38);
             this.metroTabPage2.Name = "metroTabPage2";
-            this.metroTabPage2.Size = new System.Drawing.Size(783, 498);
+            this.metroTabPage2.Size = new System.Drawing.Size(1163, 666);
             this.metroTabPage2.TabIndex = 1;
             this.metroTabPage2.Text = "    Últimos Seis Meses   ";
             this.metroTabPage2.VerticalScrollbarBarColor = true;
@@ -554,163 +556,163 @@
             // chtAberturaOS
             // 
             this.chtAberturaOS.BackColor = System.Drawing.Color.Transparent;
-            chartArea3.AxisX.IsLabelAutoFit = false;
-            chartArea3.AxisX.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea3.AxisX.LabelStyle.Format = "\"mm/yy\"";
-            chartArea3.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea3.AxisX.MajorGrid.LineColor = System.Drawing.Color.Transparent;
-            chartArea3.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea3.AxisY.IsLabelAutoFit = false;
-            chartArea3.AxisY.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea3.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea3.AxisY.MajorGrid.LineColor = System.Drawing.Color.Transparent;
-            chartArea3.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea3.BackColor = System.Drawing.Color.White;
-            chartArea3.Name = "ChartArea1";
-            this.chtAberturaOS.ChartAreas.Add(chartArea3);
-            legend3.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            legend3.ForeColor = System.Drawing.Color.OrangeRed;
-            legend3.IsTextAutoFit = false;
-            legend3.Name = "Legend1";
-            this.chtAberturaOS.Legends.Add(legend3);
-            this.chtAberturaOS.Location = new System.Drawing.Point(334, 15);
+            chartArea15.AxisX.IsLabelAutoFit = false;
+            chartArea15.AxisX.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea15.AxisX.LabelStyle.Format = "\"mm/yy\"";
+            chartArea15.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea15.AxisX.MajorGrid.LineColor = System.Drawing.Color.Transparent;
+            chartArea15.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea15.AxisY.IsLabelAutoFit = false;
+            chartArea15.AxisY.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea15.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea15.AxisY.MajorGrid.LineColor = System.Drawing.Color.Transparent;
+            chartArea15.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea15.BackColor = System.Drawing.Color.White;
+            chartArea15.Name = "ChartArea1";
+            this.chtAberturaOS.ChartAreas.Add(chartArea15);
+            legend15.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            legend15.ForeColor = System.Drawing.Color.OrangeRed;
+            legend15.IsTextAutoFit = false;
+            legend15.Name = "Legend1";
+            this.chtAberturaOS.Legends.Add(legend15);
+            this.chtAberturaOS.Location = new System.Drawing.Point(581, 13);
             this.chtAberturaOS.Name = "chtAberturaOS";
-            series3.BorderWidth = 3;
-            series3.ChartArea = "ChartArea1";
-            series3.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Area;
-            series3.Color = System.Drawing.SystemColors.ControlDarkDark;
-            series3.Font = new System.Drawing.Font("Century Schoolbook", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            series3.IsValueShownAsLabel = true;
-            series3.LabelForeColor = System.Drawing.SystemColors.ControlDarkDark;
-            series3.Legend = "Legend1";
-            series3.Name = "Emitidas";
-            this.chtAberturaOS.Series.Add(series3);
-            this.chtAberturaOS.Size = new System.Drawing.Size(455, 219);
+            series15.BorderWidth = 3;
+            series15.ChartArea = "ChartArea1";
+            series15.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Area;
+            series15.Color = System.Drawing.SystemColors.ControlDarkDark;
+            series15.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            series15.IsValueShownAsLabel = true;
+            series15.LabelForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            series15.Legend = "Legend1";
+            series15.Name = "Emitidas";
+            this.chtAberturaOS.Series.Add(series15);
+            this.chtAberturaOS.Size = new System.Drawing.Size(455, 252);
             this.chtAberturaOS.TabIndex = 76;
             this.chtAberturaOS.Text = "Entradas por Mês";
-            title3.Font = new System.Drawing.Font("Century Schoolbook", 12F);
-            title3.ForeColor = System.Drawing.Color.OrangeRed;
-            title3.Name = "Title1";
-            title3.Text = "O.S. - Últimos Seis Meses";
-            this.chtAberturaOS.Titles.Add(title3);
+            title15.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            title15.ForeColor = System.Drawing.Color.OrangeRed;
+            title15.Name = "Title1";
+            title15.Text = "O.S. - Últimos Seis Meses";
+            this.chtAberturaOS.Titles.Add(title15);
             // 
             // chtTopServicosQTD
             // 
-            chartArea4.AxisX.IsLabelAutoFit = false;
-            chartArea4.AxisX.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea4.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea4.AxisX.MajorGrid.Enabled = false;
-            chartArea4.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea4.AxisX.TitleFont = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea4.AxisY.IsLabelAutoFit = false;
-            chartArea4.AxisY.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea4.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea4.AxisY.MajorGrid.Enabled = false;
-            chartArea4.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea4.AxisY.TitleFont = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea4.Name = "ChartArea1";
-            this.chtTopServicosQTD.ChartAreas.Add(chartArea4);
-            legend4.Enabled = false;
-            legend4.Name = "Legend1";
-            this.chtTopServicosQTD.Legends.Add(legend4);
-            this.chtTopServicosQTD.Location = new System.Drawing.Point(-4, 232);
+            chartArea16.AxisX.IsLabelAutoFit = false;
+            chartArea16.AxisX.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea16.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea16.AxisX.MajorGrid.Enabled = false;
+            chartArea16.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea16.AxisX.TitleFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea16.AxisY.IsLabelAutoFit = false;
+            chartArea16.AxisY.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea16.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea16.AxisY.MajorGrid.Enabled = false;
+            chartArea16.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea16.AxisY.TitleFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea16.Name = "ChartArea1";
+            this.chtTopServicosQTD.ChartAreas.Add(chartArea16);
+            legend16.Enabled = false;
+            legend16.Name = "Legend1";
+            this.chtTopServicosQTD.Legends.Add(legend16);
+            this.chtTopServicosQTD.Location = new System.Drawing.Point(120, 271);
             this.chtTopServicosQTD.Name = "chtTopServicosQTD";
-            series4.ChartArea = "ChartArea1";
-            series4.Color = System.Drawing.SystemColors.ControlDarkDark;
-            series4.CustomProperties = "LabelStyle=Bottom";
-            series4.Font = new System.Drawing.Font("Century Schoolbook", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            series4.IsValueShownAsLabel = true;
-            series4.LabelForeColor = System.Drawing.Color.White;
-            series4.Legend = "Legend1";
-            series4.Name = "Servicos";
-            this.chtTopServicosQTD.Series.Add(series4);
-            this.chtTopServicosQTD.Size = new System.Drawing.Size(395, 270);
+            series16.ChartArea = "ChartArea1";
+            series16.Color = System.Drawing.SystemColors.ControlDarkDark;
+            series16.CustomProperties = "LabelStyle=Bottom";
+            series16.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            series16.IsValueShownAsLabel = true;
+            series16.LabelForeColor = System.Drawing.Color.White;
+            series16.Legend = "Legend1";
+            series16.Name = "Servicos";
+            this.chtTopServicosQTD.Series.Add(series16);
+            this.chtTopServicosQTD.Size = new System.Drawing.Size(455, 330);
             this.chtTopServicosQTD.TabIndex = 75;
             this.chtTopServicosQTD.Text = "chart1";
-            title4.Font = new System.Drawing.Font("Century Schoolbook", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            title4.ForeColor = System.Drawing.Color.OrangeRed;
-            title4.Name = "Title1";
-            title4.Text = "Top 5 - Mais Solicitados (qtd.)";
-            this.chtTopServicosQTD.Titles.Add(title4);
+            title16.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            title16.ForeColor = System.Drawing.Color.OrangeRed;
+            title16.Name = "Title1";
+            title16.Text = "Top 5 - Mais Solicitados (qtd.)";
+            this.chtTopServicosQTD.Titles.Add(title16);
             // 
             // chtTopServicos
             // 
             this.chtTopServicos.BackColor = System.Drawing.Color.Transparent;
-            chartArea5.BackColor = System.Drawing.Color.Transparent;
-            chartArea5.Name = "ChartArea1";
-            this.chtTopServicos.ChartAreas.Add(chartArea5);
-            legend5.BackColor = System.Drawing.Color.White;
-            legend5.Font = new System.Drawing.Font("Century Schoolbook", 7F);
-            legend5.ForeColor = System.Drawing.Color.OrangeRed;
-            legend5.IsDockedInsideChartArea = false;
-            legend5.IsTextAutoFit = false;
-            legend5.MaximumAutoSize = 40F;
-            legend5.Name = "Legend1";
-            legend5.TitleFont = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chtTopServicos.Legends.Add(legend5);
-            this.chtTopServicos.Location = new System.Drawing.Point(392, 232);
+            chartArea17.BackColor = System.Drawing.Color.Transparent;
+            chartArea17.Name = "ChartArea1";
+            this.chtTopServicos.ChartAreas.Add(chartArea17);
+            legend17.BackColor = System.Drawing.Color.White;
+            legend17.Font = new System.Drawing.Font("Microsoft Sans Serif", 7F);
+            legend17.ForeColor = System.Drawing.Color.OrangeRed;
+            legend17.IsDockedInsideChartArea = false;
+            legend17.IsTextAutoFit = false;
+            legend17.MaximumAutoSize = 40F;
+            legend17.Name = "Legend1";
+            legend17.TitleFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chtTopServicos.Legends.Add(legend17);
+            this.chtTopServicos.Location = new System.Drawing.Point(581, 271);
             this.chtTopServicos.Name = "chtTopServicos";
-            series5.ChartArea = "ChartArea1";
-            series5.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
-            series5.Font = new System.Drawing.Font("Century Schoolbook", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            series5.IsValueShownAsLabel = true;
-            series5.LabelForeColor = System.Drawing.Color.White;
-            series5.Legend = "Legend1";
-            series5.Name = "Servicos";
-            series5.YValuesPerPoint = 2;
-            this.chtTopServicos.Series.Add(series5);
-            this.chtTopServicos.Size = new System.Drawing.Size(395, 270);
+            series17.ChartArea = "ChartArea1";
+            series17.ChartType = System.Windows.Forms.DataVisualization.Charting.SeriesChartType.Doughnut;
+            series17.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            series17.IsValueShownAsLabel = true;
+            series17.LabelForeColor = System.Drawing.Color.White;
+            series17.Legend = "Legend1";
+            series17.Name = "Servicos";
+            series17.YValuesPerPoint = 2;
+            this.chtTopServicos.Series.Add(series17);
+            this.chtTopServicos.Size = new System.Drawing.Size(455, 330);
             this.chtTopServicos.TabIndex = 74;
             this.chtTopServicos.Text = "chart1";
-            title5.Font = new System.Drawing.Font("Century Schoolbook", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            title5.ForeColor = System.Drawing.Color.OrangeRed;
-            title5.Name = "Title1";
-            title5.Text = "Top 5 - Lucratividade (R$)";
-            this.chtTopServicos.Titles.Add(title5);
+            title17.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            title17.ForeColor = System.Drawing.Color.OrangeRed;
+            title17.Name = "Title1";
+            title17.Text = "Top 5 - Lucratividade (R$)";
+            this.chtTopServicos.Titles.Add(title17);
             // 
             // chtReceita
             // 
             this.chtReceita.BackColor = System.Drawing.Color.Transparent;
-            chartArea6.AxisX.IsLabelAutoFit = false;
-            chartArea6.AxisX.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea6.AxisX.LabelStyle.Format = "\"mm/yy\"";
-            chartArea6.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea6.AxisX.MajorGrid.LineColor = System.Drawing.Color.Transparent;
-            chartArea6.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea6.AxisX.TitleFont = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea6.AxisY.IsLabelAutoFit = false;
-            chartArea6.AxisY.LabelStyle.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            chartArea6.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea6.AxisY.MajorGrid.LineColor = System.Drawing.Color.Transparent;
-            chartArea6.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
-            chartArea6.Name = "ChartArea1";
-            this.chtReceita.ChartAreas.Add(chartArea6);
-            legend6.Enabled = false;
-            legend6.Name = "Legend1";
-            this.chtReceita.Legends.Add(legend6);
-            this.chtReceita.Location = new System.Drawing.Point(-4, 15);
+            chartArea18.AxisX.IsLabelAutoFit = false;
+            chartArea18.AxisX.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea18.AxisX.LabelStyle.Format = "\"mm/yy\"";
+            chartArea18.AxisX.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea18.AxisX.MajorGrid.LineColor = System.Drawing.Color.Transparent;
+            chartArea18.AxisX.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea18.AxisX.TitleFont = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea18.AxisY.IsLabelAutoFit = false;
+            chartArea18.AxisY.LabelStyle.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            chartArea18.AxisY.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea18.AxisY.MajorGrid.LineColor = System.Drawing.Color.Transparent;
+            chartArea18.AxisY.MajorTickMark.LineColor = System.Drawing.SystemColors.ControlDarkDark;
+            chartArea18.Name = "ChartArea1";
+            this.chtReceita.ChartAreas.Add(chartArea18);
+            legend18.Enabled = false;
+            legend18.Name = "Legend1";
+            this.chtReceita.Legends.Add(legend18);
+            this.chtReceita.Location = new System.Drawing.Point(120, 13);
             this.chtReceita.Name = "chtReceita";
-            series6.ChartArea = "ChartArea1";
-            series6.Color = System.Drawing.Color.Gold;
-            series6.CustomProperties = "LabelStyle=Bottom";
-            series6.Font = new System.Drawing.Font("Century Schoolbook", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            series6.IsValueShownAsLabel = true;
-            series6.LabelBackColor = System.Drawing.Color.Transparent;
-            series6.LabelBorderColor = System.Drawing.Color.Transparent;
-            series6.LabelForeColor = System.Drawing.Color.White;
-            series6.Legend = "Legend1";
-            series6.Name = "Receita";
-            series6.SmartLabelStyle.AllowOutsidePlotArea = System.Windows.Forms.DataVisualization.Charting.LabelOutsidePlotAreaStyle.No;
-            series6.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Date;
-            this.chtReceita.Series.Add(series6);
-            this.chtReceita.Size = new System.Drawing.Size(333, 219);
+            series18.ChartArea = "ChartArea1";
+            series18.Color = System.Drawing.Color.Gold;
+            series18.CustomProperties = "LabelStyle=Bottom";
+            series18.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            series18.IsValueShownAsLabel = true;
+            series18.LabelBackColor = System.Drawing.Color.Transparent;
+            series18.LabelBorderColor = System.Drawing.Color.Transparent;
+            series18.LabelForeColor = System.Drawing.Color.White;
+            series18.Legend = "Legend1";
+            series18.Name = "Receita";
+            series18.SmartLabelStyle.AllowOutsidePlotArea = System.Windows.Forms.DataVisualization.Charting.LabelOutsidePlotAreaStyle.No;
+            series18.XValueType = System.Windows.Forms.DataVisualization.Charting.ChartValueType.Date;
+            this.chtReceita.Series.Add(series18);
+            this.chtReceita.Size = new System.Drawing.Size(455, 252);
             this.chtReceita.TabIndex = 64;
             this.chtReceita.Text = "chart2";
-            title6.Font = new System.Drawing.Font("Century Schoolbook", 12F);
-            title6.ForeColor = System.Drawing.Color.OrangeRed;
-            title6.Name = "Title1";
-            title6.Text = "Receita - Últimos Seis Meses";
-            this.chtReceita.Titles.Add(title6);
+            title18.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F);
+            title18.ForeColor = System.Drawing.Color.OrangeRed;
+            title18.Name = "Title1";
+            title18.Text = "Receita - Últimos Seis Meses";
+            this.chtReceita.Titles.Add(title18);
             // 
             // metroTabPage3
             // 
@@ -720,12 +722,13 @@
             this.metroTabPage3.Controls.Add(this.panel11);
             this.metroTabPage3.Controls.Add(this.panel12);
             this.metroTabPage3.Controls.Add(this.panel13);
+            this.metroTabPage3.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.metroTabPage3.HorizontalScrollbarBarColor = true;
             this.metroTabPage3.HorizontalScrollbarHighlightOnWheel = false;
             this.metroTabPage3.HorizontalScrollbarSize = 10;
             this.metroTabPage3.Location = new System.Drawing.Point(4, 38);
             this.metroTabPage3.Name = "metroTabPage3";
-            this.metroTabPage3.Size = new System.Drawing.Size(783, 498);
+            this.metroTabPage3.Size = new System.Drawing.Size(1163, 666);
             this.metroTabPage3.TabIndex = 2;
             this.metroTabPage3.Text = "    Pick to Pick";
             this.metroTabPage3.VerticalScrollbarBarColor = true;
@@ -871,7 +874,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(791, 600);
+            this.ClientSize = new System.Drawing.Size(1171, 768);
             this.Controls.Add(this.metroTabControl1);
             this.Controls.Add(this.panel1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
