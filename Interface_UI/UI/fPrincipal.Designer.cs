@@ -571,7 +571,7 @@
             // 
             // Atualizador
             // 
-            this.Atualizador.UpdateUrl = "http://127.0.0.1:8080/Atualização/UpdateInfo.dat";
+            this.Atualizador.UpdateUrl = "https://sisos-atualizacao.000webhostapp.com/Atualização/UpdateInfo.dat";
             // 
             // fPrincipal
             // 
