@@ -10,424 +10,487 @@ using System.Windows.Forms;
 
 namespace Interface_UI
 {
-    public partial class Cfg_Dash : Form
-    {
-        string usuario;
+   public partial class Cfg_Dash : Form
+   {
+      string usuario;
 
-        public Cfg_Dash(string s)
-        {
-            InitializeComponent();
-            usuario = s; 
-        }
+      public Cfg_Dash(string s)
+      {
+         InitializeComponent();
+         usuario = s; 
+      }
 
-        Cfg_BLL cfg = null;
-        Modelo_Login modelo = null;
+      Cfg_BLL cfg = null;
+      Modelo_Login modelo = null;
 
-        private void Limpar_Cadastro()
-        {
-            tbCadUsuario.Text = "";
-            tbCadSenha.Text = "";
-            tbCadConfirmar.Text = "";
-            for (int z = 0; z <= checkedListBox1.Items.Count - 1; z++)
+      private void Limpar_Cadastro()
+      {
+         tbCadUsuario.Text = "";
+         tbCadSenha.Text = "";
+         tbCadConfirmar.Text = "";
+         for (int z = 0; z <= checkedListBox1.Items.Count - 1; z++)
+         {
+            if (checkedListBox1.GetItemChecked(z) == true)
+              checkedListBox1.SetItemCheckState(z, 0);
+         }
+       }
+
+      private void Limpar_Trocar_Senha()
+      {
+         tbTrocarSenha.Text = "";            
+         tbTrocarNovaSenha.Text = "";
+         tbTrocarConfSenha.Text = "";
+      }
+
+      private string Criptografar_Md5Hash(string s)
+      {
+         MD5 md5hash = MD5.Create();
+         byte[] data = md5hash.ComputeHash(Encoding.UTF8.GetBytes(s));
+         StringBuilder sBuilder = new StringBuilder();
+
+         for (int i = 0; i < data.Length; i++)
+         {
+           sBuilder.Append(data[i].ToString("x2"));
+         }
+         return sBuilder.ToString();
+      }
+
+      private void checkedListBox1_ItemCheck(object sender, ItemCheckEventArgs e)
+      {            
+         for (int ix = 0; ix < checkedListBox1.Items.Count; ++ix)
+           if (ix != e.Index) checkedListBox1.SetItemChecked(ix, false);            
+      }
+
+      private void btnCadastrar_Click(object sender, EventArgs e)
+      {
+         string chk = "";
+         // Percorre pelo ChkList e salva o valor na variavel chk
+         for (int z = 0; z <= checkedListBox1.Items.Count -1; z++)
+         {
+            if(checkedListBox1.GetItemChecked(z) == true)
+            chk = checkedListBox1.Items[z].ToString();
+         }
+         //Testa se os campos estão vazios
+         if (chk == "" || tbCadUsuario.Text == "" || tbCadSenha.Text == "" || tbCadConfirmar.Text == "")
+         {
+            MessageBox.Show("Verifique se as informações foram corretamente inseridas",
+                "Cadastro de Usuário.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+         }
+         else
+         {
+            cfg = new Cfg_BLL();
+            if (cfg.Usuario_IndisponivelDAL(tbCadUsuario.Text) == false)
             {
-                if (checkedListBox1.GetItemChecked(z) == true)
-                    checkedListBox1.SetItemCheckState(z, 0);
-            }
-        }
-
-        private void Limpar_Trocar_Senha()
-        {
-            tbTrocarSenha.Text = "";            
-            tbTrocarNovaSenha.Text = "";
-            tbTrocarConfSenha.Text = "";
-        }
-
-        private string Criptografar_Md5Hash(string s)
-        {
-            MD5 md5hash = MD5.Create();
-            byte[] data = md5hash.ComputeHash(Encoding.UTF8.GetBytes(s));
-            StringBuilder sBuilder = new StringBuilder();
-
-            for (int i = 0; i < data.Length; i++)
-            {
-                sBuilder.Append(data[i].ToString("x2"));
-            }
-            return sBuilder.ToString();
-        }
-
-        private void checkedListBox1_ItemCheck(object sender, ItemCheckEventArgs e)
-        {            
-            for (int ix = 0; ix < checkedListBox1.Items.Count; ++ix)
-            if (ix != e.Index) checkedListBox1.SetItemChecked(ix, false);            
-        }
-
-        private void btnCadastrar_Click(object sender, EventArgs e)
-        {
-            string chk = "";
-            // Percorre pelo ChkList e salva o valor na variavel chk
-            for (int z = 0; z <= checkedListBox1.Items.Count -1; z++)
-            {
-                if(checkedListBox1.GetItemChecked(z) == true)
-                chk = checkedListBox1.Items[z].ToString();
-            }
-            //Testa se os campos estão vazios
-            if (chk == "" || tbCadUsuario.Text == "" || tbCadSenha.Text == "" || tbCadConfirmar.Text == "")
-            {
-                MessageBox.Show("Verifique se as informações foram corretamente inseridas",
-                            "Cadastro de Usuário.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            else
-            {
-                cfg = new Cfg_BLL();
-                if (cfg.Usuario_IndisponivelDAL(tbCadUsuario.Text) == false)
-                {
-                    if (tbCadSenha.Text == tbCadConfirmar.Text)
-                    {
-                        modelo = new Modelo_Login();
-                        modelo.Nome = tbCadUsuario.Text;
-                        modelo.Senha = Criptografar_Md5Hash(tbCadSenha.Text);
-                        if (chk == "Administrador")
-                        { chk = "A"; }
-                        else { chk = "P"; }
-                        modelo.Nivel = chk;
-                        cfg = new Cfg_BLL();
-                        cfg.Gravar_UsuarioDAL(modelo);
-                        MessageBox.Show("Usuário Cadastrado com Sucesso.", "Cadastro de Usuário", MessageBoxButtons.OK,
-                            MessageBoxIcon.Information);
-                        Limpar_Cadastro();
-                        tbCadUsuario.Focus();
-                    }
-                    else
-                    {
-                        MessageBox.Show("Senha Incorreta!", "Cadastro de Usuário", MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning);
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Usuario já Cadastrado", "Cadastro de Usuário", MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                }
-            }
-        }
-              
-
-        private void BtnTrocarConfirmar_Click(object sender, EventArgs e)
-        {
-            //Testa se os campos estão vazios
-          
-            if (tbTrocarNovaSenha.Text == tbTrocarConfSenha.Text && 
-                tbTrocarNovaSenha.Text != "" && tbTrocarConfSenha.Text != "")
-            {
-                Login_DAL lDAL = new Login_DAL();
-                Modelo_Login login = lDAL.Acesso_Login(usuario);
-                if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
-                {                    
-                    cfg = new Cfg_BLL();
-                    modelo = new Modelo_Login();
-                    modelo.Nome = usuario;
-                    modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
-                    cfg.Atualizar_Senha_UsuarioDAL(modelo);
-                    MessageBox.Show("Senha Atualizada com Sucesso", "Troca de Senha", MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    Limpar_Trocar_Senha();
-                }
-                else
-                {
-                    MessageBox.Show("Senha Inválida", "Troca de Senha", MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
-                }
+               if (tbCadSenha.Text == tbCadConfirmar.Text)
+               {
+                  modelo = new Modelo_Login();
+                  modelo.Nome = tbCadUsuario.Text;
+                  modelo.Senha = Criptografar_Md5Hash(tbCadSenha.Text);
+                   if (chk == "Administrador")
+                   { chk = "A"; }
+                   else
+                   { chk = "P"; }
+                  modelo.Nivel = chk;
+                  cfg = new Cfg_BLL();
+                  cfg.Gravar_UsuarioDAL(modelo);
+                  MessageBox.Show("Usuário Cadastrado com Sucesso.", "Cadastro de Usuário", MessageBoxButtons.OK,
+                      MessageBoxIcon.Information);
+                  Limpar_Cadastro();
+                  tbCadUsuario.Focus();
+               }
+               else
+               {
+                  MessageBox.Show("Senha Incorreta!", "Cadastro de Usuário", MessageBoxButtons.OK,
+                      MessageBoxIcon.Warning);
+               }
             }
             else
             {
-                MessageBox.Show("Verifique se você digitou a Senha Corretamente nas duas caixas.", "Troca de Senha", MessageBoxButtons.OK,
-                            MessageBoxIcon.Warning);
+               MessageBox.Show("Usuario já Cadastrado", "Cadastro de Usuário", MessageBoxButtons.OK,
+               MessageBoxIcon.Error);
             }
-        }
-        
-        private void Cfg_Dash_Load(object sender, EventArgs e)
+         }
+      }          
+
+      private void BtnTrocarConfirmar_Click(object sender, EventArgs e)
+      {
+          //Testa se os campos estão vazios
+         
+         if (tbTrocarNovaSenha.Text == tbTrocarConfSenha.Text && tbTrocarNovaSenha.Text != "" && tbTrocarConfSenha.Text != "")
+         {
+            Login_DAL lDAL = new Login_DAL();
+            Modelo_Login login = lDAL.Acesso_Login(usuario);
+            if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
+            {                    
+               cfg = new Cfg_BLL();
+               modelo = new Modelo_Login();
+               modelo.Nome = usuario;
+               modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
+               cfg.Atualizar_Senha_UsuarioDAL(modelo);
+               MessageBox.Show("Senha Atualizada com Sucesso", "Troca de Senha", MessageBoxButtons.OK,
+                   MessageBoxIcon.Information);
+               Limpar_Trocar_Senha();
+            }
+            else
+            {
+               MessageBox.Show("Senha Inválida", "Troca de Senha", MessageBoxButtons.OK,
+                   MessageBoxIcon.Error);
+            }
+         }
+         else
+         {
+            MessageBox.Show("Verifique se você digitou a Senha Corretamente nas duas caixas.", "Troca de Senha", MessageBoxButtons.OK,
+                MessageBoxIcon.Warning);
+         }
+      }
+       
+      private void Cfg_Dash_Load(object sender, EventArgs e)
+      {
+         Atualizar_dtServicos();
+         Atualizar_dtCategoria();
+         Carregar_Dados_Empresa();   
+      }
+
+      private void Cfg_Dash_Click(object sender, EventArgs e)
+      {
+         btnEditarServico.Enabled = false;
+         btnDeletarServico.Enabled = false;
+         btnEditarCat.Enabled = false;
+         btnDeletarCat.Enabled = false;
+         dtServicos.ClearSelection();
+         dtCategoria.ClearSelection();
+      }
+
+      //Serviços
+      private void Habilitar_Edicao()
+      {            
+         tbServico.Enabled = true;
+         tbValor.Enabled = true;
+         btnNovoServico.Enabled = false;
+         btnConfirmarServico.Enabled = true;
+         btnCancelarServico.Enabled = true;
+         btnEditarServico.Enabled = false;
+         btnDeletarServico.Enabled = false;
+         dtServicos.Enabled = false;
+         tbServico.Focus();
+      }
+
+      private void Desabilitar_Edicao()
+      {                        
+         tbServico.Enabled = false;
+         tbValor.Enabled = false;
+         btnNovoServico.Enabled = true;
+         btnConfirmarServico.Enabled = false;
+         btnCancelarServico.Enabled = false;
+         btnEditarServico.Enabled = false;
+         btnDeletarServico.Enabled = false;
+         dtServicos.Enabled = true;
+      }
+
+      private void Limpar_Campos_Servicos()
+      {
+         tbId.Clear();
+         tbServico.Clear();
+         tbValor.Clear();            
+      }
+
+      private void Atualizar_dtServicos()
+      {
+         cfg = new Cfg_BLL();
+         dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();
+         //   dtServicos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+         dtServicos.Columns[1].Width = 150;
+      }
+       
+      private void btnNovoServico_Click(object sender, EventArgs e)
+      {
+         Limpar_Campos_Servicos();
+         Habilitar_Edicao();
+         cfg = new Cfg_BLL();
+         tbId.Text = Convert.ToString(cfg.Buscar_Servico_IDDAL() + 1);
+      }
+
+      private void btnCancelarServico_Click(object sender, EventArgs e)
+      {
+         Limpar_Campos_Servicos();
+         Desabilitar_Edicao();
+      }
+
+      private void btnEditarServico_Click(object sender, EventArgs e)
+      {
+         tbId.Text = dtServicos.SelectedRows[0].Cells[0].Value.ToString();
+         tbServico.Text = dtServicos.SelectedRows[0].Cells[1].Value.ToString();
+         tbValor.Text = dtServicos.SelectedRows[0].Cells[2].Value.ToString();
+         Habilitar_Edicao();       
+      }
+
+      private void dtServicos_Click(object sender, EventArgs e)
+      {
+        if (dtServicos.SelectedRows.Count != 0)
         {
+           btnEditarServico.Enabled = true;
+           btnDeletarServico.Enabled = true;
+        }
+      }
+
+      private void btnConfirmarServico_Click(object sender, EventArgs e)
+      {
+         if (tbServico.Text == "" || tbValor.Text == "")
+         {
+            MessageBox.Show("Verifique se as informações foram corretamente inseridas",
+                "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+         }
+         else
+         {
+            cfg = new Cfg_BLL();
+            Modelo_Servico servico = new Modelo_Servico();
+            servico.Id = Convert.ToInt32(tbId.Text);
+            servico.Servico = tbServico.Text;
+            servico.Valor = Convert.ToDecimal(tbValor.Text);
+            int teste = cfg.Buscar_Servico_IDDAL() + 1;
+
+            if (tbId.Text == Convert.ToString(teste))
+            {                    
+               cfg.Gravar_ServicoDAL(servico);
+               MessageBox.Show("Serviço Cadastrado com Sucesso.",
+                   "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {                    
+               cfg.Atualizar_ServicoDAL(servico);
+               MessageBox.Show("Serviço Atualizado com Sucesso.",
+                   "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
             Atualizar_dtServicos();
-            Atualizar_dtCategoria();            
-        }
-
-        private void Cfg_Dash_Click(object sender, EventArgs e)
-        {
-            btnEditarServico.Enabled = false;
-            btnDeletarServico.Enabled = false;
-            btnEditarCat.Enabled = false;
-            btnDeletarCat.Enabled = false;
-            dtServicos.ClearSelection();
-            dtCategoria.ClearSelection();
-        }
-
-        //Serviços
-        private void Habilitar_Edicao()
-        {            
-            tbServico.Enabled = true;
-            tbValor.Enabled = true;
-            btnNovoServico.Enabled = false;
-            btnConfirmarServico.Enabled = true;
-            btnCancelarServico.Enabled = true;
-            btnEditarServico.Enabled = false;
-            btnDeletarServico.Enabled = false;
-            dtServicos.Enabled = false;
-            tbServico.Focus();
-        }
-
-        private void Desabilitar_Edicao()
-        {                        
-            tbServico.Enabled = false;
-            tbValor.Enabled = false;
-            btnNovoServico.Enabled = true;
-            btnConfirmarServico.Enabled = false;
-            btnCancelarServico.Enabled = false;
-            btnEditarServico.Enabled = false;
-            btnDeletarServico.Enabled = false;
-            dtServicos.Enabled = true;
-        }
-
-        private void Limpar_Campos_Servicos()
-        {
-            tbId.Clear();
-            tbServico.Clear();
-            tbValor.Clear();            
-        }
-
-        private void Atualizar_dtServicos()
-        {
-            cfg = new Cfg_BLL();
-            dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();
-            dtServicos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-        }
-        
-        private void btnNovoServico_Click(object sender, EventArgs e)
-        {
-            Limpar_Campos_Servicos();
-            Habilitar_Edicao();
-            cfg = new Cfg_BLL();
-            tbId.Text = Convert.ToString(cfg.Buscar_Servico_IDDAL() + 1);
-        }
-
-        private void btnCancelarServico_Click(object sender, EventArgs e)
-        {
-            Limpar_Campos_Servicos();
             Desabilitar_Edicao();
-        }
+         }
+      }
 
-        private void btnEditarServico_Click(object sender, EventArgs e)
-        {
-            tbId.Text = dtServicos.SelectedRows[0].Cells[0].Value.ToString();
-            tbServico.Text = dtServicos.SelectedRows[0].Cells[1].Value.ToString();
-            tbValor.Text = dtServicos.SelectedRows[0].Cells[2].Value.ToString();
-            Habilitar_Edicao();       
-        }
-
-        private void dtServicos_Click(object sender, EventArgs e)
-        {
-            if (dtServicos.SelectedRows.Count != 0)
+      private void dtServicos_DoubleClick(object sender, EventArgs e)
+      {
+         btnEditarServico.PerformClick();
+      }
+       
+      private void btnDeletarServico_Click(object sender, EventArgs e)
+      {
+         if (MessageBox.Show("Deseja Excluir o Serviço?", "Gerenciar Serviços.", MessageBoxButtons.YesNo
+                 , MessageBoxIcon.Question) == DialogResult.Yes)
+         {
+            try
             {
-                btnEditarServico.Enabled = true;
-                btnDeletarServico.Enabled = true;
+               cfg = new Cfg_BLL();
+               cfg.Apagar_ServicoDAL(Convert.ToInt32(dtServicos.SelectedRows[0].Cells[0].Value));
+               MessageBox.Show("Serviço Apagado com Sucesso.", "Gerenciar Serviço", MessageBoxButtons.OK,
+                   MessageBoxIcon.Information);
+               Atualizar_dtServicos();
+               Desabilitar_Edicao();
+               Limpar_Campos_Servicos();
             }
+            catch 
+            {                    
+               MessageBox.Show("Erro ao Apagar Serviço", "Gerenciar Serviços.", MessageBoxButtons.OK,
+                   MessageBoxIcon.Error);                    
+            }               
+         }            
+      }
+
+      //Categoria
+      private void Habilitar_Edicao_CAT()
+      {
+         tbCategoria.Enabled = true;
+         tbChkList.Enabled = true;
+         btnNovaCat.Enabled = false;
+         btnConfirmarCat.Enabled = true;
+         btnCancelarCat.Enabled = true;
+         btnEditarCat.Enabled = false;
+         btnDeletarCat.Enabled = false;
+         dtCategoria.Enabled = false;
+         tbCategoria.Focus();
+      }
+
+      private void Desabilitar_Edicao_CAT()
+      {
+         tbCategoria.Enabled = false;
+         tbChkList.Enabled = false;
+         btnNovaCat.Enabled = true;
+         btnConfirmarCat.Enabled = false;
+         btnCancelarCat.Enabled = false;
+         btnEditarCat.Enabled = false;
+         btnDeletarCat.Enabled = false;
+         dtCategoria.Enabled = true;
+      }
+
+      private void Limpar_Campos_Servicos_CAT()
+      {
+         tbCatID.Clear();
+         tbCategoria.Clear();
+         tbChkList.Clear();
+      }
+      private void btnNovaCat_Click(object sender, EventArgs e)
+      {
+         Limpar_Campos_Servicos_CAT();
+         Habilitar_Edicao_CAT();
+         cfg = new Cfg_BLL();
+         tbCatID.Text = Convert.ToString(cfg.Buscar_Categoria_IDDAL() + 1);
+      }
+
+      private void btnCancelarCat_Click(object sender, EventArgs e)
+      {
+         Limpar_Campos_Servicos_CAT();
+         Desabilitar_Edicao_CAT();
+      }
+      private void Atualizar_dtCategoria()
+      {
+         cfg = new Cfg_BLL();            
+         dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();
+           // dtCategoria.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+           dtCategoria.Columns[1].Width = 150;
+           dtCategoria.Columns[2].Width = 600;
         }
 
-        private void btnConfirmarServico_Click(object sender, EventArgs e)
-        {
-            if (tbServico.Text == "" || tbValor.Text == "")
-            {
-                MessageBox.Show("Verifique se as informações foram corretamente inseridas",
-                            "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
-            else
-            {
-                cfg = new Cfg_BLL();
-                Modelo_Servico servico = new Modelo_Servico();
-                servico.Id = Convert.ToInt32(tbId.Text);
-                servico.Servico = tbServico.Text;
-                servico.Valor = Convert.ToDecimal(tbValor.Text);
-                int teste = cfg.Buscar_Servico_IDDAL() + 1;
-
-                if (tbId.Text == Convert.ToString(teste))
-                {                    
-                    cfg.Gravar_ServicoDAL(servico);
-                    MessageBox.Show("Serviço Cadastrado com Sucesso.",
-                            "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {                    
-                    cfg.Atualizar_ServicoDAL(servico);
-                    MessageBox.Show("Serviço Atualizado com Sucesso.",
-                            "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                Atualizar_dtServicos();
-                Desabilitar_Edicao();
-            }
-        }
-
-        private void dtServicos_DoubleClick(object sender, EventArgs e)
-        {
-            btnEditarServico.PerformClick();
-        }
-        
-        private void btnDeletarServico_Click(object sender, EventArgs e)
-        {
-            if (MessageBox.Show("Deseja Excluir o Serviço?", "Gerenciar Serviços.", MessageBoxButtons.YesNo
-                , MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                try
-                {
-                    cfg = new Cfg_BLL();
-                    cfg.Apagar_ServicoDAL(Convert.ToInt32(dtServicos.SelectedRows[0].Cells[0].Value));
-                    MessageBox.Show("Serviço Apagado com Sucesso.", "Gerenciar Serviço", MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    Atualizar_dtServicos();
-                    Desabilitar_Edicao();
-                    Limpar_Campos_Servicos();
-                }
-                catch 
-                {                    
-                    MessageBox.Show("Erro ao Apagar Serviço", "Gerenciar Serviços.", MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);                    
-                }               
-            }            
-        }
-
-        //Categoria
-        private void Habilitar_Edicao_CAT()
-        {
-            tbCategoria.Enabled = true;
-            tbChkList.Enabled = true;
-            btnNovaCat.Enabled = false;
-            btnConfirmarCat.Enabled = true;
-            btnCancelarCat.Enabled = true;
-            btnEditarCat.Enabled = false;
-            btnDeletarCat.Enabled = false;
-            dtCategoria.Enabled = false;
-            tbCategoria.Focus();
-        }
-
-        private void Desabilitar_Edicao_CAT()
-        {
-            tbCategoria.Enabled = false;
-            tbChkList.Enabled = false;
-            btnNovaCat.Enabled = true;
-            btnConfirmarCat.Enabled = false;
-            btnCancelarCat.Enabled = false;
-            btnEditarCat.Enabled = false;
-            btnDeletarCat.Enabled = false;
-            dtCategoria.Enabled = true;
-        }
-
-        private void Limpar_Campos_Servicos_CAT()
-        {
-            tbCatID.Clear();
-            tbCategoria.Clear();
-            tbChkList.Clear();
-        }
-
-        private void btnNovaCat_Click(object sender, EventArgs e)
-        {
-            Limpar_Campos_Servicos_CAT();
-            Habilitar_Edicao_CAT();
+      private void btnConfirmarCat_Click(object sender, EventArgs e)
+      {
+         if (tbCategoria.Text == "")
+         {
+            MessageBox.Show("Verifique se as informações foram corretamente inseridas",
+                "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+         }
+         else
+         {
             cfg = new Cfg_BLL();
-            tbCatID.Text = Convert.ToString(cfg.Buscar_Categoria_IDDAL() + 1);
-        }
+            Modelo_Categoria categoria = new Modelo_Categoria();
+            categoria.ID = Convert.ToInt32(tbCatID.Text);
+            categoria.Categoria = tbCategoria.Text;
+            categoria.ChkList = tbChkList.Text;
+            int teste = cfg.Buscar_Categoria_IDDAL() + 1;
 
-        private void btnCancelarCat_Click(object sender, EventArgs e)
-        {
-            Limpar_Campos_Servicos_CAT();
-            Desabilitar_Edicao_CAT();
-        }
-
-        private void Atualizar_dtCategoria()
-        {
-            cfg = new Cfg_BLL();            
-            dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();
-            dtCategoria.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-        }
-
-        private void btnConfirmarCat_Click(object sender, EventArgs e)
-        {
-            if (tbCategoria.Text == "")
+            if (tbCatID.Text == Convert.ToString(teste))
             {
-                MessageBox.Show("Verifique se as informações foram corretamente inseridas",
-                            "Gerenciar Serviços.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+               cfg.Gravar_CategoriaDAL(categoria);
+               MessageBox.Show("Categoria Cadastrada com Sucesso.",
+                   "Gerenciar Categorias.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+               cfg.Atualizar_CategoriaDAL(categoria);
+               MessageBox.Show("Categoria Atualizada com Sucesso.",
+                   "Gerenciar Categorias.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            Atualizar_dtCategoria();
+            Desabilitar_Edicao_CAT();
+         }
+      }
+
+      private void dtCategoria_Click(object sender, EventArgs e)
+      {
+         if (dtCategoria.SelectedRows.Count != 0)
+         {
+            btnEditarCat.Enabled = true;
+            btnDeletarCat.Enabled = true;
+         }
+      }
+      private void dtCategoria_DoubleClick(object sender, EventArgs e)
+      {
+         btnEditarCat.PerformClick();
+      }
+
+      private void btnEditarCat_Click(object sender, EventArgs e)
+      {
+         tbCatID.Text = dtCategoria.SelectedRows[0].Cells[0].Value.ToString();
+         tbCategoria.Text = dtCategoria.SelectedRows[0].Cells[1].Value.ToString();
+         tbChkList.Text = dtCategoria.SelectedRows[0].Cells[2].Value.ToString();
+         Habilitar_Edicao_CAT();
+      }
+
+      private void btnDeletarCat_Click(object sender, EventArgs e)
+      {
+         if (MessageBox.Show("Deseja Excluir a Categoria?", "Gerenciar Categoria.", MessageBoxButtons.YesNo
+                 , MessageBoxIcon.Question) == DialogResult.Yes)
+         {
+            try
+            {
+               cfg = new Cfg_BLL();
+               cfg.Apagar_CategoriaDAL(Convert.ToInt32(dtCategoria.SelectedRows[0].Cells[0].Value));
+               MessageBox.Show("Categoria Apagada com Sucesso.", "Gerenciar Categoria", MessageBoxButtons.OK,
+                   MessageBoxIcon.Information);
+               Atualizar_dtCategoria();
+               Desabilitar_Edicao_CAT();
+               Limpar_Campos_Servicos_CAT();
+            }
+            catch
+            {
+               MessageBox.Show("Erro ao Apagar Categoria", "Gerenciar Categoria.", MessageBoxButtons.OK,
+               MessageBoxIcon.Error);
+            }
+         }
+      }
+
+      private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
+      {
+         checkedListBox1.ClearSelected();
+      }
+
+        private void btnDadosEmpresa_Click(object sender, EventArgs e)
+        {
+            if (tbNomeEmpresa.Text == "")
+            {
+                MessageBox.Show("O nome da Empresa deve ser informado.",
+                    "Informação.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
             else
             {
                 cfg = new Cfg_BLL();
-                Modelo_Categoria categoria = new Modelo_Categoria();
-                categoria.ID = Convert.ToInt32(tbCatID.Text);
-                categoria.Categoria = tbCategoria.Text;
-                categoria.ChkList = tbChkList.Text;
-                int teste = cfg.Buscar_Categoria_IDDAL() + 1;
-
-                if (tbCatID.Text == Convert.ToString(teste))
-                {
-                    cfg.Gravar_CategoriaDAL(categoria);
-                    MessageBox.Show("Categoria Cadastrada com Sucesso.",
-                            "Gerenciar Categorias.", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    cfg.Atualizar_CategoriaDAL(categoria);
-                    MessageBox.Show("Categoria Atualizada com Sucesso.",
-                            "Gerenciar Categorias.", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                Atualizar_dtCategoria();
-                Desabilitar_Edicao_CAT();
+                Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
+                modelo.Nome = tbNomeEmpresa.Text;
+                modelo.Endereco_1 = tbEndereco1.Text;
+                modelo.Endereco_2 = tbEndereco2.Text;
+                modelo.Telefone = tbTelefone.Text;
+                modelo.Email = tbEmail.Text;
+                modelo.Lema = tbLema.Text;
+                
+               cfg.Atualizar_DadosDAL(modelo);
+               MessageBox.Show("Dados Atualizados com Sucesso.",
+                   "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                Carregar_Dados_Empresa();
             }
         }
 
-        private void dtCategoria_Click(object sender, EventArgs e)
+        private void Carregar_Dados_Empresa()
         {
-            if (dtCategoria.SelectedRows.Count != 0)
-            {
-                btnEditarCat.Enabled = true;
-                btnDeletarCat.Enabled = true;
-            }
-        }
+            Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
+            Cfg_BLL cfg = new Cfg_BLL();
+            modelo = cfg.Buscar_DadosDAL();
+            //Preenchendo as TextBoxes com os dados
+            tbNomeEmpresa.Text = modelo.Nome;
+            tbEndereco1.Text = modelo.Endereco_1;
+            tbEndereco2.Text = modelo.Endereco_2;
+            tbTelefone.Text = modelo.Telefone;
+            tbEmail.Text = modelo.Email;
+            tbLema.Text = modelo.Lema;
+            //Preenchendo o PreView com os dados
+            lblNomeEmpresa.Text = modelo.Nome;
+            lblEndereco1.Text = modelo.Endereco_1;
+            lblEndereco2.Text = modelo.Endereco_2;
+            lblLema.Text = modelo.Lema;
+            lblTelefone.Text = modelo.Telefone;
+            lblEmail.Text = modelo.Email;
 
-        private void dtCategoria_DoubleClick(object sender, EventArgs e)
-        {
-            btnEditarCat.PerformClick();
-        }
-
-        private void btnEditarCat_Click(object sender, EventArgs e)
-        {
-            tbCatID.Text = dtCategoria.SelectedRows[0].Cells[0].Value.ToString();
-            tbCategoria.Text = dtCategoria.SelectedRows[0].Cells[1].Value.ToString();
-            tbChkList.Text = dtCategoria.SelectedRows[0].Cells[2].Value.ToString();
-            Habilitar_Edicao_CAT();
-        }
-
-        private void btnDeletarCat_Click(object sender, EventArgs e)
-        {
-            if (MessageBox.Show("Deseja Excluir a Categoria?", "Gerenciar Categoria.", MessageBoxButtons.YesNo
-               , MessageBoxIcon.Question) == DialogResult.Yes)
-            {
-                try
-                {
-                    cfg = new Cfg_BLL();
-                    cfg.Apagar_CategoriaDAL(Convert.ToInt32(dtCategoria.SelectedRows[0].Cells[0].Value));
-                    MessageBox.Show("Categoria Apagada com Sucesso.", "Gerenciar Categoria", MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    Atualizar_dtCategoria();
-                    Desabilitar_Edicao_CAT();
-                    Limpar_Campos_Servicos_CAT();
-                }
-                catch
-                {
-                    MessageBox.Show("Erro ao Apagar Categoria", "Gerenciar Categoria.", MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
-                }
-            }
-        }
-
-        private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-            checkedListBox1.ClearSelected();
+            int x = (pEmpresa.Size.Width - lblNomeEmpresa.Width) / 2;
+            int x1 = (pEmpresa.Size.Width - lblEndereco1.Width) / 2;
+            int x2 = (pEmpresa.Size.Width - lblEndereco2.Width) / 2;
+            int x3 = (pEmpresa.Size.Width - lblLema.Width) / 2;
+            int x4 = (pContato.Size.Width - lblEmail.Width) /2;
+            //int y = (pPreview.Size.Height - lblNomeEmpresa.Height) / 2;
+            int y = lblNomeEmpresa.Top;
+            int y1 = lblEndereco1.Top;
+            int y2 = lblEndereco2.Top;
+            int y3 = lblLema.Top;
+            int y4 = lblEmail.Top;
+            lblNomeEmpresa.Location = new Point(x, y);
+            lblEndereco1.Location = new Point(x1, y1);
+            lblEndereco2.Location = new Point(x2, y2);
+            lblLema.Location = new Point(x3, y3);
+            lblEmail.Location = new Point(x4, y4);
         }
     }
 }

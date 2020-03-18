@@ -174,5 +174,33 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        //Dados Empresa
+        public void Atualizar_DadosDAL(Modelo_Dados_Empresa modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Atualizar_Dados(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public Modelo_Dados_Empresa Buscar_DadosDAL()
+        {
+            try
+            {
+                Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
+                Cfg_DAL cfg = new Cfg_DAL();
+                modelo = cfg.Buscar_Dados();
+                return modelo;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
     }
 }

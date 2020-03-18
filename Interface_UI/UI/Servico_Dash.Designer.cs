@@ -85,6 +85,9 @@
             this.label17 = new System.Windows.Forms.Label();
             this.lbValor = new System.Windows.Forms.Label();
             this.dtServicos = new System.Windows.Forms.DataGridView();
+            this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Servico = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CValor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cbServicos = new System.Windows.Forms.ComboBox();
             this.label15 = new System.Windows.Forms.Label();
             this.btnVoltar3 = new System.Windows.Forms.Button();
@@ -129,9 +132,6 @@
             this.imagens_verdes = new System.Windows.Forms.ImageList(this.components);
             this.imagens_cinzas = new System.Windows.Forms.ImageList(this.components);
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Servico = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CValor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.fcaServicoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tabPage.SuspendLayout();
             this.pagina1.SuspendLayout();
@@ -266,7 +266,7 @@
             this.btnVoltar.Enabled = false;
             this.btnVoltar.FlatAppearance.BorderSize = 0;
             this.btnVoltar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVoltar.Location = new System.Drawing.Point(3, 131);
+            this.btnVoltar.Location = new System.Drawing.Point(3, 246);
             this.btnVoltar.Name = "btnVoltar";
             this.btnVoltar.Size = new System.Drawing.Size(52, 23);
             this.btnVoltar.TabIndex = 14;
@@ -295,7 +295,7 @@
             this.btnAvancar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAvancar.FlatAppearance.BorderSize = 0;
             this.btnAvancar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAvancar.Location = new System.Drawing.Point(1036, 131);
+            this.btnAvancar.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar.Name = "btnAvancar";
             this.btnAvancar.Size = new System.Drawing.Size(52, 23);
             this.btnAvancar.TabIndex = 13;
@@ -456,7 +456,7 @@
             this.checkedListBoxEqp.Location = new System.Drawing.Point(99, 201);
             this.checkedListBoxEqp.MultiColumn = true;
             this.checkedListBoxEqp.Name = "checkedListBoxEqp";
-            this.checkedListBoxEqp.Size = new System.Drawing.Size(989, 85);
+            this.checkedListBoxEqp.Size = new System.Drawing.Size(936, 85);
             this.checkedListBoxEqp.TabIndex = 38;
             this.checkedListBoxEqp.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.checkedListBoxEqp_ItemCheck);
             this.checkedListBoxEqp.SelectedIndexChanged += new System.EventHandler(this.checkedListBoxEqp_SelectedIndexChanged);
@@ -622,7 +622,7 @@
             this.btnVoltar_2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnVoltar_2.FlatAppearance.BorderSize = 0;
             this.btnVoltar_2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVoltar_2.Location = new System.Drawing.Point(3, 135);
+            this.btnVoltar_2.Location = new System.Drawing.Point(3, 246);
             this.btnVoltar_2.Name = "btnVoltar_2";
             this.btnVoltar_2.Size = new System.Drawing.Size(52, 23);
             this.btnVoltar_2.TabIndex = 16;
@@ -638,7 +638,7 @@
             this.btnAvancar_2.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAvancar_2.FlatAppearance.BorderSize = 0;
             this.btnAvancar_2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAvancar_2.Location = new System.Drawing.Point(1036, 131);
+            this.btnAvancar_2.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar_2.Name = "btnAvancar_2";
             this.btnAvancar_2.Size = new System.Drawing.Size(52, 23);
             this.btnAvancar_2.TabIndex = 15;
@@ -895,6 +895,27 @@
             this.dtServicos.Size = new System.Drawing.Size(792, 93);
             this.dtServicos.TabIndex = 24;
             // 
+            // ID
+            // 
+            this.ID.HeaderText = "ID";
+            this.ID.Name = "ID";
+            this.ID.ReadOnly = true;
+            this.ID.Width = 80;
+            // 
+            // Servico
+            // 
+            this.Servico.HeaderText = "Servico";
+            this.Servico.Name = "Servico";
+            this.Servico.ReadOnly = true;
+            this.Servico.Width = 450;
+            // 
+            // CValor
+            // 
+            this.CValor.HeaderText = "Valor";
+            this.CValor.Name = "CValor";
+            this.CValor.ReadOnly = true;
+            this.CValor.Width = 250;
+            // 
             // cbServicos
             // 
             this.cbServicos.BackColor = System.Drawing.Color.Ivory;
@@ -926,7 +947,7 @@
             this.btnVoltar3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnVoltar3.FlatAppearance.BorderSize = 0;
             this.btnVoltar3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVoltar3.Location = new System.Drawing.Point(3, 131);
+            this.btnVoltar3.Location = new System.Drawing.Point(3, 246);
             this.btnVoltar3.Name = "btnVoltar3";
             this.btnVoltar3.Size = new System.Drawing.Size(52, 23);
             this.btnVoltar3.TabIndex = 17;
@@ -943,7 +964,7 @@
             this.btnAvancar3.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAvancar3.FlatAppearance.BorderSize = 0;
             this.btnAvancar3.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAvancar3.Location = new System.Drawing.Point(1036, 131);
+            this.btnAvancar3.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar3.Name = "btnAvancar3";
             this.btnAvancar3.Size = new System.Drawing.Size(52, 23);
             this.btnAvancar3.TabIndex = 18;
@@ -974,7 +995,7 @@
             this.btnAvancar4.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnAvancar4.FlatAppearance.BorderSize = 0;
             this.btnAvancar4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnAvancar4.Location = new System.Drawing.Point(1036, 131);
+            this.btnAvancar4.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar4.Name = "btnAvancar4";
             this.btnAvancar4.Size = new System.Drawing.Size(52, 23);
             this.btnAvancar4.TabIndex = 20;
@@ -990,7 +1011,7 @@
             this.btnVoltar4.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnVoltar4.FlatAppearance.BorderSize = 0;
             this.btnVoltar4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVoltar4.Location = new System.Drawing.Point(3, 131);
+            this.btnVoltar4.Location = new System.Drawing.Point(3, 246);
             this.btnVoltar4.Name = "btnVoltar4";
             this.btnVoltar4.Size = new System.Drawing.Size(52, 23);
             this.btnVoltar4.TabIndex = 19;
@@ -1335,7 +1356,7 @@
             this.btnVoltar5.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnVoltar5.FlatAppearance.BorderSize = 0;
             this.btnVoltar5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVoltar5.Location = new System.Drawing.Point(3, 131);
+            this.btnVoltar5.Location = new System.Drawing.Point(3, 246);
             this.btnVoltar5.Name = "btnVoltar5";
             this.btnVoltar5.Size = new System.Drawing.Size(52, 23);
             this.btnVoltar5.TabIndex = 50;
@@ -1461,27 +1482,6 @@
             this.imagens_cinzas.Images.SetKeyName(2, "Lista de verificação_64.png");
             this.imagens_cinzas.Images.SetKeyName(3, "Chave inglesa_64.png");
             this.imagens_cinzas.Images.SetKeyName(4, "Selecionado_64.png");
-            // 
-            // ID
-            // 
-            this.ID.HeaderText = "ID";
-            this.ID.Name = "ID";
-            this.ID.ReadOnly = true;
-            this.ID.Width = 80;
-            // 
-            // Servico
-            // 
-            this.Servico.HeaderText = "Servico";
-            this.Servico.Name = "Servico";
-            this.Servico.ReadOnly = true;
-            this.Servico.Width = 450;
-            // 
-            // CValor
-            // 
-            this.CValor.HeaderText = "Valor";
-            this.CValor.Name = "CValor";
-            this.CValor.ReadOnly = true;
-            this.CValor.Width = 250;
             // 
             // fcaServicoBindingSource
             // 

@@ -236,7 +236,6 @@ namespace Interface_UI
             }
             catch (Exception erro)
             {
-
                 throw erro;
             }
         }
@@ -271,7 +270,56 @@ namespace Interface_UI
             }
             catch (Exception erro)
             {
+                throw erro;
+            }
+        }
+        //Dados da Empresa
+        public void Atualizar_Dados(Modelo_Dados_Empresa modelo)
+        {
+            try
+            {
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Dados SET Nome = @nome, Endereco_1 = @end1, Endereco_2 = @end2, Telefone = @tel, Email = @email, Lema = @lema " +
+                    "WHERE ID = 1", conexao);
+                qrComando.Parameters.AddWithValue("@nome", modelo.Nome);
+                qrComando.Parameters.AddWithValue("@end1", modelo.Endereco_1);
+                qrComando.Parameters.AddWithValue("@end2", modelo.Endereco_2);
+                qrComando.Parameters.AddWithValue("@tel", modelo.Telefone);
+                qrComando.Parameters.AddWithValue("@email", modelo.Email);
+                qrComando.Parameters.AddWithValue("@lema", modelo.Lema);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
 
+        public Modelo_Dados_Empresa Buscar_Dados()
+        {
+            try
+            {
+                Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT * FROM Dados", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    modelo.Nome = Convert.ToString(dados["Nome"]);
+                    modelo.Endereco_1 = Convert.ToString(dados["Endereco_1"]);
+                    modelo.Endereco_2 = Convert.ToString(dados["Endereco_2"]);
+                    modelo.Telefone = Convert.ToString(dados["Telefone"]);
+                    modelo.Email = Convert.ToString(dados["Email"]);
+                    modelo.Lema = Convert.ToString(dados["Lema"]);
+                }
+                conexao.Close();
+                return modelo;
+            }
+            catch (Exception erro)
+            {
                 throw erro;
             }
         }
