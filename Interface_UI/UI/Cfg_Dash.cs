@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Security.Cryptography;
 using System.Windows.Forms;
+using System.Reflection;
 
 namespace Interface_UI
 {
@@ -148,8 +149,9 @@ namespace Interface_UI
       {
          Atualizar_dtServicos();
          Atualizar_dtCategoria();
-         Carregar_Dados_Empresa();   
-      }
+         Carregar_Dados_Empresa();
+         lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
+        }
 
       private void Cfg_Dash_Click(object sender, EventArgs e)
       {
@@ -449,10 +451,11 @@ namespace Interface_UI
                 modelo.Lema = tbLema.Text;
                 
                cfg.Atualizar_DadosDAL(modelo);
-               MessageBox.Show("Dados Atualizados com Sucesso.",
+               MessageBox.Show("Algumas Alterações só entrarão em vigor depois da próxima reinicialização.",
                    "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 Carregar_Dados_Empresa();
             }
+            Desabilitar_Edição_Dados_Empresa();
         }
 
         private void Carregar_Dados_Empresa()
@@ -479,8 +482,7 @@ namespace Interface_UI
             int x1 = (pEmpresa.Size.Width - lblEndereco1.Width) / 2;
             int x2 = (pEmpresa.Size.Width - lblEndereco2.Width) / 2;
             int x3 = (pEmpresa.Size.Width - lblLema.Width) / 2;
-            int x4 = (pContato.Size.Width - lblEmail.Width) /2;
-            //int y = (pPreview.Size.Height - lblNomeEmpresa.Height) / 2;
+            int x4 = (pContato.Size.Width - lblEmail.Width) / 2;    
             int y = lblNomeEmpresa.Top;
             int y1 = lblEndereco1.Top;
             int y2 = lblEndereco2.Top;
@@ -491,6 +493,36 @@ namespace Interface_UI
             lblEndereco2.Location = new Point(x2, y2);
             lblLema.Location = new Point(x3, y3);
             lblEmail.Location = new Point(x4, y4);
+        }
+
+        private void Habilitar_Edição_Dados_Empresa() 
+        {
+            tbNomeEmpresa.Enabled = true ;
+            tbEndereco1.Enabled = true;
+            tbEndereco2.Enabled = true;
+            tbTelefone.Enabled = true;
+            tbEmail.Enabled = true;
+            tbLema.Enabled = true;
+            btnDadosEmpresa.Enabled = true;
+            btnEditar.Enabled = false;
+        }
+        
+        private void Desabilitar_Edição_Dados_Empresa()
+        {
+            tbNomeEmpresa.Enabled = false;
+            tbEndereco1.Enabled = false;
+            tbEndereco2.Enabled = false;
+            tbTelefone.Enabled = false;
+            tbEmail.Enabled = false;
+            tbLema.Enabled = false;
+            btnDadosEmpresa.Enabled = false;
+            btnEditar.Enabled = true;
+        }
+
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Habilitar_Edição_Dados_Empresa();
+            tbNomeEmpresa.Focus();
         }
     }
 }

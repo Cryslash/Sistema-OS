@@ -21,7 +21,7 @@ namespace Updater.UI
 
         private void SplashScreen_Load(object sender, EventArgs e)
         {            
-            lbVersão.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();            
+            lbVersão.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
         }
     }
 }

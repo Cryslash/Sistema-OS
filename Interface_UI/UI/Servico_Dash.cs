@@ -179,7 +179,11 @@ namespace Interface_UI
                     modelocliente.Email = dtClientes.Rows[0].Cells[10].Value.ToString();
                     modelocliente.Fone = dtClientes.Rows[0].Cells[8].Value.ToString();
                     modelocliente.Cel = dtClientes.Rows[0].Cells[9].Value.ToString();
-                    Tela_de_Impressao_2 impressao2 = new Tela_de_Impressao_2(modelocliente, equipamento, Convert.ToInt32(
+
+                    Modelo_Dados_Empresa modelo_empresa = new Modelo_Dados_Empresa();
+                    Cfg_BLL cfg = new Cfg_BLL();
+                    modelo_empresa = cfg.Buscar_DadosDAL();
+                    Tela_de_Impressao_Entrada impressao2 = new Tela_de_Impressao_Entrada(modelocliente, equipamento, modelo_empresa, Convert.ToInt32(
                                                                         tbNumeroOS.Text));
                     impressao2.Show();
                     MessageBox.Show("Abertura realizada com Sucesso, Aguardando Orçamento.", "Mensagem do Sistema",
@@ -217,6 +221,7 @@ namespace Interface_UI
                     Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
                     Modelo_Cliente modelocliente = new Modelo_Cliente();
                     Modelo_Equipamento modeloequipamento = new Modelo_Equipamento();
+                    Modelo_Dados_Empresa modelodados = new Modelo_Dados_Empresa();
                     modeloequipamento.Nome = cbCategoria.Text;
                     modeloequipamento.Marca = tbMarca.Text;
                     modeloequipamento.Modelo = tbModelo.Text;
@@ -236,6 +241,10 @@ namespace Interface_UI
                         chkl = "";
                     }
                     modeloequipamento.ChkList = chkl;
+
+                    Cfg_BLL cfg = new Cfg_BLL();
+                    modelodados = cfg.Buscar_DadosDAL();
+
                     modelo.Id = Convert.ToInt32(tbNumeroOS.Text);
                     modelo.Obs = rtbObsTec.Text;
                     modelo.Situacao = "Aguardando Aprovação";
@@ -285,7 +294,7 @@ namespace Interface_UI
                             Convert.ToDecimal(dtServicos.Rows[i].Cells[2].Value.ToString().Replace("R", "").Replace("$", "")))); // tirando cifrao
                     }
                     
-                    Tela_de_Impressao impressao = new Tela_de_Impressao(modelocliente, modeloequipamento, Convert.ToInt32(
+                    Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(modelocliente, modeloequipamento, modelodados, Convert.ToInt32(
                                                                         tbNumeroOS.Text), rtbObsTec.Text.ToString(),
                                                                         m_item_servico, modelo.Previsao);
                     impressao.Show();

@@ -118,7 +118,7 @@
             this.panel3.Controls.Add(this.picServico);
             this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.lblEm_Conserto);
-            this.panel3.Location = new System.Drawing.Point(858, 73);
+            this.panel3.Location = new System.Drawing.Point(805, 73);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(139, 185);
             this.panel3.TabIndex = 28;
@@ -164,7 +164,7 @@
             this.panel2.Controls.Add(this.picAprovado);
             this.panel2.Controls.Add(this.lblOrcamentoAprovado);
             this.panel2.Controls.Add(this.label5);
-            this.panel2.Location = new System.Drawing.Point(630, 73);
+            this.panel2.Location = new System.Drawing.Point(615, 73);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(139, 185);
             this.panel2.TabIndex = 29;
@@ -210,7 +210,7 @@
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.picAberto);
             this.panel1.Controls.Add(this.lblAberto);
-            this.panel1.Location = new System.Drawing.Point(183, 73);
+            this.panel1.Location = new System.Drawing.Point(238, 73);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(139, 185);
             this.panel1.TabIndex = 27;
@@ -315,7 +315,7 @@
             this.panel4.Controls.Add(this.picAguardando);
             this.panel4.Controls.Add(this.lblAprovacao);
             this.panel4.Controls.Add(this.label4);
-            this.panel4.Location = new System.Drawing.Point(404, 73);
+            this.panel4.Location = new System.Drawing.Point(426, 73);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(139, 185);
             this.panel4.TabIndex = 36;

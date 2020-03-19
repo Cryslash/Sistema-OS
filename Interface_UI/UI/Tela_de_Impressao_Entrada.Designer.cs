@@ -1,6 +1,6 @@
 ﻿namespace Interface_UI
 {
-    partial class Tela_de_Impressao_2
+    partial class Tela_de_Impressao_Entrada
     {
         /// <summary>
         /// Required designer variable.
@@ -42,13 +42,13 @@
             this.reportViewer.TabIndex = 0;
             this.reportViewer.Print += new Microsoft.Reporting.WinForms.ReportPrintEventHandler(this.reportViewer_Print);
             // 
-            // Tela_de_Impressao_2
+            // Tela_de_Impressao_Entrada
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(741, 410);
             this.Controls.Add(this.reportViewer);
-            this.Name = "Tela_de_Impressao_2";
+            this.Name = "Tela_de_Impressao_Entrada";
             this.Text = "Impressao O.S.";
             this.Load += new System.EventHandler(this.Tela_de_Impressao_2_Load);
             this.ResumeLayout(false);

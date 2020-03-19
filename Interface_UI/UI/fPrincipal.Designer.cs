@@ -38,7 +38,7 @@
             this.btnInicio = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnMenu = new System.Windows.Forms.Button();
-            this.label1 = new System.Windows.Forms.Label();
+            this.lbNome_Empresa_1 = new System.Windows.Forms.Label();
             this.btnConfig = new System.Windows.Forms.Button();
             this.btnRelatorio = new System.Windows.Forms.Button();
             this.btnOS = new System.Windows.Forms.Button();
@@ -49,7 +49,7 @@
             this.btnMaximizar = new System.Windows.Forms.Button();
             this.btnFechar = new System.Windows.Forms.Button();
             this.btnMinimizar = new System.Windows.Forms.Button();
-            this.label2 = new System.Windows.Forms.Label();
+            this.lbNome_Empresa_2 = new System.Windows.Forms.Label();
             this.panel5 = new System.Windows.Forms.Panel();
             this.pNotificacao = new System.Windows.Forms.Panel();
             this.lbMensagem = new System.Windows.Forms.Label();
@@ -169,7 +169,7 @@
             // 
             this.panel4.BackColor = System.Drawing.Color.Crimson;
             this.panel4.Controls.Add(this.btnMenu);
-            this.panel4.Controls.Add(this.label1);
+            this.panel4.Controls.Add(this.lbNome_Empresa_1);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
             this.panel4.Name = "panel4";
@@ -191,17 +191,17 @@
             this.btnMenu.UseVisualStyleBackColor = true;
             this.btnMenu.Click += new System.EventHandler(this.btnMenu_Click);
             // 
-            // label1
+            // lbNome_Empresa_1
             // 
-            this.label1.AutoSize = true;
-            this.label1.BackColor = System.Drawing.Color.Crimson;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.White;
-            this.label1.Location = new System.Drawing.Point(12, 18);
-            this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(166, 29);
-            this.label1.TabIndex = 5;
-            this.label1.Text = "CL Informática";
+            this.lbNome_Empresa_1.AutoSize = true;
+            this.lbNome_Empresa_1.BackColor = System.Drawing.Color.Crimson;
+            this.lbNome_Empresa_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbNome_Empresa_1.ForeColor = System.Drawing.Color.White;
+            this.lbNome_Empresa_1.Location = new System.Drawing.Point(12, 18);
+            this.lbNome_Empresa_1.Name = "lbNome_Empresa_1";
+            this.lbNome_Empresa_1.Size = new System.Drawing.Size(166, 29);
+            this.lbNome_Empresa_1.TabIndex = 5;
+            this.lbNome_Empresa_1.Text = "CL Informática";
             // 
             // btnConfig
             // 
@@ -310,7 +310,7 @@
             this.panel3.Controls.Add(this.btnMaximizar);
             this.panel3.Controls.Add(this.btnFechar);
             this.panel3.Controls.Add(this.btnMinimizar);
-            this.panel3.Controls.Add(this.label2);
+            this.panel3.Controls.Add(this.lbNome_Empresa_2);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(189, 0);
             this.panel3.Name = "panel3";
@@ -361,18 +361,18 @@
             this.btnMinimizar.UseVisualStyleBackColor = false;
             this.btnMinimizar.Click += new System.EventHandler(this.btnMinimizar_Click);
             // 
-            // label2
+            // lbNome_Empresa_2
             // 
-            this.label2.AutoSize = true;
-            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.Black;
-            this.label2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.label2.Location = new System.Drawing.Point(25, 15);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(205, 33);
-            this.label2.TabIndex = 0;
-            this.label2.Text = "CL Informática";
-            this.label2.Visible = false;
+            this.lbNome_Empresa_2.AutoSize = true;
+            this.lbNome_Empresa_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbNome_Empresa_2.ForeColor = System.Drawing.Color.Black;
+            this.lbNome_Empresa_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lbNome_Empresa_2.Location = new System.Drawing.Point(25, 15);
+            this.lbNome_Empresa_2.Name = "lbNome_Empresa_2";
+            this.lbNome_Empresa_2.Size = new System.Drawing.Size(205, 33);
+            this.lbNome_Empresa_2.TabIndex = 0;
+            this.lbNome_Empresa_2.Text = "CL Informática";
+            this.lbNome_Empresa_2.Visible = false;
             // 
             // panel5
             // 
@@ -610,7 +610,7 @@
         private System.Windows.Forms.Button btnCliente;
         private System.Windows.Forms.Button btnRelatorio;
         private System.Windows.Forms.Button btnConfig;
-        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label lbNome_Empresa_1;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btnMenu;
         private System.Windows.Forms.Panel panel4;
@@ -618,7 +618,7 @@
         private System.Windows.Forms.Button btnMaximizar;
         private System.Windows.Forms.Button btnFechar;
         private System.Windows.Forms.Button btnMinimizar;
-        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lbNome_Empresa_2;
         private System.Windows.Forms.Panel panel5;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.TextBox tbPesquisa;

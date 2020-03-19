@@ -38,11 +38,11 @@
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Font = new System.Drawing.Font("Century Gothic", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Crimson;
             this.label1.Location = new System.Drawing.Point(120, 90);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(308, 56);
+            this.label1.Size = new System.Drawing.Size(317, 55);
             this.label1.TabIndex = 0;
             this.label1.Text = "Sistema O.S.";
             // 
@@ -50,11 +50,11 @@
             // 
             this.lbVersão.AutoSize = true;
             this.lbVersão.BackColor = System.Drawing.Color.Transparent;
-            this.lbVersão.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbVersão.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbVersão.ForeColor = System.Drawing.Color.Black;
             this.lbVersão.Location = new System.Drawing.Point(292, 147);
             this.lbVersão.Name = "lbVersão";
-            this.lbVersão.Size = new System.Drawing.Size(119, 21);
+            this.lbVersão.Size = new System.Drawing.Size(116, 20);
             this.lbVersão.TabIndex = 1;
             this.lbVersão.Text = "Versão: 1.0.0.0";
             // 
@@ -70,13 +70,13 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Century Gothic", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(153, 235);
+            this.label3.Location = new System.Drawing.Point(172, 235);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(245, 16);
+            this.label3.Size = new System.Drawing.Size(200, 13);
             this.label3.TabIndex = 3;
-            this.label3.Text = "Conectando-se ao Servidor de Atualização";
+            this.label3.Text = "Procurando por Atualizações no Servidor";
             // 
             // SplashScreen
             // 

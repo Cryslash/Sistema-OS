@@ -5,7 +5,7 @@ using System.Text;
 
 namespace Interface_UI
 {
-    class Modelo_Dados_Empresa
+    public class Modelo_Dados_Empresa
     {
         string nome, endereco_1, endereco_2, telefone, email, lema; //adicionar o campo para logotipo depois !!
 

@@ -27,6 +27,11 @@ namespace Interface_UI
             { user.Nivel = "administrador";}
             else { user.Nivel = "padrão";}
             lblNivel.Text = user.Nivel;
+            Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
+            Cfg_BLL cfg = new Cfg_BLL();
+            modelo = cfg.Buscar_DadosDAL();
+            lbNome_Empresa_1.Text = modelo.Nome;
+            lbNome_Empresa_2.Text = modelo.Nome;
         }
         
         // --------- Variáveis --------- \\
@@ -74,8 +79,8 @@ namespace Interface_UI
         {
             if (panel1.Width == 189)
             {
-                label1.Visible = false;
-                label2.Visible = true;
+                lbNome_Empresa_1.Visible = false;
+                lbNome_Empresa_2.Visible = true;
                 while (panel1.Width <= 189 && panel1.Width > 46)  
                 {
                     panel1.Width = panel1.Width - 3; // -1
@@ -98,8 +103,8 @@ namespace Interface_UI
             {
                 if (panel1.Width <= 46) // == 46
                 {
-                    label1.Visible = true;
-                    label2.Visible = false;
+                    lbNome_Empresa_1.Visible = true;
+                    lbNome_Empresa_2.Visible = false;
                     btnInicio.Visible = false;
                     btnCliente.Visible = false;
                     btnOS.Visible = false;

@@ -1,6 +1,6 @@
 ﻿namespace Interface_UI
 {
-    partial class Tela_de_Impressao
+    partial class Tela_de_Impressao_Orcamento
     {
         /// <summary>
         /// Required designer variable.

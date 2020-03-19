@@ -11,9 +11,9 @@ using System.Windows.Forms;
 
 namespace Interface_UI
 {
-    public partial class Tela_de_Impressao : Form
+    public partial class Tela_de_Impressao_Orcamento : Form
     {
-        public Tela_de_Impressao (Modelo_Cliente modelo,Modelo_Equipamento modelo2,
+        public Tela_de_Impressao_Orcamento (Modelo_Cliente modelo,Modelo_Equipamento modelo2, Modelo_Dados_Empresa modelo3,
                                   int num, string obs, List<Item_Servico> itemservico, int prev)
         {
             InitializeComponent();
@@ -23,7 +23,7 @@ namespace Interface_UI
                 "Interface_UI.Reports.Orcamento.rdlc";
 
             Microsoft.Reporting.WinForms.ReportParameter[] p = new
-            Microsoft.Reporting.WinForms.ReportParameter[15];
+            Microsoft.Reporting.WinForms.ReportParameter[21];
 
             if (modelo.Cpf == "0")
             { modelo.Cpf = "";}
@@ -55,9 +55,15 @@ namespace Interface_UI
             p[12] = new Microsoft.Reporting.WinForms.ReportParameter("ObsIniciais", modelo2.OBS);
             p[13] = new Microsoft.Reporting.WinForms.ReportParameter("Previsao", "O prazo estimado para conclusão do serviço é de "+Convert.ToString(prev)+
                                                                  " dias úteis, contados, a partir da autorização desse orçamento.");            
-            p[14] = new Microsoft.Reporting.WinForms.ReportParameter("Cep", "cep: "+ modelo.Cep);
+            p[14] = new Microsoft.Reporting.WinForms.ReportParameter("Cep", "cep: "+ modelo.Cep);            
+            p[15] = new Microsoft.Reporting.WinForms.ReportParameter("Nome_Empresa", modelo3.Nome);
+            p[16] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_1", modelo3.Endereco_1);
+            p[17] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_2", modelo3.Endereco_2);
+            p[18] = new Microsoft.Reporting.WinForms.ReportParameter("Lema", modelo3.Lema);
+            p[19] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Telefone", modelo3.Telefone);
+            p[20] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Email", modelo3.Email);
             reportViewer1.LocalReport.SetParameters(p);
-            
+
             var obj = itemservico[0].GetType();
             var properties = obj.GetProperties();            
             var dataSet = new DataSet();
