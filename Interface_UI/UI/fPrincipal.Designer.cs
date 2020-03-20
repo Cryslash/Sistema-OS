@@ -30,7 +30,7 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(fPrincipal));
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.pLeftBar = new System.Windows.Forms.Panel();
             this.lbMarcador = new System.Windows.Forms.Panel();
             this.btnLogin = new System.Windows.Forms.Button();
             this.lblNivel = new System.Windows.Forms.Label();
@@ -38,19 +38,19 @@
             this.btnInicio = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnMenu = new System.Windows.Forms.Button();
-            this.lbNome_Empresa_1 = new System.Windows.Forms.Label();
+            this.lblNome_Empresa_1 = new System.Windows.Forms.Label();
             this.btnConfig = new System.Windows.Forms.Button();
             this.btnRelatorio = new System.Windows.Forms.Button();
             this.btnOS = new System.Windows.Forms.Button();
             this.btnCliente = new System.Windows.Forms.Button();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.pDashArea = new System.Windows.Forms.Panel();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.panel3 = new System.Windows.Forms.Panel();
             this.btnMaximizar = new System.Windows.Forms.Button();
             this.btnFechar = new System.Windows.Forms.Button();
             this.btnMinimizar = new System.Windows.Forms.Button();
-            this.lbNome_Empresa_2 = new System.Windows.Forms.Label();
-            this.panel5 = new System.Windows.Forms.Panel();
+            this.lblNome_Empresa_2 = new System.Windows.Forms.Label();
+            this.pRightBar = new System.Windows.Forms.Panel();
             this.pNotificacao = new System.Windows.Forms.Panel();
             this.lbMensagem = new System.Windows.Forms.Label();
             this.lbTitulo = new System.Windows.Forms.Label();
@@ -64,32 +64,32 @@
             this.btnNotificacoes = new System.Windows.Forms.Button();
             this.btnPesquisa = new System.Windows.Forms.Button();
             this.Atualizador = new Updater.Updater();
-            this.panel1.SuspendLayout();
+            this.pLeftBar.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
-            this.panel5.SuspendLayout();
+            this.pRightBar.SuspendLayout();
             this.pNotificacao.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
-            // panel1
+            // pLeftBar
             // 
-            this.panel1.BackColor = System.Drawing.SystemColors.ControlDarkDark;
-            this.panel1.Controls.Add(this.lbMarcador);
-            this.panel1.Controls.Add(this.btnLogin);
-            this.panel1.Controls.Add(this.lblNivel);
-            this.panel1.Controls.Add(this.lblUser);
-            this.panel1.Controls.Add(this.btnInicio);
-            this.panel1.Controls.Add(this.panel4);
-            this.panel1.Controls.Add(this.btnConfig);
-            this.panel1.Controls.Add(this.btnRelatorio);
-            this.panel1.Controls.Add(this.btnOS);
-            this.panel1.Controls.Add(this.btnCliente);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Left;
-            this.panel1.Location = new System.Drawing.Point(0, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(189, 768);
-            this.panel1.TabIndex = 0;
+            this.pLeftBar.BackColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.pLeftBar.Controls.Add(this.lbMarcador);
+            this.pLeftBar.Controls.Add(this.btnLogin);
+            this.pLeftBar.Controls.Add(this.lblNivel);
+            this.pLeftBar.Controls.Add(this.lblUser);
+            this.pLeftBar.Controls.Add(this.btnInicio);
+            this.pLeftBar.Controls.Add(this.panel4);
+            this.pLeftBar.Controls.Add(this.btnConfig);
+            this.pLeftBar.Controls.Add(this.btnRelatorio);
+            this.pLeftBar.Controls.Add(this.btnOS);
+            this.pLeftBar.Controls.Add(this.btnCliente);
+            this.pLeftBar.Dock = System.Windows.Forms.DockStyle.Left;
+            this.pLeftBar.Location = new System.Drawing.Point(0, 0);
+            this.pLeftBar.Name = "pLeftBar";
+            this.pLeftBar.Size = new System.Drawing.Size(189, 768);
+            this.pLeftBar.TabIndex = 0;
             // 
             // lbMarcador
             // 
@@ -169,7 +169,7 @@
             // 
             this.panel4.BackColor = System.Drawing.Color.Crimson;
             this.panel4.Controls.Add(this.btnMenu);
-            this.panel4.Controls.Add(this.lbNome_Empresa_1);
+            this.panel4.Controls.Add(this.lblNome_Empresa_1);
             this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel4.Location = new System.Drawing.Point(0, 0);
             this.panel4.Name = "panel4";
@@ -191,17 +191,17 @@
             this.btnMenu.UseVisualStyleBackColor = true;
             this.btnMenu.Click += new System.EventHandler(this.btnMenu_Click);
             // 
-            // lbNome_Empresa_1
+            // lblNome_Empresa_1
             // 
-            this.lbNome_Empresa_1.AutoSize = true;
-            this.lbNome_Empresa_1.BackColor = System.Drawing.Color.Crimson;
-            this.lbNome_Empresa_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbNome_Empresa_1.ForeColor = System.Drawing.Color.White;
-            this.lbNome_Empresa_1.Location = new System.Drawing.Point(12, 18);
-            this.lbNome_Empresa_1.Name = "lbNome_Empresa_1";
-            this.lbNome_Empresa_1.Size = new System.Drawing.Size(166, 29);
-            this.lbNome_Empresa_1.TabIndex = 5;
-            this.lbNome_Empresa_1.Text = "CL Informática";
+            this.lblNome_Empresa_1.AutoSize = true;
+            this.lblNome_Empresa_1.BackColor = System.Drawing.Color.Crimson;
+            this.lblNome_Empresa_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNome_Empresa_1.ForeColor = System.Drawing.Color.White;
+            this.lblNome_Empresa_1.Location = new System.Drawing.Point(12, 18);
+            this.lblNome_Empresa_1.Name = "lblNome_Empresa_1";
+            this.lblNome_Empresa_1.Size = new System.Drawing.Size(166, 29);
+            this.lblNome_Empresa_1.TabIndex = 5;
+            this.lblNome_Empresa_1.Text = "CL Informática";
             // 
             // btnConfig
             // 
@@ -288,16 +288,16 @@
             this.btnCliente.Click += new System.EventHandler(this.btnCliente_Click);
             this.btnCliente.MouseHover += new System.EventHandler(this.btnCliente_MouseHover);
             // 
-            // panel2
+            // pDashArea
             // 
-            this.panel2.AutoSize = true;
-            this.panel2.BackColor = System.Drawing.Color.White;
-            this.panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(189, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(1171, 768);
-            this.panel2.TabIndex = 1;
+            this.pDashArea.AutoSize = true;
+            this.pDashArea.BackColor = System.Drawing.Color.White;
+            this.pDashArea.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.pDashArea.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pDashArea.Location = new System.Drawing.Point(189, 0);
+            this.pDashArea.Name = "pDashArea";
+            this.pDashArea.Size = new System.Drawing.Size(1171, 768);
+            this.pDashArea.TabIndex = 1;
             // 
             // toolTip1
             // 
@@ -310,7 +310,7 @@
             this.panel3.Controls.Add(this.btnMaximizar);
             this.panel3.Controls.Add(this.btnFechar);
             this.panel3.Controls.Add(this.btnMinimizar);
-            this.panel3.Controls.Add(this.lbNome_Empresa_2);
+            this.panel3.Controls.Add(this.lblNome_Empresa_2);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(189, 0);
             this.panel3.Name = "panel3";
@@ -361,36 +361,36 @@
             this.btnMinimizar.UseVisualStyleBackColor = false;
             this.btnMinimizar.Click += new System.EventHandler(this.btnMinimizar_Click);
             // 
-            // lbNome_Empresa_2
+            // lblNome_Empresa_2
             // 
-            this.lbNome_Empresa_2.AutoSize = true;
-            this.lbNome_Empresa_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbNome_Empresa_2.ForeColor = System.Drawing.Color.Black;
-            this.lbNome_Empresa_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lbNome_Empresa_2.Location = new System.Drawing.Point(25, 15);
-            this.lbNome_Empresa_2.Name = "lbNome_Empresa_2";
-            this.lbNome_Empresa_2.Size = new System.Drawing.Size(205, 33);
-            this.lbNome_Empresa_2.TabIndex = 0;
-            this.lbNome_Empresa_2.Text = "CL Informática";
-            this.lbNome_Empresa_2.Visible = false;
+            this.lblNome_Empresa_2.AutoSize = true;
+            this.lblNome_Empresa_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNome_Empresa_2.ForeColor = System.Drawing.Color.Black;
+            this.lblNome_Empresa_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.lblNome_Empresa_2.Location = new System.Drawing.Point(25, 15);
+            this.lblNome_Empresa_2.Name = "lblNome_Empresa_2";
+            this.lblNome_Empresa_2.Size = new System.Drawing.Size(205, 33);
+            this.lblNome_Empresa_2.TabIndex = 0;
+            this.lblNome_Empresa_2.Text = "CL Informática";
+            this.lblNome_Empresa_2.Visible = false;
             // 
-            // panel5
+            // pRightBar
             // 
-            this.panel5.BackColor = System.Drawing.Color.Ivory;
-            this.panel5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
-            this.panel5.Controls.Add(this.pNotificacao);
-            this.panel5.Controls.Add(this.cklbPesquisar);
-            this.panel5.Controls.Add(this.btnLimpar_Pesquisa);
-            this.panel5.Controls.Add(this.pictureBox1);
-            this.panel5.Controls.Add(this.tbPesquisa);
-            this.panel5.Controls.Add(this.btnNotificacoes);
-            this.panel5.Controls.Add(this.btnPesquisa);
-            this.panel5.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel5.Location = new System.Drawing.Point(1171, 62);
-            this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(189, 706);
-            this.panel5.TabIndex = 3;
-            this.panel5.Click += new System.EventHandler(this.panel5_Click);
+            this.pRightBar.BackColor = System.Drawing.Color.Ivory;
+            this.pRightBar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.pRightBar.Controls.Add(this.pNotificacao);
+            this.pRightBar.Controls.Add(this.cklbPesquisar);
+            this.pRightBar.Controls.Add(this.btnLimpar_Pesquisa);
+            this.pRightBar.Controls.Add(this.pictureBox1);
+            this.pRightBar.Controls.Add(this.tbPesquisa);
+            this.pRightBar.Controls.Add(this.btnNotificacoes);
+            this.pRightBar.Controls.Add(this.btnPesquisa);
+            this.pRightBar.Dock = System.Windows.Forms.DockStyle.Right;
+            this.pRightBar.Location = new System.Drawing.Point(1171, 62);
+            this.pRightBar.Name = "pRightBar";
+            this.pRightBar.Size = new System.Drawing.Size(189, 706);
+            this.pRightBar.TabIndex = 3;
+            this.pRightBar.Click += new System.EventHandler(this.panel5_Click);
             // 
             // pNotificacao
             // 
@@ -579,23 +579,23 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.MenuBar;
             this.ClientSize = new System.Drawing.Size(1360, 768);
-            this.Controls.Add(this.panel5);
+            this.Controls.Add(this.pRightBar);
             this.Controls.Add(this.panel3);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.pDashArea);
+            this.Controls.Add(this.pLeftBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "fPrincipal";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CL Informática";
             this.Load += new System.EventHandler(this.fPrincipal_Load);
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.pLeftBar.ResumeLayout(false);
+            this.pLeftBar.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
-            this.panel5.ResumeLayout(false);
-            this.panel5.PerformLayout();
+            this.pRightBar.ResumeLayout(false);
+            this.pRightBar.PerformLayout();
             this.pNotificacao.ResumeLayout(false);
             this.pNotificacao.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
@@ -606,11 +606,11 @@
 
         #endregion
 
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pLeftBar;
         private System.Windows.Forms.Button btnCliente;
         private System.Windows.Forms.Button btnRelatorio;
         private System.Windows.Forms.Button btnConfig;
-        private System.Windows.Forms.Label lbNome_Empresa_1;
+        private System.Windows.Forms.Label lblNome_Empresa_1;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btnMenu;
         private System.Windows.Forms.Panel panel4;
@@ -618,8 +618,8 @@
         private System.Windows.Forms.Button btnMaximizar;
         private System.Windows.Forms.Button btnFechar;
         private System.Windows.Forms.Button btnMinimizar;
-        private System.Windows.Forms.Label lbNome_Empresa_2;
-        private System.Windows.Forms.Panel panel5;
+        private System.Windows.Forms.Label lblNome_Empresa_2;
+        private System.Windows.Forms.Panel pRightBar;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.TextBox tbPesquisa;
         private System.Windows.Forms.Button btnNotificacoes;
@@ -632,7 +632,7 @@
         public System.Windows.Forms.Button btnOS;
         public System.Windows.Forms.Panel lbMarcador;
         public System.Windows.Forms.Button btnInicio;
-        public System.Windows.Forms.Panel panel2;
+        public System.Windows.Forms.Panel pDashArea;
         private System.Windows.Forms.Panel pNotificacao;
         private System.Windows.Forms.Label btnExpand;
         private System.Windows.Forms.Panel panel7;

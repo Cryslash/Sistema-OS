@@ -12,7 +12,6 @@ namespace Interface_UI
 {
     public partial class fLogin : Form
     {
-
         public fLogin()
         {
             InitializeComponent();
@@ -105,6 +104,6 @@ namespace Interface_UI
         private void fLogin_Load(object sender, EventArgs e)
         {
             btnLogar.Focus();
-        }        
+        }               
     }        
 }

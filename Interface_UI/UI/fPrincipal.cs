@@ -11,12 +11,13 @@ namespace Interface_UI
 {
     public partial class fPrincipal : Form
     {
-      fcaCliente instancia_cliente = new fcaCliente();
-      public fcaServico instancia_servico = null;
-      Home_Dash home = new Home_Dash();
-      Cfg_Dash cfg = null;
-      Relatorio_Dash relatorio = null;
-        
+        fcaCliente instancia_cliente = new fcaCliente();
+        public fcaServico instancia_servico = null;
+        Home_Dash home = new Home_Dash();
+        Cfg_Dash cfg = null;
+        Relatorio_Dash relatorio = null;
+        string Nivel;
+
         public fPrincipal(Modelo_Login user)
         {            
             InitializeComponent();
@@ -30,8 +31,10 @@ namespace Interface_UI
             Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
             Cfg_BLL cfg = new Cfg_BLL();
             modelo = cfg.Buscar_DadosDAL();
-            lbNome_Empresa_1.Text = modelo.Nome;
-            lbNome_Empresa_2.Text = modelo.Nome;
+            lblNome_Empresa_1.Text = modelo.Nome;
+            lblNome_Empresa_2.Text = modelo.Nome;
+            Nivel = user.Nivel;
+            Nivel_de_Acesso();
         }
         
         // --------- Variáveis --------- \\
@@ -67,8 +70,8 @@ namespace Interface_UI
             instancia_cliente.Owner = this;
             instancia_cliente.TopLevel = false;
             instancia_cliente.AutoScroll = true;
-            panel2.Controls.Clear();
-            panel2.Controls.Add(instancia_cliente);
+            pDashArea.Controls.Clear();
+            pDashArea.Controls.Add(instancia_cliente);
             instancia_cliente.Show();
             instancia_cliente.dtClientes.ClearSelection();
             Filtro_Pesquisa("cliente");
@@ -77,15 +80,15 @@ namespace Interface_UI
 
         private void btnMenu_Click(object sender, EventArgs e)
         {
-            if (panel1.Width == 189)
+            if (pLeftBar.Width == 189)
             {
-                lbNome_Empresa_1.Visible = false;
-                lbNome_Empresa_2.Visible = true;
-                while (panel1.Width <= 189 && panel1.Width > 46)  
+                lblNome_Empresa_1.Visible = false;
+                lblNome_Empresa_2.Visible = true;
+                while (pLeftBar.Width <= 189 && pLeftBar.Width > 46)  
                 {
-                    panel1.Width = panel1.Width - 3; // -1
-                    panel5.Width = panel5.Width + 3; // +1
-                    if (panel1.Width <= 46)   // == 46
+                    pLeftBar.Width = pLeftBar.Width - 3; // -1
+                    pRightBar.Width = pRightBar.Width + 3; // +1
+                    if (pLeftBar.Width <= 46)   // == 46
                     {
                         btnInicio.Visible = true;
                         btnCliente.Visible = true;
@@ -101,10 +104,10 @@ namespace Interface_UI
             }
             else
             {
-                if (panel1.Width <= 46) // == 46
+                if (pLeftBar.Width <= 46) // == 46
                 {
-                    lbNome_Empresa_1.Visible = true;
-                    lbNome_Empresa_2.Visible = false;
+                    lblNome_Empresa_1.Visible = true;
+                    lblNome_Empresa_2.Visible = false;
                     btnInicio.Visible = false;
                     btnCliente.Visible = false;
                     btnOS.Visible = false;
@@ -113,11 +116,11 @@ namespace Interface_UI
                     lblUser.Visible = false;
                     lblNivel.Visible = false;
                     btnConfig.Visible = false;
-                    while (panel1.Width >= 44 && panel1.Width < 189) // >= 46
+                    while (pLeftBar.Width >= 44 && pLeftBar.Width < 189) // >= 46
                     {
-                        panel1.Width = panel1.Width + 3; //+1
-                        panel5.Width = panel5.Width - 3; // -1
-                        if (panel1.Width == 189) 
+                        pLeftBar.Width = pLeftBar.Width + 3; //+1
+                        pRightBar.Width = pRightBar.Width - 3; // -1
+                        if (pLeftBar.Width == 189) 
                         {
                             btnInicio.Visible = true;
                             btnCliente.Visible = true;
@@ -132,6 +135,7 @@ namespace Interface_UI
                     }
                 }
             }
+            Nivel_de_Acesso();
         }
 
         private void btnMinimizar_Click(object sender, EventArgs e)
@@ -182,7 +186,7 @@ namespace Interface_UI
 
         private void btnNotificacoes_Click(object sender, EventArgs e)
         {
-            if (panel5.Width == 46)
+            if (pRightBar.Width == 46)
             {
                 btnMenu.PerformClick();               
             }                        
@@ -270,7 +274,7 @@ namespace Interface_UI
         
         private void fPrincipal_Load(object sender, EventArgs e)
         {
-            panel5.Width = 46;            
+            pRightBar.Width = 46;            
             btnInicio.PerformClick();
             Atualizador.AutoUpdate();
         }
@@ -441,7 +445,7 @@ namespace Interface_UI
                 try
                 {
                     instancia_servico.Close();
-                    panel2.Controls.Clear();
+                    pDashArea.Controls.Clear();
                 }
                 catch { }
             }
@@ -459,8 +463,8 @@ namespace Interface_UI
             instancia_servico.Owner = this;
             instancia_servico.TopLevel = false;
             instancia_servico.AutoScroll = true;
-            panel2.Controls.Clear();
-            panel2.Controls.Add(instancia_servico);
+            pDashArea.Controls.Clear();
+            pDashArea.Controls.Add(instancia_servico);
             instancia_servico.Show();
             instancia_servico.cbCliente.Items.Clear();
             instancia_servico.tbAtendente.Text = lblUser.Text;
@@ -506,8 +510,8 @@ namespace Interface_UI
             home.Owner = this;
             home.TopLevel = false;
             home.AutoScroll = true;
-            panel2.Controls.Clear();
-            panel2.Controls.Add(home);
+            pDashArea.Controls.Clear();
+            pDashArea.Controls.Add(home);
             home.Show();            
             home.lblAberto.Text = home.Painel_Resumo_Aberto();
             home.lblAprovacao.Text = home.Painel_Aguardando_Aprovacao();
@@ -557,12 +561,12 @@ namespace Interface_UI
                 cfg.Close();
             }
             
-            cfg = new Cfg_Dash(lblUser.Text);            
+            cfg = new Cfg_Dash(lblUser.Text, Nivel);            
             cfg.Owner = this;
             cfg.TopLevel = false;
             cfg.AutoScroll = true;
-            panel2.Controls.Clear();
-            panel2.Controls.Add(cfg);
+            pDashArea.Controls.Clear();
+            pDashArea.Controls.Add(cfg);
             cfg.Show();
             lbMarcador.Top = btnConfig.Top;
         }
@@ -572,7 +576,7 @@ namespace Interface_UI
             instancia_servico.Owner = this;
             instancia_servico.TopLevel = false;
             instancia_servico.AutoScroll = true;
-            panel2.Controls.Add(instancia_servico);
+            pDashArea.Controls.Add(instancia_servico);
             instancia_servico.Show();
             instancia_servico.cbCliente.Items.Clear();
             instancia_servico.Encher_CbServicos();
@@ -621,8 +625,8 @@ namespace Interface_UI
             relatorio.Owner = this;
             relatorio.TopLevel = false;
             relatorio.AutoScroll = true;
-            panel2.Controls.Clear();
-            panel2.Controls.Add(relatorio);
+            pDashArea.Controls.Clear();
+            pDashArea.Controls.Add(relatorio);
             relatorio.Show();            
             lbMarcador.Top = btnRelatorio.Top;
         }
@@ -676,6 +680,15 @@ namespace Interface_UI
             if (pNotificacao.Height > 48)
             {
                 btnExpand_Click(sender, e);
+            }
+        }
+
+        private void Nivel_de_Acesso ()
+        {            
+            //if (lblNivel.Text != "administrador")
+            if (Nivel != "administrador")
+            {
+                btnRelatorio.Visible = false;                   
             }
         }
     }

@@ -104,7 +104,7 @@ namespace Interface_UI
             instancia_servico.AutoScroll = true;            
             this.Hide();
             fprincipal.instancia_servico = instancia_servico;
-            fprincipal.panel2.Controls.Add(instancia_servico);            
+            fprincipal.pDashArea.Controls.Add(instancia_servico);            
             instancia_servico.Show();
             instancia_servico.cbCliente.Items.Clear();
             instancia_servico.Encher_CbServicos();
@@ -164,7 +164,7 @@ namespace Interface_UI
             instancia_servico.TopLevel = false;
             instancia_servico.AutoScroll = true;            
             this.Hide();
-            fprincipal.panel2.Controls.Add(instancia_servico);
+            fprincipal.pDashArea.Controls.Add(instancia_servico);
             instancia_servico.Show();
             int id = Convert.ToInt32(dtResumo.SelectedRows[0].Cells[0].Value);           
 

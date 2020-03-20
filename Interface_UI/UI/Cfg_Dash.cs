@@ -13,12 +13,20 @@ namespace Interface_UI
 {
    public partial class Cfg_Dash : Form
    {
-      string usuario;
+      string usuario, nivel;
 
-      public Cfg_Dash(string s)
+      public Cfg_Dash(string s ,string n)
       {
-         InitializeComponent();
-         usuario = s; 
+          InitializeComponent();
+          usuario = s;
+            nivel = n;    
+             if (n != "administrador")
+             {
+                metroTabControl1.TabPages.Remove(mtbGeral);
+                metroTabControl1.TabPages.Remove(mtbServicos);
+                metroTabControl1.TabPages.Remove(mtbCategorias);
+                pCadastrar_Usuario.Visible = false;
+             }
       }
 
       Cfg_BLL cfg = null;
@@ -147,11 +155,14 @@ namespace Interface_UI
        
       private void Cfg_Dash_Load(object sender, EventArgs e)
       {
-         Atualizar_dtServicos();
-         Atualizar_dtCategoria();
-         Carregar_Dados_Empresa();
-         lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
-        }
+          if (nivel == "administrador")
+          {
+              Atualizar_dtServicos();
+              Atualizar_dtCategoria();
+              Carregar_Dados_Empresa();
+              lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
+          }          
+      }
 
       private void Cfg_Dash_Click(object sender, EventArgs e)
       {

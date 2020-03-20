@@ -46,6 +46,7 @@
             this.panel5 = new System.Windows.Forms.Panel();
             this.metroTabControl1 = new MetroFramework.Controls.MetroTabControl();
             this.mtbGeral = new System.Windows.Forms.TabPage();
+            this.lblVersao = new System.Windows.Forms.Label();
             this.pPreview = new System.Windows.Forms.Panel();
             this.pContato = new System.Windows.Forms.Panel();
             this.lblEmail = new System.Windows.Forms.Label();
@@ -77,7 +78,7 @@
             this.label23 = new System.Windows.Forms.Label();
             this.mtbUsuario = new MetroFramework.Controls.MetroTabPage();
             this.label5 = new System.Windows.Forms.Label();
-            this.panel1 = new System.Windows.Forms.Panel();
+            this.pCadastrar_Usuario = new System.Windows.Forms.Panel();
             this.btnCadastrar = new System.Windows.Forms.Button();
             this.checkedListBox1 = new System.Windows.Forms.CheckedListBox();
             this.label4 = new System.Windows.Forms.Label();
@@ -117,7 +118,6 @@
             this.tbChkList = new System.Windows.Forms.TextBox();
             this.tbCategoria = new System.Windows.Forms.TextBox();
             this.tbCatID = new System.Windows.Forms.TextBox();
-            this.lblVersao = new System.Windows.Forms.Label();
             this.metroTabControl1.SuspendLayout();
             this.mtbGeral.SuspendLayout();
             this.pPreview.SuspendLayout();
@@ -125,7 +125,7 @@
             this.pEmpresa.SuspendLayout();
             this.panel6.SuspendLayout();
             this.mtbUsuario.SuspendLayout();
-            this.panel1.SuspendLayout();
+            this.pCadastrar_Usuario.SuspendLayout();
             this.panel2.SuspendLayout();
             this.mtbServicos.SuspendLayout();
             this.panel3.SuspendLayout();
@@ -271,7 +271,7 @@
             this.metroTabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.metroTabControl1.Location = new System.Drawing.Point(0, 60);
             this.metroTabControl1.Name = "metroTabControl1";
-            this.metroTabControl1.SelectedIndex = 0;
+            this.metroTabControl1.SelectedIndex = 1;
             this.metroTabControl1.Size = new System.Drawing.Size(1171, 708);
             this.metroTabControl1.Style = MetroFramework.MetroColorStyle.Orange;
             this.metroTabControl1.TabIndex = 56;
@@ -290,6 +290,18 @@
             this.mtbGeral.Size = new System.Drawing.Size(1163, 666);
             this.mtbGeral.TabIndex = 3;
             this.mtbGeral.Text = "     Geral";
+            // 
+            // lblVersao
+            // 
+            this.lblVersao.AutoSize = true;
+            this.lblVersao.BackColor = System.Drawing.Color.Transparent;
+            this.lblVersao.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblVersao.ForeColor = System.Drawing.Color.Black;
+            this.lblVersao.Location = new System.Drawing.Point(784, 428);
+            this.lblVersao.Name = "lblVersao";
+            this.lblVersao.Size = new System.Drawing.Size(55, 16);
+            this.lblVersao.TabIndex = 53;
+            this.lblVersao.Text = "Versão:";
             // 
             // pPreview
             // 
@@ -612,7 +624,7 @@
             // mtbUsuario
             // 
             this.mtbUsuario.Controls.Add(this.label5);
-            this.mtbUsuario.Controls.Add(this.panel1);
+            this.mtbUsuario.Controls.Add(this.pCadastrar_Usuario);
             this.mtbUsuario.Controls.Add(this.panel2);
             this.mtbUsuario.Cursor = System.Windows.Forms.Cursors.Default;
             this.mtbUsuario.HorizontalScrollbarBarColor = true;
@@ -639,22 +651,22 @@
             this.label5.TabIndex = 48;
             this.label5.Text = "Usuários";
             // 
-            // panel1
+            // pCadastrar_Usuario
             // 
-            this.panel1.BackColor = System.Drawing.Color.White;
-            this.panel1.Controls.Add(this.btnCadastrar);
-            this.panel1.Controls.Add(this.checkedListBox1);
-            this.panel1.Controls.Add(this.label4);
-            this.panel1.Controls.Add(this.tbCadConfirmar);
-            this.panel1.Controls.Add(this.tbCadSenha);
-            this.panel1.Controls.Add(this.tbCadUsuario);
-            this.panel1.Controls.Add(this.label3);
-            this.panel1.Controls.Add(this.label2);
-            this.panel1.Controls.Add(this.label1);
-            this.panel1.Location = new System.Drawing.Point(100, 238);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(744, 221);
-            this.panel1.TabIndex = 31;
+            this.pCadastrar_Usuario.BackColor = System.Drawing.Color.White;
+            this.pCadastrar_Usuario.Controls.Add(this.btnCadastrar);
+            this.pCadastrar_Usuario.Controls.Add(this.checkedListBox1);
+            this.pCadastrar_Usuario.Controls.Add(this.label4);
+            this.pCadastrar_Usuario.Controls.Add(this.tbCadConfirmar);
+            this.pCadastrar_Usuario.Controls.Add(this.tbCadSenha);
+            this.pCadastrar_Usuario.Controls.Add(this.tbCadUsuario);
+            this.pCadastrar_Usuario.Controls.Add(this.label3);
+            this.pCadastrar_Usuario.Controls.Add(this.label2);
+            this.pCadastrar_Usuario.Controls.Add(this.label1);
+            this.pCadastrar_Usuario.Location = new System.Drawing.Point(100, 238);
+            this.pCadastrar_Usuario.Name = "pCadastrar_Usuario";
+            this.pCadastrar_Usuario.Size = new System.Drawing.Size(744, 221);
+            this.pCadastrar_Usuario.TabIndex = 31;
             // 
             // btnCadastrar
             // 
@@ -1173,18 +1185,6 @@
             this.tbCatID.Size = new System.Drawing.Size(51, 26);
             this.tbCatID.TabIndex = 53;
             // 
-            // lblVersao
-            // 
-            this.lblVersao.AutoSize = true;
-            this.lblVersao.BackColor = System.Drawing.Color.Transparent;
-            this.lblVersao.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVersao.ForeColor = System.Drawing.Color.Black;
-            this.lblVersao.Location = new System.Drawing.Point(784, 428);
-            this.lblVersao.Name = "lblVersao";
-            this.lblVersao.Size = new System.Drawing.Size(55, 16);
-            this.lblVersao.TabIndex = 53;
-            this.lblVersao.Text = "Versão:";
-            // 
             // Cfg_Dash
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1210,8 +1210,8 @@
             this.panel6.PerformLayout();
             this.mtbUsuario.ResumeLayout(false);
             this.mtbUsuario.PerformLayout();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.pCadastrar_Usuario.ResumeLayout(false);
+            this.pCadastrar_Usuario.PerformLayout();
             this.panel2.ResumeLayout(false);
             this.panel2.PerformLayout();
             this.mtbServicos.ResumeLayout(false);
@@ -1242,7 +1242,7 @@
         private System.Windows.Forms.Label label8;
         private MetroFramework.Controls.MetroTabPage mtbServicos;
         private MetroFramework.Controls.MetroTabPage mtbCategorias;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel pCadastrar_Usuario;
         private System.Windows.Forms.Button btnCadastrar;
         private System.Windows.Forms.CheckedListBox checkedListBox1;
         private System.Windows.Forms.Label label4;

@@ -51,7 +51,7 @@
             this.pictureBox3.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox3.Image")));
             this.pictureBox3.Location = new System.Drawing.Point(0, 0);
             this.pictureBox3.Name = "pictureBox3";
-            this.pictureBox3.Size = new System.Drawing.Size(647, 466);
+            this.pictureBox3.Size = new System.Drawing.Size(938, 594);
             this.pictureBox3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox3.TabIndex = 1;
             this.pictureBox3.TabStop = false;
@@ -66,7 +66,7 @@
             this.panel1.Controls.Add(this.btnLogar);
             this.panel1.Controls.Add(this.tbSenha);
             this.panel1.Controls.Add(this.tbNome);
-            this.panel1.Location = new System.Drawing.Point(204, 81);
+            this.panel1.Location = new System.Drawing.Point(362, 135);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(222, 319);
             this.panel1.TabIndex = 2;
@@ -162,7 +162,7 @@
             this.btnSair.FlatAppearance.BorderSize = 0;
             this.btnSair.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnSair.Image = ((System.Drawing.Image)(resources.GetObject("btnSair.Image")));
-            this.btnSair.Location = new System.Drawing.Point(613, 12);
+            this.btnSair.Location = new System.Drawing.Point(909, 12);
             this.btnSair.Name = "btnSair";
             this.btnSair.Size = new System.Drawing.Size(17, 17);
             this.btnSair.TabIndex = 0;
@@ -174,7 +174,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(647, 466);
+            this.ClientSize = new System.Drawing.Size(938, 594);
             this.Controls.Add(this.btnSair);
             this.Controls.Add(this.panel1);
             this.Controls.Add(this.pictureBox3);

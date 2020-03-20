@@ -61,7 +61,10 @@ namespace Updater
                         wait(1000);                        
                         t.Abort();
                     }
-                    catch { }
+                    catch (ThreadAbortException)
+                    {
+                        Thread.ResetAbort();
+                    }
                 }
             }            
         }
