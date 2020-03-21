@@ -20,10 +20,11 @@ namespace Interface_UI
 
             reportViewer.LocalReport.DataSources.Clear();
             reportViewer.LocalReport.ReportEmbeddedResource =
-                "Interface_UI.Reports.FolhaEntrada.rdlc";
+                "Interface_UI.Reports.FolhaEntrada.rdlc";            
+            reportViewer.LocalReport.EnableExternalImages = true;
 
             Microsoft.Reporting.WinForms.ReportParameter[] pr = new
-            Microsoft.Reporting.WinForms.ReportParameter[19];
+            Microsoft.Reporting.WinForms.ReportParameter[20];
 
             pr[0] = new Microsoft.Reporting.WinForms.ReportParameter("Cliente", modelo.Nome + " " + modelo.Cpf);
             pr[1] = new Microsoft.Reporting.WinForms.ReportParameter("Endereco", modelo.Endereco);
@@ -45,14 +46,15 @@ namespace Interface_UI
             pr[16] = new Microsoft.Reporting.WinForms.ReportParameter("Lema", modelo3.Lema);
             pr[17] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Telefone", modelo3.Telefone);
             pr[18] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Email", modelo3.Email);
+            pr[19] = new Microsoft.Reporting.WinForms.ReportParameter("Logo", "file://" + modelo3.Logo);
 
             reportViewer.LocalReport.SetParameters(pr);
-//            reportViewer.LocalReport.Refresh();
+            //            reportViewer.LocalReport.Refresh();                        
             reportViewer.RefreshReport();
         }
 
         private void Tela_de_Impressao_2_Load(object sender, EventArgs e)
-        {
+        {            
             this.reportViewer.RefreshReport();            
         }
 

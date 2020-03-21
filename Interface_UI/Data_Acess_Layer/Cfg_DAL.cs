@@ -279,14 +279,15 @@ namespace Interface_UI
             try
             {
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("UPDATE Dados SET Nome = @nome, Endereco_1 = @end1, Endereco_2 = @end2, Telefone = @tel, Email = @email, Lema = @lema " +
-                    "WHERE ID = 1", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Dados SET Nome = @nome, Endereco_1 = @end1, Endereco_2 = @end2, Telefone = @tel, Email = @email, Lema = @lema, " +
+                    "Logo = @logo WHERE ID = 1", conexao);
                 qrComando.Parameters.AddWithValue("@nome", modelo.Nome);
                 qrComando.Parameters.AddWithValue("@end1", modelo.Endereco_1);
                 qrComando.Parameters.AddWithValue("@end2", modelo.Endereco_2);
                 qrComando.Parameters.AddWithValue("@tel", modelo.Telefone);
                 qrComando.Parameters.AddWithValue("@email", modelo.Email);
                 qrComando.Parameters.AddWithValue("@lema", modelo.Lema);
+                qrComando.Parameters.AddWithValue("@logo", modelo.Logo);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -314,6 +315,7 @@ namespace Interface_UI
                     modelo.Telefone = Convert.ToString(dados["Telefone"]);
                     modelo.Email = Convert.ToString(dados["Email"]);
                     modelo.Lema = Convert.ToString(dados["Lema"]);
+                    modelo.Logo = Convert.ToString(dados["Logo"]);
                 }
                 conexao.Close();
                 return modelo;

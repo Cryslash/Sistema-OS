@@ -1408,9 +1408,9 @@
                 <PaddingBottom>2pt</PaddingBottom>
               </Style>
             </Textbox>
-            <Image Name="Image4">
-              <Source>Embedded</Source>
-              <Value>logoCRYS2</Value>
+            <Image Name="imgLogo">
+              <Source>External</Source>
+              <Value>=Parameters!Logo.Value</Value>
               <Sizing>FitProportional</Sizing>
               <Top>0.28222cm</Top>
               <Left>1.6637cm</Left>
@@ -1926,6 +1926,10 @@
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Logo">
+      <DataType>String</DataType>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -2036,6 +2040,11 @@
           <ColumnIndex>0</ColumnIndex>
           <RowIndex>6</RowIndex>
           <ParameterName>Lema</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>1</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>Logo</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>

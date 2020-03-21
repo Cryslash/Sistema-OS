@@ -460,6 +460,7 @@ namespace Interface_UI
                 modelo.Telefone = tbTelefone.Text;
                 modelo.Email = tbEmail.Text;
                 modelo.Lema = tbLema.Text;
+                modelo.Logo = tbLogo.Text;
                 
                cfg.Atualizar_DadosDAL(modelo);
                MessageBox.Show("Algumas Alterações só entrarão em vigor depois da próxima reinicialização.",
@@ -481,6 +482,7 @@ namespace Interface_UI
             tbTelefone.Text = modelo.Telefone;
             tbEmail.Text = modelo.Email;
             tbLema.Text = modelo.Lema;
+            tbLogo.Text = modelo.Logo;
             //Preenchendo o PreView com os dados
             lblNomeEmpresa.Text = modelo.Nome;
             lblEndereco1.Text = modelo.Endereco_1;
@@ -488,6 +490,10 @@ namespace Interface_UI
             lblLema.Text = modelo.Lema;
             lblTelefone.Text = modelo.Telefone;
             lblEmail.Text = modelo.Email;
+            if (modelo.Logo != "")
+            {
+                pbLogo.Image = Image.FromFile(modelo.Logo);
+            }
 
             int x = (pEmpresa.Size.Width - lblNomeEmpresa.Width) / 2;
             int x1 = (pEmpresa.Size.Width - lblEndereco1.Width) / 2;
@@ -515,6 +521,7 @@ namespace Interface_UI
             tbEmail.Enabled = true;
             tbLema.Enabled = true;
             btnDadosEmpresa.Enabled = true;
+            btnEscolher_Logo.Enabled = true;
             btnEditar.Enabled = false;
         }
         
@@ -527,7 +534,20 @@ namespace Interface_UI
             tbEmail.Enabled = false;
             tbLema.Enabled = false;
             btnDadosEmpresa.Enabled = false;
+            btnEscolher_Logo.Enabled = false;
             btnEditar.Enabled = true;
+        }
+
+        private void btnEscolher_Logo_Click(object sender, EventArgs e)
+        {
+            OpenFileDialog janela = new OpenFileDialog();
+            janela.Title = "Abrir Imagem";
+            janela.Filter = "All Files|*.*|JPG Image|*.jpg|PNG Image|*.png";
+            if (janela.ShowDialog() == System.Windows.Forms.DialogResult.OK)
+            {
+                tbLogo.Text = janela.FileName;
+                pbLogo.Image = Image.FromFile(janela.FileName);
+            }             
         }
 
         private void btnEditar_Click(object sender, EventArgs e)
