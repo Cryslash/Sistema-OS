@@ -118,7 +118,7 @@
             this.panel3.Controls.Add(this.picServico);
             this.panel3.Controls.Add(this.label1);
             this.panel3.Controls.Add(this.lblEm_Conserto);
-            this.panel3.Location = new System.Drawing.Point(805, 73);
+            this.panel3.Location = new System.Drawing.Point(790, 73);
             this.panel3.Name = "panel3";
             this.panel3.Size = new System.Drawing.Size(139, 185);
             this.panel3.TabIndex = 28;
@@ -164,7 +164,7 @@
             this.panel2.Controls.Add(this.picAprovado);
             this.panel2.Controls.Add(this.lblOrcamentoAprovado);
             this.panel2.Controls.Add(this.label5);
-            this.panel2.Location = new System.Drawing.Point(615, 73);
+            this.panel2.Location = new System.Drawing.Point(602, 73);
             this.panel2.Name = "panel2";
             this.panel2.Size = new System.Drawing.Size(139, 185);
             this.panel2.TabIndex = 29;
@@ -210,7 +210,7 @@
             this.panel1.Controls.Add(this.label2);
             this.panel1.Controls.Add(this.picAberto);
             this.panel1.Controls.Add(this.lblAberto);
-            this.panel1.Location = new System.Drawing.Point(238, 73);
+            this.panel1.Location = new System.Drawing.Point(225, 73);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(139, 185);
             this.panel1.TabIndex = 27;
@@ -260,7 +260,7 @@
             this.btnFazer_Orcamento.ForeColor = System.Drawing.Color.White;
             this.btnFazer_Orcamento.Image = ((System.Drawing.Image)(resources.GetObject("btnFazer_Orcamento.Image")));
             this.btnFazer_Orcamento.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnFazer_Orcamento.Location = new System.Drawing.Point(251, 295);
+            this.btnFazer_Orcamento.Location = new System.Drawing.Point(293, 295);
             this.btnFazer_Orcamento.Name = "btnFazer_Orcamento";
             this.btnFazer_Orcamento.Padding = new System.Windows.Forms.Padding(5, 0, 0, 0);
             this.btnFazer_Orcamento.Size = new System.Drawing.Size(140, 59);
@@ -281,7 +281,7 @@
             this.btnAtualizar_Orcamento.ForeColor = System.Drawing.Color.White;
             this.btnAtualizar_Orcamento.Image = ((System.Drawing.Image)(resources.GetObject("btnAtualizar_Orcamento.Image")));
             this.btnAtualizar_Orcamento.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnAtualizar_Orcamento.Location = new System.Drawing.Point(472, 295);
+            this.btnAtualizar_Orcamento.Location = new System.Drawing.Point(481, 295);
             this.btnAtualizar_Orcamento.Name = "btnAtualizar_Orcamento";
             this.btnAtualizar_Orcamento.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnAtualizar_Orcamento.Size = new System.Drawing.Size(140, 59);
@@ -301,7 +301,7 @@
             this.ckbResumo.FlatAppearance.CheckedBackColor = System.Drawing.Color.Ivory;
             this.ckbResumo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckbResumo.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.ckbResumo.Location = new System.Drawing.Point(729, 302);
+            this.ckbResumo.Location = new System.Drawing.Point(676, 302);
             this.ckbResumo.Name = "ckbResumo";
             this.ckbResumo.Size = new System.Drawing.Size(232, 44);
             this.ckbResumo.TabIndex = 34;
@@ -315,7 +315,7 @@
             this.panel4.Controls.Add(this.picAguardando);
             this.panel4.Controls.Add(this.lblAprovacao);
             this.panel4.Controls.Add(this.label4);
-            this.panel4.Location = new System.Drawing.Point(426, 73);
+            this.panel4.Location = new System.Drawing.Point(413, 73);
             this.panel4.Name = "panel4";
             this.panel4.Size = new System.Drawing.Size(139, 185);
             this.panel4.TabIndex = 36;

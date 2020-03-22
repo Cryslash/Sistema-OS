@@ -35,7 +35,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tabPage = new System.Windows.Forms.TabControl();
-            this.pagina1 = new System.Windows.Forms.TabPage();
+            this.pgOS_Cliente = new System.Windows.Forms.TabPage();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -49,7 +49,7 @@
             this.cbCliente = new System.Windows.Forms.ComboBox();
             this.tbData = new System.Windows.Forms.TextBox();
             this.tbNumeroOS = new System.Windows.Forms.TextBox();
-            this.pagina2 = new System.Windows.Forms.TabPage();
+            this.pgEquipamento = new System.Windows.Forms.TabPage();
             this.cbCategoria = new System.Windows.Forms.ComboBox();
             this.label25 = new System.Windows.Forms.Label();
             this.checkedListBoxEqp = new System.Windows.Forms.CheckedListBox();
@@ -68,7 +68,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.btnVoltar_2 = new System.Windows.Forms.Button();
             this.btnAvancar_2 = new System.Windows.Forms.Button();
-            this.pagina3 = new System.Windows.Forms.TabPage();
+            this.pgOrcamento = new System.Windows.Forms.TabPage();
             this.nudConclusao = new System.Windows.Forms.NumericUpDown();
             this.label26 = new System.Windows.Forms.Label();
             this.btnReset = new System.Windows.Forms.Button();
@@ -92,7 +92,7 @@
             this.label15 = new System.Windows.Forms.Label();
             this.btnVoltar3 = new System.Windows.Forms.Button();
             this.btnAvancar3 = new System.Windows.Forms.Button();
-            this.pagina4 = new System.Windows.Forms.TabPage();
+            this.pgSituacao = new System.Windows.Forms.TabPage();
             this.btnAvancar4 = new System.Windows.Forms.Button();
             this.btnVoltar4 = new System.Windows.Forms.Button();
             this.pSituacao = new System.Windows.Forms.Panel();
@@ -109,7 +109,7 @@
             this.label30 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lbServicoConcluido = new System.Windows.Forms.Label();
-            this.pagina5 = new System.Windows.Forms.TabPage();
+            this.pgEntrega = new System.Windows.Forms.TabPage();
             this.pConcluido = new System.Windows.Forms.Panel();
             this.tbDataRetirada = new System.Windows.Forms.TextBox();
             this.label27 = new System.Windows.Forms.Label();
@@ -134,16 +134,16 @@
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.fcaServicoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tabPage.SuspendLayout();
-            this.pagina1.SuspendLayout();
+            this.pgOS_Cliente.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtClientes)).BeginInit();
-            this.pagina2.SuspendLayout();
-            this.pagina3.SuspendLayout();
+            this.pgEquipamento.SuspendLayout();
+            this.pgOrcamento.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudConclusao)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).BeginInit();
-            this.pagina4.SuspendLayout();
+            this.pgSituacao.SuspendLayout();
             this.pSituacao.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.pagina5.SuspendLayout();
+            this.pgEntrega.SuspendLayout();
             this.pConcluido.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_equipamento)).BeginInit();
@@ -159,38 +159,38 @@
             this.tabPage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.tabPage.Controls.Add(this.pagina1);
-            this.tabPage.Controls.Add(this.pagina2);
-            this.tabPage.Controls.Add(this.pagina3);
-            this.tabPage.Controls.Add(this.pagina4);
-            this.tabPage.Controls.Add(this.pagina5);
+            this.tabPage.Controls.Add(this.pgOS_Cliente);
+            this.tabPage.Controls.Add(this.pgEquipamento);
+            this.tabPage.Controls.Add(this.pgOrcamento);
+            this.tabPage.Controls.Add(this.pgSituacao);
+            this.tabPage.Controls.Add(this.pgEntrega);
             this.tabPage.Location = new System.Drawing.Point(0, 91);
             this.tabPage.Name = "tabPage";
             this.tabPage.SelectedIndex = 0;
             this.tabPage.Size = new System.Drawing.Size(1171, 677);
             this.tabPage.TabIndex = 5;
             // 
-            // pagina1
+            // pgOS_Cliente
             // 
-            this.pagina1.BackColor = System.Drawing.Color.White;
-            this.pagina1.Controls.Add(this.label6);
-            this.pagina1.Controls.Add(this.label5);
-            this.pagina1.Controls.Add(this.label4);
-            this.pagina1.Controls.Add(this.label3);
-            this.pagina1.Controls.Add(this.label2);
-            this.pagina1.Controls.Add(this.label1);
-            this.pagina1.Controls.Add(this.btnVoltar);
-            this.pagina1.Controls.Add(this.tbAtendente);
-            this.pagina1.Controls.Add(this.btnAvancar);
-            this.pagina1.Controls.Add(this.dtClientes);
-            this.pagina1.Controls.Add(this.cbCliente);
-            this.pagina1.Controls.Add(this.tbData);
-            this.pagina1.Controls.Add(this.tbNumeroOS);
-            this.pagina1.Location = new System.Drawing.Point(4, 22);
-            this.pagina1.Name = "pagina1";
-            this.pagina1.Padding = new System.Windows.Forms.Padding(3);
-            this.pagina1.Size = new System.Drawing.Size(1163, 651);
-            this.pagina1.TabIndex = 0;
+            this.pgOS_Cliente.BackColor = System.Drawing.Color.White;
+            this.pgOS_Cliente.Controls.Add(this.label6);
+            this.pgOS_Cliente.Controls.Add(this.label5);
+            this.pgOS_Cliente.Controls.Add(this.label4);
+            this.pgOS_Cliente.Controls.Add(this.label3);
+            this.pgOS_Cliente.Controls.Add(this.label2);
+            this.pgOS_Cliente.Controls.Add(this.label1);
+            this.pgOS_Cliente.Controls.Add(this.btnVoltar);
+            this.pgOS_Cliente.Controls.Add(this.tbAtendente);
+            this.pgOS_Cliente.Controls.Add(this.btnAvancar);
+            this.pgOS_Cliente.Controls.Add(this.dtClientes);
+            this.pgOS_Cliente.Controls.Add(this.cbCliente);
+            this.pgOS_Cliente.Controls.Add(this.tbData);
+            this.pgOS_Cliente.Controls.Add(this.tbNumeroOS);
+            this.pgOS_Cliente.Location = new System.Drawing.Point(4, 22);
+            this.pgOS_Cliente.Name = "pgOS_Cliente";
+            this.pgOS_Cliente.Padding = new System.Windows.Forms.Padding(3);
+            this.pgOS_Cliente.Size = new System.Drawing.Size(1163, 651);
+            this.pgOS_Cliente.TabIndex = 0;
             // 
             // label6
             // 
@@ -377,32 +377,32 @@
             this.tbNumeroOS.Size = new System.Drawing.Size(131, 26);
             this.tbNumeroOS.TabIndex = 0;
             // 
-            // pagina2
+            // pgEquipamento
             // 
-            this.pagina2.Controls.Add(this.cbCategoria);
-            this.pagina2.Controls.Add(this.label25);
-            this.pagina2.Controls.Add(this.checkedListBoxEqp);
-            this.pagina2.Controls.Add(this.cbOrcamento);
-            this.pagina2.Controls.Add(this.btnAbrirOS);
-            this.pagina2.Controls.Add(this.rtbInfoIniciais);
-            this.pagina2.Controls.Add(this.label13);
-            this.pagina2.Controls.Add(this.label12);
-            this.pagina2.Controls.Add(this.label11);
-            this.pagina2.Controls.Add(this.label10);
-            this.pagina2.Controls.Add(this.label9);
-            this.pagina2.Controls.Add(this.tbNumeroSerie);
-            this.pagina2.Controls.Add(this.tbModelo);
-            this.pagina2.Controls.Add(this.tbMarca);
-            this.pagina2.Controls.Add(this.label7);
-            this.pagina2.Controls.Add(this.label8);
-            this.pagina2.Controls.Add(this.btnVoltar_2);
-            this.pagina2.Controls.Add(this.btnAvancar_2);
-            this.pagina2.Location = new System.Drawing.Point(4, 22);
-            this.pagina2.Name = "pagina2";
-            this.pagina2.Padding = new System.Windows.Forms.Padding(3);
-            this.pagina2.Size = new System.Drawing.Size(1163, 651);
-            this.pagina2.TabIndex = 1;
-            this.pagina2.UseVisualStyleBackColor = true;
+            this.pgEquipamento.Controls.Add(this.cbCategoria);
+            this.pgEquipamento.Controls.Add(this.label25);
+            this.pgEquipamento.Controls.Add(this.checkedListBoxEqp);
+            this.pgEquipamento.Controls.Add(this.cbOrcamento);
+            this.pgEquipamento.Controls.Add(this.btnAbrirOS);
+            this.pgEquipamento.Controls.Add(this.rtbInfoIniciais);
+            this.pgEquipamento.Controls.Add(this.label13);
+            this.pgEquipamento.Controls.Add(this.label12);
+            this.pgEquipamento.Controls.Add(this.label11);
+            this.pgEquipamento.Controls.Add(this.label10);
+            this.pgEquipamento.Controls.Add(this.label9);
+            this.pgEquipamento.Controls.Add(this.tbNumeroSerie);
+            this.pgEquipamento.Controls.Add(this.tbModelo);
+            this.pgEquipamento.Controls.Add(this.tbMarca);
+            this.pgEquipamento.Controls.Add(this.label7);
+            this.pgEquipamento.Controls.Add(this.label8);
+            this.pgEquipamento.Controls.Add(this.btnVoltar_2);
+            this.pgEquipamento.Controls.Add(this.btnAvancar_2);
+            this.pgEquipamento.Location = new System.Drawing.Point(4, 22);
+            this.pgEquipamento.Name = "pgEquipamento";
+            this.pgEquipamento.Padding = new System.Windows.Forms.Padding(3);
+            this.pgEquipamento.Size = new System.Drawing.Size(1163, 651);
+            this.pgEquipamento.TabIndex = 1;
+            this.pgEquipamento.UseVisualStyleBackColor = true;
             // 
             // cbCategoria
             // 
@@ -646,34 +646,34 @@
             this.btnAvancar_2.Visible = false;
             this.btnAvancar_2.Click += new System.EventHandler(this.btnAvancar_2_Click);
             // 
-            // pagina3
+            // pgOrcamento
             // 
-            this.pagina3.Controls.Add(this.nudConclusao);
-            this.pagina3.Controls.Add(this.label26);
-            this.pagina3.Controls.Add(this.btnReset);
-            this.pagina3.Controls.Add(this.label16);
-            this.pagina3.Controls.Add(this.btnOrcamento);
-            this.pagina3.Controls.Add(this.label20);
-            this.pagina3.Controls.Add(this.rtbObsTec);
-            this.pagina3.Controls.Add(this.btnAddItem);
-            this.pagina3.Controls.Add(this.btnAddServico);
-            this.pagina3.Controls.Add(this.tbPrecoItem);
-            this.pagina3.Controls.Add(this.label19);
-            this.pagina3.Controls.Add(this.tbItem);
-            this.pagina3.Controls.Add(this.label18);
-            this.pagina3.Controls.Add(this.label17);
-            this.pagina3.Controls.Add(this.lbValor);
-            this.pagina3.Controls.Add(this.dtServicos);
-            this.pagina3.Controls.Add(this.cbServicos);
-            this.pagina3.Controls.Add(this.label15);
-            this.pagina3.Controls.Add(this.btnVoltar3);
-            this.pagina3.Controls.Add(this.btnAvancar3);
-            this.pagina3.Location = new System.Drawing.Point(4, 22);
-            this.pagina3.Name = "pagina3";
-            this.pagina3.Padding = new System.Windows.Forms.Padding(3);
-            this.pagina3.Size = new System.Drawing.Size(1163, 651);
-            this.pagina3.TabIndex = 2;
-            this.pagina3.UseVisualStyleBackColor = true;
+            this.pgOrcamento.Controls.Add(this.nudConclusao);
+            this.pgOrcamento.Controls.Add(this.label26);
+            this.pgOrcamento.Controls.Add(this.btnReset);
+            this.pgOrcamento.Controls.Add(this.label16);
+            this.pgOrcamento.Controls.Add(this.btnOrcamento);
+            this.pgOrcamento.Controls.Add(this.label20);
+            this.pgOrcamento.Controls.Add(this.rtbObsTec);
+            this.pgOrcamento.Controls.Add(this.btnAddItem);
+            this.pgOrcamento.Controls.Add(this.btnAddServico);
+            this.pgOrcamento.Controls.Add(this.tbPrecoItem);
+            this.pgOrcamento.Controls.Add(this.label19);
+            this.pgOrcamento.Controls.Add(this.tbItem);
+            this.pgOrcamento.Controls.Add(this.label18);
+            this.pgOrcamento.Controls.Add(this.label17);
+            this.pgOrcamento.Controls.Add(this.lbValor);
+            this.pgOrcamento.Controls.Add(this.dtServicos);
+            this.pgOrcamento.Controls.Add(this.cbServicos);
+            this.pgOrcamento.Controls.Add(this.label15);
+            this.pgOrcamento.Controls.Add(this.btnVoltar3);
+            this.pgOrcamento.Controls.Add(this.btnAvancar3);
+            this.pgOrcamento.Location = new System.Drawing.Point(4, 22);
+            this.pgOrcamento.Name = "pgOrcamento";
+            this.pgOrcamento.Padding = new System.Windows.Forms.Padding(3);
+            this.pgOrcamento.Size = new System.Drawing.Size(1163, 651);
+            this.pgOrcamento.TabIndex = 2;
+            this.pgOrcamento.UseVisualStyleBackColor = true;
             // 
             // nudConclusao
             // 
@@ -972,20 +972,20 @@
             this.btnAvancar3.Visible = false;
             this.btnAvancar3.Click += new System.EventHandler(this.btnAvancar3_Click);
             // 
-            // pagina4
+            // pgSituacao
             // 
-            this.pagina4.Controls.Add(this.btnAvancar4);
-            this.pagina4.Controls.Add(this.btnVoltar4);
-            this.pagina4.Controls.Add(this.pSituacao);
-            this.pagina4.Controls.Add(this.label30);
-            this.pagina4.Controls.Add(this.pictureBox1);
-            this.pagina4.Controls.Add(this.lbServicoConcluido);
-            this.pagina4.Location = new System.Drawing.Point(4, 22);
-            this.pagina4.Name = "pagina4";
-            this.pagina4.Padding = new System.Windows.Forms.Padding(3);
-            this.pagina4.Size = new System.Drawing.Size(1163, 651);
-            this.pagina4.TabIndex = 3;
-            this.pagina4.UseVisualStyleBackColor = true;
+            this.pgSituacao.Controls.Add(this.btnAvancar4);
+            this.pgSituacao.Controls.Add(this.btnVoltar4);
+            this.pgSituacao.Controls.Add(this.pSituacao);
+            this.pgSituacao.Controls.Add(this.label30);
+            this.pgSituacao.Controls.Add(this.pictureBox1);
+            this.pgSituacao.Controls.Add(this.lbServicoConcluido);
+            this.pgSituacao.Location = new System.Drawing.Point(4, 22);
+            this.pgSituacao.Name = "pgSituacao";
+            this.pgSituacao.Padding = new System.Windows.Forms.Padding(3);
+            this.pgSituacao.Size = new System.Drawing.Size(1163, 651);
+            this.pgSituacao.TabIndex = 3;
+            this.pgSituacao.UseVisualStyleBackColor = true;
             // 
             // btnAvancar4
             // 
@@ -1194,19 +1194,19 @@
             this.lbServicoConcluido.TabIndex = 51;
             this.lbServicoConcluido.Text = "__/__/____";
             // 
-            // pagina5
+            // pgEntrega
             // 
-            this.pagina5.Controls.Add(this.pConcluido);
-            this.pagina5.Controls.Add(this.lbDataRetirada);
-            this.pagina5.Controls.Add(this.label32);
-            this.pagina5.Controls.Add(this.btnReiradaOK);
-            this.pagina5.Controls.Add(this.btnVoltar5);
-            this.pagina5.Location = new System.Drawing.Point(4, 22);
-            this.pagina5.Name = "pagina5";
-            this.pagina5.Padding = new System.Windows.Forms.Padding(3);
-            this.pagina5.Size = new System.Drawing.Size(1163, 651);
-            this.pagina5.TabIndex = 4;
-            this.pagina5.UseVisualStyleBackColor = true;
+            this.pgEntrega.Controls.Add(this.pConcluido);
+            this.pgEntrega.Controls.Add(this.lbDataRetirada);
+            this.pgEntrega.Controls.Add(this.label32);
+            this.pgEntrega.Controls.Add(this.btnReiradaOK);
+            this.pgEntrega.Controls.Add(this.btnVoltar5);
+            this.pgEntrega.Location = new System.Drawing.Point(4, 22);
+            this.pgEntrega.Name = "pgEntrega";
+            this.pgEntrega.Padding = new System.Windows.Forms.Padding(3);
+            this.pgEntrega.Size = new System.Drawing.Size(1163, 651);
+            this.pgEntrega.TabIndex = 4;
+            this.pgEntrega.UseVisualStyleBackColor = true;
             // 
             // pConcluido
             // 
@@ -1500,22 +1500,22 @@
             this.Name = "fcaServico";
             this.Load += new System.EventHandler(this.fcaServico_Load);
             this.tabPage.ResumeLayout(false);
-            this.pagina1.ResumeLayout(false);
-            this.pagina1.PerformLayout();
+            this.pgOS_Cliente.ResumeLayout(false);
+            this.pgOS_Cliente.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtClientes)).EndInit();
-            this.pagina2.ResumeLayout(false);
-            this.pagina2.PerformLayout();
-            this.pagina3.ResumeLayout(false);
-            this.pagina3.PerformLayout();
+            this.pgEquipamento.ResumeLayout(false);
+            this.pgEquipamento.PerformLayout();
+            this.pgOrcamento.ResumeLayout(false);
+            this.pgOrcamento.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudConclusao)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).EndInit();
-            this.pagina4.ResumeLayout(false);
-            this.pagina4.PerformLayout();
+            this.pgSituacao.ResumeLayout(false);
+            this.pgSituacao.PerformLayout();
             this.pSituacao.ResumeLayout(false);
             this.pSituacao.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.pagina5.ResumeLayout(false);
-            this.pagina5.PerformLayout();
+            this.pgEntrega.ResumeLayout(false);
+            this.pgEntrega.PerformLayout();
             this.pConcluido.ResumeLayout(false);
             this.pConcluido.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -1531,12 +1531,12 @@
         }
 
         #endregion
-        private System.Windows.Forms.TabPage pagina1;
-        private System.Windows.Forms.TabPage pagina2;
+        private System.Windows.Forms.TabPage pgOS_Cliente;
+        private System.Windows.Forms.TabPage pgEquipamento;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.PictureBox imagem_cliente;
-        private System.Windows.Forms.TabPage pagina3;
-        private System.Windows.Forms.TabPage pagina4;
+        private System.Windows.Forms.TabPage pgOrcamento;
+        private System.Windows.Forms.TabPage pgSituacao;
         private System.Windows.Forms.Button btnAvancar;
         private System.Windows.Forms.Button btnVoltar;
         private System.Windows.Forms.ImageList imagens_cinzas;
@@ -1554,7 +1554,7 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.TabPage pagina5;
+        private System.Windows.Forms.TabPage pgEntrega;
         public System.Windows.Forms.ComboBox cbCliente;
         private System.Windows.Forms.Label label20;
         public System.Windows.Forms.ComboBox cbServicos;

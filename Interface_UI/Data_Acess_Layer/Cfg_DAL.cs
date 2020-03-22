@@ -325,5 +325,25 @@ namespace Interface_UI
                 throw erro;
             }
         }
+
+        public DataTable Encher_Usuario()
+        {
+            try
+            {   
+                conexao = new SqlConnection(server);
+                DataTable tabela = new DataTable();
+                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso WHERE Nivel = 'P'", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                conexao.Open();
+                dados.SelectCommand = qrComando;
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
     }
 }

@@ -126,7 +126,7 @@
             this.lblNivel.AutoSize = true;
             this.lblNivel.Font = new System.Drawing.Font("Constantia", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNivel.ForeColor = System.Drawing.Color.Transparent;
-            this.lblNivel.Location = new System.Drawing.Point(73, 678);
+            this.lblNivel.Location = new System.Drawing.Point(65, 679);
             this.lblNivel.Name = "lblNivel";
             this.lblNivel.Size = new System.Drawing.Size(87, 15);
             this.lblNivel.TabIndex = 11;
@@ -138,7 +138,7 @@
             this.lblUser.AutoSize = true;
             this.lblUser.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUser.ForeColor = System.Drawing.Color.Transparent;
-            this.lblUser.Location = new System.Drawing.Point(56, 656);
+            this.lblUser.Location = new System.Drawing.Point(48, 657);
             this.lblUser.Name = "lblUser";
             this.lblUser.Size = new System.Drawing.Size(74, 23);
             this.lblUser.TabIndex = 10;
@@ -195,11 +195,11 @@
             // 
             this.lblNome_Empresa_1.AutoSize = true;
             this.lblNome_Empresa_1.BackColor = System.Drawing.Color.Crimson;
-            this.lblNome_Empresa_1.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNome_Empresa_1.Font = new System.Drawing.Font("Mistral", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNome_Empresa_1.ForeColor = System.Drawing.Color.White;
-            this.lblNome_Empresa_1.Location = new System.Drawing.Point(12, 18);
+            this.lblNome_Empresa_1.Location = new System.Drawing.Point(5, 15);
             this.lblNome_Empresa_1.Name = "lblNome_Empresa_1";
-            this.lblNome_Empresa_1.Size = new System.Drawing.Size(166, 29);
+            this.lblNome_Empresa_1.Size = new System.Drawing.Size(147, 33);
             this.lblNome_Empresa_1.TabIndex = 5;
             this.lblNome_Empresa_1.Text = "CL Informática";
             // 
@@ -364,12 +364,12 @@
             // lblNome_Empresa_2
             // 
             this.lblNome_Empresa_2.AutoSize = true;
-            this.lblNome_Empresa_2.Font = new System.Drawing.Font("Microsoft Sans Serif", 21.75F, System.Drawing.FontStyle.Italic, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNome_Empresa_2.Font = new System.Drawing.Font("Mistral", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNome_Empresa_2.ForeColor = System.Drawing.Color.Black;
             this.lblNome_Empresa_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.lblNome_Empresa_2.Location = new System.Drawing.Point(25, 15);
+            this.lblNome_Empresa_2.Location = new System.Drawing.Point(16, 11);
             this.lblNome_Empresa_2.Name = "lblNome_Empresa_2";
-            this.lblNome_Empresa_2.Size = new System.Drawing.Size(205, 33);
+            this.lblNome_Empresa_2.Size = new System.Drawing.Size(189, 42);
             this.lblNome_Empresa_2.TabIndex = 0;
             this.lblNome_Empresa_2.Text = "CL Informática";
             this.lblNome_Empresa_2.Visible = false;

@@ -202,5 +202,20 @@ namespace Interface_UI
                 throw erro;
             }
         }
+
+        public DataTable Encher_UsuarioDAL()
+        {
+            try
+            {
+                DataTable tabela = new DataTable();
+                Cfg_DAL cfg = new Cfg_DAL();
+                tabela = cfg.Encher_Usuario();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
     }
 }

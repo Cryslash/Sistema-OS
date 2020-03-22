@@ -297,7 +297,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>0.13229cm</Top>
+            <Top>0.10583cm</Top>
             <Left>0.53438cm</Left>
             <Height>2.77771cm</Height>
             <Width>16.31125cm</Width>
@@ -441,7 +441,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>2.88029cm</Top>
+            <Top>3.00151cm</Top>
             <Left>0.53438cm</Left>
             <Height>2.64908cm</Height>
             <Width>16.31125cm</Width>
@@ -520,7 +520,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>5.58341cm</Top>
+            <Top>5.75642cm</Top>
             <Left>0.53438cm</Left>
             <Height>1.21596cm</Height>
             <Width>16.31125cm</Width>
@@ -751,7 +751,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>6.83127cm</Top>
+            <Top>7.07821cm</Top>
             <Left>0.53438cm</Left>
             <Height>3.69118cm</Height>
             <Width>16.31125cm</Width>
@@ -913,7 +913,9 @@
                       </Style>
                     </TextRun>
                   </TextRuns>
-                  <Style />
+                  <Style>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Numero</rd:DefaultName>
@@ -945,7 +947,9 @@
                       </Style>
                     </TextRun>
                   </TextRuns>
-                  <Style />
+                  <Style>
+                    <TextAlign>Center</TextAlign>
+                  </Style>
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Data</rd:DefaultName>
@@ -1122,7 +1126,7 @@
               <Source>Embedded</Source>
               <Value>iconesuportetecnicohci</Value>
               <Sizing>FitProportional</Sizing>
-              <Top>0.9525cm</Top>
+              <Top>0.70285cm</Top>
               <Left>1.03675cm</Left>
               <Height>2.1cm</Height>
               <Width>2.1cm</Width>

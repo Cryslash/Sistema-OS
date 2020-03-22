@@ -100,7 +100,7 @@ namespace Updater
                 }
                 catch (Exception e)
                 {
-                    MessageBox.Show("Erro checando por atualizações\ntente novamente depois!\n\nErro:" + e.Message, "Atualização", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    MessageBox.Show("Erro checando por atualizações\ntente novamente mais tarde!\n\nErro:" + e.Message, "Atualização", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }               
             }
         }

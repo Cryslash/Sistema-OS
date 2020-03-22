@@ -25,7 +25,7 @@ namespace Interface_UI
                 metroTabControl1.TabPages.Remove(mtbGeral);
                 metroTabControl1.TabPages.Remove(mtbServicos);
                 metroTabControl1.TabPages.Remove(mtbCategorias);
-                pCadastrar_Usuario.Visible = false;
+                pCadastrar_Usuario.Visible = false;                
              }
       }
 
@@ -48,7 +48,7 @@ namespace Interface_UI
       {
          tbTrocarSenha.Text = "";            
          tbTrocarNovaSenha.Text = "";
-         tbTrocarConfSenha.Text = "";
+         tbTrocarConfSenha.Text = "";         
       }
 
       private string Criptografar_Md5Hash(string s)
@@ -105,6 +105,7 @@ namespace Interface_UI
                   MessageBox.Show("Usuário Cadastrado com Sucesso.", "Cadastro de Usuário", MessageBoxButtons.OK,
                       MessageBoxIcon.Information);
                   Limpar_Cadastro();
+                  Encher_cbUser();
                   tbCadUsuario.Focus();
                }
                else
@@ -128,12 +129,14 @@ namespace Interface_UI
          if (tbTrocarNovaSenha.Text == tbTrocarConfSenha.Text && tbTrocarNovaSenha.Text != "" && tbTrocarConfSenha.Text != "")
          {
             Login_DAL lDAL = new Login_DAL();
-            Modelo_Login login = lDAL.Acesso_Login(usuario);
-            if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
+            //Modelo_Login login = lDAL.Acesso_Login(usuario);
+            Modelo_Login login = lDAL.Acesso_Login(cbUser.Text);
+                if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
             {                    
                cfg = new Cfg_BLL();
                modelo = new Modelo_Login();
-               modelo.Nome = usuario;
+               //modelo.Nome = usuario;
+               modelo.Nome = cbUser.Text;
                modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
                cfg.Atualizar_Senha_UsuarioDAL(modelo);
                MessageBox.Show("Senha Atualizada com Sucesso", "Troca de Senha", MessageBoxButtons.OK,
@@ -155,11 +158,15 @@ namespace Interface_UI
        
       private void Cfg_Dash_Load(object sender, EventArgs e)
       {
+          cbUser.Items.Add(usuario);
+          cbUser.SelectedIndex = 0;
           if (nivel == "administrador")
           {
               Atualizar_dtServicos();
               Atualizar_dtCategoria();
               Carregar_Dados_Empresa();
+              Encher_cbUser();
+              cbUser.Enabled = true;
               lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
           }          
       }
@@ -538,6 +545,19 @@ namespace Interface_UI
             btnEditar.Enabled = true;
         }
 
+        private void Encher_cbUser() 
+        {
+            Cfg_BLL cfg = new Cfg_BLL();
+            DataTable tabela = cfg.Encher_UsuarioDAL();
+            cbUser.Items.Clear();
+            cbUser.Items.Add(usuario);
+            cbUser.SelectedIndex = 0;
+            foreach (DataRow row in tabela.Rows)
+            {
+                cbUser.Items.Add(Convert.ToString(row["Usuario"]));
+            }
+        }
+
         private void btnEscolher_Logo_Click(object sender, EventArgs e)
         {
             OpenFileDialog janela = new OpenFileDialog();
@@ -548,7 +568,7 @@ namespace Interface_UI
                 tbLogo.Text = janela.FileName;
                 pbLogo.Image = Image.FromFile(janela.FileName);
             }             
-        }
+        }     
 
         private void btnEditar_Click(object sender, EventArgs e)
         {
