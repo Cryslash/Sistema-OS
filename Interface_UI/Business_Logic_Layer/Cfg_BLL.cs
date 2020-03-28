@@ -47,6 +47,33 @@ namespace Interface_UI
                 throw erro;
             }            
         }
+        public DataTable Encher_UsuarioDAL()
+        {
+            try
+            {
+                DataTable tabela = new DataTable();
+                Cfg_DAL cfg = new Cfg_DAL();
+                tabela = cfg.Encher_Usuario();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public void Apagar_UsuarioDAL(string s)
+        {
+            try
+            {
+                Cfg_DAL cfg = new Cfg_DAL();
+                cfg.Apagar_Usuario(s);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
 
         //Serviços
         public DataTable Encher_Tabela_ServicosDAL()
@@ -201,21 +228,6 @@ namespace Interface_UI
             {
                 throw erro;
             }
-        }
-
-        public DataTable Encher_UsuarioDAL()
-        {
-            try
-            {
-                DataTable tabela = new DataTable();
-                Cfg_DAL cfg = new Cfg_DAL();
-                tabela = cfg.Encher_Usuario();
-                return tabela;
-            }
-            catch (Exception erro)
-            {
-                throw erro;
-            }
-        }
+        }      
     }
 }

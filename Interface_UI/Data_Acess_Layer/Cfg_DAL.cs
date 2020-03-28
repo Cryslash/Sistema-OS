@@ -8,15 +8,24 @@ using System.Data;
 namespace Interface_UI
 {
     class Cfg_DAL
-    {
-        string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+    {        
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
+
+        public string string_server()
+        {
+            DB.Pass = cry.Decrypt(DB.Pass);
+            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;            
+            return server;
+        }
 
         // Usuários
         public void Gravar_Usuario(Modelo_Login modelo)
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("INSERT INTO Acesso (Usuario,Senha,Nivel)" +
                                                       " VALUES(@user,@pass,@nivel) ",conexao);
@@ -37,6 +46,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT 'Usuario' FROM Acesso WHERE Usuario = @user", conexao);
                 qrComando.Parameters.AddWithValue("@user", s);
@@ -62,14 +72,55 @@ namespace Interface_UI
                 throw erro;
             }
         }
+
         public void Atualizar_Senha_Usuario(Modelo_Login modelo)
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE Acesso SET Senha = @pass WHERE Usuario = @user", conexao);
                 qrComando.Parameters.AddWithValue("@pass", modelo.Senha);
                 qrComando.Parameters.AddWithValue("@user", modelo.Nome);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public DataTable Encher_Usuario()
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                DataTable tabela = new DataTable();
+                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso WHERE Nivel = 'P'", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                conexao.Open();
+                dados.SelectCommand = qrComando;
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public void Apagar_Usuario(string s)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("DELETE FROM Acesso WHERE Usuario = @user", conexao);
+                qrComando.Parameters.AddWithValue("@user", s);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -85,6 +136,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Servico as 'Serviço', Valor FROM Servicos", conexao);
                 DataTable tabela = new DataTable();
@@ -105,6 +157,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 int id = new int(); 
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 1 ID FROM Servicos ORDER BY ID DESC", conexao);
@@ -127,6 +180,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("INSERT INTO Servicos (ID, Servico, Valor) " + 
                     "VALUES(@id, @servico, @valor)", conexao);
@@ -147,6 +201,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE Servicos SET Servico = @servico, Valor = @valor WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@servico", modelo.Servico);
@@ -165,6 +220,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("DELETE FROM Servicos WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
@@ -183,6 +239,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 int id = new int();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 1 ID FROM Categoria ORDER BY ID DESC", conexao);
@@ -205,6 +262,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Categoria, ChkList as 'CheckList' FROM Categoria", conexao);
                 DataTable tabela = new DataTable();
@@ -224,6 +282,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("INSERT INTO Categoria (ID, Categoria, ChkList) " +
                     "VALUES(@id, @categoria, @chklist)", conexao);
@@ -243,6 +302,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE Categoria SET Categoria = @categoria, ChkList = @chklist WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@categoria", modelo.Categoria);
@@ -261,6 +321,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("DELETE FROM Categoria WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
@@ -278,6 +339,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE Dados SET Nome = @nome, Endereco_1 = @end1, Endereco_2 = @end2, Telefone = @tel, Email = @email, Lema = @lema, " +
                     "Logo = @logo WHERE ID = 1", conexao);
@@ -302,6 +364,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT * FROM Dados", conexao);
@@ -324,26 +387,6 @@ namespace Interface_UI
             {
                 throw erro;
             }
-        }
-
-        public DataTable Encher_Usuario()
-        {
-            try
-            {   
-                conexao = new SqlConnection(server);
-                DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso WHERE Nivel = 'P'", conexao);
-                SqlDataAdapter dados = new SqlDataAdapter();
-                conexao.Open();
-                dados.SelectCommand = qrComando;
-                dados.Fill(tabela);
-                conexao.Close();
-                return tabela;
-            }
-            catch (Exception erro)
-            {
-                throw erro;
-            }
-        }
+        }        
     }
 }

@@ -8,6 +8,8 @@ using System.Text;
 using System.Security.Cryptography;
 using System.Windows.Forms;
 using System.Reflection;
+using System.Xml.Serialization;
+using System.IO;
 
 namespace Interface_UI
 {
@@ -82,7 +84,7 @@ namespace Interface_UI
          //Testa se os campos estão vazios
          if (chk == "" || tbCadUsuario.Text == "" || tbCadSenha.Text == "" || tbCadConfirmar.Text == "")
          {
-            MessageBox.Show("Verifique se as informações foram corretamente inseridas",
+            MessageBox.Show("Verifique se as Informações Foram Inseridas Corretamente.",
                 "Cadastro de Usuário.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
          }
          else
@@ -128,26 +130,27 @@ namespace Interface_UI
          
          if (tbTrocarNovaSenha.Text == tbTrocarConfSenha.Text && tbTrocarNovaSenha.Text != "" && tbTrocarConfSenha.Text != "")
          {
-            Login_DAL lDAL = new Login_DAL();
-            //Modelo_Login login = lDAL.Acesso_Login(usuario);
-            Modelo_Login login = lDAL.Acesso_Login(cbUser.Text);
-                if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
-            {                    
-               cfg = new Cfg_BLL();
-               modelo = new Modelo_Login();
-               //modelo.Nome = usuario;
-               modelo.Nome = cbUser.Text;
-               modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
-               cfg.Atualizar_Senha_UsuarioDAL(modelo);
-               MessageBox.Show("Senha Atualizada com Sucesso", "Troca de Senha", MessageBoxButtons.OK,
-                   MessageBoxIcon.Information);
-               Limpar_Trocar_Senha();
-            }
-            else
-            {
-               MessageBox.Show("Senha Inválida", "Troca de Senha", MessageBoxButtons.OK,
-                   MessageBoxIcon.Error);
-            }
+              if (MessageBox.Show("Confirmar Troca de Senha?", "Trocar Senha.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+              {
+                  Login_DAL lDAL = new Login_DAL();                  
+                  Modelo_Login login = lDAL.Acesso_Login(cbUser.Text);
+                  if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
+                  {
+                      cfg = new Cfg_BLL();
+                      modelo = new Modelo_Login();                      
+                      modelo.Nome = cbUser.Text;
+                      modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
+                      cfg.Atualizar_Senha_UsuarioDAL(modelo);
+                      MessageBox.Show("Senha Atualizada com Sucesso.", "Troca de Senha.", MessageBoxButtons.OK,
+                          MessageBoxIcon.Information);
+                      Limpar_Trocar_Senha();
+                  }
+                  else
+                  {
+                      MessageBox.Show("Senha Inválida.", "Troca de Senha.", MessageBoxButtons.OK,
+                          MessageBoxIcon.Error);
+                  }
+              }
          }
          else
          {
@@ -168,7 +171,12 @@ namespace Interface_UI
               Encher_cbUser();
               cbUser.Enabled = true;
               lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
-          }          
+                XML_DB_Info DB =  XML_DB_Info.LoadFromFile("conexao.xml");
+                Cryptography cry = new Cryptography();
+                tbServerDB.Text = DB.Server;
+                tbUserDB.Text = DB.User;
+                tbPassDB.Text = cry.Decrypt(DB.Pass);
+          }
       }
 
       private void Cfg_Dash_Click(object sender, EventArgs e)
@@ -217,8 +225,7 @@ namespace Interface_UI
       private void Atualizar_dtServicos()
       {
          cfg = new Cfg_BLL();
-         dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();
-         //   dtServicos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+         dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();         
          dtServicos.Columns[1].Width = 150;
       }
        
@@ -362,10 +369,9 @@ namespace Interface_UI
       private void Atualizar_dtCategoria()
       {
          cfg = new Cfg_BLL();            
-         dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();
-           // dtCategoria.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-           dtCategoria.Columns[1].Width = 150;
-           dtCategoria.Columns[2].Width = 600;
+         dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();           
+         dtCategoria.Columns[1].Width = 150;
+         dtCategoria.Columns[2].Width = 600;
         }
 
       private void btnConfirmarCat_Click(object sender, EventArgs e)
@@ -552,9 +558,12 @@ namespace Interface_UI
             cbUser.Items.Clear();
             cbUser.Items.Add(usuario);
             cbUser.SelectedIndex = 0;
+            cbApagarUser.Items.Clear();            
+            //cbApagarUser.SelectedIndex = 0;
             foreach (DataRow row in tabela.Rows)
             {
                 cbUser.Items.Add(Convert.ToString(row["Usuario"]));
+                cbApagarUser.Items.Add(Convert.ToString(row["Usuario"]));
             }
         }
 
@@ -568,8 +577,37 @@ namespace Interface_UI
                 tbLogo.Text = janela.FileName;
                 pbLogo.Image = Image.FromFile(janela.FileName);
             }             
-        }     
+        }
 
+        private void btnApagar_Usuario_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("O Usuário " + cbUser.Text + " Será Apagado, Deseja Continuar?", "Apagar Usuário.", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            {
+                Cfg_BLL cfg = new Cfg_BLL();
+                cfg.Apagar_UsuarioDAL(cbApagarUser.Text);
+                Encher_cbUser();
+            }
+        }            
+
+        private void btnSalvarConexao_Click(object sender, EventArgs e)
+        {
+            if (tbServerDB.Text != "" && tbUserDB.Text != "" && tbPassDB.Text != "")
+            {
+                XML_DB_Info gravar = new XML_DB_Info();
+                Cryptography cry = new Cryptography();
+                
+                gravar.Server = tbServerDB.Text;
+                gravar.User = tbUserDB.Text;
+                gravar.Pass = cry.Encrypt(tbPassDB.Text);
+                gravar.Save("conexao.xml");
+                MessageBox.Show("As Informações Foram Salvas.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else 
+            {
+                MessageBox.Show("Entre com as Informações de Conexão do Banco de Dados.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+        }
+        
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Habilitar_Edição_Dados_Empresa();

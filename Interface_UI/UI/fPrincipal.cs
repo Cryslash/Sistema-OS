@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using System.Reflection;
 
 namespace Interface_UI
 {
@@ -186,12 +187,22 @@ namespace Interface_UI
 
         private void btnNotificacoes_Click(object sender, EventArgs e)
         {
-            if (pRightBar.Width == 46)
-            {
-                btnMenu.PerformClick();               
-            }                        
-                pNotificacao.Visible = true;
+         // if (pRightBar.Width == 46)
+            btnMenu.PerformClick();                                    
+         // pNotificacao.Visible = true;
                       
+        }
+
+        // --------- Notificações --------- \\
+
+        public void Notificar(string t, string m)
+        {
+            if (pNotificacao.Visible == false)
+            {
+                pNotificacao.Visible = true;
+                lblTitulo.Text = t;
+                lblMensagem.Text = m;
+            }
         }
 
         // --------- Eventos --------- \\
@@ -274,9 +285,23 @@ namespace Interface_UI
         
         private void fPrincipal_Load(object sender, EventArgs e)
         {
-            pRightBar.Width = 46;            
+            pRightBar.Width = 46;
             btnInicio.PerformClick();
             Atualizador.AutoUpdate();
+
+            Sis_BLL sis = new Sis_BLL();
+            Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
+            Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
+            if (versaoDB < versaoSistema)
+            {
+                sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
+                Notificar("Atualização", "O sistema foi Atualizado para \na versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString());
+            }
+            versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
+            if (versaoDB > versaoSistema)
+            {
+                Notificar("Atualização", "A atualização " + versaoDB.ToString() + " já \nesta disponível.");
+            }
         }
 
         public void Filtro_Pesquisa(string s)
@@ -634,14 +659,14 @@ namespace Interface_UI
         private void Notificacao_MouseEnter()
         {
            // pNotificacao.BackColor = Color.White;
-            lbTitulo.Font = new Font(lbTitulo.Font, FontStyle.Underline | FontStyle.Bold);
-            lbMensagem.Font = new Font(lbMensagem.Font, FontStyle.Underline);
+            lblTitulo.Font = new Font(lblTitulo.Font, FontStyle.Underline | FontStyle.Bold);
+            lblMensagem.Font = new Font(lblMensagem.Font, FontStyle.Underline);
         }
         private void Notificacao_MouseLeave()
         {
            // pNotificacao.BackColor = Color.Transparent;
-            lbTitulo.Font = new Font(lbTitulo.Font, FontStyle.Bold);
-            lbMensagem.Font = new Font(lbMensagem.Font, FontStyle.Regular);
+            lblTitulo.Font = new Font(lblTitulo.Font, FontStyle.Bold);
+            lblMensagem.Font = new Font(lblMensagem.Font, FontStyle.Regular);
         }
 
         private void pNotificacao_MouseEnter(object sender, EventArgs e)
@@ -662,8 +687,8 @@ namespace Interface_UI
                 panel7.Height = pNotificacao.Height;
                 btnExpand.Text = "^";
                 btnExpand.Top = 120;
-                lbMensagem.Visible = true;
-                lbMensagem.Location = new Point(14, 45);
+                lblMensagem.Visible = true;
+                lblMensagem.Location = new Point(14, 45);
             }
             else
             {

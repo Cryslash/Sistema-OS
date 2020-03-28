@@ -8,14 +8,23 @@ using System.Data;
 namespace Interface_UI
 {
     class Orcamento_DAL
-    {
-        string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+    {        
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
+
+        public string string_server()
+        {
+            DB.Pass = cry.Decrypt(DB.Pass);
+            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;
+            return server;
+        }
 
         public Modelo_Cliente Dados_do_Cliente(int id)
         {
             try
             {
+                string server = string_server();
                 Modelo_Cliente modelo = new Modelo_Cliente();
                 conexao = new SqlConnection(server);
                 SqlCommand qrcomando = new SqlCommand("SELECT * FROM Clientes WHERE ID = @ID", conexao);
@@ -47,6 +56,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrcomando = new SqlCommand("UPDATE OS SET Situacao = @STR, UltimaAlteracao = @DATA WHERE ID = @ID", conexao);
                 qrcomando.Parameters.AddWithValue("@ID", id);
@@ -65,6 +75,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrcomando = new SqlCommand("UPDATE OS SET AprovacaoOrcamento = @DATA WHERE ID = @ID", conexao);
                 qrcomando.Parameters.AddWithValue("@DATA", DateTime.Now);

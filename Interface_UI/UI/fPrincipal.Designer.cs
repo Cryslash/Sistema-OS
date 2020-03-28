@@ -52,8 +52,8 @@
             this.lblNome_Empresa_2 = new System.Windows.Forms.Label();
             this.pRightBar = new System.Windows.Forms.Panel();
             this.pNotificacao = new System.Windows.Forms.Panel();
-            this.lbMensagem = new System.Windows.Forms.Label();
-            this.lbTitulo = new System.Windows.Forms.Label();
+            this.lblMensagem = new System.Windows.Forms.Label();
+            this.lblTitulo = new System.Windows.Forms.Label();
             this.btnExpand = new System.Windows.Forms.Label();
             this.panel7 = new System.Windows.Forms.Panel();
             this.btnFecharNotificacao = new System.Windows.Forms.Button();
@@ -326,11 +326,12 @@
             this.btnMaximizar.FlatAppearance.BorderSize = 0;
             this.btnMaximizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMaximizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMaximizar.Image")));
-            this.btnMaximizar.Location = new System.Drawing.Point(1115, 23);
+            this.btnMaximizar.Location = new System.Drawing.Point(1084, 23);
             this.btnMaximizar.Name = "btnMaximizar";
             this.btnMaximizar.Size = new System.Drawing.Size(17, 17);
             this.btnMaximizar.TabIndex = 4;
             this.btnMaximizar.UseVisualStyleBackColor = false;
+            this.btnMaximizar.Visible = false;
             this.btnMaximizar.Click += new System.EventHandler(this.btnMaximizar_Click);
             // 
             // btnFechar
@@ -354,7 +355,7 @@
             this.btnMinimizar.FlatAppearance.BorderSize = 0;
             this.btnMinimizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMinimizar.Image")));
-            this.btnMinimizar.Location = new System.Drawing.Point(1084, 23);
+            this.btnMinimizar.Location = new System.Drawing.Point(1115, 23);
             this.btnMinimizar.Name = "btnMinimizar";
             this.btnMinimizar.Size = new System.Drawing.Size(17, 17);
             this.btnMinimizar.TabIndex = 2;
@@ -395,8 +396,8 @@
             // pNotificacao
             // 
             this.pNotificacao.BackColor = System.Drawing.Color.Transparent;
-            this.pNotificacao.Controls.Add(this.lbMensagem);
-            this.pNotificacao.Controls.Add(this.lbTitulo);
+            this.pNotificacao.Controls.Add(this.lblMensagem);
+            this.pNotificacao.Controls.Add(this.lblTitulo);
             this.pNotificacao.Controls.Add(this.btnExpand);
             this.pNotificacao.Controls.Add(this.panel7);
             this.pNotificacao.Controls.Add(this.btnFecharNotificacao);
@@ -409,30 +410,30 @@
             this.pNotificacao.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
             this.pNotificacao.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
             // 
-            // lbMensagem
+            // lblMensagem
             // 
-            this.lbMensagem.AutoSize = true;
-            this.lbMensagem.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbMensagem.Location = new System.Drawing.Point(14, 33);
-            this.lbMensagem.Name = "lbMensagem";
-            this.lbMensagem.Size = new System.Drawing.Size(140, 15);
-            this.lbMensagem.TabIndex = 28;
-            this.lbMensagem.Text = "O SIstema foi atualizado";
-            this.lbMensagem.Visible = false;
-            this.lbMensagem.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
-            this.lbMensagem.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
+            this.lblMensagem.AutoSize = true;
+            this.lblMensagem.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMensagem.Location = new System.Drawing.Point(14, 33);
+            this.lblMensagem.Name = "lblMensagem";
+            this.lblMensagem.Size = new System.Drawing.Size(140, 15);
+            this.lblMensagem.TabIndex = 28;
+            this.lblMensagem.Text = "O SIstema foi atualizado";
+            this.lblMensagem.Visible = false;
+            this.lblMensagem.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
+            this.lblMensagem.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
             // 
-            // lbTitulo
+            // lblTitulo
             // 
-            this.lbTitulo.AutoSize = true;
-            this.lbTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbTitulo.Location = new System.Drawing.Point(48, 14);
-            this.lbTitulo.Name = "lbTitulo";
-            this.lbTitulo.Size = new System.Drawing.Size(95, 18);
-            this.lbTitulo.TabIndex = 27;
-            this.lbTitulo.Text = "Atualização";
-            this.lbTitulo.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
-            this.lbTitulo.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
+            this.lblTitulo.AutoSize = true;
+            this.lblTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitulo.Location = new System.Drawing.Point(48, 14);
+            this.lblTitulo.Name = "lblTitulo";
+            this.lblTitulo.Size = new System.Drawing.Size(95, 18);
+            this.lblTitulo.TabIndex = 27;
+            this.lblTitulo.Text = "Atualização";
+            this.lblTitulo.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
+            this.lblTitulo.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
             // 
             // btnExpand
             // 
@@ -637,8 +638,8 @@
         private System.Windows.Forms.Label btnExpand;
         private System.Windows.Forms.Panel panel7;
         private System.Windows.Forms.Button btnFecharNotificacao;
-        private System.Windows.Forms.Label lbMensagem;
-        private System.Windows.Forms.Label lbTitulo;
+        private System.Windows.Forms.Label lblMensagem;
+        private System.Windows.Forms.Label lblTitulo;
         private Updater.Updater Atualizador;
     }
 }

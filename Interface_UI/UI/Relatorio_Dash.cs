@@ -134,6 +134,7 @@ namespace Interface_UI
             Encher_Paineis();
             lbTotalEntradas.Text = relatorio.Painel_Total_EntradasDAL();
             lbReceita.Text = "R$ "+ relatorio.Painel_ReceitaDAL();
+            metroTabControl1.TabPages.Remove(mtpPointToPoint);
         }
             
     }

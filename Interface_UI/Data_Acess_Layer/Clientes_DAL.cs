@@ -8,14 +8,23 @@ using System.Data;
 namespace Interface_UI
 {
     class Clientes_DAL
-    {
-        string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+    {        
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
+
+        public string string_server()
+        {
+            DB.Pass = cry.Decrypt(DB.Pass);
+            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;
+            return server;
+        }
 
         public void Gravar_Cliente(Modelo_Cliente cliente)
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("INSERT INTO Clientes (Nome, CPF, Endereco," +
                           " Bairro, Cidade, Cep, Estado, Telefone1, Telefone2, Email) " +
@@ -44,6 +53,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 Modelo_Cliente cliente = new Modelo_Cliente();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 1 ID FROM Clientes ORDER BY ID DESC", conexao);
@@ -67,6 +77,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes", conexao);
                 SqlDataAdapter data = new SqlDataAdapter();
@@ -85,6 +96,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable dtCliente = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes WHERE Nome LIKE '%'+@nome+'%'", conexao);
@@ -104,6 +116,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable dtCliente = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes WHERE CPF = @cpf", conexao);
@@ -123,6 +136,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes WHERE ID = @id", conexao);
@@ -142,6 +156,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("DELETE FROM Clientes WHERE ID = @id", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
@@ -159,6 +174,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE Clientes SET Nome = @nome, CPF = @cpf, Endereco = @endereco, " +
                                      "Bairro = @bairro, Cidade = @cidade, Cep = @cep, Estado = @estado, Telefone1 = @fone, " +

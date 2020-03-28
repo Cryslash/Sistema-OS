@@ -8,15 +8,24 @@ using System.Data;
 namespace Interface_UI
 {
     class OS_DAL
-    {
-        String server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+    {        
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
+
+        public string string_server()
+        {
+            DB.Pass = cry.Decrypt(DB.Pass);
+            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;            
+            return server;
+        }
 
         public int Buscar_Num_OS()
         {
             try
             {
                 int ID = new int();
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 1 ID FROM OS ORDER BY ID DESC", conexao);
                 conexao.Open();
@@ -37,6 +46,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
@@ -60,6 +70,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT ID, Servico, Valor FROM Servicos", conexao);
@@ -79,6 +90,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT ID, Categoria, ChkList FROM Categoria", conexao);
@@ -98,6 +110,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 string s = "";
                 SqlCommand qrComando = new SqlCommand("SELECT ChkList FROM Categoria WHERE Categoria = @categoria", conexao);
@@ -120,6 +133,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT ID, Servico, Valor FROM Servicos WHERE ID = @id", conexao);
@@ -140,6 +154,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("INSERT INTO OS (ClienteId, Atendente, DataAbertura, Situacao) " +
                                                       "VALUES (@cliente,@atendente,@data,@situacao)", conexao);
@@ -160,6 +175,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("INSERT INTO Equipamentos (Equipamento, Marca,  " +
                                                       "Modelo, SN, ObsIniciais, ChkList, OSID) VALUES( @equip, " +
@@ -185,6 +201,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 int i = 0;
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID, os.DataAbertura, e.Equipamento, e.ObsIniciais, os.Situacao " +
@@ -212,6 +229,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 int i = 0;
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID, os.DataAbertura, e.Equipamento, e.ObsIniciais, os.Situacao " +
@@ -240,6 +258,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 int i = 0;
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID, os.DataAbertura, e.Equipamento, e.ObsIniciais, os.Situacao " +
@@ -267,6 +286,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 int i = 0;
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID, os.DataAbertura, e.Equipamento, e.ObsIniciais, os.Situacao " +
@@ -296,6 +316,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
                                                       "e.Equipamento, e.ObsIniciais as 'Observações Iniciais', os.Situacao as 'Situação' " +
@@ -320,6 +341,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
                                                       "e.Equipamento, e.ObsIniciais as 'Observações Iniciais', os.Situacao as 'Situação' " +
@@ -344,6 +366,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
                                                       "e.Equipamento, e.ObsIniciais as 'Observações Iniciais', os.Situacao as 'Situação' " +
@@ -367,6 +390,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
                                                       "e.Equipamento, e.ObsIniciais as 'Observações Iniciais', os.Situacao as 'Situação' " +
@@ -390,6 +414,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'OS(num)',os.DataAbertura as 'Abertura',os.Atendente, " +
                                                       "os.UltimaAlteracao as 'Última Alteração', os.Situacao as 'Situação' " +
@@ -413,6 +438,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID, os.ClienteId, os.Atendente, os.DataAbertura, os.UltimaAlteracao, os.Situacao, os.Previsao, " +
                                                       "e.Equipamento, e.Marca, e.Modelo, e.SN, e.ChkList, e.ObsIniciais " +
@@ -454,6 +480,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE OS SET Parecer = @OBS, Situacao = @SIT, AberturaOrcamento =@DATA, UltimaAlteracao =@DATA, Previsao =@Prev " +
                                                       "WHERE ID = @ID", conexao);
@@ -475,6 +502,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand();
                 string test;               
@@ -515,7 +543,8 @@ namespace Interface_UI
         public DataTable Encher_Tabela_Servicos(int id)
         {
             try
-            {                
+            {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT s.ID as 'Cód.', s.Servico as 'Serviço/Item', s.Valor " +
                                                       "FROM Servicos s, ServicoOS sos " +
@@ -538,6 +567,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT Item as 'Serviço/Item', Valor FROM ItemOS " +
                                                       "WHERE OSID = @id", conexao);
@@ -559,6 +589,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT Parecer FROM OS WHERE ID = @id", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
@@ -581,6 +612,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE OS SET DataRetirada = @data WHERE ID = @id",conexao);
                 qrComando.Parameters.AddWithValue("@data", DateTime.Now);
@@ -598,6 +630,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT DataRetirada FROM OS WHERE ID = @id AND DataRetirada IS NOT NULL",conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
@@ -627,6 +660,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 string s = "";
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT DataRetirada FROM OS WHERE ID = @id AND DataRetirada IS NOT NULL", conexao);

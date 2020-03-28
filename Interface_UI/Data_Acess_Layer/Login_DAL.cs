@@ -9,13 +9,24 @@ namespace Interface_UI
     
     class Login_DAL
     {
-        string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+        //string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+        // A senha do Banco de dados(123) criptogravada é: "h3dNdLeE1Dw="(sem aspas)
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
-        
+
+        public string string_server()
+        {
+            DB.Pass = cry.Decrypt(DB.Pass);         
+            string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";    
+            return server;
+        }
+
         public Modelo_Login Acesso_Login(string nome)
         {
             try
             {
+                string server = string_server();
                 Modelo_Login info = new Modelo_Login();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT * FROM Acesso WHERE Usuario = @user", conexao);

@@ -9,15 +9,24 @@ using System.Collections;
 namespace Interface_UI
 {
     class Relatorio_DAL
-    {
-        string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
+    {        
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
+
+        public string string_server()
+        {
+            DB.Pass = cry.Decrypt(DB.Pass);
+            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;
+            return server;
+        }
 
         //Consultas Gráficos
         public DataTable Grafico_Top_five_Servicos() //chtTopServicos
         {
             try
             {
+                string server = string_server();
                 DataTable tabela = new DataTable();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.', SUM(s.Valor) as Valor " +
@@ -40,6 +49,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 DataTable tabela = new DataTable();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.', SUM(s.Valor) as Valor " +
@@ -62,6 +72,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 DataTable tabela = new DataTable();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.' " +
@@ -84,6 +95,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 DataTable tabela = new DataTable();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.' " +
@@ -106,6 +118,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
@@ -143,6 +156,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
@@ -180,6 +194,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, s.Valor FROM ServicoOS sos, Servicos s, OS os "+
                                                       "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluido' "+
@@ -221,6 +236,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT COUNT(os.ID) as 'qtd' FROM OS os WHERE os.Situacao = @situacao AND "+
                                                       "MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP) ", conexao);
@@ -244,6 +260,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 string s = "0";
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT COUNT(os.ID) as 'qtd' FROM OS os WHERE MONTH(os.DataAbertura) = "+
@@ -266,6 +283,7 @@ namespace Interface_UI
         {
             try
             {
+                string server = string_server();
                 decimal i = new decimal();
                 DataTable tabela = new DataTable();
                 conexao = new SqlConnection(server);

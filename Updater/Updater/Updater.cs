@@ -13,6 +13,7 @@ using System.Reflection;
 using System.Windows.Forms;
 using Updater.UI;
 
+
 namespace Updater
 {
     public class Updater : Component
@@ -96,6 +97,12 @@ namespace Updater
                             frmUpdater updateForm = new frmUpdater(localFile, GetPath(UpdateUrl));
                             updateForm.ShowDialog();
                         }
+                        else
+                        {
+                            Version_DAL ver = new Version_DAL();
+                            ver.Gravar_Alerta_Versao(onlineVersion.ToString());
+                        }
+
                     }
                 }
                 catch (Exception e)
