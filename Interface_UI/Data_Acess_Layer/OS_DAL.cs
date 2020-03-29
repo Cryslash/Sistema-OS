@@ -321,8 +321,8 @@ namespace Interface_UI
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
                                                       "e.Equipamento, e.ObsIniciais as 'Observações Iniciais', os.Situacao as 'Situação' " +
                                                       "FROM Equipamentos e, OS os, Clientes c " +
-                                                      "WHERE e.OSID = os.ID AND c.ID = os.ClienteId AND Situacao <> 'Concluido' " +
-                                                      "AND Situacao <> 'Cancelado' AND Situacao <> 'Sem Conserto' " +
+                                                      "WHERE e.OSID = os.ID AND c.ID = os.ClienteId AND Situacao <> 'Concluído' " +
+                                                      "AND Situacao <> 'Concluído - A Retirar' AND Situacao <> 'Cancelado' AND Situacao <> 'Sem Conserto' " +
                                                       "AND Situacao <> 'Orçamento Não Aprovado' " + " ORDER BY Situacao ASC ", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
@@ -346,7 +346,7 @@ namespace Interface_UI
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
                                                       "e.Equipamento, e.ObsIniciais as 'Observações Iniciais', os.Situacao as 'Situação' " +
                                                       "FROM Equipamentos e, OS os, Clientes c " +
-                                                      "WHERE e.OSID = os.ID AND c.ID = os.ClienteId AND Situacao IN ('Concluido', " +
+                                                      "WHERE e.OSID = os.ID AND c.ID = os.ClienteId AND Situacao IN ('Concluído', 'Concluído - A Retirar', " +
                                                       "'Cancelado', 'Sem Conserto', 'Orçamento Não Aprovado') ORDER BY Situacao ASC ", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
@@ -555,7 +555,7 @@ namespace Interface_UI
                 dados.SelectCommand = qrComando;
                 conexao.Open();
                 dados.Fill(tabela);                
-                conexao.Close();
+                conexao.Close();                
                 return tabela;
             }
             catch (Exception erro)

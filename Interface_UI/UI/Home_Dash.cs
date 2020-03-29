@@ -232,7 +232,7 @@ namespace Interface_UI
                 valor = valor + Convert.ToDecimal(instancia_servico.dtServicos.Rows[i].Cells[2].Value);               
                 i++;
             }
-            if (dtResumo.SelectedRows[0].Cells[5].Value.ToString() == "Concluido")
+            if (dtResumo.SelectedRows[0].Cells[5].Value.ToString() == "Concluído" || dtResumo.SelectedRows[0].Cells[5].Value.ToString() == "Concluído - A Retirar")
             {
                 instancia_servico.btnAvancar4.Visible = true;
                 instancia_servico.tbServicoConcluido.Text = modelo.UltimaAlteracao.ToString();

@@ -16,7 +16,7 @@ namespace Interface_UI
         public string string_server()
         {
             DB.Pass = cry.Decrypt(DB.Pass);
-            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;            
+            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;
             return server;
         }
 

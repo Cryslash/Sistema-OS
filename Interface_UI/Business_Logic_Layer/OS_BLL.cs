@@ -189,7 +189,8 @@ namespace Interface_UI
                 osDAL = new OS_DAL();
                 DataTable tabela = new DataTable();
                 tabela = osDAL.Encher_Tabela_Servicos(id);
-                tabela.Merge(osDAL.Encher_Tabela_Itens(id));
+                OS_DAL osd = new OS_DAL();
+                tabela.Merge(osd.Encher_Tabela_Itens(id));
                 return tabela;
             }
             catch (Exception erro)

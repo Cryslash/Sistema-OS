@@ -34,8 +34,15 @@ namespace Interface_UI
         private void btnLogar_Click(object sender, EventArgs e)
         {
             Modelo_Login mlogin = new Modelo_Login();
-            Login_DAL acesso = null;
+            Login_DAL acesso = new Login_DAL();
 
+            if (acesso.conection_test() == false)
+            {
+                MessageBox.Show("Sem conexão com o banco de dados.");
+               // fConnection con = new fConnection();
+               // con.Show();
+            }
+            acesso = null;
             try
             {
                 acesso = new Login_DAL();
@@ -49,11 +56,13 @@ namespace Interface_UI
                 {
                     MessageBox.Show("Verifique as Informações.", "Mensagem do Sistema",
                                  MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
+                } 
             }
-            catch (Exception erro)
+            catch //(Exception erro)
             {
-                MessageBox.Show("Erro ao logar." + erro);
+                fConnection con = new fConnection();
+                con.Show();
+                //   MessageBox.Show("Erro ao logar." + erro);
             }
         }
 

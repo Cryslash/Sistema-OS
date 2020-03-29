@@ -31,7 +31,7 @@ namespace Interface_UI
         private void Encher_Paineis()
         {
             relatorio = new Relatorio_BLL();
-            lbConcluidos.Text = relatorio.Painel_RelatoriosDAL("Concluido");
+            lbConcluidos.Text = relatorio.Painel_RelatoriosDAL("Concluído");
             lbCancelados.Text = relatorio.Painel_RelatoriosDAL("Cancelado");
             lbSemConserto.Text = relatorio.Painel_RelatoriosDAL("Sem Conserto");
             lbTotalEntradas.Text = "0";

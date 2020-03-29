@@ -132,24 +132,39 @@ namespace Interface_UI
          {
               if (MessageBox.Show("Confirmar Troca de Senha?", "Trocar Senha.", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
               {
-                  Login_DAL lDAL = new Login_DAL();                  
-                  Modelo_Login login = lDAL.Acesso_Login(cbUser.Text);
-                  if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
-                  {
-                      cfg = new Cfg_BLL();
-                      modelo = new Modelo_Login();                      
-                      modelo.Nome = cbUser.Text;
-                      modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
-                      cfg.Atualizar_Senha_UsuarioDAL(modelo);
-                      MessageBox.Show("Senha Atualizada com Sucesso.", "Troca de Senha.", MessageBoxButtons.OK,
-                          MessageBoxIcon.Information);
-                      Limpar_Trocar_Senha();
-                  }
-                  else
-                  {
-                      MessageBox.Show("Senha Inválida.", "Troca de Senha.", MessageBoxButtons.OK,
-                          MessageBoxIcon.Error);
-                  }
+                  Login_DAL lDAL = new Login_DAL();
+                    //Modelo_Login login = lDAL.Acesso_Login(cbUser.Text);
+                    Modelo_Login login = lDAL.Acesso_Login(usuario);
+                    if (login.Nivel == "A")
+                    {                        
+                        cfg = new Cfg_BLL();
+                        modelo = new Modelo_Login();
+                        modelo.Nome = cbUser.Text;
+                        modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
+                        cfg.Atualizar_Senha_UsuarioDAL(modelo);
+                        MessageBox.Show("Senha Atualizada com Sucesso.", "Troca de Senha.", MessageBoxButtons.OK,
+                            MessageBoxIcon.Information);
+                        Limpar_Trocar_Senha();
+                    }
+                    if (login.Nivel == "P")
+                    {
+                        if (Criptografar_Md5Hash(tbTrocarSenha.Text) == login.Senha)
+                        {
+                            cfg = new Cfg_BLL();
+                            modelo = new Modelo_Login();
+                            modelo.Nome = cbUser.Text;
+                            modelo.Senha = Criptografar_Md5Hash(tbTrocarNovaSenha.Text);
+                            cfg.Atualizar_Senha_UsuarioDAL(modelo);
+                            MessageBox.Show("Senha Atualizada com Sucesso.", "Troca de Senha.", MessageBoxButtons.OK,
+                                MessageBoxIcon.Information);
+                            Limpar_Trocar_Senha();
+                        }
+                        else
+                        {
+                            MessageBox.Show("Senha Inválida.", "Troca de Senha.", MessageBoxButtons.OK,
+                                MessageBoxIcon.Error);
+                        }
+                    }
               }
          }
          else
@@ -170,7 +185,9 @@ namespace Interface_UI
               Carregar_Dados_Empresa();
               Encher_cbUser();
               cbUser.Enabled = true;
-              lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
+              lblTrocarSenha.Visible = false;
+              tbTrocarSenha.Visible = false;
+                lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
                 XML_DB_Info DB =  XML_DB_Info.LoadFromFile("conexao.xml");
                 Cryptography cry = new Cryptography();
                 tbServerDB.Text = DB.Server;
@@ -581,7 +598,7 @@ namespace Interface_UI
 
         private void btnApagar_Usuario_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("O Usuário " + cbUser.Text + " Será Apagado, Deseja Continuar?", "Apagar Usuário.", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            if (MessageBox.Show("O Usuário " + cbApagarUser.Text + " Será Apagado, Deseja Continuar?", "Apagar Usuário.", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
                 Cfg_BLL cfg = new Cfg_BLL();
                 cfg.Apagar_UsuarioDAL(cbApagarUser.Text);
@@ -602,7 +619,7 @@ namespace Interface_UI
                 gravar.Save("conexao.xml");
                 MessageBox.Show("As Informações Foram Salvas.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            else 
+            else
             {
                 MessageBox.Show("Entre com as Informações de Conexão do Banco de Dados.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }

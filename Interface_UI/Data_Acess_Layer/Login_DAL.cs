@@ -17,9 +17,25 @@ namespace Interface_UI
 
         public string string_server()
         {
-            DB.Pass = cry.Decrypt(DB.Pass);         
-            string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";    
+            DB.Pass = cry.Decrypt(DB.Pass);
+            string server = @"Data Source=" + DB.Server + ";Initial Catalog=CL_DB;User Id=" + DB.User + ";pwd=" + DB.Pass;
             return server;
+        }
+
+        public bool conection_test()
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                conexao.Open();
+                conexao.Close();
+                return true;
+            }
+            catch
+            {
+                return false;                
+            }
         }
 
         public Modelo_Login Acesso_Login(string nome)
@@ -41,7 +57,7 @@ namespace Interface_UI
                     info.Nivel = dados["Nivel"].ToString();
                 }
                 conexao.Close();
-                return info; 
+                return info;
             }
             catch(Exception erro)
             {

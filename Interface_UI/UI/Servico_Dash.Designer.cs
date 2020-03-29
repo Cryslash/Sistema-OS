@@ -35,7 +35,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.tabPage = new System.Windows.Forms.TabControl();
-            this.pgOS_Cliente = new System.Windows.Forms.TabPage();
+            this.pg1_OS_Cliente = new System.Windows.Forms.TabPage();
             this.label6 = new System.Windows.Forms.Label();
             this.label5 = new System.Windows.Forms.Label();
             this.label4 = new System.Windows.Forms.Label();
@@ -49,7 +49,7 @@
             this.cbCliente = new System.Windows.Forms.ComboBox();
             this.tbData = new System.Windows.Forms.TextBox();
             this.tbNumeroOS = new System.Windows.Forms.TextBox();
-            this.pgEquipamento = new System.Windows.Forms.TabPage();
+            this.pg2_Equipamento = new System.Windows.Forms.TabPage();
             this.cbCategoria = new System.Windows.Forms.ComboBox();
             this.label25 = new System.Windows.Forms.Label();
             this.checkedListBoxEqp = new System.Windows.Forms.CheckedListBox();
@@ -68,7 +68,7 @@
             this.label8 = new System.Windows.Forms.Label();
             this.btnVoltar_2 = new System.Windows.Forms.Button();
             this.btnAvancar_2 = new System.Windows.Forms.Button();
-            this.pgOrcamento = new System.Windows.Forms.TabPage();
+            this.pg3_Orcamento = new System.Windows.Forms.TabPage();
             this.nudConclusao = new System.Windows.Forms.NumericUpDown();
             this.label26 = new System.Windows.Forms.Label();
             this.btnReset = new System.Windows.Forms.Button();
@@ -92,7 +92,7 @@
             this.label15 = new System.Windows.Forms.Label();
             this.btnVoltar3 = new System.Windows.Forms.Button();
             this.btnAvancar3 = new System.Windows.Forms.Button();
-            this.pgSituacao = new System.Windows.Forms.TabPage();
+            this.pg4_Situacao = new System.Windows.Forms.TabPage();
             this.btnAvancar4 = new System.Windows.Forms.Button();
             this.btnVoltar4 = new System.Windows.Forms.Button();
             this.pSituacao = new System.Windows.Forms.Panel();
@@ -101,7 +101,7 @@
             this.cbAtual = new System.Windows.Forms.ComboBox();
             this.label23 = new System.Windows.Forms.Label();
             this.label24 = new System.Windows.Forms.Label();
-            this.tbDataFin = new System.Windows.Forms.TextBox();
+            this.tbDataSituacao = new System.Windows.Forms.TextBox();
             this.btnOk = new System.Windows.Forms.Button();
             this.cbSituacao = new System.Windows.Forms.ComboBox();
             this.label21 = new System.Windows.Forms.Label();
@@ -109,7 +109,7 @@
             this.label30 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lbServicoConcluido = new System.Windows.Forms.Label();
-            this.pgEntrega = new System.Windows.Forms.TabPage();
+            this.pg5_Entrega = new System.Windows.Forms.TabPage();
             this.pConcluido = new System.Windows.Forms.Panel();
             this.tbDataRetirada = new System.Windows.Forms.TextBox();
             this.label27 = new System.Windows.Forms.Label();
@@ -134,16 +134,16 @@
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.fcaServicoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tabPage.SuspendLayout();
-            this.pgOS_Cliente.SuspendLayout();
+            this.pg1_OS_Cliente.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtClientes)).BeginInit();
-            this.pgEquipamento.SuspendLayout();
-            this.pgOrcamento.SuspendLayout();
+            this.pg2_Equipamento.SuspendLayout();
+            this.pg3_Orcamento.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudConclusao)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).BeginInit();
-            this.pgSituacao.SuspendLayout();
+            this.pg4_Situacao.SuspendLayout();
             this.pSituacao.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.pgEntrega.SuspendLayout();
+            this.pg5_Entrega.SuspendLayout();
             this.pConcluido.SuspendLayout();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_equipamento)).BeginInit();
@@ -159,38 +159,38 @@
             this.tabPage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
-            this.tabPage.Controls.Add(this.pgOS_Cliente);
-            this.tabPage.Controls.Add(this.pgEquipamento);
-            this.tabPage.Controls.Add(this.pgOrcamento);
-            this.tabPage.Controls.Add(this.pgSituacao);
-            this.tabPage.Controls.Add(this.pgEntrega);
+            this.tabPage.Controls.Add(this.pg1_OS_Cliente);
+            this.tabPage.Controls.Add(this.pg2_Equipamento);
+            this.tabPage.Controls.Add(this.pg3_Orcamento);
+            this.tabPage.Controls.Add(this.pg4_Situacao);
+            this.tabPage.Controls.Add(this.pg5_Entrega);
             this.tabPage.Location = new System.Drawing.Point(0, 91);
             this.tabPage.Name = "tabPage";
             this.tabPage.SelectedIndex = 0;
             this.tabPage.Size = new System.Drawing.Size(1171, 677);
             this.tabPage.TabIndex = 5;
             // 
-            // pgOS_Cliente
+            // pg1_OS_Cliente
             // 
-            this.pgOS_Cliente.BackColor = System.Drawing.Color.White;
-            this.pgOS_Cliente.Controls.Add(this.label6);
-            this.pgOS_Cliente.Controls.Add(this.label5);
-            this.pgOS_Cliente.Controls.Add(this.label4);
-            this.pgOS_Cliente.Controls.Add(this.label3);
-            this.pgOS_Cliente.Controls.Add(this.label2);
-            this.pgOS_Cliente.Controls.Add(this.label1);
-            this.pgOS_Cliente.Controls.Add(this.btnVoltar);
-            this.pgOS_Cliente.Controls.Add(this.tbAtendente);
-            this.pgOS_Cliente.Controls.Add(this.btnAvancar);
-            this.pgOS_Cliente.Controls.Add(this.dtClientes);
-            this.pgOS_Cliente.Controls.Add(this.cbCliente);
-            this.pgOS_Cliente.Controls.Add(this.tbData);
-            this.pgOS_Cliente.Controls.Add(this.tbNumeroOS);
-            this.pgOS_Cliente.Location = new System.Drawing.Point(4, 22);
-            this.pgOS_Cliente.Name = "pgOS_Cliente";
-            this.pgOS_Cliente.Padding = new System.Windows.Forms.Padding(3);
-            this.pgOS_Cliente.Size = new System.Drawing.Size(1163, 651);
-            this.pgOS_Cliente.TabIndex = 0;
+            this.pg1_OS_Cliente.BackColor = System.Drawing.Color.White;
+            this.pg1_OS_Cliente.Controls.Add(this.label6);
+            this.pg1_OS_Cliente.Controls.Add(this.label5);
+            this.pg1_OS_Cliente.Controls.Add(this.label4);
+            this.pg1_OS_Cliente.Controls.Add(this.label3);
+            this.pg1_OS_Cliente.Controls.Add(this.label2);
+            this.pg1_OS_Cliente.Controls.Add(this.label1);
+            this.pg1_OS_Cliente.Controls.Add(this.btnVoltar);
+            this.pg1_OS_Cliente.Controls.Add(this.tbAtendente);
+            this.pg1_OS_Cliente.Controls.Add(this.btnAvancar);
+            this.pg1_OS_Cliente.Controls.Add(this.dtClientes);
+            this.pg1_OS_Cliente.Controls.Add(this.cbCliente);
+            this.pg1_OS_Cliente.Controls.Add(this.tbData);
+            this.pg1_OS_Cliente.Controls.Add(this.tbNumeroOS);
+            this.pg1_OS_Cliente.Location = new System.Drawing.Point(4, 22);
+            this.pg1_OS_Cliente.Name = "pg1_OS_Cliente";
+            this.pg1_OS_Cliente.Padding = new System.Windows.Forms.Padding(3);
+            this.pg1_OS_Cliente.Size = new System.Drawing.Size(1163, 651);
+            this.pg1_OS_Cliente.TabIndex = 0;
             // 
             // label6
             // 
@@ -377,32 +377,32 @@
             this.tbNumeroOS.Size = new System.Drawing.Size(131, 26);
             this.tbNumeroOS.TabIndex = 0;
             // 
-            // pgEquipamento
+            // pg2_Equipamento
             // 
-            this.pgEquipamento.Controls.Add(this.cbCategoria);
-            this.pgEquipamento.Controls.Add(this.label25);
-            this.pgEquipamento.Controls.Add(this.checkedListBoxEqp);
-            this.pgEquipamento.Controls.Add(this.cbOrcamento);
-            this.pgEquipamento.Controls.Add(this.btnAbrirOS);
-            this.pgEquipamento.Controls.Add(this.rtbInfoIniciais);
-            this.pgEquipamento.Controls.Add(this.label13);
-            this.pgEquipamento.Controls.Add(this.label12);
-            this.pgEquipamento.Controls.Add(this.label11);
-            this.pgEquipamento.Controls.Add(this.label10);
-            this.pgEquipamento.Controls.Add(this.label9);
-            this.pgEquipamento.Controls.Add(this.tbNumeroSerie);
-            this.pgEquipamento.Controls.Add(this.tbModelo);
-            this.pgEquipamento.Controls.Add(this.tbMarca);
-            this.pgEquipamento.Controls.Add(this.label7);
-            this.pgEquipamento.Controls.Add(this.label8);
-            this.pgEquipamento.Controls.Add(this.btnVoltar_2);
-            this.pgEquipamento.Controls.Add(this.btnAvancar_2);
-            this.pgEquipamento.Location = new System.Drawing.Point(4, 22);
-            this.pgEquipamento.Name = "pgEquipamento";
-            this.pgEquipamento.Padding = new System.Windows.Forms.Padding(3);
-            this.pgEquipamento.Size = new System.Drawing.Size(1163, 651);
-            this.pgEquipamento.TabIndex = 1;
-            this.pgEquipamento.UseVisualStyleBackColor = true;
+            this.pg2_Equipamento.Controls.Add(this.cbCategoria);
+            this.pg2_Equipamento.Controls.Add(this.label25);
+            this.pg2_Equipamento.Controls.Add(this.checkedListBoxEqp);
+            this.pg2_Equipamento.Controls.Add(this.cbOrcamento);
+            this.pg2_Equipamento.Controls.Add(this.btnAbrirOS);
+            this.pg2_Equipamento.Controls.Add(this.rtbInfoIniciais);
+            this.pg2_Equipamento.Controls.Add(this.label13);
+            this.pg2_Equipamento.Controls.Add(this.label12);
+            this.pg2_Equipamento.Controls.Add(this.label11);
+            this.pg2_Equipamento.Controls.Add(this.label10);
+            this.pg2_Equipamento.Controls.Add(this.label9);
+            this.pg2_Equipamento.Controls.Add(this.tbNumeroSerie);
+            this.pg2_Equipamento.Controls.Add(this.tbModelo);
+            this.pg2_Equipamento.Controls.Add(this.tbMarca);
+            this.pg2_Equipamento.Controls.Add(this.label7);
+            this.pg2_Equipamento.Controls.Add(this.label8);
+            this.pg2_Equipamento.Controls.Add(this.btnVoltar_2);
+            this.pg2_Equipamento.Controls.Add(this.btnAvancar_2);
+            this.pg2_Equipamento.Location = new System.Drawing.Point(4, 22);
+            this.pg2_Equipamento.Name = "pg2_Equipamento";
+            this.pg2_Equipamento.Padding = new System.Windows.Forms.Padding(3);
+            this.pg2_Equipamento.Size = new System.Drawing.Size(1163, 651);
+            this.pg2_Equipamento.TabIndex = 1;
+            this.pg2_Equipamento.UseVisualStyleBackColor = true;
             // 
             // cbCategoria
             // 
@@ -646,34 +646,34 @@
             this.btnAvancar_2.Visible = false;
             this.btnAvancar_2.Click += new System.EventHandler(this.btnAvancar_2_Click);
             // 
-            // pgOrcamento
+            // pg3_Orcamento
             // 
-            this.pgOrcamento.Controls.Add(this.nudConclusao);
-            this.pgOrcamento.Controls.Add(this.label26);
-            this.pgOrcamento.Controls.Add(this.btnReset);
-            this.pgOrcamento.Controls.Add(this.label16);
-            this.pgOrcamento.Controls.Add(this.btnOrcamento);
-            this.pgOrcamento.Controls.Add(this.label20);
-            this.pgOrcamento.Controls.Add(this.rtbObsTec);
-            this.pgOrcamento.Controls.Add(this.btnAddItem);
-            this.pgOrcamento.Controls.Add(this.btnAddServico);
-            this.pgOrcamento.Controls.Add(this.tbPrecoItem);
-            this.pgOrcamento.Controls.Add(this.label19);
-            this.pgOrcamento.Controls.Add(this.tbItem);
-            this.pgOrcamento.Controls.Add(this.label18);
-            this.pgOrcamento.Controls.Add(this.label17);
-            this.pgOrcamento.Controls.Add(this.lbValor);
-            this.pgOrcamento.Controls.Add(this.dtServicos);
-            this.pgOrcamento.Controls.Add(this.cbServicos);
-            this.pgOrcamento.Controls.Add(this.label15);
-            this.pgOrcamento.Controls.Add(this.btnVoltar3);
-            this.pgOrcamento.Controls.Add(this.btnAvancar3);
-            this.pgOrcamento.Location = new System.Drawing.Point(4, 22);
-            this.pgOrcamento.Name = "pgOrcamento";
-            this.pgOrcamento.Padding = new System.Windows.Forms.Padding(3);
-            this.pgOrcamento.Size = new System.Drawing.Size(1163, 651);
-            this.pgOrcamento.TabIndex = 2;
-            this.pgOrcamento.UseVisualStyleBackColor = true;
+            this.pg3_Orcamento.Controls.Add(this.nudConclusao);
+            this.pg3_Orcamento.Controls.Add(this.label26);
+            this.pg3_Orcamento.Controls.Add(this.btnReset);
+            this.pg3_Orcamento.Controls.Add(this.label16);
+            this.pg3_Orcamento.Controls.Add(this.btnOrcamento);
+            this.pg3_Orcamento.Controls.Add(this.label20);
+            this.pg3_Orcamento.Controls.Add(this.rtbObsTec);
+            this.pg3_Orcamento.Controls.Add(this.btnAddItem);
+            this.pg3_Orcamento.Controls.Add(this.btnAddServico);
+            this.pg3_Orcamento.Controls.Add(this.tbPrecoItem);
+            this.pg3_Orcamento.Controls.Add(this.label19);
+            this.pg3_Orcamento.Controls.Add(this.tbItem);
+            this.pg3_Orcamento.Controls.Add(this.label18);
+            this.pg3_Orcamento.Controls.Add(this.label17);
+            this.pg3_Orcamento.Controls.Add(this.lbValor);
+            this.pg3_Orcamento.Controls.Add(this.dtServicos);
+            this.pg3_Orcamento.Controls.Add(this.cbServicos);
+            this.pg3_Orcamento.Controls.Add(this.label15);
+            this.pg3_Orcamento.Controls.Add(this.btnVoltar3);
+            this.pg3_Orcamento.Controls.Add(this.btnAvancar3);
+            this.pg3_Orcamento.Location = new System.Drawing.Point(4, 22);
+            this.pg3_Orcamento.Name = "pg3_Orcamento";
+            this.pg3_Orcamento.Padding = new System.Windows.Forms.Padding(3);
+            this.pg3_Orcamento.Size = new System.Drawing.Size(1163, 651);
+            this.pg3_Orcamento.TabIndex = 2;
+            this.pg3_Orcamento.UseVisualStyleBackColor = true;
             // 
             // nudConclusao
             // 
@@ -972,20 +972,20 @@
             this.btnAvancar3.Visible = false;
             this.btnAvancar3.Click += new System.EventHandler(this.btnAvancar3_Click);
             // 
-            // pgSituacao
+            // pg4_Situacao
             // 
-            this.pgSituacao.Controls.Add(this.btnAvancar4);
-            this.pgSituacao.Controls.Add(this.btnVoltar4);
-            this.pgSituacao.Controls.Add(this.pSituacao);
-            this.pgSituacao.Controls.Add(this.label30);
-            this.pgSituacao.Controls.Add(this.pictureBox1);
-            this.pgSituacao.Controls.Add(this.lbServicoConcluido);
-            this.pgSituacao.Location = new System.Drawing.Point(4, 22);
-            this.pgSituacao.Name = "pgSituacao";
-            this.pgSituacao.Padding = new System.Windows.Forms.Padding(3);
-            this.pgSituacao.Size = new System.Drawing.Size(1163, 651);
-            this.pgSituacao.TabIndex = 3;
-            this.pgSituacao.UseVisualStyleBackColor = true;
+            this.pg4_Situacao.Controls.Add(this.btnAvancar4);
+            this.pg4_Situacao.Controls.Add(this.btnVoltar4);
+            this.pg4_Situacao.Controls.Add(this.pSituacao);
+            this.pg4_Situacao.Controls.Add(this.label30);
+            this.pg4_Situacao.Controls.Add(this.pictureBox1);
+            this.pg4_Situacao.Controls.Add(this.lbServicoConcluido);
+            this.pg4_Situacao.Location = new System.Drawing.Point(4, 22);
+            this.pg4_Situacao.Name = "pg4_Situacao";
+            this.pg4_Situacao.Padding = new System.Windows.Forms.Padding(3);
+            this.pg4_Situacao.Size = new System.Drawing.Size(1163, 651);
+            this.pg4_Situacao.TabIndex = 3;
+            this.pg4_Situacao.UseVisualStyleBackColor = true;
             // 
             // btnAvancar4
             // 
@@ -1025,7 +1025,7 @@
             this.pSituacao.Controls.Add(this.cbAtual);
             this.pSituacao.Controls.Add(this.label23);
             this.pSituacao.Controls.Add(this.label24);
-            this.pSituacao.Controls.Add(this.tbDataFin);
+            this.pSituacao.Controls.Add(this.tbDataSituacao);
             this.pSituacao.Controls.Add(this.btnOk);
             this.pSituacao.Controls.Add(this.cbSituacao);
             this.pSituacao.Controls.Add(this.label21);
@@ -1091,16 +1091,16 @@
             this.label24.TabIndex = 55;
             this.label24.Text = "Data";
             // 
-            // tbDataFin
+            // tbDataSituacao
             // 
-            this.tbDataFin.BackColor = System.Drawing.Color.Ivory;
-            this.tbDataFin.Enabled = false;
-            this.tbDataFin.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbDataFin.Location = new System.Drawing.Point(80, 241);
-            this.tbDataFin.Name = "tbDataFin";
-            this.tbDataFin.Size = new System.Drawing.Size(350, 26);
-            this.tbDataFin.TabIndex = 54;
-            this.tbDataFin.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.tbDataSituacao.BackColor = System.Drawing.Color.Ivory;
+            this.tbDataSituacao.Enabled = false;
+            this.tbDataSituacao.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbDataSituacao.Location = new System.Drawing.Point(80, 241);
+            this.tbDataSituacao.Name = "tbDataSituacao";
+            this.tbDataSituacao.Size = new System.Drawing.Size(350, 26);
+            this.tbDataSituacao.TabIndex = 54;
+            this.tbDataSituacao.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // btnOk
             // 
@@ -1131,7 +1131,7 @@
             "Sendo Executado",
             "Serviço Parado",
             "Aguardando Peças",
-            "Concluido",
+            "Concluído - A Retirar",
             "Cancelado",
             "Sem Conserto"});
             this.cbSituacao.Location = new System.Drawing.Point(80, 291);
@@ -1194,19 +1194,19 @@
             this.lbServicoConcluido.TabIndex = 51;
             this.lbServicoConcluido.Text = "__/__/____";
             // 
-            // pgEntrega
+            // pg5_Entrega
             // 
-            this.pgEntrega.Controls.Add(this.pConcluido);
-            this.pgEntrega.Controls.Add(this.lbDataRetirada);
-            this.pgEntrega.Controls.Add(this.label32);
-            this.pgEntrega.Controls.Add(this.btnReiradaOK);
-            this.pgEntrega.Controls.Add(this.btnVoltar5);
-            this.pgEntrega.Location = new System.Drawing.Point(4, 22);
-            this.pgEntrega.Name = "pgEntrega";
-            this.pgEntrega.Padding = new System.Windows.Forms.Padding(3);
-            this.pgEntrega.Size = new System.Drawing.Size(1163, 651);
-            this.pgEntrega.TabIndex = 4;
-            this.pgEntrega.UseVisualStyleBackColor = true;
+            this.pg5_Entrega.Controls.Add(this.pConcluido);
+            this.pg5_Entrega.Controls.Add(this.lbDataRetirada);
+            this.pg5_Entrega.Controls.Add(this.label32);
+            this.pg5_Entrega.Controls.Add(this.btnReiradaOK);
+            this.pg5_Entrega.Controls.Add(this.btnVoltar5);
+            this.pg5_Entrega.Location = new System.Drawing.Point(4, 22);
+            this.pg5_Entrega.Name = "pg5_Entrega";
+            this.pg5_Entrega.Padding = new System.Windows.Forms.Padding(3);
+            this.pg5_Entrega.Size = new System.Drawing.Size(1163, 651);
+            this.pg5_Entrega.TabIndex = 4;
+            this.pg5_Entrega.UseVisualStyleBackColor = true;
             // 
             // pConcluido
             // 
@@ -1224,14 +1224,12 @@
             // 
             // tbDataRetirada
             // 
-            this.tbDataRetirada.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.tbDataRetirada.BackColor = System.Drawing.Color.Ivory;
             this.tbDataRetirada.Enabled = false;
             this.tbDataRetirada.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbDataRetirada.Location = new System.Drawing.Point(80, 241);
             this.tbDataRetirada.Name = "tbDataRetirada";
-            this.tbDataRetirada.Size = new System.Drawing.Size(615, 26);
+            this.tbDataRetirada.Size = new System.Drawing.Size(353, 26);
             this.tbDataRetirada.TabIndex = 68;
             this.tbDataRetirada.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -1247,14 +1245,12 @@
             // 
             // tbServicoConcluido
             // 
-            this.tbServicoConcluido.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.tbServicoConcluido.BackColor = System.Drawing.Color.Ivory;
             this.tbServicoConcluido.Enabled = false;
             this.tbServicoConcluido.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbServicoConcluido.Location = new System.Drawing.Point(80, 102);
+            this.tbServicoConcluido.Location = new System.Drawing.Point(81, 104);
             this.tbServicoConcluido.Name = "tbServicoConcluido";
-            this.tbServicoConcluido.Size = new System.Drawing.Size(615, 26);
+            this.tbServicoConcluido.Size = new System.Drawing.Size(352, 26);
             this.tbServicoConcluido.TabIndex = 66;
             this.tbServicoConcluido.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -1266,9 +1262,9 @@
             this.label28.ForeColor = System.Drawing.Color.Black;
             this.label28.Location = new System.Drawing.Point(9, 173);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(93, 25);
+            this.label28.Size = new System.Drawing.Size(154, 25);
             this.label28.TabIndex = 65;
-            this.label28.Text = "Retirada";
+            this.label28.Text = "Fazer Retirada";
             // 
             // label29
             // 
@@ -1276,9 +1272,9 @@
             this.label29.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label29.Location = new System.Drawing.Point(77, 219);
             this.label29.Name = "label29";
-            this.label29.Size = new System.Drawing.Size(252, 20);
+            this.label29.Size = new System.Drawing.Size(291, 20);
             this.label29.TabIndex = 64;
-            this.label29.Text = "Data da Retirada do Equipamento";
+            this.label29.Text = "Data da Retirada do Equipamento será:";
             // 
             // btnRetirada
             // 
@@ -1290,7 +1286,7 @@
             this.btnRetirada.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRetirada.ForeColor = System.Drawing.Color.White;
             this.btnRetirada.Image = ((System.Drawing.Image)(resources.GetObject("btnRetirada.Image")));
-            this.btnRetirada.Location = new System.Drawing.Point(719, 233);
+            this.btnRetirada.Location = new System.Drawing.Point(462, 233);
             this.btnRetirada.Name = "btnRetirada";
             this.btnRetirada.Size = new System.Drawing.Size(72, 39);
             this.btnRetirada.TabIndex = 63;
@@ -1500,22 +1496,22 @@
             this.Name = "fcaServico";
             this.Load += new System.EventHandler(this.fcaServico_Load);
             this.tabPage.ResumeLayout(false);
-            this.pgOS_Cliente.ResumeLayout(false);
-            this.pgOS_Cliente.PerformLayout();
+            this.pg1_OS_Cliente.ResumeLayout(false);
+            this.pg1_OS_Cliente.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtClientes)).EndInit();
-            this.pgEquipamento.ResumeLayout(false);
-            this.pgEquipamento.PerformLayout();
-            this.pgOrcamento.ResumeLayout(false);
-            this.pgOrcamento.PerformLayout();
+            this.pg2_Equipamento.ResumeLayout(false);
+            this.pg2_Equipamento.PerformLayout();
+            this.pg3_Orcamento.ResumeLayout(false);
+            this.pg3_Orcamento.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudConclusao)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).EndInit();
-            this.pgSituacao.ResumeLayout(false);
-            this.pgSituacao.PerformLayout();
+            this.pg4_Situacao.ResumeLayout(false);
+            this.pg4_Situacao.PerformLayout();
             this.pSituacao.ResumeLayout(false);
             this.pSituacao.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.pgEntrega.ResumeLayout(false);
-            this.pgEntrega.PerformLayout();
+            this.pg5_Entrega.ResumeLayout(false);
+            this.pg5_Entrega.PerformLayout();
             this.pConcluido.ResumeLayout(false);
             this.pConcluido.PerformLayout();
             this.panel1.ResumeLayout(false);
@@ -1531,12 +1527,12 @@
         }
 
         #endregion
-        private System.Windows.Forms.TabPage pgOS_Cliente;
-        private System.Windows.Forms.TabPage pgEquipamento;
+        private System.Windows.Forms.TabPage pg1_OS_Cliente;
+        private System.Windows.Forms.TabPage pg2_Equipamento;
         private System.Windows.Forms.Panel panel1;
         private System.Windows.Forms.PictureBox imagem_cliente;
-        private System.Windows.Forms.TabPage pgOrcamento;
-        private System.Windows.Forms.TabPage pgSituacao;
+        private System.Windows.Forms.TabPage pg3_Orcamento;
+        private System.Windows.Forms.TabPage pg4_Situacao;
         private System.Windows.Forms.Button btnAvancar;
         private System.Windows.Forms.Button btnVoltar;
         private System.Windows.Forms.ImageList imagens_cinzas;
@@ -1554,7 +1550,7 @@
         private System.Windows.Forms.Label label9;
         private System.Windows.Forms.Label label13;
         private System.Windows.Forms.Label label15;
-        private System.Windows.Forms.TabPage pgEntrega;
+        private System.Windows.Forms.TabPage pg5_Entrega;
         public System.Windows.Forms.ComboBox cbCliente;
         private System.Windows.Forms.Label label20;
         public System.Windows.Forms.ComboBox cbServicos;
@@ -1609,7 +1605,7 @@
         public System.Windows.Forms.ComboBox cbAtual;
         private System.Windows.Forms.Label label23;
         private System.Windows.Forms.Label label24;
-        public System.Windows.Forms.TextBox tbDataFin;
+        public System.Windows.Forms.TextBox tbDataSituacao;
         public System.Windows.Forms.Button btnOk;
         public System.Windows.Forms.ComboBox cbSituacao;
         private System.Windows.Forms.Label label21;

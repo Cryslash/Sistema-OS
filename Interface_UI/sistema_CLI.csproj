@@ -108,6 +108,12 @@
     <Compile Include="UI\Cfg_Dash.Designer.cs">
       <DependentUpon>Cfg_Dash.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\fConnection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\fConnection.Designer.cs">
+      <DependentUpon>fConnection.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Relatorio_Dash.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -171,6 +177,9 @@
     <EmbeddedResource Include="Reports\Orcamento.rdlc" />
     <EmbeddedResource Include="UI\Cfg_Dash.resx">
       <DependentUpon>Cfg_Dash.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\fConnection.resx">
+      <DependentUpon>fConnection.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Relatorio_Dash.resx">
       <DependentUpon>Relatorio_Dash.cs</DependentUpon>

@@ -31,7 +31,7 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.', SUM(s.Valor) as Valor " +
                                                       "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID "+
-                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) AND os.Situacao = 'Concluido' "+
+                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) AND os.Situacao = 'Concluído' "+
                                                       "GROUP BY s.Servico ORDER BY COUNT(2) DESC", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -55,7 +55,7 @@ namespace Interface_UI
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.', SUM(s.Valor) as Valor " +
                                                       "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID " +
                                                       "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP) " +
-                                                      "AND os.Situacao = 'Concluido' GROUP BY s.Servico ORDER BY COUNT(2) DESC", conexao);
+                                                      "AND os.Situacao = 'Concluído' GROUP BY s.Servico ORDER BY COUNT(2) DESC", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
                 conexao.Open();
@@ -77,7 +77,7 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.' " +
                                                       "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID "+
-                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) AND os.Situacao = 'Concluido' "+
+                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) AND os.Situacao = 'Concluído' "+
                                                       "GROUP BY s.Servico ORDER BY COUNT(2) DESC", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -101,7 +101,7 @@ namespace Interface_UI
                 SqlCommand qrComando = new SqlCommand("SELECT TOP 5 s.Servico as 'Serviço', COUNT(sos.ServicoID) as 'QTD.' " +
                                                       "FROM ServicoOS sos, Servicos s, OS os WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID " +
                                                       "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) " + 
-                                                      "= YEAR(CURRENT_TIMESTAMP) AND os.Situacao = 'Concluido' GROUP BY s.Servico ORDER BY COUNT(2) DESC ", conexao);
+                                                      "= YEAR(CURRENT_TIMESTAMP) AND os.Situacao = 'Concluído' GROUP BY s.Servico ORDER BY COUNT(2) DESC ", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
                 conexao.Open();
@@ -161,7 +161,7 @@ namespace Interface_UI
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 string[] s = new string[7];
-                SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS WHERE Situacao = 'Concluido' ", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS WHERE Situacao = 'Concluído' ", conexao);
                 dados.SelectCommand = qrComando;
                 conexao.Open();
                 dados.Fill(tabela);
@@ -197,9 +197,9 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, s.Valor FROM ServicoOS sos, Servicos s, OS os "+
-                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluido' "+
+                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' "+
                                                       "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
-                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluido' ",conexao);
+                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' ",conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 DataTable tabela = new DataTable();
                 dados.SelectCommand = qrComando;
@@ -288,9 +288,9 @@ namespace Interface_UI
                 DataTable tabela = new DataTable();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, s.Valor FROM ServicoOS sos, Servicos s, OS os "+
-                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluido' "+
+                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' "+
                                                       "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP) "+ 
-                                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE ios.OSID = os.ID AND os.Situacao = 'Concluido' "+
+                                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE ios.OSID = os.ID AND os.Situacao = 'Concluído' "+
                                                       "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP)", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;

@@ -52,7 +52,7 @@ namespace Interface_UI
             imagem_equipamento.Image = imagens_cinzas.Images[1];          
             tbNumeroOS.Text = Convert.ToString(osBLL.Buscar_Num_OSDAL() + 1);
             tbData.Text = DateTime.Now.ToString();
-            tbDataFin.Text = DateTime.Now.ToString();
+            tbDataSituacao.Text = DateTime.Now.ToString();
         }
 
         public void Encher_CbCliente()
@@ -476,11 +476,11 @@ namespace Interface_UI
         }
 
         private void button1_Click(object sender, EventArgs e)
-        {           
+        {
                 this.Close();
                 fprincipal.lbMarcador.Top = fprincipal.btnInicio.Top;
                 fprincipal.Filtro_Pesquisa("home");
-                home.Show();           
+                home.Show();
         }
 
         public void Criar_ChkList()
@@ -549,13 +549,22 @@ namespace Interface_UI
 
         private void btnRetirada_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show("Realizar a Retirada do Equipamento para o Cliente?", "Menssagem do Sistema",
+            if (MessageBox.Show("Realizar a Retirada do Equipamento para o Cliente?", "Mensagem do Sistema",
                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 OS_BLL osBll = new OS_BLL();
-                osBll.Gravar_Data_RetiradaDAL(Convert.ToInt32(tbNumeroOS.Text));
+                Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
+                osBll.Gravar_Data_RetiradaDAL(Convert.ToInt32(tbNumeroOS.Text));                
+                modelo = osBll.Dados_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text));
+                pSituacao.Visible = false;
+                lbServicoConcluido.Text = modelo.UltimaAlteracao.ToString();
+                pConcluido.Visible = false;
+                lbDataRetirada.Text = osBll.Data_Equipamento_foi_RetiradoDAL(Convert.ToInt32(tbNumeroOS.Text));
+                Orcamento_BLL orcamentoBll = new Orcamento_BLL();
+                orcamentoBll.Atualizar_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text), "Concluído");
+                fprincipal.btnInicio.PerformClick();
             }
-        }       
+        }
 
         private void btnReiradaOK_Click(object sender, EventArgs e)
         {
