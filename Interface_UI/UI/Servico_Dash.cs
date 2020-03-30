@@ -537,7 +537,7 @@ namespace Interface_UI
 
         private void imagem_finalizar_Click(object sender, EventArgs e)
         {
-            if (cbAtual.Text == "Concluido")
+            if (cbAtual.Text == "Concluído")
             {
                 tabPage.SelectTab(4);
                 imagem_equipamento.Image = imagens_verdes.Images[1];

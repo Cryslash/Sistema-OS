@@ -13,41 +13,41 @@ using System.Reflection;
 using System.Windows.Forms;
 using Updater.UI;
 
-
 namespace Updater
 {
     public class Updater : Component
     {
-        private const String LocalUpdateFile = @".\UpdateInfo.dat";
+        private const String LocalUpdateFile = @".\UpdateInfo.dat";        
 
         public String UpdateUrl { get; set; }
         SplashScreen SP = null;
-
+        
         public void SplashScreen()
         {
             SP = new SplashScreen();
-            Application.Run(SP);                      
+            Application.Run(SP);            
         }
 
         public bool ServerCheck(string s)
         {
             WebRequest request = WebRequest.Create(s);
-            Thread t = new Thread(new ThreadStart(SplashScreen));
+            Thread t = new Thread(new ThreadStart(SplashScreen));            
             try
             {
                 t.Start();
+                Thread.Sleep(5000);
                 //Envia a requisição e recebe uma resposta ,  não recebendo é lançada uma exceção e o código segue pro catch
                 HttpWebResponse response = (HttpWebResponse)request.GetResponse();
                 //Testa se o status code da resposta foi 200 ,  que é retornado quando a url está online .
                 if (response.StatusCode == HttpStatusCode.OK)
                 {
-                    return true;
+                    return true;                    
                 }
                 else
                 {
                     //status code diferente de OK, manda pro catch
                     throw new Exception();
-                }
+                }                
             }
             catch
             {
@@ -55,19 +55,24 @@ namespace Updater
             }
             finally
             {
-                if (Application.OpenForms.OfType<SplashScreen>().Count() == 1)
+                if (Application.OpenForms.OfType<SplashScreen>().Count() == 1)                
                 {
                     try
                     {
-                        wait(1000);                        
+                        //wait(1000);
+                        
                         t.Abort();
                     }
-                    catch (ThreadAbortException)
+                    catch (ThreadAbortException )
                     {
                         Thread.ResetAbort();
                     }
+                   // finally 
+                   // {          
+                   //     t.Abort();
+                   // }
                 }
-            }            
+            }
         }
 
         public void AutoUpdate()

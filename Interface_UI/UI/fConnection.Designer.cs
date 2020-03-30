@@ -71,7 +71,7 @@
             this.tbPassDB.Name = "tbPassDB";
             this.tbPassDB.PasswordChar = '*';
             this.tbPassDB.Size = new System.Drawing.Size(303, 26);
-            this.tbPassDB.TabIndex = 83;
+            this.tbPassDB.TabIndex = 81;
             // 
             // label37
             // 
@@ -90,7 +90,7 @@
             this.tbServerDB.Location = new System.Drawing.Point(17, 34);
             this.tbServerDB.Name = "tbServerDB";
             this.tbServerDB.Size = new System.Drawing.Size(305, 26);
-            this.tbServerDB.TabIndex = 81;
+            this.tbServerDB.TabIndex = 79;
             // 
             // btnSalvarConexao
             // 
@@ -100,7 +100,7 @@
             this.btnSalvarConexao.Location = new System.Drawing.Point(131, 177);
             this.btnSalvarConexao.Name = "btnSalvarConexao";
             this.btnSalvarConexao.Size = new System.Drawing.Size(73, 39);
-            this.btnSalvarConexao.TabIndex = 80;
+            this.btnSalvarConexao.TabIndex = 83;
             this.btnSalvarConexao.Text = "Conectar";
             this.btnSalvarConexao.UseVisualStyleBackColor = false;
             this.btnSalvarConexao.Click += new System.EventHandler(this.btnSalvarConexao_Click);
@@ -112,7 +112,7 @@
             this.tbUserDB.Location = new System.Drawing.Point(17, 85);
             this.tbUserDB.Name = "tbUserDB";
             this.tbUserDB.Size = new System.Drawing.Size(303, 26);
-            this.tbUserDB.TabIndex = 79;
+            this.tbUserDB.TabIndex = 80;
             // 
             // label35
             // 
