@@ -5,9 +5,14 @@ using System.Text;
 using System.Xml.Serialization;
 using System.IO;
 using System.Security.Cryptography;
+using System.Threading.Tasks;
+using System.Management;
 
 namespace Interface_UI
 {
+
+    [System.Serializable]
+    
     public class XML_DB_Info
     {           
          public string Server { get; set; }
@@ -73,5 +78,24 @@ namespace Interface_UI
                 throw erro;
             }
         }
+
+       /* public static async Task<string> ReturnHardwareID()
+        {
+            try
+            {
+                byte[] Bytes;
+                byte[] HashedBytes;
+                StringBuilder sb = new StringBuilder();
+
+                Task task = Task.Run(()) =>
+                {
+                  Management
+                });
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }*/
     }
 }
