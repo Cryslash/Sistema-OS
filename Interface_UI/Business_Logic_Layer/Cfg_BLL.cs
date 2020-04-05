@@ -228,6 +228,19 @@ namespace Interface_UI
             {
                 throw erro;
             }
-        }      
+        }
+
+        public void Gravar_RegistroDAL(string key, string days)
+        {
+            try
+            {
+                Cfg_DAL cfg = new Cfg_DAL();
+                cfg.Gravar_Registro(key, days);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
     }
 }

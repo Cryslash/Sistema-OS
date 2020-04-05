@@ -387,6 +387,26 @@ namespace Interface_UI
             {
                 throw erro;
             }
-        }        
+        }
+        // Registro
+
+        public void Gravar_Registro(string key, string days)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Sistema SET Serial_Key = @key, DataExpiracao = @days WHERE ID = 1", conexao);
+                qrComando.Parameters.AddWithValue("@key", key);
+                qrComando.Parameters.AddWithValue("@days", days);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
     }
 }

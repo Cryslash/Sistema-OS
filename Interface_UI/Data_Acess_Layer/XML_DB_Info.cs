@@ -79,23 +79,77 @@ namespace Interface_UI
             }
         }
 
-       /* public static async Task<string> ReturnHardwareID()
+        public string SerialKeyDecrypt(string StrValor)
+        {
+            Byte[] key = System.Text.Encoding.UTF8.GetBytes("p@$$W0rD");
+            Byte[] inputByteArray = new byte[StrValor.Length];
+            try
+            {
+                DESCryptoServiceProvider des = new DESCryptoServiceProvider();
+                inputByteArray = Convert.FromBase64String(StrValor);
+                System.IO.MemoryStream ms = new System.IO.MemoryStream();
+                CryptoStream cs = new CryptoStream(ms, des.CreateDecryptor(key, IV), CryptoStreamMode.Write);
+                cs.Write(inputByteArray, 0, inputByteArray.Length);
+                cs.FlushFinalBlock();
+                System.Text.Encoding encoding = System.Text.Encoding.UTF8;
+                return encoding.GetString(ms.ToArray());
+
+            }
+            catch
+            {
+                //throw erro;
+                string message = "A chave informada não é válida.";
+                return message;
+            }
+        }
+    }
+
+    class HardwareID
+    {
+        public static string Get_HardwareId => ReturnHardwareID().Result;
+        private static async Task<string> ReturnHardwareID()
         {
             try
             {
-                byte[] Bytes;
-                byte[] HashedBytes;
+                byte[] bytes;
+                byte[] hashedBytes;
                 StringBuilder sb = new StringBuilder();
 
-                Task task = Task.Run(()) =>
+                Task task = Task.Run(() =>
                 {
-                  Management
+                    ManagementObjectSearcher cpu = new ManagementObjectSearcher("SELECT * FROM Win32_Processor");
+                    ManagementObjectCollection cpu_collection = cpu.Get();
+                    foreach (ManagementObject obj in cpu_collection)
+                    {
+                        sb.Append(obj["ProcessorId"].ToString().Substring(0, 4));
+                        break;
+                    }
+
+                    ManagementObjectSearcher bios = new ManagementObjectSearcher("SELECT * FROM Win32_BIOS");
+                    ManagementObjectCollection bios_collection = bios.Get();
+                    foreach (ManagementObject obj in bios_collection)
+                    {
+                        sb.Append(obj["Version"].ToString().Substring(0, 4));
+                        break;
+                    }
+
+                    ManagementObjectSearcher hdd = new ManagementObjectSearcher("SELECT * FROM Win32_DiskDrive");
+                    ManagementObjectCollection hdd_collection = hdd.Get();
+                    foreach (ManagementObject obj in hdd_collection)
+                    {
+                        sb.Append(obj["SerialNumber"].ToString().Substring(0, 4));
+                        break;
+                    }
                 });
+                Task.WaitAll(task);
+                bytes = System.Text.Encoding.UTF8.GetBytes(sb.ToString());
+                hashedBytes = System.Security.Cryptography.SHA256.Create().ComputeHash(bytes);
+                return await Task.FromResult(Convert.ToBase64String(hashedBytes).Substring(25));
             }
             catch (Exception erro)
             {
                 throw erro;
             }
-        }*/
+        }
     }
 }

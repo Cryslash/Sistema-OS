@@ -194,6 +194,8 @@ namespace Interface_UI
                 tbUserDB.Text = DB.User;
                 tbPassDB.Text = cry.Decrypt(DB.Pass);
           }
+          
+            tbHId.Text = HardwareID.Get_HardwareId;
       }
 
       private void Cfg_Dash_Click(object sender, EventArgs e)
@@ -624,7 +626,31 @@ namespace Interface_UI
                 MessageBox.Show("Entre com as Informações de Conexão do Banco de Dados.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
-        
+
+        private void btnRegistrar_Click(object sender, EventArgs e)
+        {
+            if (tbKey.Text != string.Empty)
+            {
+                Cryptography cry = new Cryptography();
+                string key = cry.SerialKeyDecrypt(tbKey.Text);
+                string HId = key.Substring(0, key.IndexOf(" ")).Trim();
+                string message;
+                if (tbHId.Text == HId)
+                {
+                    string days = key.Substring(key.IndexOf(" ")).Trim();
+                    Cfg_BLL cfg = new Cfg_BLL();
+                    DateTime today = DateTime.Now;
+                    cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(Convert.ToString(today.AddDays(Convert.ToInt32(days)))));
+                    message = string.Format("O sistema foi Ativado para o uso durante {0} dias.", days);
+                }
+                else 
+                {
+                    message = key;
+                }
+                MessageBox.Show(message);
+            }
+        }
+
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Habilitar_Edição_Dados_Empresa();
