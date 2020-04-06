@@ -286,22 +286,38 @@ namespace Interface_UI
         private void fPrincipal_Load(object sender, EventArgs e)
         {
             pRightBar.Width = 46;
-            btnInicio.PerformClick();
             Atualizador.AutoUpdate();
+            Cfg_BLL cfg = new Cfg_BLL();
+            Cryptography cry = new Cryptography();
 
-            Sis_BLL sis = new Sis_BLL();
-            Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
-            Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
-            if (versaoDB < versaoSistema)
+            if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
             {
-                sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
-                Notificar("Atualização", "O sistema foi Atualizado para \na versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString());
+                btnInicio.PerformClick();
+
+                Sis_BLL sis = new Sis_BLL();
+                Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
+                Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
+                if (versaoDB < versaoSistema)
+                {
+                    sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
+                    Notificar("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
+                }
+                versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
+                if (versaoDB > versaoSistema)
+                {
+                    Notificar("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
+                }
             }
-            versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
-            if (versaoDB > versaoSistema)
+            else 
             {
-                Notificar("Atualização", "A atualização " + versaoDB.ToString() + " já \nesta disponível.");
-            }
+                btnInicio.Enabled = false;
+                btnCliente.Enabled = false;
+                btnOS.Enabled = false;
+                btnRelatorio.Enabled = false;
+                btnConfig.PerformClick();
+
+                Notificar("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
+            }            
         }
 
         public void Filtro_Pesquisa(string s)

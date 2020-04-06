@@ -229,13 +229,40 @@ namespace Interface_UI
                 throw erro;
             }
         }
-
+        // Registro
         public void Gravar_RegistroDAL(string key, string days)
         {
             try
             {
                 Cfg_DAL cfg = new Cfg_DAL();
                 cfg.Gravar_Registro(key, days);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public string Ler_RegistroDAL()
+        {
+            try
+            {
+                Cfg_DAL cfg = new Cfg_DAL();
+                string key = cfg.Ler_Registro();
+                return key;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string Ler_PeriodoDAL()
+        {
+            try
+            {
+                Cfg_DAL cfg = new Cfg_DAL();
+                string data = cfg.Ler_Periodo();
+                return data;
             }
             catch (Exception erro)
             {

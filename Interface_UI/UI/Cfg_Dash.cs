@@ -178,6 +178,7 @@ namespace Interface_UI
       {
           cbUser.Items.Add(usuario);
           cbUser.SelectedIndex = 0;
+          Cryptography cry = new Cryptography();
           if (nivel == "administrador")
           {
               Atualizar_dtServicos();
@@ -189,13 +190,21 @@ namespace Interface_UI
               tbTrocarSenha.Visible = false;
                 lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
                 XML_DB_Info DB =  XML_DB_Info.LoadFromFile("conexao.xml");
-                Cryptography cry = new Cryptography();
                 tbServerDB.Text = DB.Server;
                 tbUserDB.Text = DB.User;
                 tbPassDB.Text = cry.Decrypt(DB.Pass);
           }
           
             tbHId.Text = HardwareID.Get_HardwareId;
+            Cfg_BLL cfg = new Cfg_BLL();
+            if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+            {
+                tbKey.Text = cfg.Ler_RegistroDAL();
+                tbKey.Enabled = false;
+                lblPeriodo.Text = String.Format("O Sistema está ativado até {0}.",cry.Decrypt(cfg.Ler_PeriodoDAL()));
+                lblPeriodo.Visible = true;
+                btnRegistrar.Enabled = false;
+            }
       }
 
       private void Cfg_Dash_Click(object sender, EventArgs e)
@@ -639,11 +648,12 @@ namespace Interface_UI
                 {
                     string days = key.Substring(key.IndexOf(" ")).Trim();
                     Cfg_BLL cfg = new Cfg_BLL();
-                    DateTime today = DateTime.Now;
-                    cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(Convert.ToString(today.AddDays(Convert.ToInt32(days)))));
-                    message = string.Format("O sistema foi Ativado para o uso durante {0} dias.", days);
+                    //DateTime today = DateTime.Now;
+                    //cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(Convert.ToString(today.AddDays(Convert.ToInt32(days)))));
+                    cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(days));
+                    message = string.Format("O sistema foi Ativado para uso até {0}.", days);
                 }
-                else 
+                else
                 {
                     message = key;
                 }

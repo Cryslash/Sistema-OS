@@ -389,7 +389,6 @@ namespace Interface_UI
             }
         }
         // Registro
-
         public void Gravar_Registro(string key, string days)
         {
             try
@@ -402,6 +401,52 @@ namespace Interface_UI
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public string Ler_Registro()
+        {
+            try
+            {
+                string server = string_server();
+                string key = null;
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT Serial_Key FROM Sistema WHERE ID = 1", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    key = Convert.ToString(dados["Serial_Key"]);
+                }
+                conexao.Close();
+                return key;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public string Ler_Periodo()
+        {
+            try
+            {
+                string server = string_server();
+                string data = null;
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT DataExpiracao FROM Sistema WHERE ID = 1",conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    data = Convert.ToString(dados["DataExpiracao"]);
+                }
+                conexao.Close();
+                return data;
             }
             catch (Exception erro)
             {
