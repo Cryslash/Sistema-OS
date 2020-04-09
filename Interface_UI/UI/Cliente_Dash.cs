@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using System.Data.SqlClient;
+using System.Reflection;
+using Correios.CEP;
 
 namespace Interface_UI
 {
@@ -40,11 +42,12 @@ namespace Interface_UI
             tbNome.Enabled = false;
             tbCpf.Enabled = false;
             tbEndereco.Enabled = false;
+            tbNumero.Enabled = false;
             tbBairro.Enabled = false;
             tbCidade.Enabled = false;
             tbCep.Enabled = false;
             tbFone.Enabled = false;
-            tbCel.Enabled = false;
+            tbFone2.Enabled = false;
             tbEmail.Enabled = false;
             cbEstado.Enabled = false;
             btnNovo.Focus();
@@ -55,11 +58,12 @@ namespace Interface_UI
             tbNome.Enabled = true;
             tbCpf.Enabled = true;
             tbEndereco.Enabled = true;
+            tbNumero.Enabled = true;
             tbBairro.Enabled = true;
             tbCidade.Enabled = true;
             tbCep.Enabled = true;
             tbFone.Enabled = true;
-            tbCel.Enabled = true;
+            tbFone2.Enabled = true;
             tbEmail.Enabled = true;
             cbEstado.Enabled = true;
             tbNome.Focus();
@@ -69,13 +73,16 @@ namespace Interface_UI
         {
             tbId.Text = " id";
             tbNome.Text = " nome*";
+            tbCpf.Mask = "";
             tbCpf.Text = " cpf /cnpj";
-            tbEndereco.Text = " rua, nº";
+            tbEndereco.Text = " rua";
+            tbNumero.Text = " nº";
             tbBairro.Text = " bairro";
             tbCidade.Text = " cidade";
             tbCep.Text = " cep";
             tbFone.Text = " fone*";
-            tbCel.Text = " cel.";
+            tbFone2.Mask = "";
+            tbFone2.Text = " fone 2";
             tbEmail.Text = " e-mail";
             cbEstado.Text = " uf";                     
         }
@@ -130,7 +137,7 @@ namespace Interface_UI
             else { cliente.Nome = ""; }
             if (tbCpf.Text != " cpf /cnpj") { cliente.Cpf = tbCpf.Text; }
             else { cliente.Cpf = ""; }
-            if (tbEndereco.Text != " rua, nº") { cliente.Endereco = tbEndereco.Text; }
+            if (tbEndereco.Text != " rua" && tbNumero.Text != " nº") { cliente.Endereco = tbEndereco.Text + ", " + tbNumero.Text; }
             else { cliente.Endereco = ""; }
             if (tbBairro.Text != " bairro") { cliente.Bairro = tbBairro.Text; }
             else { cliente.Bairro = ""; }
@@ -142,7 +149,7 @@ namespace Interface_UI
             else { cliente.Estado = ""; }
             if (tbFone.Text != " fone*") { cliente.Fone = tbFone.Text; }
             else { cliente.Fone = ""; }
-            if (tbCel.Text != " cel.") { cliente.Cel = tbCel.Text; }
+            if (tbFone2.Text != " fone 2") { cliente.Cel = tbFone2.Text; }
             else { cliente.Cel = ""; }
             if (tbEmail.Text != " e-mail") { cliente.Email = tbEmail.Text; }
             else { cliente.Email = ""; }
@@ -210,6 +217,38 @@ namespace Interface_UI
             
         }
 
+        // --------- Buscar CEP
+        public void BuscarCep(string cep)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(cep))
+                {
+                    cepConsulta endereco = correiosCEP.GetAddress(cep);                    
+
+                    if (endereco.Cep != null)
+                    {
+                        tbCidade.Text = endereco.Cidade;
+                        cbEstado.Text = endereco.UF;
+                        tbBairro.Text = endereco.Bairro;
+                        tbEndereco.Text = endereco.Rua;
+                        tbEndereco.ForeColor = Color.Black;
+                        tbBairro.ForeColor = Color.Black;
+                        tbCidade.ForeColor = Color.Black;
+                        cbEstado.ForeColor = Color.Black;
+                    }
+                    else
+                    {
+                        MessageBox.Show("CEP não localizado", "Informação.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+            }
+            catch
+            {
+                MessageBox.Show("CEP não localizado, verifique se digitou corretamente ou se tem conexão com a internet.", "Informação.", MessageBoxButtons.OK, MessageBoxIcon.Warning);                
+            }
+        }
+
         // --------- Eventos ---------\\
         private void fcaCliente_Load(object sender, EventArgs e)
         {
@@ -223,12 +262,13 @@ namespace Interface_UI
             tbNome.ForeColor = Color.Black;
             tbCpf.ForeColor = Color.Black;
             tbEndereco.ForeColor = Color.Black;
+            tbNumero.ForeColor = Color.Black;
             tbBairro.ForeColor = Color.Black;
             tbCidade.ForeColor = Color.Black;
             cbEstado.ForeColor = Color.Black;
             tbCep.ForeColor = Color.Black;
             tbFone.ForeColor = Color.Black;
-            tbCel.ForeColor = Color.Black; ;
+            tbFone2.ForeColor = Color.Black; ;
             tbEmail.ForeColor = Color.Black;
         }
 
@@ -274,15 +314,35 @@ namespace Interface_UI
             if (tbCpf.Text == " cpf /cnpj")
             {
                 tbCpf.Text = "";                
-            }            
+            }
+            if (tbCpf.Text.Length == 14)
+            {
+                tbCpf.Mask = "000,000,000-00";                
+            }
+            tbCpf.Mask = "";
+            tbCpf.Text = tbCpf.Text;
         }
 
         private void TbCpf_Leave(object sender, EventArgs e)
         {
+            bool isCpf = false;
+
             if (tbCpf.Text == "")
             {
                 tbCpf.ForeColor = Color.LightGray;
                 tbCpf.Text = " cpf /cnpj";
+            }
+            
+            if (tbCpf.Text.Length == 11)
+            {
+                tbCpf.Mask = "000,000,000-00";
+                tbCpf.Text = tbCpf.Text;
+                isCpf = true;
+            }
+            if (tbCpf.Text.Length == 14 && isCpf == false)
+            {
+                tbCpf.Mask = "00,000,000/0000-00";
+                tbCpf.Text = tbCpf.Text;
             }
         }
 
@@ -301,6 +361,24 @@ namespace Interface_UI
             {
                 tbEndereco.ForeColor = Color.LightGray;
                 tbEndereco.Text = " rua, nº";
+            }
+        }
+
+        private void TbNumero_Enter(object sender, EventArgs e)
+        {
+            tbNumero.ForeColor = Color.Black;
+            if (tbNumero.Text == " nº")
+            {
+                tbNumero.Text = "";
+            }
+        }
+
+        private void TbNumero_Leave(object sender, EventArgs e)
+        {
+            if (tbNumero.Text == "")
+            {
+                tbNumero.ForeColor = Color.LightGray;
+                tbNumero.Text = " nº";
             }
         }
 
@@ -351,12 +429,19 @@ namespace Interface_UI
         }
 
         private void TbCep_Leave(object sender, EventArgs e)
-        {            
-            if (tbCep.Text == "")
+        {
+            if (tbCep.Text == "" || tbCep.Text.Trim() == "-")
             {
+                tbCep.Mask = "";
                 tbCep.ForeColor = Color.LightGray;
                 tbCep.Text = " cep";
-            }
+            }            
+            if (tbCep.Text.Length == 8 || tbCep.Text.Length == 9)
+            {
+                tbCep.Mask = "00000-000";
+                tbCep.Text = tbCep.Text;
+                BuscarCep(tbCep.Text);
+            }            
         }
 
         private void TbFone_Enter(object sender, EventArgs e)
@@ -366,32 +451,74 @@ namespace Interface_UI
             {
                 tbFone.Text = "";               
             }
+            if (tbFone.Text.Length == 14 || tbFone.Text.Length == 14)
+            {
+                tbFone.Mask = "(00) 0000-0000";
+            }
+            if (tbFone.Text.Length == 15 || tbFone.Text.Length == 11)
+            {
+                tbFone.Mask = "(00) 00000-0000";
+            }
+            tbFone.Mask = "";
+            tbFone.Text = tbFone.Text;
         }
 
         private void TbFone_Leave(object sender, EventArgs e)
         {
-            if (tbFone.Text == "")
+            if (tbFone.Text == "" || tbFone.Text.Trim() == "(  )     -" || tbFone.Text.Trim() == "(  )      -")
             {
+                tbFone.Mask = "";
                 tbFone.ForeColor = Color.LightGray;
                 tbFone.Text = " fone*";
             }
-        }
-
-        private void TbCel_Enter(object sender, EventArgs e)
-        {
-            tbCel.ForeColor = Color.Black;
-            if (tbCel.Text == " cel.")
+            if (tbFone.Text.Length == 14 || tbFone.Text.Length == 10)
             {
-                tbCel.Text = "";                
+                tbFone.Mask = "(00) 0000-0000";
+                tbFone.Text = tbFone.Text;
             }
+            if (tbFone.Text.Length == 15 || tbFone.Text.Length == 11)
+            {
+                tbFone.Mask = "(00) 00000-0000";
+                tbFone.Text = tbFone.Text;
+            }            
         }
 
-        private void TbCel_Leave(object sender, EventArgs e)
-        {            
-            if (tbCel.Text == "")
+        private void TbFone2_Enter(object sender, EventArgs e)
+        {
+            tbFone2.ForeColor = Color.Black;
+            if (tbFone2.Text == " fone 2")
             {
-                tbCel.ForeColor = Color.LightGray;
-                tbCel.Text = " cel.";
+                tbFone2.Text = "";                
+            }
+            if (tbFone2.Text.Length == 14 || tbFone2.Text.Length == 14)
+            {
+                tbFone2.Mask = "(00) 0000-0000";
+            }
+            if (tbFone2.Text.Length == 15 || tbFone2.Text.Length == 11)
+            {
+                tbFone2.Mask = "(00) 00000-0000";
+            }
+            tbFone2.Mask = "";
+            tbFone2.Text = tbFone2.Text;
+        }
+        
+        private void TbFone2_Leave(object sender, EventArgs e)
+        {            
+            if (tbFone2.Text == "" || tbFone2.Text.Trim() == "(  )     -" || tbFone2.Text.Trim() == "(  )      -")
+            {
+                tbFone2.Mask = "";
+                tbFone2.ForeColor = Color.LightGray;
+                tbFone2.Text = " fone 2";
+            }
+            if (tbFone2.Text.Length == 14 || tbFone2.Text.Length == 10)
+            {
+                tbFone2.Mask = "(00) 0000-0000";
+                tbFone2.Text = tbFone2.Text;
+            }
+            if (tbFone2.Text.Length == 15 || tbFone2.Text.Length == 11)
+            {
+                tbFone2.Mask = "(00) 00000-0000";
+                tbFone2.Text = tbFone2.Text;
             }
         }
 
@@ -473,17 +600,19 @@ namespace Interface_UI
         {
             Habilitar_Edicao();
             Habilitar_Campos();
-            dtClientes.Enabled = true;
+            dtClientes.Enabled = true;            
             tbId.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[0].Value);
             tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[1].Value); 
-            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);
-            tbEndereco.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
+            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);            
+            string endereco = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
+            tbEndereco.Text = endereco.Substring(0, endereco.IndexOf(",")).Trim();
+            tbNumero.Text = endereco.Substring(endereco.IndexOf(",") + 1).Trim();
             tbBairro.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[4].Value);
             tbCidade.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[5].Value);
             tbCep.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[6].Value);
             cbEstado.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[7].Value);
             tbFone.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[8].Value);
-            tbCel.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[9].Value);
+            tbFone2.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[9].Value);
             tbEmail.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[10].Value);
             Corrigir_Cores();
         }
@@ -560,6 +689,6 @@ namespace Interface_UI
             {
                 dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
             }
-        }   
+        }
     }    
 }

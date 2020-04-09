@@ -290,25 +290,38 @@ namespace Interface_UI
             Cfg_BLL cfg = new Cfg_BLL();
             Cryptography cry = new Cryptography();
 
-            if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+            if (cfg.Ler_PeriodoDAL() != "")
             {
-                btnInicio.PerformClick();
+                if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                {
+                    btnInicio.PerformClick();
 
-                Sis_BLL sis = new Sis_BLL();
-                Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
-                Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
-                if (versaoDB < versaoSistema)
-                {
-                    sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
-                    Notificar("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
+                    Sis_BLL sis = new Sis_BLL();
+                    Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
+                    Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
+                    if (versaoDB < versaoSistema)
+                    {
+                        sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
+                        Notificar("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
+                    }
+                    versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
+                    if (versaoDB > versaoSistema)
+                    {
+                        Notificar("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
+                    }
                 }
-                versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
-                if (versaoDB > versaoSistema)
+                else
                 {
-                    Notificar("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
+                    btnInicio.Enabled = false;
+                    btnCliente.Enabled = false;
+                    btnOS.Enabled = false;
+                    btnRelatorio.Enabled = false;
+                    btnConfig.PerformClick();
+
+                    Notificar("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
                 }
             }
-            else 
+            else
             {
                 btnInicio.Enabled = false;
                 btnCliente.Enabled = false;
@@ -317,7 +330,7 @@ namespace Interface_UI
                 btnConfig.PerformClick();
 
                 Notificar("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
-            }            
+            }
         }
 
         public void Filtro_Pesquisa(string s)

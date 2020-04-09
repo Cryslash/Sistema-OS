@@ -30,32 +30,29 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(fcaCliente));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.btnExcluir = new System.Windows.Forms.Button();
             this.btnEditar = new System.Windows.Forms.Button();
             this.btnGravar = new System.Windows.Forms.Button();
             this.btnCancelar = new System.Windows.Forms.Button();
             this.btnNovo = new System.Windows.Forms.Button();
+            this.tbCep = new System.Windows.Forms.MaskedTextBox();
+            this.tbCpf = new System.Windows.Forms.MaskedTextBox();
             this.panel2 = new System.Windows.Forms.Panel();
             this.tabControl1 = new System.Windows.Forms.TabControl();
             this.tabPage1 = new System.Windows.Forms.TabPage();
+            this.tbNumero = new System.Windows.Forms.TextBox();
             this.label1 = new System.Windows.Forms.Label();
             this.tbEmail = new System.Windows.Forms.TextBox();
-            this.tbCel = new System.Windows.Forms.TextBox();
-            this.tbFone = new System.Windows.Forms.TextBox();
             this.dtClientes = new System.Windows.Forms.DataGridView();
             this.cbEstado = new System.Windows.Forms.ComboBox();
-            this.tbCep = new System.Windows.Forms.TextBox();
             this.tbCidade = new System.Windows.Forms.TextBox();
-            this.tbCpf = new System.Windows.Forms.TextBox();
             this.tbBairro = new System.Windows.Forms.TextBox();
             this.tbEndereco = new System.Windows.Forms.TextBox();
             this.tbNome = new System.Windows.Forms.TextBox();
@@ -83,6 +80,8 @@
             this.tbMarca = new System.Windows.Forms.TextBox();
             this.tbModelo = new System.Windows.Forms.TextBox();
             this.tbEquipamento = new System.Windows.Forms.TextBox();
+            this.tbFone = new System.Windows.Forms.MaskedTextBox();
+            this.tbFone2 = new System.Windows.Forms.MaskedTextBox();
             this.tabControl1.SuspendLayout();
             this.tabPage1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtClientes)).BeginInit();
@@ -170,6 +169,36 @@
             this.btnNovo.UseVisualStyleBackColor = true;
             this.btnNovo.Click += new System.EventHandler(this.BtnNovo_Click);
             // 
+            // tbCep
+            // 
+            this.tbCep.BackColor = System.Drawing.Color.Ivory;
+            this.tbCep.Enabled = false;
+            this.tbCep.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbCep.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbCep.Location = new System.Drawing.Point(32, 138);
+            this.tbCep.Name = "tbCep";
+            this.tbCep.Size = new System.Drawing.Size(261, 26);
+            this.tbCep.TabIndex = 30;
+            this.tbCep.Text = " cep";
+            this.toolTip1.SetToolTip(this.tbCep, "cep");
+            this.tbCep.Enter += new System.EventHandler(this.TbCep_Enter);
+            this.tbCep.Leave += new System.EventHandler(this.TbCep_Leave);
+            // 
+            // tbCpf
+            // 
+            this.tbCpf.BackColor = System.Drawing.Color.Ivory;
+            this.tbCpf.Enabled = false;
+            this.tbCpf.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbCpf.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbCpf.Location = new System.Drawing.Point(896, 108);
+            this.tbCpf.Name = "tbCpf";
+            this.tbCpf.Size = new System.Drawing.Size(206, 26);
+            this.tbCpf.TabIndex = 31;
+            this.tbCpf.Text = " cpf /cnpj";
+            this.toolTip1.SetToolTip(this.tbCpf, "cpf/cnpj");
+            this.tbCpf.Enter += new System.EventHandler(this.TbCpf_Enter);
+            this.tbCpf.Leave += new System.EventHandler(this.TbCpf_Leave);
+            // 
             // panel2
             // 
             this.panel2.Dock = System.Windows.Forms.DockStyle.Top;
@@ -193,15 +222,16 @@
             // 
             // tabPage1
             // 
+            this.tabPage1.Controls.Add(this.tbFone2);
+            this.tabPage1.Controls.Add(this.tbFone);
+            this.tabPage1.Controls.Add(this.tbCpf);
+            this.tabPage1.Controls.Add(this.tbCep);
+            this.tabPage1.Controls.Add(this.tbNumero);
             this.tabPage1.Controls.Add(this.label1);
             this.tabPage1.Controls.Add(this.tbEmail);
-            this.tabPage1.Controls.Add(this.tbCel);
-            this.tabPage1.Controls.Add(this.tbFone);
             this.tabPage1.Controls.Add(this.dtClientes);
             this.tabPage1.Controls.Add(this.cbEstado);
-            this.tabPage1.Controls.Add(this.tbCep);
             this.tabPage1.Controls.Add(this.tbCidade);
-            this.tabPage1.Controls.Add(this.tbCpf);
             this.tabPage1.Controls.Add(this.tbBairro);
             this.tabPage1.Controls.Add(this.tbEndereco);
             this.tabPage1.Controls.Add(this.tbNome);
@@ -216,6 +246,21 @@
             this.tabPage1.Text = "Cadastrar/Editar";
             this.tabPage1.UseVisualStyleBackColor = true;
             this.tabPage1.MouseClick += new System.Windows.Forms.MouseEventHandler(this.tabPage1_MouseClick);
+            // 
+            // tbNumero
+            // 
+            this.tbNumero.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.tbNumero.BackColor = System.Drawing.Color.Ivory;
+            this.tbNumero.Enabled = false;
+            this.tbNumero.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbNumero.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbNumero.Location = new System.Drawing.Point(998, 138);
+            this.tbNumero.Name = "tbNumero";
+            this.tbNumero.Size = new System.Drawing.Size(104, 26);
+            this.tbNumero.TabIndex = 21;
+            this.tbNumero.Text = " nº";
+            this.tbNumero.Enter += new System.EventHandler(this.TbNumero_Enter);
+            this.tbNumero.Leave += new System.EventHandler(this.TbNumero_Leave);
             // 
             // label1
             // 
@@ -239,42 +284,10 @@
             this.tbEmail.Location = new System.Drawing.Point(387, 198);
             this.tbEmail.Name = "tbEmail";
             this.tbEmail.Size = new System.Drawing.Size(715, 26);
-            this.tbEmail.TabIndex = 26;
+            this.tbEmail.TabIndex = 27;
             this.tbEmail.Text = " e-mail";
             this.tbEmail.Enter += new System.EventHandler(this.TbEmail_Enter);
             this.tbEmail.Leave += new System.EventHandler(this.TbEmail_Leave);
-            // 
-            // tbCel
-            // 
-            this.tbCel.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tbCel.BackColor = System.Drawing.Color.Ivory;
-            this.tbCel.Enabled = false;
-            this.tbCel.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbCel.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbCel.Location = new System.Drawing.Point(210, 198);
-            this.tbCel.Name = "tbCel";
-            this.tbCel.Size = new System.Drawing.Size(175, 26);
-            this.tbCel.TabIndex = 25;
-            this.tbCel.Text = " cel.";
-            this.tbCel.Enter += new System.EventHandler(this.TbCel_Enter);
-            this.tbCel.Leave += new System.EventHandler(this.TbCel_Leave);
-            // 
-            // tbFone
-            // 
-            this.tbFone.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
-            this.tbFone.BackColor = System.Drawing.Color.Ivory;
-            this.tbFone.Enabled = false;
-            this.tbFone.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbFone.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbFone.Location = new System.Drawing.Point(32, 198);
-            this.tbFone.Name = "tbFone";
-            this.tbFone.Size = new System.Drawing.Size(177, 26);
-            this.tbFone.TabIndex = 24;
-            this.tbFone.Text = " fone*";
-            this.tbFone.Enter += new System.EventHandler(this.TbFone_Enter);
-            this.tbFone.Leave += new System.EventHandler(this.TbFone_Leave);
             // 
             // dtClientes
             // 
@@ -287,23 +300,23 @@
             this.dtClientes.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtClientes.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtClientes.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.Ivory;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtClientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.Ivory;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F);
+            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtClientes.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle7;
             this.dtClientes.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.OrangeRed;
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtClientes.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.OrangeRed;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtClientes.DefaultCellStyle = dataGridViewCellStyle8;
             this.dtClientes.Location = new System.Drawing.Point(32, 246);
             this.dtClientes.MultiSelect = false;
             this.dtClientes.Name = "dtClientes";
@@ -312,7 +325,7 @@
             this.dtClientes.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtClientes.Size = new System.Drawing.Size(1070, 342);
             this.dtClientes.StandardTab = true;
-            this.dtClientes.TabIndex = 27;
+            this.dtClientes.TabIndex = 28;
             this.dtClientes.Click += new System.EventHandler(this.dtClientes_Click);
             this.dtClientes.DoubleClick += new System.EventHandler(this.dtClientes_DoubleClick);
             // 
@@ -352,29 +365,14 @@
             "SE",
             "SP",
             "TO"});
-            this.cbEstado.Location = new System.Drawing.Point(998, 168);
+            this.cbEstado.Location = new System.Drawing.Point(998, 167);
             this.cbEstado.MaxLength = 2;
             this.cbEstado.Name = "cbEstado";
             this.cbEstado.Size = new System.Drawing.Size(104, 28);
-            this.cbEstado.TabIndex = 23;
+            this.cbEstado.TabIndex = 24;
             this.cbEstado.Text = " uf";
             this.cbEstado.Enter += new System.EventHandler(this.cbEstado_Enter);
             this.cbEstado.Leave += new System.EventHandler(this.cbEstado_Leave);
-            // 
-            // tbCep
-            // 
-            this.tbCep.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.tbCep.BackColor = System.Drawing.Color.Ivory;
-            this.tbCep.Enabled = false;
-            this.tbCep.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbCep.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbCep.Location = new System.Drawing.Point(849, 168);
-            this.tbCep.Name = "tbCep";
-            this.tbCep.Size = new System.Drawing.Size(147, 26);
-            this.tbCep.TabIndex = 22;
-            this.tbCep.Text = " cep";
-            this.tbCep.Enter += new System.EventHandler(this.TbCep_Enter);
-            this.tbCep.Leave += new System.EventHandler(this.TbCep_Leave);
             // 
             // tbCidade
             // 
@@ -384,28 +382,13 @@
             this.tbCidade.Enabled = false;
             this.tbCidade.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbCidade.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbCidade.Location = new System.Drawing.Point(32, 168);
+            this.tbCidade.Location = new System.Drawing.Point(411, 168);
             this.tbCidade.Name = "tbCidade";
-            this.tbCidade.Size = new System.Drawing.Size(815, 26);
-            this.tbCidade.TabIndex = 21;
+            this.tbCidade.Size = new System.Drawing.Size(585, 26);
+            this.tbCidade.TabIndex = 23;
             this.tbCidade.Text = " cidade";
             this.tbCidade.Enter += new System.EventHandler(this.TbCidade_Enter);
             this.tbCidade.Leave += new System.EventHandler(this.TbCidade_Leave);
-            // 
-            // tbCpf
-            // 
-            this.tbCpf.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.tbCpf.BackColor = System.Drawing.Color.Ivory;
-            this.tbCpf.Enabled = false;
-            this.tbCpf.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbCpf.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbCpf.Location = new System.Drawing.Point(896, 108);
-            this.tbCpf.Name = "tbCpf";
-            this.tbCpf.Size = new System.Drawing.Size(206, 26);
-            this.tbCpf.TabIndex = 18;
-            this.tbCpf.Text = " cpf /cnpj";
-            this.tbCpf.Enter += new System.EventHandler(this.TbCpf_Enter);
-            this.tbCpf.Leave += new System.EventHandler(this.TbCpf_Leave);
             // 
             // tbBairro
             // 
@@ -414,10 +397,10 @@
             this.tbBairro.Enabled = false;
             this.tbBairro.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbBairro.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbBairro.Location = new System.Drawing.Point(849, 138);
+            this.tbBairro.Location = new System.Drawing.Point(32, 168);
             this.tbBairro.Name = "tbBairro";
-            this.tbBairro.Size = new System.Drawing.Size(253, 26);
-            this.tbBairro.TabIndex = 20;
+            this.tbBairro.Size = new System.Drawing.Size(378, 26);
+            this.tbBairro.TabIndex = 22;
             this.tbBairro.Text = " bairro";
             this.tbBairro.Enter += new System.EventHandler(this.TbBairro_Enter);
             this.tbBairro.Leave += new System.EventHandler(this.TbBairro_Leave);
@@ -430,10 +413,10 @@
             this.tbEndereco.Enabled = false;
             this.tbEndereco.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbEndereco.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbEndereco.Location = new System.Drawing.Point(32, 138);
+            this.tbEndereco.Location = new System.Drawing.Point(295, 138);
             this.tbEndereco.Name = "tbEndereco";
-            this.tbEndereco.Size = new System.Drawing.Size(815, 26);
-            this.tbEndereco.TabIndex = 19;
+            this.tbEndereco.Size = new System.Drawing.Size(701, 26);
+            this.tbEndereco.TabIndex = 20;
             this.tbEndereco.Text = " rua, nº";
             this.tbEndereco.Enter += new System.EventHandler(this.TbEndereco_Enter);
             this.tbEndereco.Leave += new System.EventHandler(this.TbEndereco_Leave);
@@ -506,35 +489,27 @@
             this.dtOS.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtOS.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtOS.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtOS.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dtOS.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.Ivory;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.OrangeRed;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtOS.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.Ivory;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Constantia", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.OrangeRed;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtOS.DefaultCellStyle = dataGridViewCellStyle9;
             this.dtOS.Location = new System.Drawing.Point(34, 95);
             this.dtOS.MultiSelect = false;
             this.dtOS.Name = "dtOS";
             this.dtOS.ReadOnly = true;
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = System.Drawing.Color.Ivory;
-            dataGridViewCellStyle5.Font = new System.Drawing.Font("Constantia", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtOS.RowHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.Ivory;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Constantia", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtOS.RowHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dtOS.RowHeadersVisible = false;
             this.dtOS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtOS.Size = new System.Drawing.Size(1061, 532);
@@ -670,35 +645,27 @@
             this.dtDescricaoOS.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtDescricaoOS.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtDescricaoOS.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = System.Drawing.SystemColors.Control;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtDescricaoOS.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dtDescricaoOS.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.Ivory;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.OrangeRed;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtDescricaoOS.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle11.BackColor = System.Drawing.Color.Ivory;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Constantia", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle11.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle11.SelectionBackColor = System.Drawing.Color.OrangeRed;
+            dataGridViewCellStyle11.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle11.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtDescricaoOS.DefaultCellStyle = dataGridViewCellStyle11;
             this.dtDescricaoOS.Location = new System.Drawing.Point(34, 357);
             this.dtDescricaoOS.MultiSelect = false;
             this.dtDescricaoOS.Name = "dtDescricaoOS";
             this.dtDescricaoOS.ReadOnly = true;
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle8.BackColor = System.Drawing.Color.Ivory;
-            dataGridViewCellStyle8.Font = new System.Drawing.Font("Constantia", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle8.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtDescricaoOS.RowHeadersDefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle12.BackColor = System.Drawing.Color.Ivory;
+            dataGridViewCellStyle12.Font = new System.Drawing.Font("Constantia", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle12.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle12.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle12.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle12.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtDescricaoOS.RowHeadersDefaultCellStyle = dataGridViewCellStyle12;
             this.dtDescricaoOS.RowHeadersVisible = false;
             this.dtDescricaoOS.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtDescricaoOS.Size = new System.Drawing.Size(1063, 144);
@@ -799,6 +766,34 @@
             this.tbEquipamento.Size = new System.Drawing.Size(263, 31);
             this.tbEquipamento.TabIndex = 0;
             // 
+            // tbFone
+            // 
+            this.tbFone.BackColor = System.Drawing.Color.Ivory;
+            this.tbFone.Enabled = false;
+            this.tbFone.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbFone.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbFone.Location = new System.Drawing.Point(32, 198);
+            this.tbFone.Name = "tbFone";
+            this.tbFone.Size = new System.Drawing.Size(177, 26);
+            this.tbFone.TabIndex = 32;
+            this.tbFone.Text = " fone*";
+            this.tbFone.Enter += new System.EventHandler(this.TbFone_Enter);
+            this.tbFone.Leave += new System.EventHandler(this.TbFone_Leave);
+            // 
+            // tbFone2
+            // 
+            this.tbFone2.BackColor = System.Drawing.Color.Ivory;
+            this.tbFone2.Enabled = false;
+            this.tbFone2.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbFone2.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbFone2.Location = new System.Drawing.Point(210, 198);
+            this.tbFone2.Name = "tbFone2";
+            this.tbFone2.Size = new System.Drawing.Size(175, 26);
+            this.tbFone2.TabIndex = 33;
+            this.tbFone2.Text = " fone2";
+            this.tbFone2.Enter += new System.EventHandler(this.TbFone2_Enter);
+            this.tbFone2.Leave += new System.EventHandler(this.TbFone2_Leave);
+            // 
             // fcaCliente
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -835,13 +830,9 @@
         private System.Windows.Forms.TabPage tabPage1;
         private System.Windows.Forms.Label label1;
         private System.Windows.Forms.TextBox tbEmail;
-        private System.Windows.Forms.TextBox tbCel;
-        private System.Windows.Forms.TextBox tbFone;
         public System.Windows.Forms.DataGridView dtClientes;
         private System.Windows.Forms.ComboBox cbEstado;
-        private System.Windows.Forms.TextBox tbCep;
         private System.Windows.Forms.TextBox tbCidade;
-        private System.Windows.Forms.TextBox tbCpf;
         private System.Windows.Forms.TextBox tbBairro;
         private System.Windows.Forms.TextBox tbEndereco;
         private System.Windows.Forms.TextBox tbNome;
@@ -874,5 +865,10 @@
         private System.Windows.Forms.TextBox tbMarca;
         private System.Windows.Forms.TextBox tbModelo;
         private System.Windows.Forms.TextBox tbEquipamento;
+        private System.Windows.Forms.TextBox tbNumero;
+        private System.Windows.Forms.MaskedTextBox tbCep;
+        private System.Windows.Forms.MaskedTextBox tbCpf;
+        private System.Windows.Forms.MaskedTextBox tbFone;
+        private System.Windows.Forms.MaskedTextBox tbFone2;
     }
 }

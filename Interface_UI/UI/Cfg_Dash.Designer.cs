@@ -142,6 +142,7 @@
             this.mtbRegistro = new System.Windows.Forms.TabPage();
             this.label8 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
+            this.btnCopyToClipboard = new System.Windows.Forms.Button();
             this.lblPeriodo = new System.Windows.Forms.Label();
             this.label39 = new System.Windows.Forms.Label();
             this.tbHId = new System.Windows.Forms.TextBox();
@@ -1493,6 +1494,7 @@
             // 
             // panel8
             // 
+            this.panel8.Controls.Add(this.btnCopyToClipboard);
             this.panel8.Controls.Add(this.lblPeriodo);
             this.panel8.Controls.Add(this.label39);
             this.panel8.Controls.Add(this.tbHId);
@@ -1503,6 +1505,19 @@
             this.panel8.Name = "panel8";
             this.panel8.Size = new System.Drawing.Size(665, 361);
             this.panel8.TabIndex = 0;
+            // 
+            // btnCopyToClipboard
+            // 
+            this.btnCopyToClipboard.BackColor = System.Drawing.Color.White;
+            this.btnCopyToClipboard.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCopyToClipboard.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCopyToClipboard.Image = global::Interface_UI.Properties.Resources.icons8_colar_26;
+            this.btnCopyToClipboard.Location = new System.Drawing.Point(550, 47);
+            this.btnCopyToClipboard.Name = "btnCopyToClipboard";
+            this.btnCopyToClipboard.Size = new System.Drawing.Size(40, 32);
+            this.btnCopyToClipboard.TabIndex = 91;
+            this.btnCopyToClipboard.UseVisualStyleBackColor = false;
+            this.btnCopyToClipboard.Click += new System.EventHandler(this.btnCopyToClipboard_Click);
             // 
             // lblPeriodo
             // 
@@ -1740,5 +1755,6 @@
         public System.Windows.Forms.TextBox tbKey;
         private System.Windows.Forms.Label label40;
         private System.Windows.Forms.Label lblPeriodo;
+        private System.Windows.Forms.Button btnCopyToClipboard;
     }
 }

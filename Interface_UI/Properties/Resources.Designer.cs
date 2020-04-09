@@ -63,6 +63,16 @@ namespace Interface_UI.Properties {
         /// <summary>
         ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
         /// </summary>
+        internal static System.Drawing.Bitmap icons8_colar_26 {
+            get {
+                object obj = ResourceManager.GetObject("icons8-colar-26", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap Pesquisar_32 {
             get {
                 object obj = ResourceManager.GetObject("Pesquisar_32", resourceCulture);

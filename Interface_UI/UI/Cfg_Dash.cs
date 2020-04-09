@@ -197,14 +197,17 @@ namespace Interface_UI
           
             tbHId.Text = HardwareID.Get_HardwareId;
             Cfg_BLL cfg = new Cfg_BLL();
-            if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+            if (cfg.Ler_PeriodoDAL() != "")
             {
-                tbKey.Text = cfg.Ler_RegistroDAL();
-                tbKey.Enabled = false;
-                lblPeriodo.Text = String.Format("O Sistema está ativado até {0}.",cry.Decrypt(cfg.Ler_PeriodoDAL()));
-                lblPeriodo.Visible = true;
-                btnRegistrar.Enabled = false;
-            }
+                if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                {
+                    tbKey.Text = cfg.Ler_RegistroDAL();
+                    tbKey.Enabled = false;
+                    lblPeriodo.Text = String.Format("O Sistema está ativado até {0}.", cry.Decrypt(cfg.Ler_PeriodoDAL()));
+                    lblPeriodo.Visible = true;
+                    btnRegistrar.Enabled = false;
+                }
+            }            
       }
 
       private void Cfg_Dash_Click(object sender, EventArgs e)
@@ -642,8 +645,7 @@ namespace Interface_UI
             {
                 Cryptography cry = new Cryptography();
                 string key = cry.SerialKeyDecrypt(tbKey.Text);
-                string HId = key.Substring(0, key.IndexOf(" ")).Trim();
-                string message;
+                string HId = key.Substring(0, key.IndexOf(" ")).Trim();                
                 if (tbHId.Text == HId)
                 {
                     string days = key.Substring(key.IndexOf(" ")).Trim();
@@ -651,14 +653,25 @@ namespace Interface_UI
                     //DateTime today = DateTime.Now;
                     //cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(Convert.ToString(today.AddDays(Convert.ToInt32(days)))));
                     cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(days));
-                    message = string.Format("O sistema foi Ativado para uso até {0}.", days);
+                    MessageBox.Show(string.Format("O sistema foi Ativado para uso até {0}.", days),"Registro do Sistema.",MessageBoxButtons.OK,MessageBoxIcon.Information);
+
+                    fLogin login = new fLogin();
+                    login.Show();
+                    Application.Restart();
+                    Environment.Exit(0);
                 }
                 else
                 {
-                    message = key;
+                    MessageBox.Show(key);
                 }
-                MessageBox.Show(message);
+                
             }
+        }
+
+        private void btnCopyToClipboard_Click(object sender, EventArgs e)
+        {
+            Clipboard.SetText(tbHId.Text);
+            MessageBox.Show("O Id do Hardware foi copiado para a área de transferência.", "Informação do Sistema",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
 
         private void btnEditar_Click(object sender, EventArgs e)
