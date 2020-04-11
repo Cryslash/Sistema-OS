@@ -674,6 +674,40 @@ namespace Interface_UI
             MessageBox.Show("O Id do Hardware foi copiado para a área de transferência.", "Informação do Sistema",MessageBoxButtons.OK,MessageBoxIcon.Information);
         }
 
+        private void tbTelefone_Enter(object sender, EventArgs e)
+        {
+            if (tbTelefone.Text.Length == 14 || tbTelefone.Text.Length == 14)
+            {
+                tbTelefone.Mask = "(00) 0000-0000";
+            }
+            if (tbTelefone.Text.Length == 15 || tbTelefone.Text.Length == 11)
+            {
+                tbTelefone.Mask = "(00) 00000-0000";
+            }
+            tbTelefone.Mask = "";
+            tbTelefone.Text = tbTelefone.Text;
+        }
+
+        private void tbTelefone_Leave(object sender, EventArgs e)
+        {
+            if (tbTelefone.Text == "" || tbTelefone.Text.Trim() == "(  )     -" || tbTelefone.Text.Trim() == "(  )      -")
+            {
+                tbTelefone.Mask = "";
+                tbTelefone.ForeColor = Color.LightGray;
+                tbTelefone.Text = " fone*";
+            }
+            if (tbTelefone.Text.Length == 14 || tbTelefone.Text.Length == 10)
+            {
+                tbTelefone.Mask = "(00) 0000-0000";
+                tbTelefone.Text = tbTelefone.Text;
+            }
+            if (tbTelefone.Text.Length == 15 || tbTelefone.Text.Length == 11)
+            {
+                tbTelefone.Mask = "(00) 00000-0000";
+                tbTelefone.Text = tbTelefone.Text;
+            }
+        }
+
         private void btnEditar_Click(object sender, EventArgs e)
         {
             Habilitar_Edição_Dados_Empresa();

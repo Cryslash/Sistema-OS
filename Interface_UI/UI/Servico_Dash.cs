@@ -293,15 +293,20 @@ namespace Interface_UI
                             Convert.ToString(dtServicos.Rows[i].Cells[1].Value),                            
                             Convert.ToDecimal(dtServicos.Rows[i].Cells[2].Value.ToString().Replace("R", "").Replace("$", "")))); // tirando cifrao
                     }
-                    
+                    bool sendMail = false;
+                    if (MessageBox.Show("Deseja enviar também uma cópia por email?", "Mensagem do Sistema",
+                          MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    {
+                        sendMail = true;
+                    }
                     Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(modelocliente, modeloequipamento, modelodados, Convert.ToInt32(
                                                                         tbNumeroOS.Text), rtbObsTec.Text.ToString(),
-                                                                        m_item_servico, modelo.Previsao);
+                                                                        m_item_servico, modelo.Previsao, sendMail);
                     impressao.Show();
-                    MessageBox.Show("Orçamento Realizado com Sucesso!", "Mensagem do Sistema",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    MessageBox.Show("Orçamento realizado com sucesso.", "Mensagem do Sistema",
+                          MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    fprincipal.btnInicio.PerformClick();
+                        fprincipal.btnInicio.PerformClick();
                 }
             }
             catch (Exception erro)

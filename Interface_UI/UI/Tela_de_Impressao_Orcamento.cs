@@ -13,8 +13,9 @@ namespace Interface_UI
 {
     public partial class Tela_de_Impressao_Orcamento : Form
     {
+        bool sendMail = false;
         public Tela_de_Impressao_Orcamento (Modelo_Cliente modelo,Modelo_Equipamento modelo2, Modelo_Dados_Empresa modelo3,
-                                  int num, string obs, List<Item_Servico> itemservico, int prev)
+                                  int num, string obs, List<Item_Servico> itemservico, int prev, bool send)
         {
             InitializeComponent();
 
@@ -93,17 +94,23 @@ namespace Interface_UI
             reportViewer1.LocalReport.Refresh();
             this.reportViewer1.LocalReport.DataSources.Add(datasource);
             reportViewer1.RefreshReport();
+
+            sendMail = send;
         }
 
         private void Tela_de_Impressao_Load(object sender, EventArgs e)
         {            
             this.reportViewer1.RefreshReport();
+            if (sendMail == true)
+            {
+                Mail mail = new Mail();
+                mail.sendMail(reportViewer1);
+            }
         }
 
         private void reportViewer1_Print(object sender, ReportPrintEventArgs e)
         {
             e.PrinterSettings.Copies = 2;
-        }
+        }      
     }
- 
 }

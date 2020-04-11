@@ -405,8 +405,9 @@ namespace Interface_UI
             {
                 try
                 {
-                    long cpf;
-                    if (long.TryParse(tbPesquisa.Text, out cpf))
+                    string cpf;
+                    //if (long.TryParse(tbPesquisa.Text, out cpf))
+                    cpf = tbPesquisa.Text;
                     {
                         Clientes_BLL ClienteBLL = new Clientes_BLL();
                         DataTable tabela = ClienteBLL.Pesquisar_Cliente_CPFDAL(cpf);
@@ -445,17 +446,16 @@ namespace Interface_UI
             {
                 try
                 {
-                    long cpf;
-                    if (long.TryParse(tbPesquisa.Text, out cpf))
-                    {
+                    string cpf;
+                    //if (long.TryParse(tbPesquisa.Text, out cpf))
+                    cpf = tbPesquisa.Text;                    
                         Clientes_BLL osBLL = new Clientes_BLL();
                         DataTable tabela = osBLL.Pesquisar_Cliente_CPFDAL(cpf);
                         instancia_servico.cbCliente.Items.Clear();
                         foreach (DataRow row in tabela.Rows)
                         {
                             instancia_servico.cbCliente.Items.Add(Convert.ToString(row["ID"]) + " - " + row["Nome"] + " - " + row["CPF"]);
-                        }
-                    }
+                        }                    
                 }
                 catch
                 { }                

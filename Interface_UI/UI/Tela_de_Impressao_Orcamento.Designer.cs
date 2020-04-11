@@ -42,15 +42,15 @@
             this.reportViewer1.TabIndex = 0;
             this.reportViewer1.Print += new Microsoft.Reporting.WinForms.ReportPrintEventHandler(this.reportViewer1_Print);
             // 
-            // Tela_de_Impressao
+            // Tela_de_Impressao_Orcamento
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(741, 410);
             this.Controls.Add(this.reportViewer1);
-            this.Name = "Tela_de_Impressao";
+            this.Name = "Tela_de_Impressao_Orcamento";
             this.Text = "Impressão";
-            this.Load += new System.EventHandler(this.Tela_de_Impressao_Load);
+            this.Load += new System.EventHandler(this.Tela_de_Impressao_Load);            
             this.ResumeLayout(false);
 
         }

@@ -112,7 +112,7 @@ namespace Interface_UI
             }
         }
 
-        public DataTable Pesquisar_Cliente_CPF(long cpf)
+        public DataTable Pesquisar_Cliente_CPF(string cpf)
         {
             try
             {

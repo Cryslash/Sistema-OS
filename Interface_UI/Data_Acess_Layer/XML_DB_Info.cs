@@ -7,6 +7,9 @@ using System.IO;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
 using System.Management;
+using System.Net;
+using System.Net.Mail;
+using Microsoft.Reporting.WinForms;
 
 namespace Interface_UI
 {
@@ -150,6 +153,60 @@ namespace Interface_UI
             {
                 throw erro;
             }
+        }
+    }
+    public class Mail
+    {
+        public void sendMail(ReportViewer reportViewer)
+        {
+            SmtpClient client = new SmtpClient();
+            NetworkCredential credential = new NetworkCredential();
+
+            //configurações do client
+            client.Host = "smtp.gmail.com";
+            client.Port = 587;
+            client.EnableSsl = true;
+            client.DeliveryMethod = SmtpDeliveryMethod.Network;
+            client.UseDefaultCredentials = false;
+
+            //credenciais de acesso ao email
+            Cryptography cry = new Cryptography();
+            credential.UserName = "noreply.CLSoftware@gmail.com";
+            credential.Password = "V@leri@321!";
+
+            //definir as credenciais do client
+            client.Credentials = credential;
+
+            //preparar a mensagem para enviar
+            MailMessage msg = new MailMessage();
+            msg.From = new MailAddress("noreply.CLSoftware@gmail.com");
+            msg.Subject = "Orçamento de Serviço";
+            //msg.IsBodyHtml = true;
+            msg.Body = "Por favor, Responda esse email autorizando ou não o orçamento em anexo.";
+            msg.To.Add("crystofher_lins@yahoo.com.br");
+
+            //preparando o anexo
+            Warning[] warnings;
+            string[] streamids;
+            string mimeType;
+            string encoding;
+            string extension;
+
+            byte[] bytes = reportViewer.LocalReport.Render
+            ("pdf", null, out mimeType, out encoding, out extension, out
+            streamids, out warnings);
+
+            MemoryStream memoryStream = new MemoryStream(bytes);
+            memoryStream.Seek(0, SeekOrigin.Begin);
+                        
+            Attachment attachment = new Attachment(memoryStream, "Orçamento.pdf");
+            msg.Attachments.Add(attachment);
+
+            //enviando o email
+            client.Send(msg);
+
+            memoryStream.Close();
+            memoryStream.Dispose();
         }
     }
 }

@@ -80,6 +80,7 @@ namespace Interface_UI
             tbBairro.Text = " bairro";
             tbCidade.Text = " cidade";
             tbCep.Text = " cep";
+            tbFone.Mask = "";
             tbFone.Text = " fone*";
             tbFone2.Mask = "";
             tbFone2.Text = " fone 2";

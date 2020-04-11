@@ -50,7 +50,7 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public DataTable Pesquisar_Cliente_CPFDAL(long cpf)
+        public DataTable Pesquisar_Cliente_CPFDAL(string cpf)
         {
             DataTable tabela = new DataTable();
             try
