@@ -453,5 +453,50 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public string[] Buscar_Conta_Email()
+        {
+            try
+            {
+                string server = string_server();                
+                conexao = new SqlConnection(server);
+                string[] info = new string[3];
+                SqlCommand qrComando = new SqlCommand("SELECT Email_Conta, Email_Senha, Email_Mensagem FROM Sistema WHERE ID = 1", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    info = new string[] { Convert.ToString(dados["Email_Conta"]), Convert.ToString(dados["Email_Senha"]), Convert.ToString(dados["Email_Mensagem"])};                   
+                }
+                conexao.Close();
+                return info;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Gravar_Conta_Email(string[] args)
+        {
+            try
+            {
+                string server = string_server();
+                string[] s = new string[3];
+                s = args;
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Sistema SET Email_Conta = @email, Email_Senha = @senha, Email_Mensagem = @msg" +
+                    " WHERE ID = 1", conexao);
+                qrComando.Parameters.AddWithValue("email", args[0]);
+                qrComando.Parameters.AddWithValue("senha", args[1]);
+                qrComando.Parameters.AddWithValue("msg", args[2]);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
     }
 }

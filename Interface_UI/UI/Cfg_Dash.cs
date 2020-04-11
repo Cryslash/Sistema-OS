@@ -178,7 +178,8 @@ namespace Interface_UI
       {
           cbUser.Items.Add(usuario);
           cbUser.SelectedIndex = 0;
-          Cryptography cry = new Cryptography();
+            Cfg_BLL cfg = new Cfg_BLL();
+            Cryptography cry = new Cryptography();
           if (nivel == "administrador")
           {
               Atualizar_dtServicos();
@@ -189,14 +190,18 @@ namespace Interface_UI
               lblTrocarSenha.Visible = false;
               tbTrocarSenha.Visible = false;
                 lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
-                XML_DB_Info DB =  XML_DB_Info.LoadFromFile("conexao.xml");
-                tbServerDB.Text = DB.Server;
-                tbUserDB.Text = DB.User;
-                tbPassDB.Text = cry.Decrypt(DB.Pass);
+                /*  XML_DB_Info DB =  XML_DB_Info.LoadFromFile("conexao.xml");
+                  tbServerDB.Text = DB.Server;
+                  tbUserDB.Text = DB.User;
+                  tbPassDB.Text = cry.Decrypt(DB.Pass); */
+                string[] email_info = new string[3];
+                email_info = cfg.Buscar_Conta_EmailDAL();
+                tbAccount.Text = email_info[0];
+                tbAccountPass.Text = cry.Decrypt(email_info[1]);
+                rtbMenssage.Text = email_info[2];
           }
           
-            tbHId.Text = HardwareID.Get_HardwareId;
-            Cfg_BLL cfg = new Cfg_BLL();
+            tbHId.Text = HardwareID.Get_HardwareId;            
             if (cfg.Ler_PeriodoDAL() != "")
             {
                 if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
@@ -620,23 +625,28 @@ namespace Interface_UI
             }
         }            
 
-        private void btnSalvarConexao_Click(object sender, EventArgs e)
+        private void btnSalvarEmail_Click(object sender, EventArgs e)
         {
-            if (tbServerDB.Text != "" && tbUserDB.Text != "" && tbPassDB.Text != "")
-            {
-                XML_DB_Info gravar = new XML_DB_Info();
-                Cryptography cry = new Cryptography();
-                
-                gravar.Server = tbServerDB.Text;
-                gravar.User = tbUserDB.Text;
-                gravar.Pass = cry.Encrypt(tbPassDB.Text);
-                gravar.Save("conexao.xml");
-                MessageBox.Show("As Informações Foram Salvas.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
-            else
-            {
-                MessageBox.Show("Entre com as Informações de Conexão do Banco de Dados.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+            /*   if (tbAccount.Text != "" && tbUserDB.Text != "" && tbAccountPass.Text != "")
+               {
+                   XML_DB_Info gravar = new XML_DB_Info();
+                   Cryptography cry = new Cryptography();
+
+                   gravar.Server = tbAccount.Text;
+                   gravar.User = tbUserDB.Text;
+                   gravar.Pass = cry.Encrypt(tbAccountPass.Text);
+                   gravar.Save("conexao.xml");
+                   MessageBox.Show("As Informações Foram Salvas.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
+               }
+               else
+               {
+                   MessageBox.Show("Entre com as Informações de Conexão do Banco de Dados.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
+               } */
+            Cfg_BLL cfg = new Cfg_BLL();
+            Cryptography cry = new Cryptography();
+            string[] s = new string[] { tbAccount.Text, cry.Encrypt(tbAccountPass.Text), rtbMenssage.Text };
+            cfg.Gravar_Conta_EmailDAL(s);
+            MessageBox.Show("As Informações Foram Salvas.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void btnRegistrar_Click(object sender, EventArgs e)

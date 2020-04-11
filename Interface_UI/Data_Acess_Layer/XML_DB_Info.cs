@@ -157,7 +157,7 @@ namespace Interface_UI
     }
     public class Mail
     {
-        public void sendMail(ReportViewer reportViewer)
+        public void sendMail(ReportViewer reportViewer, string email)
         {
             SmtpClient client = new SmtpClient();
             NetworkCredential credential = new NetworkCredential();
@@ -171,19 +171,22 @@ namespace Interface_UI
 
             //credenciais de acesso ao email
             Cryptography cry = new Cryptography();
-            credential.UserName = "noreply.CLSoftware@gmail.com";
-            credential.Password = "V@leri@321!";
+            Cfg_BLL cfg = new Cfg_BLL();
+            string[] s = new string[3];
+            s = cfg.Buscar_Conta_EmailDAL();
+            credential.UserName = s[0];
+            credential.Password = cry.Decrypt(s[1]);
 
             //definir as credenciais do client
             client.Credentials = credential;
 
             //preparar a mensagem para enviar
             MailMessage msg = new MailMessage();
-            msg.From = new MailAddress("noreply.CLSoftware@gmail.com");
+            msg.From = new MailAddress(s[0]);
             msg.Subject = "Orçamento de Serviço";
-            //msg.IsBodyHtml = true;
-            msg.Body = "Por favor, Responda esse email autorizando ou não o orçamento em anexo.";
-            msg.To.Add("crystofher_lins@yahoo.com.br");
+            msg.IsBodyHtml = true;
+            msg.Body = s[2];
+            msg.To.Add(email);
 
             //preparando o anexo
             Warning[] warnings;

@@ -201,6 +201,33 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        // Email
+        public string[] Buscar_Conta_EmailDAL()
+        {
+            try
+            {
+                Cfg_DAL cfg = new Cfg_DAL();
+                string[] s = new string[3];
+                s = cfg.Buscar_Conta_Email() ;
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Gravar_Conta_EmailDAL(string[] args)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Gravar_Conta_Email(args);                
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         //Dados Empresa
         public void Atualizar_DadosDAL(Modelo_Dados_Empresa modelo)
         {

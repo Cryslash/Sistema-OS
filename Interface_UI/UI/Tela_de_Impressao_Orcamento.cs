@@ -14,6 +14,7 @@ namespace Interface_UI
     public partial class Tela_de_Impressao_Orcamento : Form
     {
         bool sendMail = false;
+        string cpf = string.Empty;
         public Tela_de_Impressao_Orcamento (Modelo_Cliente modelo,Modelo_Equipamento modelo2, Modelo_Dados_Empresa modelo3,
                                   int num, string obs, List<Item_Servico> itemservico, int prev, bool send)
         {
@@ -96,6 +97,7 @@ namespace Interface_UI
             reportViewer1.RefreshReport();
 
             sendMail = send;
+            cpf = modelo.Cpf;
         }
 
         private void Tela_de_Impressao_Load(object sender, EventArgs e)
@@ -103,8 +105,11 @@ namespace Interface_UI
             this.reportViewer1.RefreshReport();
             if (sendMail == true)
             {
+                Clientes_BLL bll = new Clientes_BLL();
+                DataTable tabela = bll.Pesquisar_Cliente_CPFDAL(cpf);
                 Mail mail = new Mail();
-                mail.sendMail(reportViewer1);
+                string email = Convert.ToString(tabela.Rows[0][10]);
+                mail.sendMail(reportViewer1, email);
             }
         }
 
