@@ -24,7 +24,6 @@ namespace Interface_UI
                 throw erro;
             }
         }
-
         public void Atualizar_OrcamentoDAL(int id, string str)
         {
             try
@@ -36,6 +35,18 @@ namespace Interface_UI
             {
                 throw erro;
             }            
+        }
+        public void Finalizar_OrcamentoDAL(int id, string str)
+        {
+            try
+            {
+                orcamentoDal = new Orcamento_DAL();
+                orcamentoDal.Finalizar_Orcamento(id, str);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
         }
         public void Gravar_Aprovacao_OrcamentoDAL(int id)
         {

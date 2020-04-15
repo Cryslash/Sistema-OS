@@ -290,7 +290,7 @@
             this.btnAtualizar_Orcamento.Text = " Atualizar\r\nO.S.";
             this.btnAtualizar_Orcamento.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnAtualizar_Orcamento.UseVisualStyleBackColor = false;
-            this.btnAtualizar_Orcamento.Click += new System.EventHandler(this.btnAprovar_Orcamento_Click);
+            this.btnAtualizar_Orcamento.Click += new System.EventHandler(this.btnAtualizar_Orcamento_Click);
             // 
             // ckbResumo
             // 

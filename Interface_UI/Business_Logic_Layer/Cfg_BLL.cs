@@ -207,7 +207,7 @@ namespace Interface_UI
             try
             {
                 Cfg_DAL cfg = new Cfg_DAL();
-                string[] s = new string[3];
+                string[] s = new string[4];
                 s = cfg.Buscar_Conta_Email() ;
                 return s;
             }

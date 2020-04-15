@@ -11,6 +11,7 @@ namespace Interface_UI
 {
     public partial class fcaServico : Form
     {
+        //Instancias criadas mas com valor nulo para serem utilizadas para passar para outros formularios.
         public fPrincipal fprincipal = null;
         public Home_Dash home = null;
 
@@ -22,39 +23,45 @@ namespace Interface_UI
 
         private void btnAvancar_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(1);
             imagem_equipamento.Image = imagens_verdes.Images[1];
         }
 
         private void btnVoltar_2_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(0);
             imagem_equipamento.Image = imagens_cinzas.Images[1];
         }
 
         private void btnAvancar_2_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(2);
             imagem_orcamento.Image = imagens_verdes.Images[2];
         }
 
         private void btnVoltar3_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(1);
             imagem_orcamento.Image = imagens_cinzas.Images[2];
-
         }
 
         public void fcaServico_Load(object sender, EventArgs e)
         {
             OS_BLL osBLL = new OS_BLL();
+            //passando as imagens da coleção para a picturebox correspondente.
             imagem_cliente.Image = imagens_verdes.Images[0];
-            imagem_equipamento.Image = imagens_cinzas.Images[1];          
+            imagem_equipamento.Image = imagens_cinzas.Images[1];
+            //Definir numero da O.S. no momento da Abertura.
             tbNumeroOS.Text = Convert.ToString(osBLL.Buscar_Num_OSDAL() + 1);
+            //Definir Data e Situação no momento da Abertura.
             tbData.Text = DateTime.Now.ToString();
             tbDataSituacao.Text = DateTime.Now.ToString();
         }
-
+        //Preenche o combobox Cliente com informações do banco de dados.
         public void Encher_CbCliente()
         {
             OS_BLL osBLL = new OS_BLL();
@@ -65,10 +72,11 @@ namespace Interface_UI
                 if (row["CPF"].ToString() != "")
                 { linha = " - "; }
                 else { linha = ""; }
+                //Monta os itens em cada linha no formato ID - Nome - CPF
                 cbCliente.Items.Add(Convert.ToString(row["ID"]) + " - " + row["Nome"] + linha + row["CPF"]);
             }
         }
-
+        //Preenche o combobox Serviços com informações do banco de dados.
         public void Encher_CbServicos()
         {
             OS_BLL osBLL = new OS_BLL();
@@ -76,10 +84,11 @@ namespace Interface_UI
             tabela = osBLL.ServicosDAL();
             foreach (DataRow row in tabela.Rows)
             {
+                //Monta os itens em cada linha no formato ID - Serviço - Valor
                 cbServicos.Items.Add(Convert.ToString(row["ID"]) + " - " + row["Servico"] + " - " + row["Valor"]);
             }
         }
-
+        //Preenche o combobox Categoria com informações do banco de dados.
         public void Encher_CbCategoria()
         {
             OS_BLL osBLL = new OS_BLL();
@@ -90,16 +99,15 @@ namespace Interface_UI
                 cbCategoria.Items.Add(Convert.ToString(row["Categoria"]));
             }
         }
-
+        //Coleta o ID do cliente faz a busca no banco de dados e mostra o resultado no datatable Clientes.
         private void cbCliente_SelectedIndexChanged(object sender, EventArgs e)
         {
             try
             {
-                OS_BLL osBLL = new OS_BLL();
-                int id;
+                OS_BLL osBLL = new OS_BLL();                
                 string texto;
                 texto = cbCliente.Text.Substring(0, cbCliente.Text.IndexOf("-")).Trim();
-                id = Convert.ToInt32(texto);
+                int id = Convert.ToInt32(texto);
                 dtClientes.DataSource = osBLL.Mostrar_NomeCliente_PorIDDAL(id);
                 dtClientes.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             }
@@ -110,7 +118,7 @@ namespace Interface_UI
             dtClientes.ClearSelection();
             imagem_cliente.Focus();
         }
-
+        //Limpa os Campos.
         private void Limpar_CamposOS()
         {
             OS_BLL osBLL = new OS_BLL();
@@ -135,11 +143,18 @@ namespace Interface_UI
         {
             try
             {
+                //Testa as condições para iniciar a abertura.
                 if (cbCliente.Text != "" && cbCategoria.Text != "" || cbCategoria.Enabled == false)
                 {
+                    //Cria e instancia as classes que serão utilizadas.
                     Modelo_OS OS = new Modelo_OS();
                     Modelo_Equipamento equipamento = new Modelo_Equipamento();
+                    Modelo_Cliente cliente = new Modelo_Cliente();
+                    Modelo_Dados_Empresa empresa = new Modelo_Dados_Empresa();
                     OS_BLL osBLL = new OS_BLL();
+                    Cfg_BLL cfg = new Cfg_BLL();
+
+                    //Passa os valores para as classses.
                     OS.ClienteID = Convert.ToInt32(dtClientes.Rows[0].Cells[0].Value);
                     OS.Atendente = tbAtendente.Text;
                     OS.Data = Convert.ToDateTime(tbData.Text);
@@ -148,47 +163,60 @@ namespace Interface_UI
                     equipamento.Marca = tbMarca.Text;
                     equipamento.Modelo = tbModelo.Text;
                     equipamento.Serial = tbNumeroSerie.Text;
-                    string chkl = null;
-                    foreach (string s in checkedListBoxEqp.CheckedItems)
-                        {
-                        if (chkl == null)
-                            chkl = s;
-                        else
-                            chkl = chkl + "," + s; 
-                        }
-                    if (chkl == null)
-                        {
-                          chkl = "";
-                        } 
-                    equipamento.ChkList = chkl;
                     equipamento.OBS = rtbInfoIniciais.Text;
                     equipamento.OSID = Convert.ToInt32(tbNumeroOS.Text);
+
+                    //Testa cada linha do checklistbox e armazena cada valor separando-os por uma ",".
+                    string chkl = null;
+                    foreach (string s in checkedListBoxEqp.CheckedItems)
+                    {
+                        if (chkl == null)
+                        {
+                            chkl = s;
+                        }
+                        else
+                        {
+                            chkl = chkl + "," + s;
+                        }
+                    }
+                    if (chkl == null)
+                    {
+                        chkl = string.Empty;
+                    } 
+                    equipamento.ChkList = chkl;
+                    
+                    //Testa se o combobox Categoria esta abilitado. Caso esteja, grava as informações no Banco de Dados.
+                    // O combobox abilitado significa que a OS ainda não foi listada.
                     if (cbCategoria.Enabled == true)
                     {
                         osBLL.Gravar_OSDAL(OS);
                         osBLL.Gravar_EquipamentoDAL(equipamento);
-                    }                    
-                    Modelo_Cliente modelocliente = new Modelo_Cliente();
-                    modelocliente.Nome = dtClientes.Rows[0].Cells[1].Value.ToString(); 
-                    modelocliente.Cpf = dtClientes.Rows[0].Cells[2].Value.ToString(); 
-                    modelocliente.Endereco = dtClientes.Rows[0].Cells[3].Value.ToString();
-                    modelocliente.Bairro = dtClientes.Rows[0].Cells[4].Value.ToString();
-                    modelocliente.Cidade = dtClientes.Rows[0].Cells[5].Value.ToString();
-                    modelocliente.Estado = dtClientes.Rows[0].Cells[7].Value.ToString();
-                    modelocliente.Cep = dtClientes.Rows[0].Cells[6].Value.ToString();
-                    modelocliente.Email = dtClientes.Rows[0].Cells[10].Value.ToString();
-                    modelocliente.Fone = dtClientes.Rows[0].Cells[8].Value.ToString();
-                    modelocliente.Cel = dtClientes.Rows[0].Cells[9].Value.ToString();
+                    }
 
-                    Modelo_Dados_Empresa modelo_empresa = new Modelo_Dados_Empresa();
-                    Cfg_BLL cfg = new Cfg_BLL();
-                    modelo_empresa = cfg.Buscar_DadosDAL();
-                    Tela_de_Impressao_Entrada impressao2 = new Tela_de_Impressao_Entrada(modelocliente, equipamento, modelo_empresa, Convert.ToInt32(
+                    //Passa as informações do Cliente para a classe.
+                    cliente.Nome = dtClientes.Rows[0].Cells[1].Value.ToString(); 
+                    cliente.Cpf = dtClientes.Rows[0].Cells[2].Value.ToString(); 
+                    cliente.Endereco = dtClientes.Rows[0].Cells[3].Value.ToString();
+                    cliente.Bairro = dtClientes.Rows[0].Cells[4].Value.ToString();
+                    cliente.Cidade = dtClientes.Rows[0].Cells[5].Value.ToString();
+                    cliente.Estado = dtClientes.Rows[0].Cells[7].Value.ToString();
+                    cliente.Cep = dtClientes.Rows[0].Cells[6].Value.ToString();
+                    cliente.Email = dtClientes.Rows[0].Cells[10].Value.ToString();
+                    cliente.Fone = dtClientes.Rows[0].Cells[8].Value.ToString();
+                    cliente.Cel = dtClientes.Rows[0].Cells[9].Value.ToString();
+                                        
+                    //Busca os dados da empresa no banco de dados.
+                    empresa = cfg.Buscar_DadosDAL();
+
+                    //Chama a tela de impressão de folha da entrada.
+                    Tela_de_Impressao_Entrada impressao2 = new Tela_de_Impressao_Entrada(cliente, equipamento, empresa, Convert.ToInt32(
                                                                         tbNumeroOS.Text));
                     impressao2.Show();
                     MessageBox.Show("Abertura realizada com Sucesso, Aguardando Orçamento.", "Mensagem do Sistema",
                                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Limpar_CamposOS();
+
+                    //Clica no botão inicio para chamar a instancia da HomeDash.
                     fprincipal.btnInicio.PerformClick();
                 }
                 else
@@ -207,6 +235,7 @@ namespace Interface_UI
         {
             try
             {
+                // Testa se a caixa previsão de conclusão foi preenchida.
                 if(nudConclusao.Value == 0)
                 {
                     MessageBox.Show("Defina a Previsão de Conclusão do Serviço.", "Mensagem do Sistema",
@@ -214,20 +243,27 @@ namespace Interface_UI
                 }
                 else
 
+                // Confirmação de ação
                 if (MessageBox.Show("Prosseguir com a Abertura de Orçamento?", "Mensagem do Sistema",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                 {
+                    // Cria e Instancia as classes que serão utilizadas.
                     Orcamento_BLL orcamentoBll = new Orcamento_BLL();
-                    Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
-                    Modelo_Cliente modelocliente = new Modelo_Cliente();
-                    Modelo_Equipamento modeloequipamento = new Modelo_Equipamento();
-                    Modelo_Dados_Empresa modelodados = new Modelo_Dados_Empresa();
-                    modeloequipamento.Nome = cbCategoria.Text;
-                    modeloequipamento.Marca = tbMarca.Text;
-                    modeloequipamento.Modelo = tbModelo.Text;
-                    modeloequipamento.Serial = tbNumeroSerie.Text;
-                    modeloequipamento.OBS = rtbInfoIniciais.Text;
+                    Cfg_BLL cfg = new Cfg_BLL();
 
+                    Modelo_Dados_Orcamento orcamento = new Modelo_Dados_Orcamento();
+                    Modelo_Cliente cliente = new Modelo_Cliente();
+                    Modelo_Equipamento equipamento = new Modelo_Equipamento();
+                    Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
+                
+                    // Passa os valores para a classe Modelo_Equipamento.
+                    equipamento.Nome = cbCategoria.Text;
+                    equipamento.Marca = tbMarca.Text;
+                    equipamento.Modelo = tbModelo.Text;
+                    equipamento.Serial = tbNumeroSerie.Text;
+                    equipamento.OBS = rtbInfoIniciais.Text;
+
+                    //Testa cada linha do checklistbox e armazena cada valor separando-os por uma ",".
                     string chkl = null;
                     foreach (string s in checkedListBoxEqp.CheckedItems)
                     {
@@ -240,24 +276,28 @@ namespace Interface_UI
                     {
                         chkl = "";
                     }
-                    modeloequipamento.ChkList = chkl;
+                    equipamento.ChkList = chkl;                    
+                    dados = cfg.Buscar_DadosDAL();
 
-                    Cfg_BLL cfg = new Cfg_BLL();
-                    modelodados = cfg.Buscar_DadosDAL();
+                    //Passando os dados do orçamento.
+                    orcamento.Id = Convert.ToInt32(tbNumeroOS.Text);
+                    orcamento.Obs = rtbObsTec.Text;
+                    orcamento.Situacao = "Aguardando Aprovação";
+                    orcamento.Previsao = Convert.ToInt32(nudConclusao.Value);
 
-                    modelo.Id = Convert.ToInt32(tbNumeroOS.Text);
-                    modelo.Obs = rtbObsTec.Text;
-                    modelo.Situacao = "Aguardando Aprovação";
-                    modelo.Previsao = Convert.ToInt32(nudConclusao.Value);
-
+                    //Contando quantas linhas possui a datatable Serviços.
+                    int cont = new int();
+                    cont = dtServicos.Rows.Count;
+                    
+                    //Criando uma tabela vazia.
                     DataTable tabela = new DataTable();
+                    //Criando e Nomeando as Colunas.
                     tabela.Columns.Add("ID", typeof(string));
                     tabela.Columns.Add("Servico", typeof(string));
                     tabela.Columns.Add("Valor", typeof(string));
+                    
+                    //Passando os dados da datatable Serviços para as linhas da nova tabela.
                     DataRow row;
-                    int cont = new int();
-                    cont = dtServicos.Rows.Count;
-
                     for (int i = 0; i < cont; i++)
                     {
                         row = tabela.NewRow();
@@ -265,48 +305,60 @@ namespace Interface_UI
                         row["Servico"] = dtServicos.Rows[i].Cells[1].Value;
                         row["Valor"] = dtServicos.Rows[i].Cells[2].Value;
                         tabela.Rows.Add(row);
-                    }                                        
-                    if (cbServicos.Visible == true)  //Salva no DB as informações; Se o teste for falso apenas monta a tela de impressão
+                    }
+                    //Salva no DB as informações; Se o teste for falso apenas monta a tela de impressão
+                    if (cbServicos.Visible == true)  
                     {
-
                         OS_BLL osBLL = new OS_BLL();
-                        osBLL.Gravar_Observacoes_OrcamentoDAL(modelo);
+                        osBLL.Gravar_Observacoes_OrcamentoDAL(orcamento);
                         int idTabela = Convert.ToInt32(tbNumeroOS.Text);
-                        osBLL.Gravar_Itens_ServicosDAL(tabela, idTabela);
-                        //  string texto = cbCliente.Text.Substring(0, cbCliente.Text.IndexOf("-")).Trim();
+                        osBLL.Gravar_Itens_ServicosDAL(tabela, idTabela);                        
                     }
-                    if (btnOrcamento.Text == "Reemitir") //Atualiza a Data da Emissao do Orçamento
+                    //Atualiza a Data da Emissao do Orçamento
+                    if (btnOrcamento.Text == "Reemitir")
                     {
                         OS_BLL osBLL = new OS_BLL();
-                        osBLL.Gravar_Observacoes_OrcamentoDAL(modelo);
+                        osBLL.Gravar_Observacoes_OrcamentoDAL(orcamento);
                     }
+                    // Coletando as informações do Cliente atravez do ID.
                     int id = Convert.ToInt32(dtClientes.Rows[0].Cells[0].Value);
-                    modelocliente = orcamentoBll.Dados_do_ClienteDAL(id);                    
+                    cliente = orcamentoBll.Dados_do_ClienteDAL(id);
+
+                    //Criando uma Lista;
                     List<Item_Servico> m_item_servico = new List<Item_Servico>();
+
+                    //Testando se a linha 0 coluna 0 da datatable Serviços possui um id ou não.
                     for (int i = 0; i < cont; i++)
                     {
                         string teste = Convert.ToString(dtServicos.Rows[i].Cells[0].Value);
+                    //se o teste realizado retornar "-" ou "" passa o valor 0 para a variavel.
                         if ((teste == "-")||(teste == ""))
-                        {teste = "0";}                      
-                         
-                            m_item_servico.Add(new Item_Servico(Convert.ToInt32(teste),
-                            Convert.ToString(dtServicos.Rows[i].Cells[1].Value),                            
-                            Convert.ToDecimal(dtServicos.Rows[i].Cells[2].Value.ToString().Replace("R", "").Replace("$", "")))); // tirando cifrao
+                        {
+                            teste = "0";
+                        }
+                    //Passa as informações para dentro da lista criada.
+                    //a lista contém apenas os serviços que não possui ID.
+                        m_item_servico.Add(new Item_Servico(Convert.ToInt32(teste),
+                        Convert.ToString(dtServicos.Rows[i].Cells[1].Value),
+                    //tirando cifrao
+                        Convert.ToDecimal(dtServicos.Rows[i].Cells[2].Value.ToString().Replace("R", "").Replace("$", ""))));
                     }
+                    //Enviar Email se true.
                     bool sendMail = false;
-                    if (MessageBox.Show("Deseja enviar também uma cópia por email?", "Mensagem do Sistema",
-                          MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    if (ckbEnviarEmail.Checked == true)
                     {
                         sendMail = true;
                     }
-                    Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(modelocliente, modeloequipamento, modelodados, Convert.ToInt32(
+                    //Chama a tela de impressão de orçamento.
+                    Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, dados, Convert.ToInt32(
                                                                         tbNumeroOS.Text), rtbObsTec.Text.ToString(),
-                                                                        m_item_servico, modelo.Previsao, sendMail);
+                                                                        m_item_servico, orcamento.Previsao, sendMail);                    
                     impressao.Show();
                     MessageBox.Show("Orçamento realizado com sucesso.", "Mensagem do Sistema",
                           MessageBoxButtons.OK, MessageBoxIcon.Information);
-
-                        fprincipal.btnInicio.PerformClick();
+                    
+                    //Clica no botão inicio para chamar a instancia da HomeDash.
+                    fprincipal.btnInicio.PerformClick();
                 }
             }
             catch (Exception erro)
@@ -323,12 +375,12 @@ namespace Interface_UI
                 OS_BLL osBll = new OS_BLL();
                 DataTable tabela = new DataTable();
                 string id;
-                id = cbServicos.Text.Substring(0, cbServicos.Text.IndexOf("-")).Trim(); //pegando o id que vem antes do -
+                //pegando o id que vem antes do "-".
+                id = cbServicos.Text.Substring(0, cbServicos.Text.IndexOf("-")).Trim();
                 tabela = osBll.Buscar_Servico_Por_IDDAL(Convert.ToInt32(id));
                 foreach (DataRow row in tabela.Rows)
                 {
-                    dtServicos.Rows.Add(row["ID"], row["Servico"], row["Valor"] + " R$");
-                    //   dtServicos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                    dtServicos.Rows.Add(row["ID"], row["Servico"], row["Valor"] + " R$");                    
                     valor = valor + Convert.ToDecimal(row["Valor"]);
                     lbValor.Text = "Valor : " + valor + " R$";
                 }
@@ -344,13 +396,15 @@ namespace Interface_UI
         {
             try
             {
-                if (tbItem.Text != "")
+                if (tbItem.Text != string.Empty)
                 {
-                    if (tbPrecoItem.Text != "")
+                    if (tbPrecoItem.Text != string.Empty)
                     {
+                        //adicionando um item ao datatable Serviços.
                         dtServicos.Rows.Add("-", tbItem.Text,
                         Convert.ToDecimal(tbPrecoItem.Text).ToString("#,##0.00") + " R$");
                         valor = valor + Convert.ToDecimal(tbPrecoItem.Text);
+                        //Mostrando o valor total no label Valor.
                         lbValor.Text = "Valor : " + valor + " R$";
                     }
                 }
@@ -369,20 +423,21 @@ namespace Interface_UI
 
         private void btnVoltar4_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(2);
             imagem_reparo.Image = imagens_cinzas.Images[3];
         }
 
         private void btnAvancar3_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(3);
             imagem_reparo.Image = imagens_verdes.Images[3];
         }
 
         private void cbFinalizar_SelectedIndexChanged(object sender, EventArgs e)
         {
-            cbSituacao.SelectedIndex = -1;
-            //cbSituacao.Text = "";
+            cbSituacao.SelectedIndex = -1;            
             btnOk.Focus();
         }
 
@@ -392,13 +447,17 @@ namespace Interface_UI
             {
                 try
                 {
+                    //Testa se a resposta for Yes.
+                    //Se for prossegue para o laço.
                     if (MessageBox.Show("Atualizar Situação do Orçamento para: " +cbSituacao.Text.ToString()+"?", "Mensagem do Sistema",
                                       MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
                     {
                         Orcamento_BLL orcamentoBll = new Orcamento_BLL();
+                        //Grava no banco de dados a situação escolhida e a data.
                         orcamentoBll.Atualizar_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text), cbSituacao.Text);
                         MessageBox.Show("Atualizado com Sucesso.", "Mensagem do Sistema", MessageBoxButtons.OK,
                             MessageBoxIcon.Information);
+                        //Grava no banco de dados a aprovação e a data de aprovação do orçamento.
                         if (cbSituacao.Text == "Orçamento Aprovado")
                         {
                             orcamentoBll.Gravar_Aprovacao_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text));
@@ -415,6 +474,7 @@ namespace Interface_UI
 
         private void imagem_cliente_Click(object sender, EventArgs e)
         {            
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(0);
             imagem_equipamento.Image = imagens_cinzas.Images[1];
             imagem_orcamento.Image = imagens_cinzas.Images[2];
@@ -423,7 +483,8 @@ namespace Interface_UI
         }
 
         private void imagem_equipamento_Click(object sender, EventArgs e)
-        {            
+        {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(1);
             imagem_equipamento.Image = imagens_verdes.Images[1];
             imagem_orcamento.Image = imagens_cinzas.Images[2];
@@ -432,9 +493,12 @@ namespace Interface_UI
         }
 
         private void imagem_orcamento_Click(object sender, EventArgs e)
-        {            
+        {   
+            //Testa se o combobox está com a propriedade visible = off.
+            //Para impedir de avançar para a aba de orçamento.
             if (cbCategoria.Enabled == false)
             {
+                //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
                 tabPage.SelectTab(2);
                 imagem_equipamento.Image = imagens_verdes.Images[1];
                 imagem_orcamento.Image = imagens_verdes.Images[2];
@@ -445,8 +509,11 @@ namespace Interface_UI
 
         private void imagem_reparo_Click(object sender, EventArgs e)
         {
+            //Testa se o combobox e o richtextbox ObsTec estão com a propriedade visible = off.
+            //Para impedir de avançar para a aba seguinte.
             if (cbCategoria.Enabled == false && rtbObsTec.Enabled == false)
             {
+                //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
                 tabPage.SelectTab(3);
                 imagem_equipamento.Image = imagens_verdes.Images[1];
                 imagem_orcamento.Image = imagens_verdes.Images[2];
@@ -457,6 +524,7 @@ namespace Interface_UI
 
         private void btnReset_Click(object sender, EventArgs e)
         {
+            //Limpa a datatable Serviços de todas as informações inseridas.
             dtServicos.Rows.Clear();
             cbServicos.SelectedIndex = -1;
             tbItem.Text = "";
@@ -469,6 +537,7 @@ namespace Interface_UI
         {
             if (cbAtual.Text == "Aguardando Aprovação")
             {
+                //Passando os itens para combobox Situação.
                 string[] listSituacao = new string[] { "Orçamento Aprovado", "Orçamento Não Aprovado", "Cancelado" };
                 cbSituacao.Items.Clear();
                 cbSituacao.Items.AddRange(listSituacao);
@@ -480,7 +549,7 @@ namespace Interface_UI
             checkedListBoxEqp.ClearSelected();
         }
 
-        private void button1_Click(object sender, EventArgs e)
+        private void btnVoltarHome_Click(object sender, EventArgs e)
         {
                 this.Close();
                 fprincipal.lbMarcador.Top = fprincipal.btnInicio.Top;
@@ -494,11 +563,15 @@ namespace Interface_UI
             {
                 OS_BLL osBll = new OS_BLL();
                 checkedListBoxEqp.Items.Clear();
+                //Pasando as informações do checklist do banco de dados para a array.
+                //As informações estão sendo "splitadas" na ",".
                 string[] chklist = osBll.Categoria_Por_NomeDAL(cbCategoria.Text).Split(',');
 
+                //testa se a informações no checklist.
+                //Caso não, o checklist não é montado.                
                 foreach (string s in chklist)
                 {
-                    if (s == "")
+                    if (s == string.Empty)
                     {
                         checkedListBoxEqp.Items.Clear();
                     }
@@ -507,7 +580,6 @@ namespace Interface_UI
                         checkedListBoxEqp.Items.Add(s);
                     }
                 }
-
             }
             catch (Exception erro)
             {
@@ -522,6 +594,8 @@ namespace Interface_UI
 
         private void checkedListBoxEqp_ItemCheck(object sender, ItemCheckEventArgs e)
         {
+            //Impede de mudar o valor do checkbox.
+            //Dessa forma apenas mostra esses valores.
             if (cbCategoria.Enabled == false)
             {
                 e.NewValue = e.CurrentValue;
@@ -530,12 +604,14 @@ namespace Interface_UI
 
         private void btnAvancar4_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(4);
             imagem_finalizar.Image = imagens_verdes.Images[4];
         }
 
         private void btnVoltar5_Click(object sender, EventArgs e)
         {
+            //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
             tabPage.SelectTab(3);
             imagem_finalizar.Image = imagens_cinzas.Images[4];
         }
@@ -544,6 +620,7 @@ namespace Interface_UI
         {
             if (cbAtual.Text == "Concluído")
             {
+                //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
                 tabPage.SelectTab(4);
                 imagem_equipamento.Image = imagens_verdes.Images[1];
                 imagem_orcamento.Image = imagens_verdes.Images[2];
@@ -557,24 +634,36 @@ namespace Interface_UI
             if (MessageBox.Show("Realizar a Retirada do Equipamento para o Cliente?", "Mensagem do Sistema",
                                 MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
+                //criando as classes que serão utilizadas.
                 OS_BLL osBll = new OS_BLL();
-                Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
-                osBll.Gravar_Data_RetiradaDAL(Convert.ToInt32(tbNumeroOS.Text));                
-                modelo = osBll.Dados_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text));
-                pSituacao.Visible = false;
-                lbServicoConcluido.Text = modelo.UltimaAlteracao.ToString();
-                pConcluido.Visible = false;
-                lbDataRetirada.Text = osBll.Data_Equipamento_foi_RetiradoDAL(Convert.ToInt32(tbNumeroOS.Text));
+                Modelo_Dados_Orcamento orcamento = new Modelo_Dados_Orcamento();
                 Orcamento_BLL orcamentoBll = new Orcamento_BLL();
-                orcamentoBll.Atualizar_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text), "Concluído");
+                
+                //Passando os dados do orçamento do banco de dados para a classe.
+                orcamento = osBll.Dados_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text));
+
+                //Alterações visuais no form.
+                pSituacao.Visible = false;
+                pConcluido.Visible = false;
+                lbServicoConcluido.Text = orcamento.UltimaAlteracao.ToString();
+                lbDataRetirada.Text = osBll.Data_Equipamento_foi_RetiradoDAL(Convert.ToInt32(tbNumeroOS.Text));
+
+                //Gravando no banco de dados a data da retirada do equipamento.
+                osBll.Gravar_Data_RetiradaDAL(Convert.ToInt32(tbNumeroOS.Text));
+                
+                //Gravando a situação "Concluído" no banco de dados.
+                orcamentoBll.Finalizar_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text), "Concluído");
+
+                //Clica no botão inicio para chamar a instancia da HomeDash.
                 fprincipal.btnInicio.PerformClick();
             }
         }
 
         private void btnReiradaOK_Click(object sender, EventArgs e)
         {
+            //Volta para a instancia que esta sobreposta.
+            //Isso é feito para que não se perca o estado dessa instancia.
             btnVoltarHome.PerformClick();
         }
     }
 }
-

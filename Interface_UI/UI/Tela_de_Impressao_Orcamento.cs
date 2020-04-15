@@ -110,6 +110,9 @@ namespace Interface_UI
                 Mail mail = new Mail();
                 string email = Convert.ToString(tabela.Rows[0][10]);
                 mail.sendMail(reportViewer1, email);
+
+                MessageBox.Show("Email enviado com sucesso.", "Mensagem do Sistema",
+                           MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
         }
 

@@ -71,6 +71,25 @@ namespace Interface_UI
                 throw erro;
             } 
         }
+        public void Finalizar_Orcamento(int id, string str)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrcomando = new SqlCommand("UPDATE OS SET Situacao = @STR WHERE ID = @ID", conexao);
+                qrcomando.Parameters.AddWithValue("@ID", id);                
+                qrcomando.Parameters.AddWithValue("@STR", str);
+                conexao.Open();
+                qrcomando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
         public void Gravar_Aprovacao_Orcamento(int id)
         {
             try

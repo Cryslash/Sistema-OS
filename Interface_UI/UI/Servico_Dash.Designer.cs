@@ -132,6 +132,7 @@
             this.imagens_verdes = new System.Windows.Forms.ImageList(this.components);
             this.imagens_cinzas = new System.Windows.Forms.ImageList(this.components);
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.ckbEnviarEmail = new System.Windows.Forms.CheckBox();
             this.fcaServicoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tabPage.SuspendLayout();
             this.pg1_OS_Cliente.SuspendLayout();
@@ -648,6 +649,7 @@
             // 
             // pg3_Orcamento
             // 
+            this.pg3_Orcamento.Controls.Add(this.ckbEnviarEmail);
             this.pg3_Orcamento.Controls.Add(this.nudConclusao);
             this.pg3_Orcamento.Controls.Add(this.label26);
             this.pg3_Orcamento.Controls.Add(this.btnReset);
@@ -739,7 +741,7 @@
             this.btnOrcamento.ForeColor = System.Drawing.Color.White;
             this.btnOrcamento.Image = ((System.Drawing.Image)(resources.GetObject("btnOrcamento.Image")));
             this.btnOrcamento.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnOrcamento.Location = new System.Drawing.Point(773, 59);
+            this.btnOrcamento.Location = new System.Drawing.Point(720, 73);
             this.btnOrcamento.Name = "btnOrcamento";
             this.btnOrcamento.Size = new System.Drawing.Size(117, 42);
             this.btnOrcamento.TabIndex = 32;
@@ -1391,7 +1393,7 @@
             this.btnVoltarHome.Text = "X";
             this.btnVoltarHome.UseVisualStyleBackColor = false;
             this.btnVoltarHome.Visible = false;
-            this.btnVoltarHome.Click += new System.EventHandler(this.button1_Click);
+            this.btnVoltarHome.Click += new System.EventHandler(this.btnVoltarHome_Click);
             // 
             // imagem_equipamento
             // 
@@ -1478,6 +1480,17 @@
             this.imagens_cinzas.Images.SetKeyName(2, "Lista de verificação_64.png");
             this.imagens_cinzas.Images.SetKeyName(3, "Chave inglesa_64.png");
             this.imagens_cinzas.Images.SetKeyName(4, "Selecionado_64.png");
+            // 
+            // ckbEnviarEmail
+            // 
+            this.ckbEnviarEmail.AutoSize = true;
+            this.ckbEnviarEmail.Location = new System.Drawing.Point(856, 81);
+            this.ckbEnviarEmail.Name = "ckbEnviarEmail";
+            this.ckbEnviarEmail.Size = new System.Drawing.Size(111, 30);
+            this.ckbEnviarEmail.TabIndex = 53;
+            this.ckbEnviarEmail.Text = "Enviar Orçamento\r\npor Email.";
+            this.ckbEnviarEmail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.ckbEnviarEmail.UseVisualStyleBackColor = true;
             // 
             // fcaServicoBindingSource
             // 
@@ -1628,5 +1641,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn ID;
         private System.Windows.Forms.DataGridViewTextBoxColumn Servico;
         private System.Windows.Forms.DataGridViewTextBoxColumn CValor;
+        public System.Windows.Forms.CheckBox ckbEnviarEmail;
     }
 }

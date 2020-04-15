@@ -172,7 +172,7 @@ namespace Interface_UI
             //credenciais de acesso ao email
             Cryptography cry = new Cryptography();
             Cfg_BLL cfg = new Cfg_BLL();
-            string[] s = new string[3];
+            string[] s = new string[4];
             s = cfg.Buscar_Conta_EmailDAL();
             credential.UserName = s[0];
             credential.Password = cry.Decrypt(s[1]);
@@ -183,9 +183,9 @@ namespace Interface_UI
             //preparar a mensagem para enviar
             MailMessage msg = new MailMessage();
             msg.From = new MailAddress(s[0]);
-            msg.Subject = "Orçamento de Serviço";
+            msg.Subject = s[2];
             msg.IsBodyHtml = true;
-            msg.Body = s[2];
+            msg.Body = s[3];
             msg.To.Add(email);
 
             //preparando o anexo
