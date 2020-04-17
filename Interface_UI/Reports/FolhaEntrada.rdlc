@@ -549,7 +549,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox15</rd:DefaultName>
-            <Top>11.19117cm</Top>
+            <Top>8.65117cm</Top>
             <Left>0.84301cm</Left>
             <Height>1.40202cm</Height>
             <Width>6.77881cm</Width>
@@ -565,7 +565,7 @@
             </Style>
           </Textbox>
           <Line Name="Line1">
-            <Top>11.98437cm</Top>
+            <Top>9.44437cm</Top>
             <Left>8.00036cm</Left>
             <Height>0cm</Height>
             <Width>7.63292cm</Width>
@@ -593,7 +593,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox16</rd:DefaultName>
-            <Top>12.05493cm</Top>
+            <Top>9.51493cm</Top>
             <Left>10.08585cm</Left>
             <Height>0.53826cm</Height>
             <Width>3.16146cm</Width>
@@ -611,121 +611,14 @@
           </Textbox>
           <Rectangle Name="Rectangle5">
             <ReportItems>
-              <Textbox Name="Textbox14">
+              <Textbox Name="Clausulas">
                 <CanGrow>true</CanGrow>
                 <KeepTogether>true</KeepTogether>
                 <Paragraphs>
                   <Paragraph>
                     <TextRuns>
                       <TextRun>
-                        <Value>Obs.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontWeight>Bold</FontWeight>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value> O </Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value>Pagamento será realizado a vista ou cartão de crédito na conclusão do serviço.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontSize>9pt</FontSize>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                    <Style />
-                  </Paragraph>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>Obs.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontWeight>Bold</FontWeight>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value xml:space="preserve"> </Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value>Ao concluir o Serviço, o cliente terá um prazo de até 30 dias para a retirada do(s) equipamento(s), podendo ser cobrada uma taxa diária de R$ 5,00 referentes aos custos de armazenagem e segurança do(s) equipamento(s), após 60 dias o equipamento poderá ser vendido a fim de cobrirmos todas as despesas relacionadas ao mesmo.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontSize>9pt</FontSize>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                    <Style />
-                  </Paragraph>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>Obs.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontWeight>Bold</FontWeight>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value> Só será autorizada a</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value> retirada do(s) equipamento(s), mediante apresentação, pelo cliente (ou procurador, desde que, préviamente comunicado e portando RG), desse documento.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontSize>9pt</FontSize>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                    <Style />
-                  </Paragraph>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>Obs.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontWeight>Bold</FontWeight>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value xml:space="preserve"> </Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value>Será Cobrada uma taxa de R$ 50,00 referente as análises feita(s) no(s) equipamento(s), cujo utilizamos tempo  e materiais, somente nos casos de: Desistencia na efetuação do reparo; Não autorização do Orçamento de serviços.</Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontSize>9pt</FontSize>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                    <Style />
-                  </Paragraph>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>Obs. </Value>
-                        <Style>
-                          <FontFamily>Times New Roman</FontFamily>
-                          <FontWeight>Bold</FontWeight>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value>A taxa referente a análise não será cobrada nos casos em que não possamos efetuar o reparo no equipamento.</Value>
+                        <Value>=Parameters!Clausulas.Value</Value>
                         <Style>
                           <FontFamily>Times New Roman</FontFamily>
                           <FontSize>9pt</FontSize>
@@ -735,9 +628,10 @@
                     <Style />
                   </Paragraph>
                 </Paragraphs>
-                <rd:DefaultName>Textbox14</rd:DefaultName>
+                <rd:DefaultName>Clausulas</rd:DefaultName>
+                <Top>0.07056cm</Top>
                 <Left>0.34937cm</Left>
-                <Height>3.69118cm</Height>
+                <Height>0.6cm</Height>
                 <Width>15.56501cm</Width>
                 <Style>
                   <Border>
@@ -753,7 +647,7 @@
             <KeepTogether>true</KeepTogether>
             <Top>7.07821cm</Top>
             <Left>0.53438cm</Left>
-            <Height>3.69118cm</Height>
+            <Height>0.80722cm</Height>
             <Width>16.31125cm</Width>
             <ZIndex>6</ZIndex>
             <Style>
@@ -910,6 +804,7 @@
                       <Value>=Parameters!Numero.Value</Value>
                       <Style>
                         <FontFamily>Times New Roman</FontFamily>
+                        <Format>00000</Format>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1384,11 +1279,16 @@
       <DataType>String</DataType>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Clausulas">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
       <NumberOfColumns>4</NumberOfColumns>
-      <NumberOfRows>5</NumberOfRows>
+      <NumberOfRows>6</NumberOfRows>
       <CellDefinitions>
         <CellDefinition>
           <ColumnIndex>0</ColumnIndex>
@@ -1489,6 +1389,11 @@
           <ColumnIndex>3</ColumnIndex>
           <RowIndex>4</RowIndex>
           <ParameterName>Logo</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>0</ColumnIndex>
+          <RowIndex>5</RowIndex>
+          <ParameterName>Clausulas</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>

@@ -26,7 +26,7 @@ namespace Interface_UI
             reportViewer1.LocalReport.EnableExternalImages = true;
 
             Microsoft.Reporting.WinForms.ReportParameter[] p = new
-            Microsoft.Reporting.WinForms.ReportParameter[22];
+            Microsoft.Reporting.WinForms.ReportParameter[23];
 
             if (modelo.Cpf == "0")
             { modelo.Cpf = "";}
@@ -66,6 +66,7 @@ namespace Interface_UI
             p[19] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Telefone", modelo3.Telefone);
             p[20] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Email", modelo3.Email);
             p[21] = new Microsoft.Reporting.WinForms.ReportParameter("Logo", "file://" + modelo3.Logo);
+            p[22] = new Microsoft.Reporting.WinForms.ReportParameter("Clausulas", modelo3.Clausulas);
             reportViewer1.LocalReport.SetParameters(p);
 
             var obj = itemservico[0].GetType();

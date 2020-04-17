@@ -497,11 +497,11 @@ namespace Interface_UI
                    MessageBoxIcon.Error);
                 }
              }
-          }    
-        private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
-        {
-           cklbNivel.ClearSelected();
-        }    
+          }
+          private void checkedListBox1_SelectedIndexChanged(object sender, EventArgs e)
+          {
+              cklbNivel.ClearSelected();
+          }          
           private void btnDadosEmpresa_Click(object sender, EventArgs e)
           {
               if (tbNomeEmpresa.Text == "")
@@ -512,16 +512,17 @@ namespace Interface_UI
               else
               {
                   cfg = new Cfg_BLL();
-                  Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
-                  modelo.Nome = tbNomeEmpresa.Text;
-                  modelo.Endereco_1 = tbEndereco1.Text;
-                  modelo.Endereco_2 = tbEndereco2.Text;
-                  modelo.Telefone = tbTelefone.Text;
-                  modelo.Email = tbEmail.Text;
-                  modelo.Lema = tbLema.Text;
-                  modelo.Logo = tbLogo.Text;
+                  Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
+                  dados.Nome = tbNomeEmpresa.Text;
+                  dados.Endereco_1 = tbEndereco1.Text;
+                  dados.Endereco_2 = tbEndereco2.Text;
+                  dados.Telefone = tbTelefone.Text;
+                  dados.Email = tbEmail.Text;
+                  dados.Lema = tbLema.Text;
+                  dados.Logo = tbLogo.Text;
+                  dados.Clausulas = rtbClausulas.Text;
                   
-                 cfg.Atualizar_DadosDAL(modelo);
+                 cfg.Atualizar_DadosDAL(dados);
                  MessageBox.Show("Algumas Alterações só entrarão em vigor depois da próxima reinicialização.",
                      "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                   Carregar_Dados_Empresa();
@@ -530,28 +531,45 @@ namespace Interface_UI
           }    
           private void Carregar_Dados_Empresa()
           {
-              Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
+              Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
               Cfg_BLL cfg = new Cfg_BLL();
-              modelo = cfg.Buscar_DadosDAL();
-              //Preenchendo as TextBoxes com os dados
-              tbNomeEmpresa.Text = modelo.Nome;
-              tbEndereco1.Text = modelo.Endereco_1;
-              tbEndereco2.Text = modelo.Endereco_2;
-              tbTelefone.Text = modelo.Telefone;
-              tbEmail.Text = modelo.Email;
-              tbLema.Text = modelo.Lema;
-              tbLogo.Text = modelo.Logo;
-              //Preenchendo o PreView com os dados
-              lblNomeEmpresa.Text = modelo.Nome;
-              lblEndereco1.Text = modelo.Endereco_1;
-              lblEndereco2.Text = modelo.Endereco_2;
-              lblLema.Text = modelo.Lema;
-              lblTelefone.Text = modelo.Telefone;
-              lblEmail.Text = modelo.Email;
-              if (modelo.Logo != "")
+              dados = cfg.Buscar_DadosDAL();
+              //Preenchendo as TextBoxes com os dados.
+              tbNomeEmpresa.Text = dados.Nome;
+              tbEndereco1.Text = dados.Endereco_1;
+              tbEndereco2.Text = dados.Endereco_2;
+              tbTelefone.Text = dados.Telefone;
+              tbEmail.Text = dados.Email;
+              tbLema.Text = dados.Lema;
+              tbLogo.Text = dados.Logo;
+              rtbClausulas.Text = dados.Clausulas;
+              //Preenchendo o PreView com os dados.
+              lblNomeEmpresa.Text = dados.Nome;
+              lblEndereco1.Text = dados.Endereco_1;
+              lblEndereco2.Text = dados.Endereco_2;
+              lblLema.Text = dados.Lema;
+              lblTelefone.Text = dados.Telefone;
+              lblEmail.Text = dados.Email;
+              rtbPreviewClausulas.Text = dados.Clausulas;
+              if (dados.Logo != string.Empty)
               {
-                  pbLogo.Image = Image.FromFile(modelo.Logo);
+                  pbLogo.Image = Image.FromFile(dados.Logo);
               }
+            
+              //Preenchendo as clausulas no Preview.
+              //Passando as clausulas do banco de dados para a array.
+              //string[] clausulas = dados.Clausulas.Split('#');
+              
+              //Limpando as linhas do richtextbox PreviewClausulas.
+              //rtbPreviewClausulas.Clear();
+            
+              //Passa os indices da array para as linhas do richtextbox.
+              //foreach (string s in clausulas)
+              //{
+              //  if (!string.IsNullOrEmpty(s))
+              //  rtbPreviewClausulas.AppendText(String.Format("{0} {1}","Obs: ", s));
+              //}
+
               //Criando variaveis de posicionamento.
               int x = (pEmpresa.Size.Width - lblNomeEmpresa.Width) / 2;
               int x1 = (pEmpresa.Size.Width - lblEndereco1.Width) / 2;
@@ -580,7 +598,8 @@ namespace Interface_UI
               tbLema.Enabled = true;
               btnDadosEmpresa.Enabled = true;
               btnEscolher_Logo.Enabled = true;
-              btnEditar.Enabled = false;
+              rtbClausulas.Enabled = true;
+              btnEditar.Enabled = false;              
           }          
           private void Desabilitar_Edição_Dados_Empresa()
           {
@@ -592,8 +611,9 @@ namespace Interface_UI
               tbLema.Enabled = false;
               btnDadosEmpresa.Enabled = false;
               btnEscolher_Logo.Enabled = false;
-              btnEditar.Enabled = true;
-          }    
+              rtbClausulas.Enabled = false;
+              btnEditar.Enabled = true;              
+        }    
           private void Encher_cbUser() 
           {
               Cfg_BLL cfg = new Cfg_BLL();

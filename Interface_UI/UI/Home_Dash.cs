@@ -138,16 +138,15 @@ namespace Interface_UI
             instancia_servico.tbNumeroOS.Text = orcamento.Id.ToString();
             instancia_servico.tbAtendente.Text = orcamento.Atendente;
             instancia_servico.tbData.Text = orcamento.Data.ToString();            
-            instancia_servico.dtClientes.DataSource = osBLL.Mostrar_NomeCliente_PorIDDAL(orcamento.ClienteId);            
+            instancia_servico.dtClientes.DataSource = osBLL.Mostrar_NomeCliente_PorIDDAL(orcamento.ClienteId);
+            //Mudando o estilo do dropdown da combobox categoria.
+            instancia_servico.cbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
             instancia_servico.cbCategoria.Text = orcamento.Equipamento.ToString();
             instancia_servico.tbMarca.Text = orcamento.Marca.ToString();
             instancia_servico.tbModelo.Text = orcamento.Modelo.ToString();
             instancia_servico.tbNumeroSerie.Text = orcamento.Sn.ToString();
             instancia_servico.rtbInfoIniciais.Text = orcamento.Obs.ToString();
-
-            //Mudando o estilo do dropdown da combobox categoria.
-            instancia_servico.cbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
-
+            
             //Muda o texto do botão abrirOS para "Reemitir".
             instancia_servico.btnAbrirOS.Text = "Reemitir";
             
@@ -223,6 +222,8 @@ namespace Interface_UI
             instancia_servico.tbAtendente.Text = orcamento.Atendente;
             instancia_servico.tbData.Text = orcamento.Data.ToString();
             instancia_servico.dtClientes.DataSource = osBLL.Mostrar_NomeCliente_PorIDDAL(orcamento.ClienteId);
+            //Mudando o estilo do dropdown da combobox categoria.
+            instancia_servico.cbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
             instancia_servico.cbCategoria.Text = orcamento.Equipamento.ToString();
             instancia_servico.tbMarca.Text = orcamento.Marca.ToString();
             instancia_servico.tbModelo.Text = orcamento.Modelo.ToString();
@@ -231,9 +232,6 @@ namespace Interface_UI
             instancia_servico.tbUltimaAlteracao.Text = orcamento.UltimaAlteracao.ToString();
             instancia_servico.rtbInfoIniciais.Text = orcamento.Obs.ToString();
             instancia_servico.rtbObsTec.Text = osBLL.Texto_OrcamentoDAL(id).ToString();
-
-            //Mudando o estilo do dropdown da combobox categoria.
-            instancia_servico.cbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
 
             // Selecionando os Dados no Banco de Dados, "Splitando" e Armazenando-os em Array's.
             string[] itensChkList = orcamento.ChkList.ToString().Split(',');
@@ -275,6 +273,7 @@ namespace Interface_UI
             //Reposicionando algumas elementos na instancia serviço.
             instancia_servico.btnOrcamento.Location = new Point(568, 60);
             instancia_servico.dtServicos.Location = new Point(99, 106);
+            instancia_servico.dtServicos.Size = new Size(792, 186);
             instancia_servico.ckbEnviarEmail.Location = new Point(700, 67);
 
             //Limpando e passando dados do banco de dados para o datasource da datatable serviços.

@@ -7,7 +7,7 @@ namespace Interface_UI
 {
     public class Modelo_Dados_Empresa
     {
-        string nome, endereco_1, endereco_2, telefone, email, lema, logo; //adicionar o campo para logotipo depois !!
+        string nome, endereco_1, endereco_2, telefone, email, lema, logo, clausulas; 
 
         public string Nome
         {
@@ -49,6 +49,11 @@ namespace Interface_UI
         {
             get { return logo; }
             set { logo = value; }
+        }
+        public string Clausulas
+        {
+            get { return clausulas; }
+            set { clausulas = value; }
         }
     }
 }

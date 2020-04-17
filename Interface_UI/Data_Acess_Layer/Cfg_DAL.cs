@@ -335,21 +335,22 @@ namespace Interface_UI
             }
         }
         //Dados da Empresa
-        public void Atualizar_Dados(Modelo_Dados_Empresa modelo)
+        public void Atualizar_Dados(Modelo_Dados_Empresa dados)
         {
             try
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("UPDATE Dados SET Nome = @nome, Endereco_1 = @end1, Endereco_2 = @end2, Telefone = @tel, Email = @email, Lema = @lema, " +
-                    "Logo = @logo WHERE ID = 1", conexao);
-                qrComando.Parameters.AddWithValue("@nome", modelo.Nome);
-                qrComando.Parameters.AddWithValue("@end1", modelo.Endereco_1);
-                qrComando.Parameters.AddWithValue("@end2", modelo.Endereco_2);
-                qrComando.Parameters.AddWithValue("@tel", modelo.Telefone);
-                qrComando.Parameters.AddWithValue("@email", modelo.Email);
-                qrComando.Parameters.AddWithValue("@lema", modelo.Lema);
-                qrComando.Parameters.AddWithValue("@logo", modelo.Logo);
+                SqlCommand qrComando = new SqlCommand("UPDATE Dados SET Nome = @nome, Endereco_1 = @end1, Endereco_2 = @end2, Telefone = @tel," +
+                    " Email = @email, Lema = @lema, Logo = @logo, Clausulas = @clau WHERE ID = 1", conexao);
+                qrComando.Parameters.AddWithValue("@nome", dados.Nome);
+                qrComando.Parameters.AddWithValue("@end1", dados.Endereco_1);
+                qrComando.Parameters.AddWithValue("@end2", dados.Endereco_2);
+                qrComando.Parameters.AddWithValue("@tel", dados.Telefone);
+                qrComando.Parameters.AddWithValue("@email", dados.Email);
+                qrComando.Parameters.AddWithValue("@lema", dados.Lema);
+                qrComando.Parameters.AddWithValue("@logo", dados.Logo);
+                qrComando.Parameters.AddWithValue("@clau", dados.Clausulas);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -365,23 +366,24 @@ namespace Interface_UI
             try
             {
                 string server = string_server();
-                Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
+                Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT * FROM Dados", conexao);
                 conexao.Open();
-                SqlDataReader dados = qrComando.ExecuteReader();
-                while (dados.Read())
+                SqlDataReader reader = qrComando.ExecuteReader();
+                while (reader.Read())
                 {
-                    modelo.Nome = Convert.ToString(dados["Nome"]);
-                    modelo.Endereco_1 = Convert.ToString(dados["Endereco_1"]);
-                    modelo.Endereco_2 = Convert.ToString(dados["Endereco_2"]);
-                    modelo.Telefone = Convert.ToString(dados["Telefone"]);
-                    modelo.Email = Convert.ToString(dados["Email"]);
-                    modelo.Lema = Convert.ToString(dados["Lema"]);
-                    modelo.Logo = Convert.ToString(dados["Logo"]);
+                    dados.Nome = Convert.ToString(reader["Nome"]);
+                    dados.Endereco_1 = Convert.ToString(reader["Endereco_1"]);
+                    dados.Endereco_2 = Convert.ToString(reader["Endereco_2"]);
+                    dados.Telefone = Convert.ToString(reader["Telefone"]);
+                    dados.Email = Convert.ToString(reader["Email"]);
+                    dados.Lema = Convert.ToString(reader["Lema"]);
+                    dados.Logo = Convert.ToString(reader["Logo"]);
+                    dados.Clausulas = Convert.ToString(reader["Clausulas"]);
                 }
                 conexao.Close();
-                return modelo;
+                return dados;
             }
             catch (Exception erro)
             {
@@ -453,6 +455,7 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        // Enviar Email
         public string[] Buscar_Conta_Email()
         {
             try
