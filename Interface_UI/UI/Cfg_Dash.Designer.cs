@@ -1029,9 +1029,9 @@
             this.pCadastrar_Usuario.Controls.Add(this.label3);
             this.pCadastrar_Usuario.Controls.Add(this.label2);
             this.pCadastrar_Usuario.Controls.Add(this.label1);
-            this.pCadastrar_Usuario.Location = new System.Drawing.Point(51, 125);
+            this.pCadastrar_Usuario.Location = new System.Drawing.Point(51, 283);
             this.pCadastrar_Usuario.Name = "pCadastrar_Usuario";
-            this.pCadastrar_Usuario.Size = new System.Drawing.Size(461, 407);
+            this.pCadastrar_Usuario.Size = new System.Drawing.Size(461, 366);
             this.pCadastrar_Usuario.TabIndex = 31;
             // 
             // label33
@@ -1084,7 +1084,7 @@
             this.btnCadastrar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCadastrar.ForeColor = System.Drawing.Color.White;
             this.btnCadastrar.Image = ((System.Drawing.Image)(resources.GetObject("btnCadastrar.Image")));
-            this.btnCadastrar.Location = new System.Drawing.Point(220, 197);
+            this.btnCadastrar.Location = new System.Drawing.Point(220, 206);
             this.btnCadastrar.Name = "btnCadastrar";
             this.btnCadastrar.Size = new System.Drawing.Size(73, 39);
             this.btnCadastrar.TabIndex = 35;
@@ -1101,7 +1101,7 @@
             this.cklbNivel.Items.AddRange(new object[] {
             "Administrador",
             "Padrão"});
-            this.cklbNivel.Location = new System.Drawing.Point(114, 202);
+            this.cklbNivel.Location = new System.Drawing.Point(114, 211);
             this.cklbNivel.Name = "cklbNivel";
             this.cklbNivel.Size = new System.Drawing.Size(87, 30);
             this.cklbNivel.TabIndex = 34;
@@ -1112,7 +1112,7 @@
             // 
             this.label4.AutoSize = true;
             this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.Location = new System.Drawing.Point(11, 5);
+            this.label4.Location = new System.Drawing.Point(11, 14);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(67, 16);
             this.label4.TabIndex = 33;
@@ -1122,7 +1122,7 @@
             // 
             this.tbCadConfirmar.BackColor = System.Drawing.Color.Ivory;
             this.tbCadConfirmar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbCadConfirmar.Location = new System.Drawing.Point(52, 155);
+            this.tbCadConfirmar.Location = new System.Drawing.Point(52, 164);
             this.tbCadConfirmar.Name = "tbCadConfirmar";
             this.tbCadConfirmar.PasswordChar = '*';
             this.tbCadConfirmar.Size = new System.Drawing.Size(309, 22);
@@ -1132,7 +1132,7 @@
             // 
             this.tbCadSenha.BackColor = System.Drawing.Color.Ivory;
             this.tbCadSenha.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbCadSenha.Location = new System.Drawing.Point(51, 98);
+            this.tbCadSenha.Location = new System.Drawing.Point(51, 107);
             this.tbCadSenha.Name = "tbCadSenha";
             this.tbCadSenha.PasswordChar = '*';
             this.tbCadSenha.Size = new System.Drawing.Size(310, 22);
@@ -1142,7 +1142,7 @@
             // 
             this.tbCadUsuario.BackColor = System.Drawing.Color.Ivory;
             this.tbCadUsuario.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbCadUsuario.Location = new System.Drawing.Point(50, 46);
+            this.tbCadUsuario.Location = new System.Drawing.Point(50, 55);
             this.tbCadUsuario.Name = "tbCadUsuario";
             this.tbCadUsuario.Size = new System.Drawing.Size(309, 22);
             this.tbCadUsuario.TabIndex = 30;
@@ -1151,7 +1151,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.Location = new System.Drawing.Point(49, 134);
+            this.label3.Location = new System.Drawing.Point(49, 143);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(107, 16);
             this.label3.TabIndex = 29;
@@ -1161,7 +1161,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.Location = new System.Drawing.Point(48, 80);
+            this.label2.Location = new System.Drawing.Point(48, 89);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(47, 16);
             this.label2.TabIndex = 28;
@@ -1171,7 +1171,7 @@
             // 
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.Location = new System.Drawing.Point(47, 28);
+            this.label1.Location = new System.Drawing.Point(47, 37);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(55, 16);
             this.label1.TabIndex = 27;
@@ -1190,9 +1190,9 @@
             this.panel2.Controls.Add(this.tbTrocarSenha);
             this.panel2.Controls.Add(this.label7);
             this.panel2.Controls.Add(this.lblTrocarSenha);
-            this.panel2.Location = new System.Drawing.Point(547, 125);
+            this.panel2.Location = new System.Drawing.Point(51, 102);
             this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(534, 213);
+            this.panel2.Size = new System.Drawing.Size(724, 183);
             this.panel2.TabIndex = 30;
             // 
             // label36
@@ -1215,7 +1215,7 @@
             this.cbUser.FormattingEnabled = true;
             this.cbUser.Location = new System.Drawing.Point(50, 53);
             this.cbUser.Name = "cbUser";
-            this.cbUser.Size = new System.Drawing.Size(215, 24);
+            this.cbUser.Size = new System.Drawing.Size(309, 24);
             this.cbUser.TabIndex = 38;
             // 
             // btnTrocarConfirmar
@@ -1225,7 +1225,7 @@
             this.btnTrocarConfirmar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
             this.btnTrocarConfirmar.ForeColor = System.Drawing.Color.White;
             this.btnTrocarConfirmar.Image = ((System.Drawing.Image)(resources.GetObject("btnTrocarConfirmar.Image")));
-            this.btnTrocarConfirmar.Location = new System.Drawing.Point(240, 147);
+            this.btnTrocarConfirmar.Location = new System.Drawing.Point(220, 131);
             this.btnTrocarConfirmar.Name = "btnTrocarConfirmar";
             this.btnTrocarConfirmar.Size = new System.Drawing.Size(73, 39);
             this.btnTrocarConfirmar.TabIndex = 52;
@@ -1238,17 +1238,17 @@
             // 
             this.tbTrocarConfSenha.BackColor = System.Drawing.Color.Ivory;
             this.tbTrocarConfSenha.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbTrocarConfSenha.Location = new System.Drawing.Point(284, 103);
+            this.tbTrocarConfSenha.Location = new System.Drawing.Point(387, 103);
             this.tbTrocarConfSenha.Name = "tbTrocarConfSenha";
             this.tbTrocarConfSenha.PasswordChar = '*';
-            this.tbTrocarConfSenha.Size = new System.Drawing.Size(215, 22);
+            this.tbTrocarConfSenha.Size = new System.Drawing.Size(310, 22);
             this.tbTrocarConfSenha.TabIndex = 43;
             // 
             // label10
             // 
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.Location = new System.Drawing.Point(279, 83);
+            this.label10.Location = new System.Drawing.Point(382, 83);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(107, 16);
             this.label10.TabIndex = 41;
@@ -1268,10 +1268,10 @@
             // 
             this.tbTrocarNovaSenha.BackColor = System.Drawing.Color.Ivory;
             this.tbTrocarNovaSenha.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbTrocarNovaSenha.Location = new System.Drawing.Point(284, 53);
+            this.tbTrocarNovaSenha.Location = new System.Drawing.Point(387, 58);
             this.tbTrocarNovaSenha.Name = "tbTrocarNovaSenha";
             this.tbTrocarNovaSenha.PasswordChar = '*';
-            this.tbTrocarNovaSenha.Size = new System.Drawing.Size(215, 22);
+            this.tbTrocarNovaSenha.Size = new System.Drawing.Size(310, 22);
             this.tbTrocarNovaSenha.TabIndex = 42;
             // 
             // tbTrocarSenha
@@ -1281,14 +1281,14 @@
             this.tbTrocarSenha.Location = new System.Drawing.Point(50, 103);
             this.tbTrocarSenha.Name = "tbTrocarSenha";
             this.tbTrocarSenha.PasswordChar = '*';
-            this.tbTrocarSenha.Size = new System.Drawing.Size(215, 22);
+            this.tbTrocarSenha.Size = new System.Drawing.Size(309, 22);
             this.tbTrocarSenha.TabIndex = 39;
             // 
             // label7
             // 
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.Location = new System.Drawing.Point(281, 33);
+            this.label7.Location = new System.Drawing.Point(384, 33);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(83, 16);
             this.label7.TabIndex = 36;

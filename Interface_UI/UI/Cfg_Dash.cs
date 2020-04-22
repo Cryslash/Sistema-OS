@@ -16,8 +16,11 @@ namespace Interface_UI
      public partial class Cfg_Dash : Form
      {
           string usuario, nivel;
-         
-          public Cfg_Dash(string s ,string n)
+        //Cria e instancia as classes nescessárias.
+        Cfg_BLL cfg = null;
+        Modelo_Login modelo = null;
+
+        public Cfg_Dash(string s ,string n)
           {
               InitializeComponent();
                 //variaveis globais.
@@ -33,10 +36,29 @@ namespace Interface_UI
                     metroTabControl1.TabPages.Remove(mtbCategorias);
                     pCadastrar_Usuario.Visible = false;
                 }
-          }
-          //Cria e instancia as classes nescessárias.
-          Cfg_BLL cfg = null;
-          Modelo_Login modelo = null;
+            //Criando a classe de criptografia
+            Cryptography cry = new Cryptography();
+            cfg = new Cfg_BLL();
+            //Bloqueia as abas caso a licença não seja válida.
+            if (cfg.Ler_PeriodoDAL() == null || cfg.Ler_PeriodoDAL() == string.Empty)
+            {
+                metroTabControl1.TabPages.Remove(mtbGeral);
+                metroTabControl1.TabPages.Remove(mtbUsuario);
+                metroTabControl1.TabPages.Remove(mtbServicos);
+                metroTabControl1.TabPages.Remove(mtbCategorias);
+            }
+            else
+            {
+                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) >
+                    Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                {
+                    metroTabControl1.TabPages.Remove(mtbGeral);
+                    metroTabControl1.TabPages.Remove(mtbUsuario);
+                    metroTabControl1.TabPages.Remove(mtbServicos);
+                    metroTabControl1.TabPages.Remove(mtbCategorias);
+                }
+            }
+        }          
          
           //Limpa os campos.
           private void Limpar_Cadastro()
@@ -229,15 +251,15 @@ namespace Interface_UI
                 if (cfg.Ler_PeriodoDAL() != string.Empty)
                 {
                 //Verifica se o a chave de acesso é válida.
-                    if (cfg.Ler_RegistroDAL() != string.Empty && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
-                    {
+                if (cfg.Ler_RegistroDAL() != string.Empty && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                {
                     //Passa as informações da chave de acesso para os campos.
-                        tbKey.Text = cfg.Ler_RegistroDAL();
-                        tbKey.Enabled = false;
-                        lblPeriodo.Text = String.Format("O Sistema está ativado até {0}.", cry.Decrypt(cfg.Ler_PeriodoDAL()));
-                        lblPeriodo.Visible = true;
-                        btnRegistrar.Enabled = false;
-                    }
+                    tbKey.Text = cfg.Ler_RegistroDAL();
+                    tbKey.Enabled = false;
+                    lblPeriodo.Text = String.Format("O Sistema está ativado até {0}.", cry.Decrypt(cfg.Ler_PeriodoDAL()));
+                    lblPeriodo.Visible = true;
+                    btnRegistrar.Enabled = false;
+                }               
                 }
           }
           private void Cfg_Dash_Click(object sender, EventArgs e)
@@ -285,9 +307,18 @@ namespace Interface_UI
           }         
           private void Atualizar_dtServicos()
           {
-             cfg = new Cfg_BLL();
-             dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();         
-             dtServicos.Columns[1].Width = 150;
+            //teste para saber se a aba serviço vai está abilitada.
+            if (cfg.Ler_PeriodoDAL() != null && cfg.Ler_PeriodoDAL() != string.Empty)
+            {
+                cfg = new Cfg_BLL();
+                Cryptography cry = new Cryptography();
+                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
+                   Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                {
+                    dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();
+                    dtServicos.Columns[1].Width = 150;
+                }
+            }
           }           
           private void btnNovoServico_Click(object sender, EventArgs e)
           {
@@ -420,10 +451,19 @@ namespace Interface_UI
           }
           private void Atualizar_dtCategoria()
           {
-             cfg = new Cfg_BLL();            
-             dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();           
-             dtCategoria.Columns[1].Width = 150;
-             dtCategoria.Columns[2].Width = 600;
+            //teste para saber se a aba categoria vai está abilitada.
+            if (cfg.Ler_PeriodoDAL() != null && cfg.Ler_PeriodoDAL() != string.Empty)
+            {
+                cfg = new Cfg_BLL();
+                Cryptography cry = new Cryptography();
+                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
+               Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                {
+                    dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();
+                    dtCategoria.Columns[1].Width = 150;
+                    dtCategoria.Columns[2].Width = 600;
+                }
+            }
           }         
           private void btnConfirmarCat_Click(object sender, EventArgs e)
           {

@@ -66,6 +66,20 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public int Resumo_A_RetirarDAL()
+        {
+            try
+            {
+                int i;
+                osDAL = new OS_DAL();
+                i = osDAL.Resumo_A_Retirar();
+                return i;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public DataTable Encher_Tabela_Resumo_DAL()
         {
             try

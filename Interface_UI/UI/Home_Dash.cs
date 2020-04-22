@@ -49,6 +49,13 @@ namespace Interface_UI
             s = Convert.ToString(hdBLL.Resumo_Em_ConsertoDAL());
             return s;
         }
+        public string Painel_A_Retirar()
+        {
+            string s;
+            Home_Dash_BLL hdBLL = new Home_Dash_BLL();
+            s = Convert.ToString(hdBLL.Resumo_A_RetirarDAL());
+            return s;
+        }
         //Carrega os valores dos paineis.
         public void Atualizar_Paineis()
         {
@@ -56,6 +63,7 @@ namespace Interface_UI
             lblOrcamentoAprovado.Text = Painel_Orcamento_Aprovado();
             lblEm_Conserto.Text = Painel_Em_Conserto();
             lblAprovacao.Text = Painel_Aguardando_Aprovacao();
+            lblRetirar.Text = Painel_A_Retirar();
         }
 
         private void Home_Dash_Load(object sender, EventArgs e)
@@ -373,25 +381,10 @@ namespace Interface_UI
         private void picAberto_Click(object sender, EventArgs e)
         {
             Home_Dash_BLL hdbll = new Home_Dash_BLL();
-               dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aberto");
-               dtResumo.ClearSelection();
-               ckbResumo.Checked = false;
-        }
-        //Filtra a situação "Orcamento Aprovado" e mostra o resultado na datatable Resumo.
-        private void picAprovado_Click(object sender, EventArgs e)
-        {
-            Home_Dash_BLL hdbll = new Home_Dash_BLL();
-               dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Orçamento Aprovado");
-               dtResumo.ClearSelection();
-               ckbResumo.Checked = false;
-        }
-        //Filtra a situação "Em Execução" e mostra o resultado na datatable Resumo.
-        private void picServico_Click(object sender, EventArgs e)
-        {
-            Home_Dash_BLL hdbll = new Home_Dash_BLL();
-               dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_Icone_emExecucaoDAL();               
-               dtResumo.ClearSelection();
-               ckbResumo.Checked = false;
+            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aberto");
+            dtResumo.ClearSelection();
+            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+            ckbResumo.Checked = false;
         }
         //Filtra a situação "Aguardando Aprovação" e mostra o resultado na datatable Resumo.
         private void picAguardando_Click(object sender, EventArgs e)
@@ -399,9 +392,37 @@ namespace Interface_UI
             Home_Dash_BLL hdbll = new Home_Dash_BLL();
             dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aguardando Aprovação");
             dtResumo.ClearSelection();
+            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             ckbResumo.Checked = false;
         }
-        
+        //Filtra a situação "Orcamento Aprovado" e mostra o resultado na datatable Resumo.
+        private void picAprovado_Click(object sender, EventArgs e)
+        {
+            Home_Dash_BLL hdbll = new Home_Dash_BLL();
+            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Orçamento Aprovado");
+            dtResumo.ClearSelection();
+            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+            ckbResumo.Checked = false;
+        }
+        //Filtra a situação "Em Execução" e mostra o resultado na datatable Resumo.
+        private void picServico_Click(object sender, EventArgs e)
+        {
+            Home_Dash_BLL hdbll = new Home_Dash_BLL();
+            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_Icone_emExecucaoDAL();               
+            dtResumo.ClearSelection();
+            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+            ckbResumo.Checked = false;
+        }
+        //Filtra a situação "A Retirar" e mostra o resultado na datatable Resumo.
+        private void picRetirar_Click(object sender, EventArgs e)
+        {
+            Home_Dash_BLL hdbll = new Home_Dash_BLL();
+            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Concluído - A Retirar");
+            dtResumo.ClearSelection();
+            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+            ckbResumo.Checked = false;
+        }
+
         //Testa qual botão tem a proriedade enabled = true e o aciona ao clicar duas vezes na datatable resumo.
         private void dtResumo_DoubleClick(object sender, EventArgs e)
         {

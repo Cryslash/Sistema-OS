@@ -12,7 +12,8 @@ namespace Interface_UI
 {
     public partial class fPrincipal : Form
     {
-        fcaCliente instancia_cliente = new fcaCliente();
+        //fcaCliente instancia_cliente = new fcaCliente();
+        fcaCliente instancia_cliente = null;
         public fcaServico instancia_servico = null;
         Home_Dash home = new Home_Dash();
         Cfg_Dash cfg = null;
@@ -67,7 +68,8 @@ namespace Interface_UI
             {
                 cfg.Hide();                
             }
-
+            
+            instancia_cliente = new fcaCliente();
             instancia_cliente.Owner = this;
             instancia_cliente.TopLevel = false;
             instancia_cliente.AutoScroll = true;

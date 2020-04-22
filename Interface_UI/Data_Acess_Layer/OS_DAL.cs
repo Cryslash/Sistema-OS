@@ -282,6 +282,34 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public int Resumo_A_Retirar()
+        {
+            try
+            {
+                string server = string_server();
+                int i = 0;
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT os.ID, os.DataAbertura, e.Equipamento, e.ObsIniciais, os.Situacao " +
+                                                      "FROM Equipamentos e, OS os " +
+                                                      "WHERE e.OSID = os.ID AND Situacao = 'Concluído - A Retirar' " +
+                                                      "ORDER BY DataAbertura ASC ", conexao);
+                DataTable dtResumo = new DataTable();
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(dtResumo);
+                foreach (DataRow row in dtResumo.Rows)
+                {
+                    i = i + 1;
+                }
+                conexao.Close();
+                return i;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public int Resumo_Em_Conserto()
         {
             try
@@ -323,7 +351,7 @@ namespace Interface_UI
                                                       "FROM Equipamentos e, OS os, Clientes c " +
                                                       "WHERE e.OSID = os.ID AND c.ID = os.ClienteId AND Situacao <> 'Concluído' " +
                                                       "AND Situacao <> 'Concluído - A Retirar' AND Situacao <> 'Cancelado' AND Situacao <> 'Sem Conserto' " +
-                                                      "AND Situacao <> 'Orçamento Não Aprovado' " + " ORDER BY Situacao ASC ", conexao);
+                                                      "AND Situacao <> 'Orçamento Não Aprovado' ORDER BY Situacao ASC ", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -346,8 +374,8 @@ namespace Interface_UI
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'Cod.', os.DataAbertura as 'Data/Hora', c.Nome, " +
                                                       "e.Equipamento, e.ObsIniciais as 'Observações Iniciais', os.Situacao as 'Situação' " +
                                                       "FROM Equipamentos e, OS os, Clientes c " +
-                                                      "WHERE e.OSID = os.ID AND c.ID = os.ClienteId AND Situacao IN ('Concluído', 'Concluído - A Retirar', " +
-                                                      "'Cancelado', 'Sem Conserto', 'Orçamento Não Aprovado') ORDER BY Situacao ASC ", conexao);
+                                                      "WHERE e.OSID = os.ID AND c.ID = os.ClienteId AND Situacao IN ('Concluído', 'Cancelado', " +
+                                                      "'Sem Conserto', 'Orçamento Não Aprovado') ORDER BY Situacao ASC ", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
