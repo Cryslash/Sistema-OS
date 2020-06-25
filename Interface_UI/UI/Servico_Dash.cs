@@ -618,7 +618,7 @@ namespace Interface_UI
 
         private void imagem_finalizar_Click(object sender, EventArgs e)
         {
-            if (cbAtual.Text == "Concluído")
+            if (cbAtual.Text == "Concluído" || cbAtual.Text == "Concluído - A Retirar")
             {
                 //seleciona uma página e passa as imagens para as respectivas PictureBoxs.
                 tabPage.SelectTab(4);

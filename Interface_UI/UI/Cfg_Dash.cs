@@ -222,30 +222,34 @@ namespace Interface_UI
             //Preenchendo o combobox user com o nome do usuário.
               cbUser.Items.Add(usuario);
               cbUser.SelectedIndex = 0;
-                
-              if (nivel == "administrador")
-              {
+
+            if (nivel == "administrador")
+            {
                 //Preechendo campos com informaçoes.
-                  Atualizar_dtServicos();
-                  Atualizar_dtCategoria();
-                  Carregar_Dados_Empresa();
-                  Encher_cbUser();
+                Atualizar_dtServicos();
+                Atualizar_dtCategoria();
+                Carregar_Dados_Empresa();
+                Encher_cbUser();
                 //Ajustando a propriedade de alguns elementos.
-                  cbUser.Enabled = true;
-                  lblTrocarSenha.Visible = false;
-                  tbTrocarSenha.Visible = false;
-                  lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
+                cbUser.Enabled = true;
+                lblTrocarSenha.Visible = false;
+                tbTrocarSenha.Visible = false;
+                lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
                 //Preenchendo os campos de envio de email.
-                    string[] email_info = new string[4];
-                    email_info = cfg.Buscar_Conta_EmailDAL();
-                    tbAccount.Text = email_info[0];
-                    if (email_info[1] == string.Empty)
-                        tbAccountPass.Text = string.Empty;
-                    else
-                    tbAccountPass.Text = cry.Decrypt(email_info[1]);                
-                    tbTitulo.Text = email_info[2];
-                    rtbMenssage.Text = email_info[3];
-              }
+                string[] email_info = new string[4];
+                email_info = cfg.Buscar_Conta_EmailDAL();
+                tbAccount.Text = email_info[0];
+                if (email_info[1] == string.Empty)
+                    tbAccountPass.Text = string.Empty;
+                else
+                    tbAccountPass.Text = cry.Decrypt(email_info[1]);
+                tbTitulo.Text = email_info[2];
+                rtbMenssage.Text = email_info[3];
+            }
+            else
+            {
+                pTrocarSenha.Location = new Point(78, 104);
+            }
               //Passando o ID do Hardware para o textbox HId.
                 tbHId.Text = HardwareID.Get_HardwareId;            
                 if (cfg.Ler_PeriodoDAL() != string.Empty)
@@ -303,8 +307,8 @@ namespace Interface_UI
           {
              tbId.Clear();
              tbServico.Clear();
-             tbValor.Clear();            
-          }         
+             tbValor.Clear();
+          }
           private void Atualizar_dtServicos()
           {
             //teste para saber se a aba serviço vai está abilitada.
@@ -316,7 +320,7 @@ namespace Interface_UI
                    Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
                 {
                     dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();
-                    dtServicos.Columns[1].Width = 150;
+                    dtServicos.Columns[1].Width = 250;
                 }
             }
           }           
@@ -595,20 +599,6 @@ namespace Interface_UI
               {
                   pbLogo.Image = Image.FromFile(dados.Logo);
               }
-            
-              //Preenchendo as clausulas no Preview.
-              //Passando as clausulas do banco de dados para a array.
-              //string[] clausulas = dados.Clausulas.Split('#');
-              
-              //Limpando as linhas do richtextbox PreviewClausulas.
-              //rtbPreviewClausulas.Clear();
-            
-              //Passa os indices da array para as linhas do richtextbox.
-              //foreach (string s in clausulas)
-              //{
-              //  if (!string.IsNullOrEmpty(s))
-              //  rtbPreviewClausulas.AppendText(String.Format("{0} {1}","Obs: ", s));
-              //}
 
               //Criando variaveis de posicionamento.
               int x = (pEmpresa.Size.Width - lblNomeEmpresa.Width) / 2;
@@ -701,7 +691,8 @@ namespace Interface_UI
           }    
           private void btnRegistrar_Click(object sender, EventArgs e)
           {
-              if (tbKey.Text != string.Empty)
+
+            if (tbKey.Text != string.Empty)
               {
                   Cryptography cry = new Cryptography();
                   string key = cry.SerialKeyDecrypt(tbKey.Text);

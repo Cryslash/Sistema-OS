@@ -140,6 +140,7 @@
             this.tbSenha.TabIndex = 3;
             this.tbSenha.Text = "senha";
             this.tbSenha.Enter += new System.EventHandler(this.tbSenha_Enter);
+            this.tbSenha.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.tbSenha_KeyPress);
             this.tbSenha.Leave += new System.EventHandler(this.tbSenha_Leave);
             // 
             // tbNome

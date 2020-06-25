@@ -79,6 +79,7 @@ namespace Interface_UI
             tbNumero.Text = " nº";
             tbBairro.Text = " bairro";
             tbCidade.Text = " cidade";
+            tbCep.Mask = "";
             tbCep.Text = " cep";
             tbFone.Mask = "";
             tbFone.Text = " fone*";
@@ -350,7 +351,7 @@ namespace Interface_UI
         private void TbEndereco_Enter(object sender, EventArgs e)
         {
             tbEndereco.ForeColor = Color.Black;
-            if (tbEndereco.Text == " rua, nº")
+            if (tbEndereco.Text == " rua")
             {
                 tbEndereco.Text = "";                
             }
@@ -361,7 +362,7 @@ namespace Interface_UI
             if (tbEndereco.Text == "")
             {
                 tbEndereco.ForeColor = Color.LightGray;
-                tbEndereco.Text = " rua, nº";
+                tbEndereco.Text = " rua";
             }
         }
 
@@ -452,7 +453,7 @@ namespace Interface_UI
             {
                 tbFone.Text = "";               
             }
-            if (tbFone.Text.Length == 14 || tbFone.Text.Length == 14)
+            if (tbFone.Text.Length == 14 || tbFone.Text.Length == 10) //14
             {
                 tbFone.Mask = "(00) 0000-0000";
             }
@@ -491,7 +492,7 @@ namespace Interface_UI
             {
                 tbFone2.Text = "";                
             }
-            if (tbFone2.Text.Length == 14 || tbFone2.Text.Length == 14)
+            if (tbFone2.Text.Length == 14 || tbFone2.Text.Length == 10) //14
             {
                 tbFone2.Mask = "(00) 0000-0000";
             }

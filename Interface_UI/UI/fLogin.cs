@@ -113,6 +113,14 @@ namespace Interface_UI
         private void fLogin_Load(object sender, EventArgs e)
         {
             btnLogar.Focus();
-        }               
+        }
+
+        private void tbSenha_KeyPress(object sender, KeyPressEventArgs e)
+        {
+            if (e.KeyChar == (char)Keys.Enter)
+            {
+                btnLogar.PerformClick();
+            }
+        }
     }        
 }

@@ -588,7 +588,7 @@
             this.Name = "fPrincipal";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CL Informática";
-            this.Load += new System.EventHandler(this.fPrincipal_Load);
+            this.Load += new System.EventHandler(this.fPrincipal_Load);            
             this.pLeftBar.ResumeLayout(false);
             this.pLeftBar.PerformLayout();
             this.panel4.ResumeLayout(false);

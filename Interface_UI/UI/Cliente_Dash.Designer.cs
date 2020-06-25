@@ -257,7 +257,7 @@
             this.tbFone2.Name = "tbFone2";
             this.tbFone2.Size = new System.Drawing.Size(175, 26);
             this.tbFone2.TabIndex = 26;
-            this.tbFone2.Text = " fone2";
+            this.tbFone2.Text = " fone 2";
             this.tbFone2.Enter += new System.EventHandler(this.TbFone2_Enter);
             this.tbFone2.Leave += new System.EventHandler(this.TbFone2_Leave);
             // 
@@ -445,7 +445,7 @@
             this.tbEndereco.Name = "tbEndereco";
             this.tbEndereco.Size = new System.Drawing.Size(701, 26);
             this.tbEndereco.TabIndex = 20;
-            this.tbEndereco.Text = " rua, nº";
+            this.tbEndereco.Text = " rua";
             this.tbEndereco.Enter += new System.EventHandler(this.TbEndereco_Enter);
             this.tbEndereco.Leave += new System.EventHandler(this.TbEndereco_Leave);
             // 
