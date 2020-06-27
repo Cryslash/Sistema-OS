@@ -262,7 +262,8 @@ namespace Interface_UI
             try
             {
                 Cfg_DAL cfg = new Cfg_DAL();
-                cfg.Gravar_Registro(key, days);
+                DateTime date = DateTime.Now;
+                cfg.Gravar_Registro(key, days, date);
             }
             catch (Exception erro)
             {
@@ -295,6 +296,21 @@ namespace Interface_UI
             {
                 throw erro;
             }
+        }   
+        public DateTime Ler_Data_AtivacaoDAL()
+        {
+            try
+            {                
+                Cfg_DAL cfg = new Cfg_DAL();
+                DateTime data = cfg.Ler_Data_Ativacao();
+                return data;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
         }
+
+
     }
 }

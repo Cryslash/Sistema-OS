@@ -391,15 +391,16 @@ namespace Interface_UI
             }
         }
         // Registro
-        public void Gravar_Registro(string key, string days)
+        public void Gravar_Registro(string key, string days, DateTime date)
         {
             try
-            {
+            {                
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("UPDATE Sistema SET Serial_Key = @key, DataExpiracao = @days WHERE ID = 1", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Sistema SET Serial_Key = @key, DataExpiracao = @days, DataAtivacao = @date WHERE ID = 1", conexao);
                 qrComando.Parameters.AddWithValue("@key", key);
                 qrComando.Parameters.AddWithValue("@days", days);
+                qrComando.Parameters.AddWithValue("@date", cry.Encrypt(Convert.ToString(date)));
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -455,6 +456,31 @@ namespace Interface_UI
                 throw erro;
             }
         }
+
+        public DateTime Ler_Data_Ativacao()
+        {
+            try
+            {
+                string server = string_server();
+                DateTime date = new DateTime();                
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT DataAtivacao FROM Sistema WHERE ID = 1", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    string convert = cry.Decrypt(Convert.ToString(dados["DataAtivacao"]));
+                    date = Convert.ToDateTime(convert);
+                }
+                conexao.Close();
+                return date;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
         // Enviar Email
         public string[] Buscar_Conta_Email()
         {
@@ -506,7 +532,7 @@ namespace Interface_UI
             {
                 throw erro;
             }
-        }
+        }       
 
     }
 }

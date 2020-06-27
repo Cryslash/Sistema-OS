@@ -260,10 +260,11 @@ namespace Interface_UI
                     //Passa as informações da chave de acesso para os campos.
                     tbKey.Text = cfg.Ler_RegistroDAL();
                     tbKey.Enabled = false;
-                    lblPeriodo.Text = String.Format("O Sistema está ativado até {0}.", cry.Decrypt(cfg.Ler_PeriodoDAL()));
+                    lblPeriodo.Text = String.Format("O Sistema está ativado para uso do dia {0}\n até o dia {1}.", cfg.Ler_Data_AtivacaoDAL().ToString("dd/MM/yyyy"),
+                        cry.Decrypt(cfg.Ler_PeriodoDAL()));
                     lblPeriodo.Visible = true;
                     btnRegistrar.Enabled = false;
-                }               
+                }
                 }
           }
           private void Cfg_Dash_Click(object sender, EventArgs e)

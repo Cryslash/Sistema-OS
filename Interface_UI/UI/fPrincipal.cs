@@ -12,8 +12,8 @@ namespace Interface_UI
 {
     public partial class fPrincipal : Form
     {
-        //fcaCliente instancia_cliente = new fcaCliente();
-        fcaCliente instancia_cliente = null;
+        fcaCliente instancia_cliente = new fcaCliente();
+        //fcaCliente instancia_cliente = null;
         public fcaServico instancia_servico = null;
         Home_Dash home = new Home_Dash();
         Cfg_Dash cfg = null;
@@ -264,11 +264,10 @@ namespace Interface_UI
             {
                 tbPesquisa.Text = "";
                 tbPesquisa.ForeColor = Color.Black;             
-            }           
-            instancia_cliente.Desabilitar_Edicao();
-            home.dtResumo.ClearSelection();
-            home.desabilitar_botoes();
-
+            }
+                instancia_cliente.Desabilitar_Edicao();
+                home.dtResumo.ClearSelection();
+                home.desabilitar_botoes();
         }
 
         private void tbPesquisa_Leave(object sender, EventArgs e)
@@ -294,7 +293,8 @@ namespace Interface_UI
 
             if (cfg.Ler_PeriodoDAL() != "")
             {
-                if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())) 
+                    && cfg.Ler_Data_AtivacaoDAL() < DateTime.Now)
                 {
                     btnInicio.PerformClick();
 
