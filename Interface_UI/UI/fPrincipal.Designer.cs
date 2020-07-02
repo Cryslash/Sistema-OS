@@ -117,8 +117,10 @@
             this.btnLogin.Name = "btnLogin";
             this.btnLogin.Size = new System.Drawing.Size(46, 48);
             this.btnLogin.TabIndex = 16;
+            this.toolTip1.SetToolTip(this.btnLogin, "Fazer LogOff, Trocar usuário.");
             this.btnLogin.UseVisualStyleBackColor = false;
             this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+            this.btnLogin.MouseHover += new System.EventHandler(this.btnLogin_MouseHover);
             // 
             // lblNivel
             // 
@@ -585,10 +587,12 @@
             this.Controls.Add(this.pDashArea);
             this.Controls.Add(this.pLeftBar);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.KeyPreview = true;
             this.Name = "fPrincipal";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "CL Informática";
-            this.Load += new System.EventHandler(this.fPrincipal_Load);            
+            this.Load += new System.EventHandler(this.fPrincipal_Load);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.fPrincipal_KeyDown);
             this.pLeftBar.ResumeLayout(false);
             this.pLeftBar.PerformLayout();
             this.panel4.ResumeLayout(false);

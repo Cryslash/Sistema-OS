@@ -350,8 +350,8 @@ namespace Interface_UI
           {
             if (dtServicos.SelectedRows.Count != 0)
             {
-               btnEditarServico.Enabled = true;
-               btnDeletarServico.Enabled = true;
+                btnEditarServico.Enabled = true;
+                btnDeletarServico.Enabled = true;
             }
           }
           private void btnConfirmarServico_Click(object sender, EventArgs e)
@@ -504,11 +504,11 @@ namespace Interface_UI
           }         
           private void dtCategoria_Click(object sender, EventArgs e)
           {
-             if (dtCategoria.SelectedRows.Count != 0)
-             {
+            if (dtCategoria.SelectedRows.Count != 0)
+            {
                 btnEditarCat.Enabled = true;
                 btnDeletarCat.Enabled = true;
-             }
+            }
           }
           private void dtCategoria_DoubleClick(object sender, EventArgs e)
           {
@@ -753,7 +753,99 @@ namespace Interface_UI
                   tbTelefone.Text = tbTelefone.Text;
               }
           }
-          private void btnEditar_Click(object sender, EventArgs e)
+
+        private void Cfg_Dash_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Control && e.KeyCode == Keys.D1)
+            {
+                metroTabControl1.SelectedTab = mtbGeral;
+            }
+            if (e.Control && e.KeyCode == Keys.D2)
+            {
+                metroTabControl1.SelectedTab = mtbUsuario;
+            }
+            if (e.Control && e.KeyCode == Keys.D3)
+            {
+                metroTabControl1.SelectedTab = mtbServicos;
+            }
+            if (e.Control && e.KeyCode == Keys.D4)
+            {
+                metroTabControl1.SelectedTab = mtbCategorias;
+            }
+            if (e.Control && e.KeyCode == Keys.D5)
+            {
+                metroTabControl1.SelectedTab = mtbRegistro;
+            }
+
+            //Teclas de Atalho para a guia Serviços
+            if (metroTabControl1.SelectedTab == mtbServicos )
+            {
+                if (e.KeyCode == Keys.F2)
+                {
+                    btnNovoServico.PerformClick();
+                }
+                if (e.KeyCode == Keys.F3)
+                {
+                    btnConfirmarServico.PerformClick();
+                }
+                if (e.KeyCode == Keys.F4)
+                {
+                    btnCancelarServico.PerformClick();
+                }
+                if (e.KeyCode == Keys.F5)
+                {
+                    btnEditarServico.PerformClick();
+                }
+                if (e.KeyCode == Keys.F6)
+                {
+                    btnDeletarServico.PerformClick();
+                }
+            }
+            //Teclas de Atalhos para a guia Categoria.
+            if (metroTabControl1.SelectedTab == mtbCategorias)
+            {
+                if (e.KeyCode == Keys.F2)
+                {
+                    btnNovaCat.PerformClick();
+                }
+                if (e.KeyCode == Keys.F3)
+                {
+                    btnConfirmarCat.PerformClick();
+                }
+                if (e.KeyCode == Keys.F4)
+                {
+                    btnCancelarCat.PerformClick();
+                }
+                if (e.KeyCode == Keys.F5)
+                {
+                    btnEditarCat.PerformClick();
+                }
+                if (e.KeyCode == Keys.F6)
+                {
+                    btnDeletarCat.PerformClick();
+                }
+            }
+        }
+
+        private void dtCategoria_RowEnter(object sender, DataGridViewCellEventArgs e)
+        {
+            if (dtCategoria.SelectedRows.Count != 0)
+            {
+                btnEditarCat.Enabled = true;
+                btnDeletarCat.Enabled = true;
+            }
+        }
+
+        private void dtServicos_RowEnter(object sender, DataGridViewCellEventArgs e)
+        {
+            if (dtServicos.SelectedRows.Count != 0)
+            {
+               btnEditarServico.Enabled = true;
+               btnDeletarServico.Enabled = true;
+            }
+        }
+
+        private void btnEditar_Click(object sender, EventArgs e)
           {
               Habilitar_Edição_Dados_Empresa();
               tbNomeEmpresa.Focus();

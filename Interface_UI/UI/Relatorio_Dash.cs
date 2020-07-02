@@ -134,8 +134,19 @@ namespace Interface_UI
             Encher_Paineis();
             lbTotalEntradas.Text = relatorio.Painel_Total_EntradasDAL();
             lbReceita.Text = "R$ "+ relatorio.Painel_ReceitaDAL();
-            metroTabControl1.TabPages.Remove(mtpPointToPoint);
+           // metroTabControl1.TabPages.Remove(mtbPointToPoint);
         }
-            
+
+        private void Relatorio_Dash_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Control && e.KeyCode == Keys.D1)
+            {
+                metroTabControl1.SelectedTab = mtbEsseMes;
+            }
+            if (e.Control && e.KeyCode == Keys.D2)
+            {
+                metroTabControl1.SelectedTab = mtbUltimosSeisMeses;
+            }
+        }
     }
 }

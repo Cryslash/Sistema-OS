@@ -72,11 +72,12 @@ namespace Interface_UI
             instancia_cliente = new fcaCliente();
             instancia_cliente.Owner = this;
             instancia_cliente.TopLevel = false;
-            instancia_cliente.AutoScroll = true;
+            instancia_cliente.AutoScroll = true;            
             pDashArea.Controls.Clear();
             pDashArea.Controls.Add(instancia_cliente);
             instancia_cliente.Show();
             instancia_cliente.dtClientes.ClearSelection();
+            instancia_cliente.Focus();
             Filtro_Pesquisa("cliente");
             lbMarcador.Top = btnCliente.Top;
         }
@@ -235,29 +236,34 @@ namespace Interface_UI
 
         private void btnInicio_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Início.";
+            toolTip1.ToolTipTitle = "Início.  ctrl+f2";
         }
 
         private void btnCliente_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Clientes.";
+            toolTip1.ToolTipTitle = "Clientes.  ctrl+f3";
         }
 
         private void btnOS_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Ordem de Serviço.";
+            toolTip1.ToolTipTitle = "Ordem de Serviço.  ctrl+f4";
         }
 
         private void btnRelatorio_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Relatórios.";
+            toolTip1.ToolTipTitle = "Relatórios.  ctrl+f5";
+        }
+
+        private void btnLogin_MouseHover(object sender, EventArgs e)
+        {
+            toolTip1.ToolTipTitle = "Fazer LogOff.  ctrl+f7";
         }
 
         private void btnConfig_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Configurações.";
+            toolTip1.ToolTipTitle = "Configurações.  ctrl+f8";
         }
-                
+        
         private void tbPesquisa_Enter(object sender, EventArgs e)
         {
             if (tbPesquisa.Text == "Pesquisar")
@@ -624,6 +630,7 @@ namespace Interface_UI
             pDashArea.Controls.Clear();
             pDashArea.Controls.Add(cfg);
             cfg.Show();
+            cfg.Focus();
             lbMarcador.Top = btnConfig.Top;
         }
         public void Abrir_Orcamento()
@@ -683,7 +690,8 @@ namespace Interface_UI
             relatorio.AutoScroll = true;
             pDashArea.Controls.Clear();
             pDashArea.Controls.Add(relatorio);
-            relatorio.Show();            
+            relatorio.Show();
+            relatorio.Focus();
             lbMarcador.Top = btnRelatorio.Top;
         }
 
@@ -746,6 +754,38 @@ namespace Interface_UI
             {
                 btnRelatorio.Visible = false;                   
             }
+        }
+
+        private void fPrincipal_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Control && e.KeyCode == Keys.F2)
+            {
+                btnInicio.PerformClick();
+            }
+            if (e.Control && e.KeyCode == Keys.F3)
+            {
+                btnCliente.PerformClick();
+            }
+            if (e.Control && e.KeyCode == Keys.F4)
+            {
+                btnOS.PerformClick();
+            }
+            if (e.Control && e.KeyCode == Keys.F5)
+            {
+                btnRelatorio.PerformClick();
+            }
+            if (e.Control && e.KeyCode == Keys.F7)
+            {
+                btnLogin.PerformClick();
+            }
+            if (e.Control && e.KeyCode == Keys.F8)
+            {
+                btnConfig.PerformClick();
+            }
+            //if (e.Control && e.KeyCode == Keys.Tab)
+            //{
+            //    btnMenu.PerformClick();
+            //}
         }
     }
 }

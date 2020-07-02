@@ -15,9 +15,9 @@ namespace Interface_UI
     public partial class fcaCliente : Form
     {
         public fcaCliente()
-        {            
-            InitializeComponent();            
-        }      
+        {
+            InitializeComponent();
+        }
 
         // --------- Funções e Metodos ---------\\
         private void Habilitar_Edicao()
@@ -38,7 +38,7 @@ namespace Interface_UI
         }
 
         private void Desabilitar_Campos()
-        {          
+        {
             tbNome.Enabled = false;
             tbCpf.Enabled = false;
             tbEndereco.Enabled = false;
@@ -54,7 +54,7 @@ namespace Interface_UI
         }
 
         private void Habilitar_Campos()
-        {         
+        {
             tbNome.Enabled = true;
             tbCpf.Enabled = true;
             tbEndereco.Enabled = true;
@@ -86,7 +86,7 @@ namespace Interface_UI
             tbFone2.Mask = "";
             tbFone2.Text = " fone 2";
             tbEmail.Text = " e-mail";
-            cbEstado.Text = " uf";                     
+            cbEstado.Text = " uf";
         }
 
         private void Mostrar_Id()
@@ -103,7 +103,7 @@ namespace Interface_UI
             {
                 Clientes_BLL clienteBLL = new Clientes_BLL();
                 dtClientes.DataSource = clienteBLL.Listar_ClientesDAL();
-                dtClientes.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);              
+                dtClientes.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             }
             catch (Exception erro)
             {
@@ -216,7 +216,7 @@ namespace Interface_UI
                                     "Mensagem do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            
+
         }
 
         // --------- Buscar CEP
@@ -226,7 +226,7 @@ namespace Interface_UI
             {
                 if (!string.IsNullOrWhiteSpace(cep))
                 {
-                    cepConsulta endereco = correiosCEP.GetAddress(cep);                    
+                    cepConsulta endereco = correiosCEP.GetAddress(cep);
 
                     if (endereco.Cep != null)
                     {
@@ -247,7 +247,7 @@ namespace Interface_UI
             }
             catch
             {
-                MessageBox.Show("CEP não localizado, verifique se digitou corretamente ou se tem conexão com a internet.", "Informação.", MessageBoxButtons.OK, MessageBoxIcon.Warning);                
+                MessageBox.Show("CEP não localizado, verifique se digitou corretamente ou se tem conexão com a internet.", "Informação.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 
@@ -279,8 +279,8 @@ namespace Interface_UI
             tbId.ForeColor = Color.Black;
             if (tbId.Text == " id")
             {
-                tbId.Text = "";                
-            }            
+                tbId.Text = "";
+            }
         }
 
         private void TbId_Leave(object sender, EventArgs e)
@@ -297,12 +297,12 @@ namespace Interface_UI
             tbNome.ForeColor = Color.Black;
             if (tbNome.Text == " nome*")
             {
-                tbNome.Text = "";                
-            }            
+                tbNome.Text = "";
+            }
         }
 
         private void TbNome_Leave(object sender, EventArgs e)
-        {            
+        {
             if (tbNome.Text == "")
             {
                 tbNome.ForeColor = Color.LightGray;
@@ -315,11 +315,11 @@ namespace Interface_UI
             tbCpf.ForeColor = Color.Black;
             if (tbCpf.Text == " cpf /cnpj")
             {
-                tbCpf.Text = "";                
+                tbCpf.Text = "";
             }
             if (tbCpf.Text.Length == 14)
             {
-                tbCpf.Mask = "000,000,000-00";                
+                tbCpf.Mask = "000,000,000-00";
             }
             tbCpf.Mask = "";
             tbCpf.Text = tbCpf.Text;
@@ -334,7 +334,7 @@ namespace Interface_UI
                 tbCpf.ForeColor = Color.LightGray;
                 tbCpf.Text = " cpf /cnpj";
             }
-            
+
             if (tbCpf.Text.Length == 11)
             {
                 tbCpf.Mask = "000,000,000-00";
@@ -353,7 +353,7 @@ namespace Interface_UI
             tbEndereco.ForeColor = Color.Black;
             if (tbEndereco.Text == " rua")
             {
-                tbEndereco.Text = "";                
+                tbEndereco.Text = "";
             }
         }
 
@@ -389,15 +389,15 @@ namespace Interface_UI
             tbBairro.ForeColor = Color.Black;
             if (tbBairro.Text == " bairro")
             {
-                tbBairro.Text = "";                
+                tbBairro.Text = "";
             }
         }
 
         private void TbBairro_Leave(object sender, EventArgs e)
         {
-            
+
             if (tbBairro.Text == "")
-            {                
+            {
                 tbBairro.Text = " bairro";
                 tbBairro.ForeColor = Color.LightGray;
             }
@@ -408,7 +408,7 @@ namespace Interface_UI
             tbCidade.ForeColor = Color.Black;
             if (tbCidade.Text == " cidade")
             {
-                tbCidade.Text = "";                
+                tbCidade.Text = "";
             }
         }
 
@@ -426,7 +426,7 @@ namespace Interface_UI
             tbCep.ForeColor = Color.Black;
             if (tbCep.Text == " cep")
             {
-                tbCep.Text = "";                
+                tbCep.Text = "";
             }
         }
 
@@ -437,13 +437,13 @@ namespace Interface_UI
                 tbCep.Mask = "";
                 tbCep.ForeColor = Color.LightGray;
                 tbCep.Text = " cep";
-            }            
+            }
             if (tbCep.Text.Length == 8 || tbCep.Text.Length == 9)
             {
                 tbCep.Mask = "00000-000";
                 tbCep.Text = tbCep.Text;
                 BuscarCep(tbCep.Text);
-            }            
+            }
         }
 
         private void TbFone_Enter(object sender, EventArgs e)
@@ -451,7 +451,7 @@ namespace Interface_UI
             tbFone.ForeColor = Color.Black;
             if (tbFone.Text == " fone*")
             {
-                tbFone.Text = "";               
+                tbFone.Text = "";
             }
             if (tbFone.Text.Length == 14 || tbFone.Text.Length == 10) //14
             {
@@ -482,7 +482,7 @@ namespace Interface_UI
             {
                 tbFone.Mask = "(00) 00000-0000";
                 tbFone.Text = tbFone.Text;
-            }            
+            }
         }
 
         private void TbFone2_Enter(object sender, EventArgs e)
@@ -490,7 +490,7 @@ namespace Interface_UI
             tbFone2.ForeColor = Color.Black;
             if (tbFone2.Text == " fone 2")
             {
-                tbFone2.Text = "";                
+                tbFone2.Text = "";
             }
             if (tbFone2.Text.Length == 14 || tbFone2.Text.Length == 10) //14
             {
@@ -503,9 +503,9 @@ namespace Interface_UI
             tbFone2.Mask = "";
             tbFone2.Text = tbFone2.Text;
         }
-        
+
         private void TbFone2_Leave(object sender, EventArgs e)
-        {            
+        {
             if (tbFone2.Text == "" || tbFone2.Text.Trim() == "(  )     -" || tbFone2.Text.Trim() == "(  )      -")
             {
                 tbFone2.Mask = "";
@@ -529,12 +529,12 @@ namespace Interface_UI
             tbEmail.ForeColor = Color.Black;
             if (tbEmail.Text == " e-mail")
             {
-                tbEmail.Text = "";                
+                tbEmail.Text = "";
             }
         }
 
         private void TbEmail_Leave(object sender, EventArgs e)
-        {            
+        {
             if (tbEmail.Text == "")
             {
                 tbEmail.ForeColor = Color.LightGray;
@@ -547,7 +547,7 @@ namespace Interface_UI
             cbEstado.ForeColor = Color.Black;
             if (cbEstado.Text == " uf")
             {
-                cbEstado.Text = "";               
+                cbEstado.Text = "";
             }
         }
 
@@ -570,11 +570,11 @@ namespace Interface_UI
                     btnExcluir.Enabled = true;
                 }
                 lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
-                Home_Dash_BLL hdBLL = new Home_Dash_BLL();                
+                Home_Dash_BLL hdBLL = new Home_Dash_BLL();
                 dtOS.DataSource = hdBLL.Encher_Tabela_OS_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
-                dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);                
+                dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 dtOS.ClearSelection();
-            }          
+            }
         }
 
         private void btnExcluir_Click(object sender, EventArgs e)
@@ -587,14 +587,14 @@ namespace Interface_UI
                     Clientes_BLL clienteBLL = new Clientes_BLL();
                     clienteBLL.Excluir_ClienteDAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
                     MessageBox.Show("Excluido com Sucesso", "Mensagem do Sistema",
-                                     MessageBoxButtons.OK,MessageBoxIcon.Information);
+                                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                     Listar_Clientes();
                 }
             }
-            catch(Exception erro)
+            catch (Exception erro)
             {
-                MessageBox.Show("Erro ao Excluir Cliente."+erro, "Mensagem do Sistema",
-                                 MessageBoxButtons.OK,MessageBoxIcon.Error);
+                MessageBox.Show("Erro ao Excluir Cliente." + erro, "Mensagem do Sistema",
+                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -602,10 +602,10 @@ namespace Interface_UI
         {
             Habilitar_Edicao();
             Habilitar_Campos();
-            dtClientes.Enabled = true;            
+            dtClientes.Enabled = true;
             tbId.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[0].Value);
-            tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[1].Value); 
-            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);            
+            tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[1].Value);
+            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);
             string endereco = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
             tbEndereco.Text = endereco.Substring(0, endereco.IndexOf(",")).Trim();
             tbNumero.Text = endereco.Substring(endereco.IndexOf(",") + 1).Trim();
@@ -692,5 +692,82 @@ namespace Interface_UI
                 dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
             }
         }
-    }    
+
+        private void fcaCliente_KeyDown(object sender, KeyEventArgs e)
+        {
+            //Atalho para os botoes da guia Cadastro.
+            if (e.KeyCode == Keys.F2)
+            {
+                btnNovo.PerformClick();
+            }
+            if (e.KeyCode == Keys.F3)
+            {
+                btnGravar.PerformClick();
+            }
+            if (e.KeyCode == Keys.F4)
+            {
+                btnCancelar.PerformClick();
+            }
+            if (e.KeyCode == Keys.F5)
+            {
+                btnEditar.PerformClick();
+            }
+            if (e.KeyCode == Keys.F6)
+            {
+                btnExcluir.PerformClick();
+            }
+            //Navegar entre as Guias.
+            if (e.Control && e.KeyCode == Keys.D1)
+            {
+                tabControl1.SelectedTab = tbCad;
+            }
+            if (e.Control && e.KeyCode == Keys.D2)
+            {
+                tabControl1.SelectedTab = tbOS;
+            }
+            if (e.Control && e.KeyCode == Keys.D3)
+            {
+                tabControl1.SelectedTab = tbDesc;
+            }
+        }
+
+        private void dtClientes_RowEnter(object sender, DataGridViewCellEventArgs e)
+        {
+            if (dtClientes.SelectedRows.Count == 1)
+            {
+                if (btnNovo.Enabled == true)
+                {
+                    btnEditar.Enabled = true;
+                    btnExcluir.Enabled = true;
+                }
+                lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
+                Home_Dash_BLL hdBLL = new Home_Dash_BLL();
+                dtOS.DataSource = hdBLL.Encher_Tabela_OS_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
+                dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtOS.ClearSelection();
+            }
+        }
+
+        private void dtOS_RowEnter(object sender, DataGridViewCellEventArgs e)
+        {
+            if (dtOS.SelectedRows.Count == 1)
+            {
+                Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
+                OS_BLL osbll = new OS_BLL();
+                modelo = osbll.Dados_OrcamentoDAL(Convert.ToInt32(dtOS.SelectedRows[0].Cells[0].Value));
+                lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString() + " > OS N°: " + modelo.Id;
+
+                tbEquipamento.Text = modelo.Equipamento;
+                tbMarca.Text = modelo.Marca;
+                tbModelo.Text = modelo.Modelo;
+                tbNumSerie.Text = modelo.Sn;
+                rtbCheckList.Text = modelo.ChkList;
+                rtbObsInicial.Text = modelo.Obs;
+                rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
+                dtDescricaoOS.DataSource = osbll.Encher_Tabela_ServicosDAL(modelo.Id);
+                dtDescricaoOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtDescricaoOS.ClearSelection();
+            }
+        }
+    }
 }

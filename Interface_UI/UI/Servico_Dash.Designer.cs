@@ -69,6 +69,7 @@
             this.btnVoltar_2 = new System.Windows.Forms.Button();
             this.btnAvancar_2 = new System.Windows.Forms.Button();
             this.pg3_Orcamento = new System.Windows.Forms.TabPage();
+            this.ckbEnviarEmail = new System.Windows.Forms.CheckBox();
             this.nudConclusao = new System.Windows.Forms.NumericUpDown();
             this.label26 = new System.Windows.Forms.Label();
             this.btnReset = new System.Windows.Forms.Button();
@@ -132,7 +133,6 @@
             this.imagens_verdes = new System.Windows.Forms.ImageList(this.components);
             this.imagens_cinzas = new System.Windows.Forms.ImageList(this.components);
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.ckbEnviarEmail = new System.Windows.Forms.CheckBox();
             this.fcaServicoBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.tabPage.SuspendLayout();
             this.pg1_OS_Cliente.SuspendLayout();
@@ -170,6 +170,7 @@
             this.tabPage.SelectedIndex = 0;
             this.tabPage.Size = new System.Drawing.Size(1171, 677);
             this.tabPage.TabIndex = 5;
+            this.tabPage.KeyDown += new System.Windows.Forms.KeyEventHandler(this.tabPage_KeyDown);
             // 
             // pg1_OS_Cliente
             // 
@@ -299,7 +300,7 @@
             this.btnAvancar.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar.Name = "btnAvancar";
             this.btnAvancar.Size = new System.Drawing.Size(52, 23);
-            this.btnAvancar.TabIndex = 13;
+            this.btnAvancar.TabIndex = 10;
             this.btnAvancar.UseVisualStyleBackColor = false;
             this.btnAvancar.Click += new System.EventHandler(this.btnAvancar_Click);
             // 
@@ -417,7 +418,7 @@
             this.cbCategoria.Location = new System.Drawing.Point(76, 98);
             this.cbCategoria.Name = "cbCategoria";
             this.cbCategoria.Size = new System.Drawing.Size(720, 28);
-            this.cbCategoria.TabIndex = 40;
+            this.cbCategoria.TabIndex = 11;
             this.cbCategoria.SelectedIndexChanged += new System.EventHandler(this.cbCategoria_SelectedIndexChanged);
             // 
             // label25
@@ -458,7 +459,7 @@
             this.checkedListBoxEqp.MultiColumn = true;
             this.checkedListBoxEqp.Name = "checkedListBoxEqp";
             this.checkedListBoxEqp.Size = new System.Drawing.Size(936, 85);
-            this.checkedListBoxEqp.TabIndex = 38;
+            this.checkedListBoxEqp.TabIndex = 15;
             this.checkedListBoxEqp.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.checkedListBoxEqp_ItemCheck);
             this.checkedListBoxEqp.SelectedIndexChanged += new System.EventHandler(this.checkedListBoxEqp_SelectedIndexChanged);
             // 
@@ -489,7 +490,7 @@
             this.btnAbrirOS.Location = new System.Drawing.Point(882, 37);
             this.btnAbrirOS.Name = "btnAbrirOS";
             this.btnAbrirOS.Size = new System.Drawing.Size(105, 39);
-            this.btnAbrirOS.TabIndex = 34;
+            this.btnAbrirOS.TabIndex = 17;
             this.btnAbrirOS.Text = "Listar";
             this.btnAbrirOS.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnAbrirOS.UseVisualStyleBackColor = false;
@@ -505,7 +506,7 @@
             this.rtbInfoIniciais.MaxLength = 200;
             this.rtbInfoIniciais.Name = "rtbInfoIniciais";
             this.rtbInfoIniciais.Size = new System.Drawing.Size(975, 102);
-            this.rtbInfoIniciais.TabIndex = 33;
+            this.rtbInfoIniciais.TabIndex = 16;
             this.rtbInfoIniciais.Text = "";
             // 
             // label13
@@ -567,7 +568,7 @@
             this.tbNumeroSerie.MaxLength = 30;
             this.tbNumeroSerie.Name = "tbNumeroSerie";
             this.tbNumeroSerie.Size = new System.Drawing.Size(276, 26);
-            this.tbNumeroSerie.TabIndex = 26;
+            this.tbNumeroSerie.TabIndex = 14;
             // 
             // tbModelo
             // 
@@ -579,7 +580,7 @@
             this.tbModelo.MaxLength = 30;
             this.tbModelo.Name = "tbModelo";
             this.tbModelo.Size = new System.Drawing.Size(215, 26);
-            this.tbModelo.TabIndex = 25;
+            this.tbModelo.TabIndex = 13;
             // 
             // tbMarca
             // 
@@ -589,7 +590,7 @@
             this.tbMarca.MaxLength = 30;
             this.tbMarca.Name = "tbMarca";
             this.tbMarca.Size = new System.Drawing.Size(217, 26);
-            this.tbMarca.TabIndex = 24;
+            this.tbMarca.TabIndex = 12;
             // 
             // label7
             // 
@@ -642,7 +643,7 @@
             this.btnAvancar_2.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar_2.Name = "btnAvancar_2";
             this.btnAvancar_2.Size = new System.Drawing.Size(52, 23);
-            this.btnAvancar_2.TabIndex = 15;
+            this.btnAvancar_2.TabIndex = 18;
             this.btnAvancar_2.UseVisualStyleBackColor = false;
             this.btnAvancar_2.Visible = false;
             this.btnAvancar_2.Click += new System.EventHandler(this.btnAvancar_2_Click);
@@ -677,6 +678,17 @@
             this.pg3_Orcamento.TabIndex = 2;
             this.pg3_Orcamento.UseVisualStyleBackColor = true;
             // 
+            // ckbEnviarEmail
+            // 
+            this.ckbEnviarEmail.AutoSize = true;
+            this.ckbEnviarEmail.Location = new System.Drawing.Point(856, 81);
+            this.ckbEnviarEmail.Name = "ckbEnviarEmail";
+            this.ckbEnviarEmail.Size = new System.Drawing.Size(111, 30);
+            this.ckbEnviarEmail.TabIndex = 27;
+            this.ckbEnviarEmail.Text = "Enviar Orçamento\r\npor Email.";
+            this.ckbEnviarEmail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.ckbEnviarEmail.UseVisualStyleBackColor = true;
+            // 
             // nudConclusao
             // 
             this.nudConclusao.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -685,7 +697,7 @@
             this.nudConclusao.Location = new System.Drawing.Point(891, 323);
             this.nudConclusao.Name = "nudConclusao";
             this.nudConclusao.Size = new System.Drawing.Size(76, 20);
-            this.nudConclusao.TabIndex = 52;
+            this.nudConclusao.TabIndex = 25;
             this.nudConclusao.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
             // 
             // label26
@@ -712,7 +724,7 @@
             this.btnReset.Location = new System.Drawing.Point(652, 139);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(36, 29);
-            this.btnReset.TabIndex = 37;
+            this.btnReset.TabIndex = 24;
             this.toolTip1.SetToolTip(this.btnReset, "Limpar Serviços");
             this.btnReset.UseVisualStyleBackColor = false;
             this.btnReset.Click += new System.EventHandler(this.btnReset_Click);
@@ -744,7 +756,7 @@
             this.btnOrcamento.Location = new System.Drawing.Point(720, 73);
             this.btnOrcamento.Name = "btnOrcamento";
             this.btnOrcamento.Size = new System.Drawing.Size(117, 42);
-            this.btnOrcamento.TabIndex = 32;
+            this.btnOrcamento.TabIndex = 28;
             this.btnOrcamento.Text = "Fazer Orçamento";
             this.btnOrcamento.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnOrcamento.UseVisualStyleBackColor = false;
@@ -770,7 +782,7 @@
             this.rtbObsTec.MaxLength = 200;
             this.rtbObsTec.Name = "rtbObsTec";
             this.rtbObsTec.Size = new System.Drawing.Size(869, 154);
-            this.rtbObsTec.TabIndex = 31;
+            this.rtbObsTec.TabIndex = 26;
             this.rtbObsTec.Text = "";
             // 
             // btnAddItem
@@ -779,7 +791,7 @@
             this.btnAddItem.Location = new System.Drawing.Point(510, 147);
             this.btnAddItem.Name = "btnAddItem";
             this.btnAddItem.Size = new System.Drawing.Size(30, 23);
-            this.btnAddItem.TabIndex = 30;
+            this.btnAddItem.TabIndex = 23;
             this.btnAddItem.Text = "OK";
             this.btnAddItem.UseVisualStyleBackColor = true;
             this.btnAddItem.Click += new System.EventHandler(this.btnAddItem_Click);
@@ -790,7 +802,7 @@
             this.btnAddServico.Location = new System.Drawing.Point(510, 92);
             this.btnAddServico.Name = "btnAddServico";
             this.btnAddServico.Size = new System.Drawing.Size(30, 23);
-            this.btnAddServico.TabIndex = 24;
+            this.btnAddServico.TabIndex = 20;
             this.btnAddServico.Text = "OK";
             this.btnAddServico.UseVisualStyleBackColor = true;
             this.btnAddServico.Click += new System.EventHandler(this.btnAddServico_Click);
@@ -802,7 +814,7 @@
             this.tbPrecoItem.Location = new System.Drawing.Point(386, 145);
             this.tbPrecoItem.Name = "tbPrecoItem";
             this.tbPrecoItem.Size = new System.Drawing.Size(118, 26);
-            this.tbPrecoItem.TabIndex = 29;
+            this.tbPrecoItem.TabIndex = 22;
             // 
             // label19
             // 
@@ -822,7 +834,7 @@
             this.tbItem.MaxLength = 50;
             this.tbItem.Name = "tbItem";
             this.tbItem.Size = new System.Drawing.Size(282, 26);
-            this.tbItem.TabIndex = 28;
+            this.tbItem.TabIndex = 21;
             // 
             // label18
             // 
@@ -927,7 +939,7 @@
             this.cbServicos.Location = new System.Drawing.Point(98, 90);
             this.cbServicos.Name = "cbServicos";
             this.cbServicos.Size = new System.Drawing.Size(406, 28);
-            this.cbServicos.TabIndex = 23;
+            this.cbServicos.TabIndex = 19;
             // 
             // label15
             // 
@@ -969,7 +981,7 @@
             this.btnAvancar3.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar3.Name = "btnAvancar3";
             this.btnAvancar3.Size = new System.Drawing.Size(52, 23);
-            this.btnAvancar3.TabIndex = 18;
+            this.btnAvancar3.TabIndex = 29;
             this.btnAvancar3.UseVisualStyleBackColor = false;
             this.btnAvancar3.Visible = false;
             this.btnAvancar3.Click += new System.EventHandler(this.btnAvancar3_Click);
@@ -1000,7 +1012,7 @@
             this.btnAvancar4.Location = new System.Drawing.Point(1036, 246);
             this.btnAvancar4.Name = "btnAvancar4";
             this.btnAvancar4.Size = new System.Drawing.Size(52, 23);
-            this.btnAvancar4.TabIndex = 20;
+            this.btnAvancar4.TabIndex = 32;
             this.btnAvancar4.UseVisualStyleBackColor = false;
             this.btnAvancar4.Visible = false;
             this.btnAvancar4.Click += new System.EventHandler(this.btnAvancar4_Click);
@@ -1116,7 +1128,7 @@
             this.btnOk.Location = new System.Drawing.Point(560, 241);
             this.btnOk.Name = "btnOk";
             this.btnOk.Size = new System.Drawing.Size(72, 39);
-            this.btnOk.TabIndex = 53;
+            this.btnOk.TabIndex = 31;
             this.btnOk.Text = "OK";
             this.btnOk.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnOk.UseVisualStyleBackColor = false;
@@ -1139,7 +1151,7 @@
             this.cbSituacao.Location = new System.Drawing.Point(80, 291);
             this.cbSituacao.Name = "cbSituacao";
             this.cbSituacao.Size = new System.Drawing.Size(408, 28);
-            this.cbSituacao.TabIndex = 52;
+            this.cbSituacao.TabIndex = 30;
             this.cbSituacao.DropDown += new System.EventHandler(this.cbSituacao_DropDown);
             // 
             // label21
@@ -1232,7 +1244,7 @@
             this.tbDataRetirada.Location = new System.Drawing.Point(80, 241);
             this.tbDataRetirada.Name = "tbDataRetirada";
             this.tbDataRetirada.Size = new System.Drawing.Size(353, 26);
-            this.tbDataRetirada.TabIndex = 68;
+            this.tbDataRetirada.TabIndex = 34;
             this.tbDataRetirada.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // label27
@@ -1291,7 +1303,7 @@
             this.btnRetirada.Location = new System.Drawing.Point(462, 233);
             this.btnRetirada.Name = "btnRetirada";
             this.btnRetirada.Size = new System.Drawing.Size(72, 39);
-            this.btnRetirada.TabIndex = 63;
+            this.btnRetirada.TabIndex = 35;
             this.btnRetirada.Text = "OK";
             this.btnRetirada.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnRetirada.UseVisualStyleBackColor = false;
@@ -1480,17 +1492,6 @@
             this.imagens_cinzas.Images.SetKeyName(2, "Lista de verificação_64.png");
             this.imagens_cinzas.Images.SetKeyName(3, "Chave inglesa_64.png");
             this.imagens_cinzas.Images.SetKeyName(4, "Selecionado_64.png");
-            // 
-            // ckbEnviarEmail
-            // 
-            this.ckbEnviarEmail.AutoSize = true;
-            this.ckbEnviarEmail.Location = new System.Drawing.Point(856, 81);
-            this.ckbEnviarEmail.Name = "ckbEnviarEmail";
-            this.ckbEnviarEmail.Size = new System.Drawing.Size(111, 30);
-            this.ckbEnviarEmail.TabIndex = 53;
-            this.ckbEnviarEmail.Text = "Enviar Orçamento\r\npor Email.";
-            this.ckbEnviarEmail.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            this.ckbEnviarEmail.UseVisualStyleBackColor = true;
             // 
             // fcaServicoBindingSource
             // 

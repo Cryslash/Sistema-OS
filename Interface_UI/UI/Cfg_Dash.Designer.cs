@@ -30,8 +30,8 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Cfg_Dash));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.btnDeletarServico = new System.Windows.Forms.Button();
             this.btnEditarServico = new System.Windows.Forms.Button();
@@ -83,7 +83,6 @@
             this.label20 = new System.Windows.Forms.Label();
             this.panel6 = new System.Windows.Forms.Panel();
             this.label43 = new System.Windows.Forms.Label();
-            this.label42 = new System.Windows.Forms.Label();
             this.rtbClausulas = new System.Windows.Forms.RichTextBox();
             this.tbTelefone = new System.Windows.Forms.MaskedTextBox();
             this.btnEscolher_Logo = new System.Windows.Forms.Button();
@@ -132,6 +131,7 @@
             this.label7 = new System.Windows.Forms.Label();
             this.lblTrocarSenha = new System.Windows.Forms.Label();
             this.mtbServicos = new MetroFramework.Controls.MetroTabPage();
+            this.label44 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.panel3 = new System.Windows.Forms.Panel();
             this.dtServicos = new System.Windows.Forms.DataGridView();
@@ -142,6 +142,7 @@
             this.tbServico = new System.Windows.Forms.TextBox();
             this.tbId = new System.Windows.Forms.TextBox();
             this.mtbCategorias = new MetroFramework.Controls.MetroTabPage();
+            this.label45 = new System.Windows.Forms.Label();
             this.label14 = new System.Windows.Forms.Label();
             this.panel4 = new System.Windows.Forms.Panel();
             this.label18 = new System.Windows.Forms.Label();
@@ -193,7 +194,7 @@
             this.btnDeletarServico.Location = new System.Drawing.Point(269, 10);
             this.btnDeletarServico.Name = "btnDeletarServico";
             this.btnDeletarServico.Size = new System.Drawing.Size(40, 40);
-            this.btnDeletarServico.TabIndex = 50;
+            this.btnDeletarServico.TabIndex = 53;
             this.toolTip1.SetToolTip(this.btnDeletarServico, "Apagar Serviço");
             this.btnDeletarServico.UseVisualStyleBackColor = true;
             this.btnDeletarServico.Click += new System.EventHandler(this.btnDeletarServico_Click);
@@ -205,7 +206,7 @@
             this.btnEditarServico.Location = new System.Drawing.Point(223, 10);
             this.btnEditarServico.Name = "btnEditarServico";
             this.btnEditarServico.Size = new System.Drawing.Size(40, 40);
-            this.btnEditarServico.TabIndex = 49;
+            this.btnEditarServico.TabIndex = 52;
             this.toolTip1.SetToolTip(this.btnEditarServico, "Editar Serviço");
             this.btnEditarServico.UseVisualStyleBackColor = true;
             this.btnEditarServico.Click += new System.EventHandler(this.btnEditarServico_Click);
@@ -217,7 +218,7 @@
             this.btnCancelarServico.Location = new System.Drawing.Point(149, 10);
             this.btnCancelarServico.Name = "btnCancelarServico";
             this.btnCancelarServico.Size = new System.Drawing.Size(40, 40);
-            this.btnCancelarServico.TabIndex = 48;
+            this.btnCancelarServico.TabIndex = 51;
             this.toolTip1.SetToolTip(this.btnCancelarServico, "Cancelar");
             this.btnCancelarServico.UseVisualStyleBackColor = true;
             this.btnCancelarServico.Click += new System.EventHandler(this.btnCancelarServico_Click);
@@ -229,7 +230,7 @@
             this.btnConfirmarServico.Location = new System.Drawing.Point(103, 10);
             this.btnConfirmarServico.Name = "btnConfirmarServico";
             this.btnConfirmarServico.Size = new System.Drawing.Size(40, 40);
-            this.btnConfirmarServico.TabIndex = 47;
+            this.btnConfirmarServico.TabIndex = 50;
             this.toolTip1.SetToolTip(this.btnConfirmarServico, "Confirmar");
             this.btnConfirmarServico.UseVisualStyleBackColor = true;
             this.btnConfirmarServico.Click += new System.EventHandler(this.btnConfirmarServico_Click);
@@ -252,7 +253,7 @@
             this.btnDeletarCat.Location = new System.Drawing.Point(269, 10);
             this.btnDeletarCat.Name = "btnDeletarCat";
             this.btnDeletarCat.Size = new System.Drawing.Size(40, 40);
-            this.btnDeletarCat.TabIndex = 63;
+            this.btnDeletarCat.TabIndex = 66;
             this.toolTip1.SetToolTip(this.btnDeletarCat, "Apagar Serviço");
             this.btnDeletarCat.UseVisualStyleBackColor = true;
             this.btnDeletarCat.Click += new System.EventHandler(this.btnDeletarCat_Click);
@@ -264,7 +265,7 @@
             this.btnEditarCat.Location = new System.Drawing.Point(223, 10);
             this.btnEditarCat.Name = "btnEditarCat";
             this.btnEditarCat.Size = new System.Drawing.Size(40, 40);
-            this.btnEditarCat.TabIndex = 62;
+            this.btnEditarCat.TabIndex = 65;
             this.toolTip1.SetToolTip(this.btnEditarCat, "Editar Serviço");
             this.btnEditarCat.UseVisualStyleBackColor = true;
             this.btnEditarCat.Click += new System.EventHandler(this.btnEditarCat_Click);
@@ -276,7 +277,7 @@
             this.btnCancelarCat.Location = new System.Drawing.Point(149, 10);
             this.btnCancelarCat.Name = "btnCancelarCat";
             this.btnCancelarCat.Size = new System.Drawing.Size(40, 40);
-            this.btnCancelarCat.TabIndex = 61;
+            this.btnCancelarCat.TabIndex = 64;
             this.toolTip1.SetToolTip(this.btnCancelarCat, "Cancelar");
             this.btnCancelarCat.UseVisualStyleBackColor = true;
             this.btnCancelarCat.Click += new System.EventHandler(this.btnCancelarCat_Click);
@@ -288,7 +289,7 @@
             this.btnConfirmarCat.Location = new System.Drawing.Point(103, 10);
             this.btnConfirmarCat.Name = "btnConfirmarCat";
             this.btnConfirmarCat.Size = new System.Drawing.Size(40, 40);
-            this.btnConfirmarCat.TabIndex = 60;
+            this.btnConfirmarCat.TabIndex = 63;
             this.toolTip1.SetToolTip(this.btnConfirmarCat, "Confirmar");
             this.btnConfirmarCat.UseVisualStyleBackColor = true;
             this.btnConfirmarCat.Click += new System.EventHandler(this.btnConfirmarCat_Click);
@@ -368,7 +369,7 @@
             this.tbTitulo.Location = new System.Drawing.Point(18, 116);
             this.tbTitulo.Name = "tbTitulo";
             this.tbTitulo.Size = new System.Drawing.Size(345, 22);
-            this.tbTitulo.TabIndex = 87;
+            this.tbTitulo.TabIndex = 81;
             // 
             // label41
             // 
@@ -401,7 +402,7 @@
             this.rtbMenssage.MaxLength = 200;
             this.rtbMenssage.Name = "rtbMenssage";
             this.rtbMenssage.Size = new System.Drawing.Size(548, 57);
-            this.rtbMenssage.TabIndex = 85;
+            this.rtbMenssage.TabIndex = 82;
             this.rtbMenssage.Text = "";
             // 
             // label34
@@ -421,7 +422,7 @@
             this.tbAccountPass.Location = new System.Drawing.Point(18, 72);
             this.tbAccountPass.Name = "tbAccountPass";
             this.tbAccountPass.Size = new System.Drawing.Size(345, 22);
-            this.tbAccountPass.TabIndex = 81;
+            this.tbAccountPass.TabIndex = 80;
             this.tbAccountPass.UseSystemPasswordChar = true;
             // 
             // label37
@@ -489,7 +490,7 @@
             this.pPreview.Controls.Add(this.pbLogo);
             this.pPreview.Controls.Add(this.pContato);
             this.pPreview.Controls.Add(this.pEmpresa);
-            this.pPreview.Location = new System.Drawing.Point(666, 116);
+            this.pPreview.Location = new System.Drawing.Point(675, 116);
             this.pPreview.Name = "pPreview";
             this.pPreview.Size = new System.Drawing.Size(401, 500);
             this.pPreview.TabIndex = 52;
@@ -716,7 +717,6 @@
             // 
             this.panel6.BackColor = System.Drawing.Color.White;
             this.panel6.Controls.Add(this.label43);
-            this.panel6.Controls.Add(this.label42);
             this.panel6.Controls.Add(this.rtbClausulas);
             this.panel6.Controls.Add(this.tbTelefone);
             this.panel6.Controls.Add(this.btnEscolher_Logo);
@@ -752,16 +752,6 @@
             this.label43.TabIndex = 88;
             this.label43.Text = "Cláusulas";
             // 
-            // label42
-            // 
-            this.label42.AutoSize = true;
-            this.label42.Font = new System.Drawing.Font("Times New Roman", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label42.Location = new System.Drawing.Point(368, 145);
-            this.label42.Name = "label42";
-            this.label42.Size = new System.Drawing.Size(159, 14);
-            this.label42.TabIndex = 87;
-            this.label42.Text = "(Inicie cada cláusula  com uma #)";
-            // 
             // rtbClausulas
             // 
             this.rtbClausulas.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -774,7 +764,7 @@
             this.rtbClausulas.MaxLength = 3000;
             this.rtbClausulas.Name = "rtbClausulas";
             this.rtbClausulas.Size = new System.Drawing.Size(266, 66);
-            this.rtbClausulas.TabIndex = 86;
+            this.rtbClausulas.TabIndex = 92;
             this.rtbClausulas.Text = "";
             // 
             // tbTelefone
@@ -785,7 +775,7 @@
             this.tbTelefone.Location = new System.Drawing.Point(300, 71);
             this.tbTelefone.Name = "tbTelefone";
             this.tbTelefone.Size = new System.Drawing.Size(266, 22);
-            this.tbTelefone.TabIndex = 48;
+            this.tbTelefone.TabIndex = 90;
             this.tbTelefone.Enter += new System.EventHandler(this.tbTelefone_Enter);
             this.tbTelefone.Leave += new System.EventHandler(this.tbTelefone_Leave);
             // 
@@ -797,7 +787,7 @@
             this.btnEscolher_Logo.Location = new System.Drawing.Point(382, 20);
             this.btnEscolher_Logo.Name = "btnEscolher_Logo";
             this.btnEscolher_Logo.Size = new System.Drawing.Size(33, 30);
-            this.btnEscolher_Logo.TabIndex = 71;
+            this.btnEscolher_Logo.TabIndex = 85;
             this.btnEscolher_Logo.Text = "...";
             this.btnEscolher_Logo.UseVisualStyleBackColor = true;
             this.btnEscolher_Logo.Click += new System.EventHandler(this.btnEscolher_Logo_Click);
@@ -820,7 +810,7 @@
             this.tbLogo.Location = new System.Drawing.Point(18, 26);
             this.tbLogo.Name = "tbLogo";
             this.tbLogo.Size = new System.Drawing.Size(358, 22);
-            this.tbLogo.TabIndex = 68;
+            this.tbLogo.TabIndex = 69;
             // 
             // btnEditar
             // 
@@ -830,7 +820,7 @@
             this.btnEditar.Location = new System.Drawing.Point(422, 13);
             this.btnEditar.Name = "btnEditar";
             this.btnEditar.Size = new System.Drawing.Size(73, 39);
-            this.btnEditar.TabIndex = 67;
+            this.btnEditar.TabIndex = 84;
             this.btnEditar.Text = "Editar";
             this.btnEditar.UseVisualStyleBackColor = false;
             this.btnEditar.Click += new System.EventHandler(this.btnEditar_Click);
@@ -843,7 +833,7 @@
             this.tbEmail.Location = new System.Drawing.Point(300, 116);
             this.tbEmail.Name = "tbEmail";
             this.tbEmail.Size = new System.Drawing.Size(266, 22);
-            this.tbEmail.TabIndex = 66;
+            this.tbEmail.TabIndex = 91;
             // 
             // label31
             // 
@@ -883,7 +873,7 @@
             this.tbLema.Location = new System.Drawing.Point(18, 205);
             this.tbLema.Name = "tbLema";
             this.tbLema.Size = new System.Drawing.Size(266, 22);
-            this.tbLema.TabIndex = 43;
+            this.tbLema.TabIndex = 89;
             // 
             // label25
             // 
@@ -917,7 +907,7 @@
             this.btnDadosEmpresa.Location = new System.Drawing.Point(501, 13);
             this.btnDadosEmpresa.Name = "btnDadosEmpresa";
             this.btnDadosEmpresa.Size = new System.Drawing.Size(73, 39);
-            this.btnDadosEmpresa.TabIndex = 70;
+            this.btnDadosEmpresa.TabIndex = 93;
             this.btnDadosEmpresa.Text = "OK";
             this.btnDadosEmpresa.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnDadosEmpresa.UseVisualStyleBackColor = false;
@@ -931,7 +921,7 @@
             this.tbEndereco2.Location = new System.Drawing.Point(18, 161);
             this.tbEndereco2.Name = "tbEndereco2";
             this.tbEndereco2.Size = new System.Drawing.Size(266, 22);
-            this.tbEndereco2.TabIndex = 42;
+            this.tbEndereco2.TabIndex = 88;
             // 
             // label21
             // 
@@ -951,7 +941,7 @@
             this.tbEndereco1.Location = new System.Drawing.Point(18, 116);
             this.tbEndereco1.Name = "tbEndereco1";
             this.tbEndereco1.Size = new System.Drawing.Size(266, 22);
-            this.tbEndereco1.TabIndex = 39;
+            this.tbEndereco1.TabIndex = 87;
             // 
             // tbNomeEmpresa
             // 
@@ -961,7 +951,7 @@
             this.tbNomeEmpresa.Location = new System.Drawing.Point(18, 71);
             this.tbNomeEmpresa.Name = "tbNomeEmpresa";
             this.tbNomeEmpresa.Size = new System.Drawing.Size(266, 22);
-            this.tbNomeEmpresa.TabIndex = 38;
+            this.tbNomeEmpresa.TabIndex = 86;
             // 
             // label22
             // 
@@ -1033,7 +1023,7 @@
             this.pCadastrar_Usuario.Location = new System.Drawing.Point(78, 104);
             this.pCadastrar_Usuario.Name = "pCadastrar_Usuario";
             this.pCadastrar_Usuario.Size = new System.Drawing.Size(409, 393);
-            this.pCadastrar_Usuario.TabIndex = 31;
+            this.pCadastrar_Usuario.TabIndex = 30;
             // 
             // label33
             // 
@@ -1055,7 +1045,7 @@
             this.cbApagarUser.Location = new System.Drawing.Point(50, 317);
             this.cbApagarUser.Name = "cbApagarUser";
             this.cbApagarUser.Size = new System.Drawing.Size(211, 28);
-            this.cbApagarUser.TabIndex = 58;
+            this.cbApagarUser.TabIndex = 35;
             // 
             // label32
             // 
@@ -1073,7 +1063,7 @@
             this.btnApagar_Usuario.Location = new System.Drawing.Point(289, 306);
             this.btnApagar_Usuario.Name = "btnApagar_Usuario";
             this.btnApagar_Usuario.Size = new System.Drawing.Size(72, 39);
-            this.btnApagar_Usuario.TabIndex = 60;
+            this.btnApagar_Usuario.TabIndex = 36;
             this.btnApagar_Usuario.Text = "Apagar Usuário";
             this.btnApagar_Usuario.UseVisualStyleBackColor = true;
             this.btnApagar_Usuario.Click += new System.EventHandler(this.btnApagar_Usuario_Click);
@@ -1088,7 +1078,7 @@
             this.btnCadastrar.Location = new System.Drawing.Point(220, 206);
             this.btnCadastrar.Name = "btnCadastrar";
             this.btnCadastrar.Size = new System.Drawing.Size(73, 39);
-            this.btnCadastrar.TabIndex = 35;
+            this.btnCadastrar.TabIndex = 34;
             this.btnCadastrar.Text = "OK";
             this.btnCadastrar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnCadastrar.UseVisualStyleBackColor = false;
@@ -1105,7 +1095,7 @@
             this.cklbNivel.Location = new System.Drawing.Point(114, 211);
             this.cklbNivel.Name = "cklbNivel";
             this.cklbNivel.Size = new System.Drawing.Size(87, 30);
-            this.cklbNivel.TabIndex = 34;
+            this.cklbNivel.TabIndex = 33;
             this.cklbNivel.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.cklbNivel_ItemCheck);
             this.cklbNivel.SelectedIndexChanged += new System.EventHandler(this.checkedListBox1_SelectedIndexChanged);
             // 
@@ -1195,7 +1185,7 @@
             this.pTrocarSenha.Location = new System.Drawing.Point(580, 104);
             this.pTrocarSenha.Name = "pTrocarSenha";
             this.pTrocarSenha.Size = new System.Drawing.Size(406, 393);
-            this.pTrocarSenha.TabIndex = 30;
+            this.pTrocarSenha.TabIndex = 31;
             // 
             // label36
             // 
@@ -1218,7 +1208,7 @@
             this.cbUser.Location = new System.Drawing.Point(50, 53);
             this.cbUser.Name = "cbUser";
             this.cbUser.Size = new System.Drawing.Size(309, 24);
-            this.cbUser.TabIndex = 38;
+            this.cbUser.TabIndex = 37;
             // 
             // btnTrocarConfirmar
             // 
@@ -1227,10 +1217,10 @@
             this.btnTrocarConfirmar.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F);
             this.btnTrocarConfirmar.ForeColor = System.Drawing.Color.White;
             this.btnTrocarConfirmar.Image = ((System.Drawing.Image)(resources.GetObject("btnTrocarConfirmar.Image")));
-            this.btnTrocarConfirmar.Location = new System.Drawing.Point(157, 233);
+            this.btnTrocarConfirmar.Location = new System.Drawing.Point(157, 239);
             this.btnTrocarConfirmar.Name = "btnTrocarConfirmar";
             this.btnTrocarConfirmar.Size = new System.Drawing.Size(73, 39);
-            this.btnTrocarConfirmar.TabIndex = 52;
+            this.btnTrocarConfirmar.TabIndex = 41;
             this.btnTrocarConfirmar.Text = "OK";
             this.btnTrocarConfirmar.TextImageRelation = System.Windows.Forms.TextImageRelation.ImageBeforeText;
             this.btnTrocarConfirmar.UseVisualStyleBackColor = false;
@@ -1244,7 +1234,7 @@
             this.tbTrocarConfSenha.Name = "tbTrocarConfSenha";
             this.tbTrocarConfSenha.PasswordChar = '*';
             this.tbTrocarConfSenha.Size = new System.Drawing.Size(310, 22);
-            this.tbTrocarConfSenha.TabIndex = 43;
+            this.tbTrocarConfSenha.TabIndex = 40;
             // 
             // label10
             // 
@@ -1274,7 +1264,7 @@
             this.tbTrocarNovaSenha.Name = "tbTrocarNovaSenha";
             this.tbTrocarNovaSenha.PasswordChar = '*';
             this.tbTrocarNovaSenha.Size = new System.Drawing.Size(310, 22);
-            this.tbTrocarNovaSenha.TabIndex = 42;
+            this.tbTrocarNovaSenha.TabIndex = 39;
             // 
             // tbTrocarSenha
             // 
@@ -1284,7 +1274,7 @@
             this.tbTrocarSenha.Name = "tbTrocarSenha";
             this.tbTrocarSenha.PasswordChar = '*';
             this.tbTrocarSenha.Size = new System.Drawing.Size(309, 22);
-            this.tbTrocarSenha.TabIndex = 39;
+            this.tbTrocarSenha.TabIndex = 38;
             // 
             // label7
             // 
@@ -1308,6 +1298,7 @@
             // 
             // mtbServicos
             // 
+            this.mtbServicos.Controls.Add(this.label44);
             this.mtbServicos.Controls.Add(this.label11);
             this.mtbServicos.Controls.Add(this.panel3);
             this.mtbServicos.Cursor = System.Windows.Forms.Cursors.Default;
@@ -1323,6 +1314,18 @@
             this.mtbServicos.VerticalScrollbarHighlightOnWheel = false;
             this.mtbServicos.VerticalScrollbarSize = 10;
             this.mtbServicos.Click += new System.EventHandler(this.Cfg_Dash_Click);
+            // 
+            // label44
+            // 
+            this.label44.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label44.AutoSize = true;
+            this.label44.BackColor = System.Drawing.Color.White;
+            this.label44.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label44.Location = new System.Drawing.Point(82, 561);
+            this.label44.Name = "label44";
+            this.label44.Size = new System.Drawing.Size(411, 16);
+            this.label44.TabIndex = 59;
+            this.label44.Text = "F2 - Novo     F3 - Confirmar     F4 - Cancelar     F5 - Editar     F6 - Excluir";
             // 
             // label11
             // 
@@ -1371,14 +1374,14 @@
             this.dtServicos.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtServicos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
             this.dtServicos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.OrangeRed;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtServicos.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.OrangeRed;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtServicos.DefaultCellStyle = dataGridViewCellStyle9;
             this.dtServicos.Location = new System.Drawing.Point(20, 179);
             this.dtServicos.MultiSelect = false;
             this.dtServicos.Name = "dtServicos";
@@ -1387,7 +1390,8 @@
             this.dtServicos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtServicos.Size = new System.Drawing.Size(936, 250);
             this.dtServicos.StandardTab = true;
-            this.dtServicos.TabIndex = 57;
+            this.dtServicos.TabIndex = 49;
+            this.dtServicos.RowEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtServicos_RowEnter);
             this.dtServicos.Click += new System.EventHandler(this.dtServicos_Click);
             this.dtServicos.DoubleClick += new System.EventHandler(this.dtServicos_DoubleClick);
             // 
@@ -1433,7 +1437,7 @@
             this.tbValor.Location = new System.Drawing.Point(434, 103);
             this.tbValor.Name = "tbValor";
             this.tbValor.Size = new System.Drawing.Size(117, 26);
-            this.tbValor.TabIndex = 53;
+            this.tbValor.TabIndex = 48;
             // 
             // tbServico
             // 
@@ -1445,7 +1449,7 @@
             this.tbServico.Location = new System.Drawing.Point(77, 103);
             this.tbServico.Name = "tbServico";
             this.tbServico.Size = new System.Drawing.Size(351, 26);
-            this.tbServico.TabIndex = 52;
+            this.tbServico.TabIndex = 47;
             // 
             // tbId
             // 
@@ -1459,6 +1463,7 @@
             // 
             // mtbCategorias
             // 
+            this.mtbCategorias.Controls.Add(this.label45);
             this.mtbCategorias.Controls.Add(this.label14);
             this.mtbCategorias.Controls.Add(this.panel4);
             this.mtbCategorias.Cursor = System.Windows.Forms.Cursors.Default;
@@ -1474,6 +1479,18 @@
             this.mtbCategorias.VerticalScrollbarHighlightOnWheel = false;
             this.mtbCategorias.VerticalScrollbarSize = 10;
             this.mtbCategorias.Click += new System.EventHandler(this.Cfg_Dash_Click);
+            // 
+            // label45
+            // 
+            this.label45.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.label45.AutoSize = true;
+            this.label45.BackColor = System.Drawing.Color.White;
+            this.label45.Font = new System.Drawing.Font("Microsoft Sans Serif", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label45.Location = new System.Drawing.Point(74, 607);
+            this.label45.Name = "label45";
+            this.label45.Size = new System.Drawing.Size(411, 16);
+            this.label45.TabIndex = 67;
+            this.label45.Text = "F2 - Novo     F3 - Confirmar     F4 - Cancelar     F5 - Editar     F6 - Excluir";
             // 
             // label14
             // 
@@ -1535,14 +1552,14 @@
             this.dtCategoria.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtCategoria.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
             this.dtCategoria.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.OrangeRed;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtCategoria.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.OrangeRed;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtCategoria.DefaultCellStyle = dataGridViewCellStyle10;
             this.dtCategoria.Location = new System.Drawing.Point(20, 136);
             this.dtCategoria.MultiSelect = false;
             this.dtCategoria.Name = "dtCategoria";
@@ -1551,7 +1568,8 @@
             this.dtCategoria.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtCategoria.Size = new System.Drawing.Size(951, 318);
             this.dtCategoria.StandardTab = true;
-            this.dtCategoria.TabIndex = 64;
+            this.dtCategoria.TabIndex = 62;
+            this.dtCategoria.RowEnter += new System.Windows.Forms.DataGridViewCellEventHandler(this.dtCategoria_RowEnter);
             this.dtCategoria.Click += new System.EventHandler(this.dtCategoria_Click);
             this.dtCategoria.DoubleClick += new System.EventHandler(this.dtCategoria_DoubleClick);
             // 
@@ -1597,7 +1615,7 @@
             this.tbChkList.Location = new System.Drawing.Point(269, 103);
             this.tbChkList.Name = "tbChkList";
             this.tbChkList.Size = new System.Drawing.Size(505, 26);
-            this.tbChkList.TabIndex = 55;
+            this.tbChkList.TabIndex = 61;
             // 
             // tbCategoria
             // 
@@ -1609,7 +1627,7 @@
             this.tbCategoria.Location = new System.Drawing.Point(77, 103);
             this.tbCategoria.Name = "tbCategoria";
             this.tbCategoria.Size = new System.Drawing.Size(186, 26);
-            this.tbCategoria.TabIndex = 54;
+            this.tbCategoria.TabIndex = 60;
             // 
             // tbCatID
             // 
@@ -1748,10 +1766,12 @@
             this.Controls.Add(this.metroTabControl1);
             this.Controls.Add(this.panel5);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.KeyPreview = true;
             this.Name = "Cfg_Dash";
             this.Text = "Configurações";
             this.Load += new System.EventHandler(this.Cfg_Dash_Load);
             this.Click += new System.EventHandler(this.Cfg_Dash_Click);
+            this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.Cfg_Dash_KeyDown);
             this.metroTabControl1.ResumeLayout(false);
             this.mtbGeral.ResumeLayout(false);
             this.mtbGeral.PerformLayout();
@@ -1921,8 +1941,9 @@
         private System.Windows.Forms.Panel panel14;
         private System.Windows.Forms.Panel panel15;
         private System.Windows.Forms.RichTextBox rtbPreviewClausulas;
-        private System.Windows.Forms.Label label42;
         public System.Windows.Forms.RichTextBox rtbClausulas;
         private System.Windows.Forms.Label label43;
+        private System.Windows.Forms.Label label44;
+        private System.Windows.Forms.Label label45;
     }
 }

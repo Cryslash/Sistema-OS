@@ -664,6 +664,23 @@ namespace Interface_UI
             //Volta para a instancia que esta sobreposta.
             //Isso é feito para que não se perca o estado dessa instancia.
             btnVoltarHome.PerformClick();
+        }               
+
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.Tab))
+            {
+         //       Fazer nada !!
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
+
+        private void tabPage_KeyDown(object sender, KeyEventArgs e)
+        {
+            bool isArrowKey = e.KeyCode == Keys.Left || e.KeyCode == Keys.Right;
+
+            e.Handled = isArrowKey;
+        }       
     }
 }
