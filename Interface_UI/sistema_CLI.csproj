@@ -122,6 +122,12 @@
     <Compile Include="UI\fConnection.Designer.cs">
       <DependentUpon>fConnection.cs</DependentUpon>
     </Compile>
+    <Compile Include="UI\fAjuda.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="UI\fAjuda.Designer.cs">
+      <DependentUpon>fAjuda.cs</DependentUpon>
+    </Compile>
     <Compile Include="UI\Relatorio_Dash.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -188,6 +194,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="UI\fConnection.resx">
       <DependentUpon>fConnection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="UI\fAjuda.resx">
+      <DependentUpon>fAjuda.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="UI\Relatorio_Dash.resx">
       <DependentUpon>Relatorio_Dash.cs</DependentUpon>
@@ -258,6 +267,7 @@
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="Resources\CfgGuias.jpg" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

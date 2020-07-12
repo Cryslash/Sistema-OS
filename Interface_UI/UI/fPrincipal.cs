@@ -14,7 +14,8 @@ namespace Interface_UI
     {
         fcaCliente instancia_cliente = new fcaCliente();
         //fcaCliente instancia_cliente = null;
-        public fcaServico instancia_servico = null;
+        public fcaServico instancia_servico = new fcaServico();
+        //public fcaServico instancia_servico = null;
         Home_Dash home = new Home_Dash();
         Cfg_Dash cfg = null;
         Relatorio_Dash relatorio = null;
@@ -236,22 +237,22 @@ namespace Interface_UI
 
         private void btnInicio_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Início.  ctrl+f2";
+            toolTip1.ToolTipTitle = "Início.  ctrl+f1";
         }
 
         private void btnCliente_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Clientes.  ctrl+f3";
+            toolTip1.ToolTipTitle = "Clientes.  ctrl+f2";
         }
 
         private void btnOS_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Ordem de Serviço.  ctrl+f4";
+            toolTip1.ToolTipTitle = "Ordem de Serviço.  ctrl+f3";
         }
 
         private void btnRelatorio_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Relatórios.  ctrl+f5";
+            toolTip1.ToolTipTitle = "Relatórios.  ctrl+f4";
         }
 
         private void btnLogin_MouseHover(object sender, EventArgs e)
@@ -281,13 +282,15 @@ namespace Interface_UI
             if (tbPesquisa.Text == "")
             {
                 tbPesquisa.ForeColor = Color.LightGray;
-                tbPesquisa.Text = "Pesquisar";             
+                tbPesquisa.Text = "Pesquisar";                
             }
             if (tbPesquisa.Text == "Pesquisar")
             {
                 instancia_cliente.Listar_Clientes();
                 instancia_cliente.dtClientes.ClearSelection();
             }
+            home.dtResumo.ClearSelection();
+            home.desabilitar_botoes();
         }
         
         private void fPrincipal_Load(object sender, EventArgs e)
@@ -303,7 +306,6 @@ namespace Interface_UI
                     && cfg.Ler_Data_AtivacaoDAL() < DateTime.Now)
                 {
                     btnInicio.PerformClick();
-
                     Sis_BLL sis = new Sis_BLL();
                     Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
                     Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
@@ -352,11 +354,13 @@ namespace Interface_UI
             {
                 cklbPesquisar.Items.Add("CPF");
                 cklbPesquisar.Items.Add("NOME", true);
+                cklbPesquisar.Items.Add("CNPJ");                
             }
             if (s == "servico")
             {
                 cklbPesquisar.Items.Add("CPF.");
                 cklbPesquisar.Items.Add("NOME.", true);
+                cklbPesquisar.Items.Add("CNPJ.");                
             }
             btnLimpar_Pesquisa.PerformClick();
         }
@@ -413,8 +417,18 @@ namespace Interface_UI
             {
                 try
                 {
-                    string cpf;
+                    string cpf;                    
                     //if (long.TryParse(tbPesquisa.Text, out cpf))
+
+                    if (tbPesquisa.Text.Length == 11)
+                    {                        
+                        tbPesquisa.Mask = "000,000,000-00";
+                    }                  
+                    if (tbPesquisa.Text.Length != 14)
+                    {
+                        tbPesquisa.Mask = "";
+                    }
+
                     cpf = tbPesquisa.Text;
                     {
                         Clientes_BLL ClienteBLL = new Clientes_BLL();
@@ -424,7 +438,34 @@ namespace Interface_UI
                     }
                 }
                 catch
-                { }               
+                { }
+            }
+            if (chkl == "CNPJ")
+            {
+                try
+                {
+                    string cnpj;
+                    //if (long.TryParse(tbPesquisa.Text, out cpf))
+
+                    if (tbPesquisa.Text.Length == 14)
+                    {
+                        tbPesquisa.Mask = "00,000,000/0000-00";
+                    }
+                    if (tbPesquisa.Text.Length != 18)
+                    {
+                        tbPesquisa.Mask = "";
+                    }
+
+                    cnpj = tbPesquisa.Text;
+                    {
+                        Clientes_BLL ClienteBLL = new Clientes_BLL();
+                        DataTable tabela = ClienteBLL.Pesquisar_Cliente_CPFDAL(cnpj);
+                        instancia_cliente.dtClientes.DataSource = tabela;
+                        instancia_cliente.dtClientes.ClearSelection();
+                    }
+                }
+                catch
+                { }
             }
             //Pesquisa na Dashboard Servico
             if (chkl == "NOME.")
@@ -456,6 +497,17 @@ namespace Interface_UI
                 {
                     string cpf;
                     //if (long.TryParse(tbPesquisa.Text, out cpf))
+
+                    //Adicionando a mascara do CPF para a TextBox.
+                    if (tbPesquisa.Text.Length == 11)
+                    {
+                        tbPesquisa.Mask = "000,000,000-00";
+                    }
+                    if (tbPesquisa.Text.Length != 14)
+                    {
+                        tbPesquisa.Mask = "";
+                    }
+
                     cpf = tbPesquisa.Text;                    
                         Clientes_BLL osBLL = new Clientes_BLL();
                         DataTable tabela = osBLL.Pesquisar_Cliente_CPFDAL(cpf);
@@ -467,6 +519,35 @@ namespace Interface_UI
                 }
                 catch
                 { }                
+            }
+            if (chkl == "CNPJ.")
+            {
+                try
+                {
+                    string cnpj;
+                    //if (long.TryParse(tbPesquisa.Text, out cpf))
+
+                    //Adicionando a mascara do CPF para a TextBox.
+                    if (tbPesquisa.Text.Length == 14)
+                    {
+                        tbPesquisa.Mask = "00,000,000/0000-00";
+                    }
+                    if (tbPesquisa.Text.Length != 18)
+                    {
+                        tbPesquisa.Mask = "";
+                    }
+
+                    cnpj = tbPesquisa.Text;
+                    Clientes_BLL osBLL = new Clientes_BLL();
+                    DataTable tabela = osBLL.Pesquisar_Cliente_CPFDAL(cnpj);
+                    instancia_servico.cbCliente.Items.Clear();
+                    foreach (DataRow row in tabela.Rows)
+                    {
+                        instancia_servico.cbCliente.Items.Add(Convert.ToString(row["ID"]) + " - " + row["Nome"] + " - " + row["CPF"]);
+                    }
+                }
+                catch
+                { }
             }
 
             if ((tbPesquisa.Text != "") && (tbPesquisa.Text != "Pesquisar"))
@@ -482,12 +563,13 @@ namespace Interface_UI
         private void btnLimpar_Pesquisa_Click(object sender, EventArgs e)
         {
             tbPesquisa.Text = "";
+            tbPesquisa.Mask = "";
             tbPesquisa_Leave(sender, e);
             instancia_cliente.dtClientes.ClearSelection();
             home.dtResumo.ClearSelection();
         }
 
-        private void panel5_Click(object sender, EventArgs e)
+        private void pRightBar_Click(object sender, EventArgs e)
         {
             pictureBox1.Focus();
         }
@@ -528,6 +610,7 @@ namespace Interface_UI
             pDashArea.Controls.Clear();
             pDashArea.Controls.Add(instancia_servico);
             instancia_servico.Show();
+            instancia_servico.Focus();
             instancia_servico.cbCliente.Items.Clear();
             instancia_servico.tbAtendente.Text = lblUser.Text;
             instancia_servico.Encher_CbCliente();
@@ -574,14 +657,12 @@ namespace Interface_UI
             home.AutoScroll = true;
             pDashArea.Controls.Clear();
             pDashArea.Controls.Add(home);
-            home.Show();            
-            home.lblAberto.Text = home.Painel_Resumo_Aberto();
-            home.lblAprovacao.Text = home.Painel_Aguardando_Aprovacao();
-            home.lblOrcamentoAprovado.Text = home.Painel_Orcamento_Aprovado();
-            home.lblEm_Conserto.Text = home.Painel_Em_Conserto();
+            home.Show();
+            home.Focus();          
             Filtro_Pesquisa("home");
             lbMarcador.Top = btnInicio.Top;
             home.fprincipal = this;
+            home.dtResumo.ClearSelection();            
         }
         private void btnLogin_Click(object sender, EventArgs e)
         {
@@ -758,19 +839,35 @@ namespace Interface_UI
 
         private void fPrincipal_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.Control && e.KeyCode == Keys.F2)
+            if (e.KeyCode == Keys.F12)
+            {
+                if (MessageBox.Show("Deseja abrir a página de ajuda?", "Mensagem do sistema.", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    fAjuda ajuda = new fAjuda();
+                    ajuda.Owner = this;
+                    ajuda.TopLevel = false;
+                    ajuda.AutoScroll = true;
+
+                    this.Controls.Add(ajuda);
+                    ajuda.Show();
+                    ajuda.BringToFront();
+                    ajuda.Focus();
+                }
+            }
+            if (e.Control && e.KeyCode == Keys.F1)
             {
                 btnInicio.PerformClick();
             }
-            if (e.Control && e.KeyCode == Keys.F3)
+            if (e.Control && e.KeyCode == Keys.F2)
             {
                 btnCliente.PerformClick();
             }
-            if (e.Control && e.KeyCode == Keys.F4)
+            if (e.Control && e.KeyCode == Keys.F3)
             {
                 btnOS.PerformClick();
             }
-            if (e.Control && e.KeyCode == Keys.F5)
+            if (e.Control && e.KeyCode == Keys.F4)
             {
                 btnRelatorio.PerformClick();
             }
@@ -782,10 +879,10 @@ namespace Interface_UI
             {
                 btnConfig.PerformClick();
             }
-            //if (e.Control && e.KeyCode == Keys.Tab)
-            //{
-            //    btnMenu.PerformClick();
-            //}
+            if (e.Control && e.KeyCode == Keys.F)
+            {
+                btnPesquisa.PerformClick();
+            }
         }
     }
 }

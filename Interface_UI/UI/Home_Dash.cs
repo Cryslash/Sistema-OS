@@ -74,7 +74,7 @@ namespace Interface_UI
             //Preenche a datatable Resumo com as informações do banco de dados.
             dtResumo.DataSource = hdBLL.Encher_Tabela_Resumo_DAL();
             dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            dtResumo.ClearSelection();            
+            dtResumo.ClearSelection();
         }
 
         public void desabilitar_botoes()
@@ -433,6 +433,35 @@ namespace Interface_UI
             if (btnAtualizar_Orcamento.Enabled == true)
             {
                 btnAtualizar_Orcamento_Click(sender, e);
+            }
+        }
+
+        private void Home_Dash_KeyDown(object sender, KeyEventArgs e)
+        {
+            //Atalho no painel Em Aberto.
+            if (e.Control && e.KeyCode == Keys.D1)
+            {
+                picAberto_Click(sender, e);
+            }
+            //Atalho no painel Em Aguardando Aprovação.
+            if (e.Control && e.KeyCode == Keys.D2)
+            {
+                picAguardando_Click(sender, e);
+            }
+            //Atalho no painel Orçamento Aprovado.
+            if (e.Control && e.KeyCode == Keys.D3)
+            {
+                picAprovado_Click(sender, e);
+            }
+            //Atalho no painel Em Execução.
+            if (e.Control && e.KeyCode == Keys.D4)
+            {
+                picServico_Click(sender, e);
+            }
+            //Atalho no painel A Retirar.
+            if (e.Control && e.KeyCode == Keys.D5)
+            {
+                picRetirar_Click(sender, e);
             }
         }
     }

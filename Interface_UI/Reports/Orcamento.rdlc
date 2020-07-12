@@ -327,7 +327,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>0.03528cm</Top>
+            <Top>0.13285cm</Top>
             <Left>0.49953cm</Left>
             <Height>2.64514cm</Height>
             <Width>16.31125cm</Width>
@@ -708,7 +708,7 @@
               </TablixMembers>
             </TablixRowHierarchy>
             <DataSetName>DataSet1</DataSetName>
-            <Top>7.82335cm</Top>
+            <Top>7.92092cm</Top>
             <Left>0.49953cm</Left>
             <Height>2.28948cm</Height>
             <Width>16.31125cm</Width>
@@ -754,7 +754,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>11.31839cm</Top>
+            <Top>11.41596cm</Top>
             <Left>0.49953cm</Left>
             <Height>0.70139cm</Height>
             <Width>16.31125cm</Width>
@@ -794,7 +794,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox15</rd:DefaultName>
-            <Top>12.75263cm</Top>
+            <Top>12.8502cm</Top>
             <Left>1.01982cm</Left>
             <Height>0.89931cm</Height>
             <Width>6.77881cm</Width>
@@ -810,7 +810,7 @@
             </Style>
           </Textbox>
           <Line Name="Line1">
-            <Top>13.26305cm</Top>
+            <Top>13.36062cm</Top>
             <Left>8.17717cm</Left>
             <Height>0cm</Height>
             <Width>7.63292cm</Width>
@@ -838,7 +838,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox16</rd:DefaultName>
-            <Top>13.33361cm</Top>
+            <Top>13.43118cm</Top>
             <Left>10.26266cm</Left>
             <Height>0.53826cm</Height>
             <Width>3.16146cm</Width>
@@ -988,7 +988,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>2.78625cm</Top>
+            <Top>2.88382cm</Top>
             <Left>0.49953cm</Left>
             <Height>2.59729cm</Height>
             <Width>16.31125cm</Width>
@@ -1067,7 +1067,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>5.48639cm</Top>
+            <Top>5.58396cm</Top>
             <Left>0.49953cm</Left>
             <Height>1.07147cm</Height>
             <Width>16.31125cm</Width>
@@ -1145,7 +1145,7 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>6.67251cm</Top>
+            <Top>6.77008cm</Top>
             <Left>0.49953cm</Left>
             <Height>1.02439cm</Height>
             <Width>16.31125cm</Width>
@@ -1174,7 +1174,7 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox21</rd:DefaultName>
-            <Top>10.38922cm</Top>
+            <Top>10.48679cm</Top>
             <Left>0.49953cm</Left>
             <Height>0.6cm</Height>
             <Width>16.31125cm</Width>
@@ -1197,7 +1197,7 @@
           </Border>
         </Style>
       </Body>
-      <Width>7.01425in</Width>
+      <Width>6.84252in</Width>
       <Page>
         <PageHeader>
           <Height>3.37537cm</Height>
@@ -1223,7 +1223,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
               <Top>0.63182cm</Top>
-              <Left>6.26745cm</Left>
+              <Left>5.94995cm</Left>
               <Height>0.97042cm</Height>
               <Width>7.58cm</Width>
               <Style>
@@ -1255,7 +1255,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox2</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>6.26745cm</Left>
+              <Left>5.94995cm</Left>
               <Height>0.6cm</Height>
               <Width>2.16145cm</Width>
               <ZIndex>1</ZIndex>
@@ -1288,7 +1288,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox3</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>10.73891cm</Left>
+              <Left>10.42141cm</Left>
               <Height>0.6cm</Height>
               <Width>1.23cm</Width>
               <ZIndex>2</ZIndex>
@@ -1305,11 +1305,11 @@
             <Image Name="imgLogo">
               <Source>External</Source>
               <Value>=Parameters!Logo.Value</Value>
-              <Sizing>FitProportional</Sizing>
-              <Top>0.28222cm</Top>
-              <Left>1.6637cm</Left>
-              <Height>2.66981cm</Height>
-              <Width>2.24084cm</Width>
+              <Sizing>Fit</Sizing>
+              <Top>0.49953cm</Top>
+              <Left>1.74307cm</Left>
+              <Height>2.4525cm</Height>
+              <Width>2.95521cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <Border>
@@ -1337,7 +1337,7 @@
               </Paragraphs>
               <rd:DefaultName>Numero</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>8.60529cm</Left>
+              <Left>8.28779cm</Left>
               <Height>0.6cm</Height>
               <Width>1.95723cm</Width>
               <ZIndex>4</ZIndex>
@@ -1372,7 +1372,7 @@
               </Paragraphs>
               <rd:DefaultName>Data</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>12.11002cm</Left>
+              <Left>11.79252cm</Left>
               <Height>0.6cm</Height>
               <Width>4.30389cm</Width>
               <ZIndex>5</ZIndex>
@@ -1419,7 +1419,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox4</rd:DefaultName>
               <Top>1.00224cm</Top>
-              <Left>14.31078cm</Left>
+              <Left>13.99328cm</Left>
               <Height>0.6cm</Height>
               <Width>2.5cm</Width>
               <ZIndex>7</ZIndex>
@@ -1441,7 +1441,7 @@
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>3.36973cm</Height>
+          <Height>3.0525cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>

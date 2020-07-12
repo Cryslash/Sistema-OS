@@ -51,6 +51,8 @@
             this.btnMinimizar = new System.Windows.Forms.Button();
             this.lblNome_Empresa_2 = new System.Windows.Forms.Label();
             this.pRightBar = new System.Windows.Forms.Panel();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.tbPesquisa = new System.Windows.Forms.MaskedTextBox();
             this.pNotificacao = new System.Windows.Forms.Panel();
             this.lblMensagem = new System.Windows.Forms.Label();
             this.lblTitulo = new System.Windows.Forms.Label();
@@ -59,8 +61,6 @@
             this.btnFecharNotificacao = new System.Windows.Forms.Button();
             this.cklbPesquisar = new System.Windows.Forms.CheckedListBox();
             this.btnLimpar_Pesquisa = new System.Windows.Forms.Button();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.tbPesquisa = new System.Windows.Forms.TextBox();
             this.btnNotificacoes = new System.Windows.Forms.Button();
             this.btnPesquisa = new System.Windows.Forms.Button();
             this.Atualizador = new Updater.Updater();
@@ -68,8 +68,8 @@
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
             this.pRightBar.SuspendLayout();
-            this.pNotificacao.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
+            this.pNotificacao.SuspendLayout();
             this.SuspendLayout();
             // 
             // pLeftBar
@@ -381,11 +381,11 @@
             // 
             this.pRightBar.BackColor = System.Drawing.Color.Ivory;
             this.pRightBar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
+            this.pRightBar.Controls.Add(this.pictureBox1);
+            this.pRightBar.Controls.Add(this.tbPesquisa);
             this.pRightBar.Controls.Add(this.pNotificacao);
             this.pRightBar.Controls.Add(this.cklbPesquisar);
             this.pRightBar.Controls.Add(this.btnLimpar_Pesquisa);
-            this.pRightBar.Controls.Add(this.pictureBox1);
-            this.pRightBar.Controls.Add(this.tbPesquisa);
             this.pRightBar.Controls.Add(this.btnNotificacoes);
             this.pRightBar.Controls.Add(this.btnPesquisa);
             this.pRightBar.Dock = System.Windows.Forms.DockStyle.Right;
@@ -393,7 +393,33 @@
             this.pRightBar.Name = "pRightBar";
             this.pRightBar.Size = new System.Drawing.Size(189, 706);
             this.pRightBar.TabIndex = 3;
-            this.pRightBar.Click += new System.EventHandler(this.panel5_Click);
+            this.pRightBar.Click += new System.EventHandler(this.pRightBar_Click);
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(48, 57);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(24, 24);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 18;
+            this.pictureBox1.TabStop = false;
+            // 
+            // tbPesquisa
+            // 
+            this.tbPesquisa.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.tbPesquisa.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbPesquisa.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbPesquisa.Location = new System.Drawing.Point(48, 88);
+            this.tbPesquisa.Name = "tbPesquisa";
+            this.tbPesquisa.Size = new System.Drawing.Size(125, 19);
+            this.tbPesquisa.TabIndex = 26;
+            this.tbPesquisa.Text = "Pesquisar";
+            this.tbPesquisa.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.tbPesquisa.TextChanged += new System.EventHandler(this.tbPesquisa_TextChanged);
+            this.tbPesquisa.Enter += new System.EventHandler(this.tbPesquisa_Enter);
+            this.tbPesquisa.Leave += new System.EventHandler(this.tbPesquisa_Leave);
             // 
             // pNotificacao
             // 
@@ -486,10 +512,10 @@
             this.cklbPesquisar.FormattingEnabled = true;
             this.cklbPesquisar.Items.AddRange(new object[] {
             "OS"});
-            this.cklbPesquisar.Location = new System.Drawing.Point(79, 67);
+            this.cklbPesquisar.Location = new System.Drawing.Point(75, 59);
             this.cklbPesquisar.MultiColumn = true;
             this.cklbPesquisar.Name = "cklbPesquisar";
-            this.cklbPesquisar.Size = new System.Drawing.Size(105, 15);
+            this.cklbPesquisar.Size = new System.Drawing.Size(109, 30);
             this.cklbPesquisar.TabIndex = 24;
             this.cklbPesquisar.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.cklbPesquisar_ItemCheck);
             this.cklbPesquisar.SelectedIndexChanged += new System.EventHandler(this.cklbPesquisar_SelectedIndexChanged);
@@ -502,40 +528,13 @@
             this.btnLimpar_Pesquisa.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLimpar_Pesquisa.FlatAppearance.BorderSize = 0;
             this.btnLimpar_Pesquisa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLimpar_Pesquisa.Location = new System.Drawing.Point(174, 91);
+            this.btnLimpar_Pesquisa.Location = new System.Drawing.Point(171, 91);
             this.btnLimpar_Pesquisa.Name = "btnLimpar_Pesquisa";
             this.btnLimpar_Pesquisa.Size = new System.Drawing.Size(15, 15);
             this.btnLimpar_Pesquisa.TabIndex = 23;
             this.btnLimpar_Pesquisa.UseVisualStyleBackColor = false;
             this.btnLimpar_Pesquisa.Visible = false;
             this.btnLimpar_Pesquisa.Click += new System.EventHandler(this.btnLimpar_Pesquisa_Click);
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(52, 59);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(24, 24);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 18;
-            this.pictureBox1.TabStop = false;
-            // 
-            // tbPesquisa
-            // 
-            this.tbPesquisa.BackColor = System.Drawing.Color.White;
-            this.tbPesquisa.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.tbPesquisa.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbPesquisa.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbPesquisa.Location = new System.Drawing.Point(48, 87);
-            this.tbPesquisa.Name = "tbPesquisa";
-            this.tbPesquisa.Size = new System.Drawing.Size(125, 19);
-            this.tbPesquisa.TabIndex = 17;
-            this.tbPesquisa.Text = "Pesquisar";
-            this.tbPesquisa.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
-            this.tbPesquisa.TextChanged += new System.EventHandler(this.tbPesquisa_TextChanged);
-            this.tbPesquisa.Enter += new System.EventHandler(this.tbPesquisa_Enter);
-            this.tbPesquisa.Leave += new System.EventHandler(this.tbPesquisa_Leave);
             // 
             // btnNotificacoes
             // 
@@ -601,9 +600,9 @@
             this.panel3.PerformLayout();
             this.pRightBar.ResumeLayout(false);
             this.pRightBar.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.pNotificacao.ResumeLayout(false);
             this.pNotificacao.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -626,7 +625,6 @@
         private System.Windows.Forms.Label lblNome_Empresa_2;
         private System.Windows.Forms.Panel pRightBar;
         private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.TextBox tbPesquisa;
         private System.Windows.Forms.Button btnNotificacoes;
         private System.Windows.Forms.Button btnPesquisa;
         private System.Windows.Forms.Button btnLimpar_Pesquisa;
@@ -645,6 +643,7 @@
         private System.Windows.Forms.Label lblMensagem;
         private System.Windows.Forms.Label lblTitulo;
         private Updater.Updater Atualizador;
+        private System.Windows.Forms.MaskedTextBox tbPesquisa;
     }
 }
 

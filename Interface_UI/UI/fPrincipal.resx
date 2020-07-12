@@ -224,6 +224,16 @@
         CLgO6F6ad9wxYBqRDdpIu0V+fWMnAAAAAElFTkSuQmCC
 </value>
   </data>
+  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAPNJREFUWEft
+        losJwjAQhjuCIziCIziCIziCI7iJbqCb6CZ1A70vcBBK0lzMQ5B88EN7zT16OdJOg0GEdyOZCTnXkJmn
+        CIebuyvjLiIWMc3sRC8RjmcMX4IvMYhFzCwOIpwR17mU+jv0DWbRFoMR3hYffEs66NA9fIg2GBKwhrX4
+        4FsMAXUoLxgS+ENnKdiEP5QnDBF4xhrW5myZCX+o9hgWYFt7XoXYUHKtQ7fWoSroHod0FTWHwQolR9WG
+        LoUmVJb3zRkFjAL8hJySPyvgKNIDKOuHoxQtQMUB1O0MAE3MR4cudIfktDz7N6sW3Vs++Fem6QNrTI8I
+        B019sQAAAABJRU5ErkJggg==
+</value>
+  </data>
   <data name="btnFecharNotificacao.BackgroundImage" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAALBJREFUWEft
@@ -240,16 +250,6 @@
         I5DrDt1l3qEPeCOG5eCJCJODJSJcDnci0uRwFZEuh7OIMjkcI0rl0EeUyxWVcXPeROnt+9fef470iKNc
         zzolEWdySI+4kkNaxB05hEdY5BAW4ZFDSAQLrHIYjtC/ZF45ELHupx8xcoHJJJvWPoH7ZHmd92hDAAAA
         AElFTkSuQmCC
-</value>
-  </data>
-  <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAPNJREFUWEft
-        losJwjAQhjuCIziCIziCIziCI7iJbqCb6CZ1A70vcBBK0lzMQ5B88EN7zT16OdJOg0GEdyOZCTnXkJmn
-        CIebuyvjLiIWMc3sRC8RjmcMX4IvMYhFzCwOIpwR17mU+jv0DWbRFoMR3hYffEs66NA9fIg2GBKwhrX4
-        4FsMAXUoLxgS+ENnKdiEP5QnDBF4xhrW5myZCX+o9hgWYFt7XoXYUHKtQ7fWoSroHod0FTWHwQolR9WG
-        LoUmVJb3zRkFjAL8hJySPyvgKNIDKOuHoxQtQMUB1O0MAE3MR4cudIfktDz7N6sW3Vs++Fem6QNrTI8I
-        B019sQAAAABJRU5ErkJggg==
 </value>
   </data>
   <data name="btnNotificacoes.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">

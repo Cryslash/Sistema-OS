@@ -74,10 +74,10 @@ namespace Interface_UI
         //--------- Eventos ---------\\
         private void tbNome_Enter(object sender, EventArgs e)
         {
-            if (tbNome.Text == "nome")
+            if (tbNome.Text == "usuário")
             {
                 tbNome.Text = "";
-                tbNome.ForeColor = Color.Black;
+                tbNome.ForeColor = Color.Crimson;
             }
         }
 
@@ -86,7 +86,7 @@ namespace Interface_UI
             if (tbNome.Text == "")
             {
                 tbNome.ForeColor = Color.LightGray;
-                tbNome.Text = "nome";
+                tbNome.Text = "usuário";
             }
         }
 
@@ -96,7 +96,7 @@ namespace Interface_UI
             {
                 tbSenha.UseSystemPasswordChar = true;
                 tbSenha.Text = "";
-                tbSenha.ForeColor = Color.Black;
+                tbSenha.ForeColor = Color.Crimson;
             }
         }
 

@@ -686,8 +686,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
-              <Top>0.61418cm</Top>
-              <Left>6.3023cm</Left>
+              <Top>0.63182cm</Top>
+              <Left>5.94995cm</Left>
               <Height>0.97042cm</Height>
               <Width>8.58542cm</Width>
               <Style>
@@ -718,8 +718,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox2</rd:DefaultName>
-              <Top>2.15801cm</Top>
-              <Left>6.3023cm</Left>
+              <Top>2.17564cm</Top>
+              <Left>5.94995cm</Left>
               <Height>0.6cm</Height>
               <Width>2.16145cm</Width>
               <ZIndex>1</ZIndex>
@@ -751,8 +751,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Textbox3</rd:DefaultName>
-              <Top>2.15801cm</Top>
-              <Left>10.77376cm</Left>
+              <Top>2.17564cm</Top>
+              <Left>10.42141cm</Left>
               <Height>0.6cm</Height>
               <Width>1.23cm</Width>
               <ZIndex>2</ZIndex>
@@ -770,10 +770,10 @@
               <Source>External</Source>
               <Value>=Parameters!Logo.Value</Value>
               <Sizing>FitProportional</Sizing>
-              <Top>0.26458cm</Top>
-              <Left>1.69855cm</Left>
-              <Height>2.66981cm</Height>
-              <Width>2.24084cm</Width>
+              <Top>0.49953cm</Top>
+              <Left>1.74307cm</Left>
+              <Height>2.4525cm</Height>
+              <Width>2.95521cm</Width>
               <ZIndex>3</ZIndex>
               <Style>
                 <Border>
@@ -814,8 +814,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Numero</rd:DefaultName>
-              <Top>2.15801cm</Top>
-              <Left>8.64014cm</Left>
+              <Top>2.17564cm</Top>
+              <Left>8.28779cm</Left>
               <Height>0.6cm</Height>
               <Width>1.95723cm</Width>
               <ZIndex>5</ZIndex>
@@ -848,8 +848,8 @@
                 </Paragraph>
               </Paragraphs>
               <rd:DefaultName>Data</rd:DefaultName>
-              <Top>2.15801cm</Top>
-              <Left>12.18015cm</Left>
+              <Top>2.17564cm</Top>
+              <Left>11.79252cm</Left>
               <Height>0.6cm</Height>
               <Width>4.66548cm</Width>
               <ZIndex>6</ZIndex>

@@ -681,6 +681,26 @@ namespace Interface_UI
             bool isArrowKey = e.KeyCode == Keys.Left || e.KeyCode == Keys.Right;
 
             e.Handled = isArrowKey;
-        }       
+        }
+
+        private void fcaServico_KeyDown(object sender, KeyEventArgs e)
+        {
+            //Tecla de atalho para a aba OS/Cliente.
+            if (e.KeyCode == Keys.F5)
+            {
+                btnVoltar_2.PerformClick();
+                btnVoltar3.PerformClick();
+                btnVoltar4.PerformClick();
+                btnVoltar5.PerformClick();
+            }
+            //Tecla de atalho para a aba Equipamento.
+            if (e.KeyCode == Keys.F6)
+            {
+                btnAvancar4.PerformClick();
+                btnAvancar3.PerformClick();
+                btnAvancar_2.PerformClick();
+                btnAvancar.PerformClick();
+            }
+        }
     }
 }

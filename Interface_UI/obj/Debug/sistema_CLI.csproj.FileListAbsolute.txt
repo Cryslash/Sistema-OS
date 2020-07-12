@@ -230,3 +230,6 @@ C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\bin\Debu
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\bin\Debug\Microsoft.MSXML.dll
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\bin\Debug\Correios.CEP.dll
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debug\sistema_CLI.csproj.CoreCompileInputs.cache
+C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debug\RdlCompile.cache
+C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debug\RdlCompile.compiled
+C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debug\Interface_UI.fAjuda.resources
