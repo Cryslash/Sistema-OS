@@ -81,7 +81,26 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE Acesso SET Senha = @pass WHERE Usuario = @user", conexao);
                 qrComando.Parameters.AddWithValue("@pass", modelo.Senha);
+                qrComando.Parameters.AddWithValue("@user", modelo.Nome);                
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public void Atualizar_Nivel_Usuario(Modelo_Login modelo)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Acesso SET Nivel = @nivel WHERE Usuario = @user", conexao);                
                 qrComando.Parameters.AddWithValue("@user", modelo.Nome);
+                qrComando.Parameters.AddWithValue("@nivel", modelo.Nivel);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -99,7 +118,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso WHERE Nivel = 'P'", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso", conexao); //WHERE Nivel = 'P'
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
                 dados.SelectCommand = qrComando;

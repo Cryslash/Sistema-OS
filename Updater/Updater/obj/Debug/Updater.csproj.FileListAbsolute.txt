@@ -23,4 +23,3 @@ C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Updater\Updater\obj\D
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Updater\Updater\obj\Debug\Updater.dll
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Updater\Updater\obj\Debug\Updater.pdb
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Updater\Updater\obj\Debug\Updater.csproj.CoreCompileInputs.cache
-C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Updater\Updater\obj\Debug\Updater.csprojAssemblyReference.cache

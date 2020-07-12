@@ -701,6 +701,6 @@ namespace Interface_UI
                 btnAvancar_2.PerformClick();
                 btnAvancar.PerformClick();
             }
-        }
+        }        
     }
 }

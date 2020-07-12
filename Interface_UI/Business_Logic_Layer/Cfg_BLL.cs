@@ -47,6 +47,18 @@ namespace Interface_UI
                 throw erro;
             }            
         }
+        public void Atualizar_Nivel_UsuarioDAL(Modelo_Login modelo)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Atualizar_Nivel_Usuario(modelo);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public DataTable Encher_UsuarioDAL()
         {
             try

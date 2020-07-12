@@ -96,7 +96,7 @@ namespace Interface_UI
           private void cklbNivel_ItemCheck(object sender, ItemCheckEventArgs e)
           {            
              for (int ix = 0; ix < cklbNivel.Items.Count; ++ix)
-               if (ix != e.Index) cklbNivel.SetItemChecked(ix, false);            
+               if (ix != e.Index) cklbNivel.SetItemChecked(ix, false);    
           }
          
           private void btnCadastrar_Click(object sender, EventArgs e)
@@ -222,6 +222,8 @@ namespace Interface_UI
             //Preenchendo o combobox user com o nome do usuário.
               cbUser.Items.Add(usuario);
               cbUser.SelectedIndex = 0;
+            //Chamando o Painel de usuário
+            panel_maker();
 
             if (nivel == "administrador")
             {
@@ -850,5 +852,641 @@ namespace Interface_UI
               Habilitar_Edição_Dados_Empresa();
               tbNomeEmpresa.Focus();
           }
-      }
+
+        ////------------------------------------------------------ Nova interface User
+        
+        //criando os textboxes para a criação do novo usuário.
+        TextBox tbUser = new TextBox();
+        TextBox tbSenha = new TextBox();
+        TextBox tbConfirmar = new TextBox();
+        TextBox tbNovaSenha = new TextBox();
+        Label user_edit_name = new Label();
+        //criando o checked list box para a criação do novo usuário.
+        CheckedListBox cklb = new CheckedListBox();
+       
+        //Método para criar os paineis para mostrar os usuários.
+        public void panel_maker()
+        {
+            users_area.Controls.Clear();
+
+            DataTable tabela = cfg.Encher_UsuarioDAL();
+
+            if (nivel == "administrador")
+            {
+                foreach (DataRow row in tabela.Rows)
+                {
+                    Login_DAL login = new Login_DAL();
+                    Modelo_Login obj_user = login.Acesso_Login(Convert.ToString(row["Usuario"]));
+
+                    //Criando o painel para o usuário.
+                    Panel p = new Panel();
+                    p.Name = "p" + Convert.ToString(row["Usuario"]);
+                    p.Size = new System.Drawing.Size(250, 100);
+                    p.BorderStyle = BorderStyle.FixedSingle;
+
+                    //Imagem.
+                    PictureBox pic = new PictureBox();
+                    pic.Height = 64;
+                    pic.Width = 64;
+                    pic.SizeMode = PictureBoxSizeMode.StretchImage;
+                    pic.Location = new System.Drawing.Point(22, 17);
+                    //  pic.BackColor = Color.Black;
+                    pic.ImageLocation = "D:/Outros/BKP/Desktop/images/Outros/user_icon.png";
+                    p.Controls.Add(pic);
+
+                    //Label com o nome do usuário.
+                    Label lbl = new Label();
+                    lbl.Text = Convert.ToString(row["Usuario"]);
+                    lbl.Font = new Font("Serif", 8, FontStyle.Bold);
+                    lbl.Location = new System.Drawing.Point(110, 25);
+                    lbl.Size = new System.Drawing.Size(130, 30);
+                    p.Controls.Add(lbl);
+
+                    //Criando os botões para gerência.
+                    //Botão Apagar.
+                    Button btnApagar = new Button();
+                    btnApagar.Text = "Deletar";
+                    btnApagar.Name = Convert.ToString(row["Usuario"]);
+                    btnApagar.Location = new System.Drawing.Point(110, 60);
+                    btnApagar.Size = new System.Drawing.Size(50, 20);
+
+                    btnApagar.Click += new System.EventHandler(delete_user);
+
+                    if (obj_user.Nivel != "A")
+                        p.Controls.Add(btnApagar);
+
+                    //Botão Editar.
+                    Button btnEditar = new Button();
+                    btnEditar.Text = "Editar";
+                    btnEditar.Name = Convert.ToString(row["Usuario"]);
+                    btnEditar.Location = new System.Drawing.Point(165, 60);
+                    btnEditar.Size = new System.Drawing.Size(50, 20);
+
+                    btnEditar.Click += new System.EventHandler(edit_user);
+                    p.Controls.Add(btnEditar);
+
+                    //Adicionando painel ao controle.
+                    users_area.Controls.Add(p);
+                }
+                //Criando o painel de Cadastrar de novo usuário.
+                Panel pUser = new Panel();
+                pUser.Name = "pNewUser";
+                pUser.Size = new System.Drawing.Size(150, 150);  //250, 100
+                pUser.Cursor = Cursors.Hand;
+                pUser.BorderStyle = BorderStyle.FixedSingle;
+
+                //Criando uma label para o painel de novo usuário.
+                Label lblSimbol = new Label();
+                lblSimbol.Text = "+";
+                lblSimbol.Font = new Font("SimSun-ExtB", 75, FontStyle.Regular);
+                lblSimbol.Location = new System.Drawing.Point(30, 15);
+                lblSimbol.Height = 95;
+
+                lblSimbol.Click += new System.EventHandler(create_user);
+                pUser.Controls.Add(lblSimbol);
+
+                //Criando uma label para o painel de novo usuário.
+                Label lblUser = new Label();
+                lblUser.Text = "Novo Usuário";  //Nome do Usuário
+                lblUser.Font = new Font("Serif", 9, FontStyle.Bold);
+                lblUser.Location = new System.Drawing.Point(32, 110);
+                lblUser.Width = 300;
+                pUser.Controls.Add(lblUser);
+
+                //Adicionando o painel de novo usuário ao controle.
+                users_area.Controls.Add(pUser);
+            }
+            else 
+            {
+                //Criando o Painel da edição do usuário Padrão.
+                Panel p = new Panel();
+                p.Name = "pUserEdit";
+                p.Size = new System.Drawing.Size(500, 300);
+                p.BorderStyle = BorderStyle.FixedSingle;
+
+                //Imagem.
+                PictureBox pic = new PictureBox();
+                pic.Height = 96;
+                pic.Width = 96;
+                pic.SizeMode = PictureBoxSizeMode.StretchImage;
+                pic.Location = new System.Drawing.Point(30, 15);
+                pic.ImageLocation = "D:/Outros/BKP/Desktop/images/Outros/user_icon.png";
+                p.Controls.Add(pic);
+
+                //Label nome do usuário.            
+                user_edit_name.Text = usuario;
+                user_edit_name.Font = new Font("Serif", 12, FontStyle.Bold);
+                user_edit_name.Location = new System.Drawing.Point(200, 50);
+                user_edit_name.Width = 250;
+                p.Controls.Add(user_edit_name);
+
+                //Checked List Box            
+                cklb.Items.Add("Padrão");
+                cklb.Items.Add("Administrador");
+                cklb.Font = new Font("Serif", 9, FontStyle.Regular);
+                cklb.Location = new System.Drawing.Point(150, 110);
+                cklb.MultiColumn = true;
+                cklb.Width = 250;
+                cklb.Height = 30;
+                cklb.BorderStyle = BorderStyle.None;
+                cklb.BackColor = Color.White;
+                cklb.Enabled = false;
+                cklb.SetItemChecked(0, true);
+
+                p.Controls.Add(cklb);
+
+                //Label Senha Atual.
+                Label lSenha = new Label();
+                lSenha.Text = "Senha Atual";
+                lSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+                lSenha.Location = new System.Drawing.Point(50, 138);
+                lSenha.Width = 100;
+                p.Controls.Add(lSenha);
+
+                //Text Box Senha.                
+                tbSenha.Font = new Font("Serif", 12, FontStyle.Regular);
+                tbSenha.Location = new System.Drawing.Point(150, 135);
+                tbSenha.Width = 300;
+                tbSenha.UseSystemPasswordChar = true;
+                p.Controls.Add(tbSenha);
+
+                //Label Nova Senha.
+                Label lNovaSenha = new Label();
+                lNovaSenha.Text = "Nova Senha:";
+                lNovaSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+                lNovaSenha.Location = new System.Drawing.Point(50, 178);
+                lNovaSenha.Width = 100;
+                p.Controls.Add(lNovaSenha);
+
+                //Nova Senha.            
+                tbNovaSenha.Font = new Font("Serif", 12, FontStyle.Regular);
+                tbNovaSenha.Location = new System.Drawing.Point(150, 175);
+                tbNovaSenha.Width = 300;
+                tbNovaSenha.UseSystemPasswordChar = true;
+                p.Controls.Add(tbNovaSenha);
+
+                //Confimar Nova Senha.            
+                tbConfirmar.Font = new Font("Serif", 12, FontStyle.Regular);
+                tbConfirmar.Location = new System.Drawing.Point(150, 205);
+                tbConfirmar.Width = 300;
+                tbConfirmar.UseSystemPasswordChar = true;
+                p.Controls.Add(tbConfirmar);
+
+                //Adicionando o botão confirmar.
+                Button btnConfirm = new Button();
+                btnConfirm.Text = "Confirmar";
+                btnConfirm.Font = new Font("Serif", 10, FontStyle.Regular);
+                btnConfirm.Location = new System.Drawing.Point(270, 245);
+                btnConfirm.Size = new System.Drawing.Size(80, 30);
+                btnConfirm.Cursor = Cursors.Hand;
+                btnConfirm.Click += new System.EventHandler(edit);
+
+                p.Controls.Add(btnConfirm);
+
+                //Adicionando o Painel da edição de Usuário ao controle.
+                users_area.Controls.Add(p);
+            }        
+        }
+        //Função do Botão Delete.
+        public void delete_user(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            if (MessageBox.Show(string.Format("O usuário {0} será excluído permanentemente, deseja continuar?", btn.Name),
+                "Exclusão de usuário", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            {                
+                cfg.Apagar_UsuarioDAL(btn.Name);                                
+                panel_maker();
+            }
+        }
+        
+        public void create_user(object sender, EventArgs e)
+        {
+            users_area.Controls.Clear();
+            cklb.Items.Clear();
+
+            //Criando o Panel novo usuário.
+            Panel p = new Panel();
+            p.Name = "pUserEdit";
+            p.Size = new System.Drawing.Size(500, 300);
+            p.BorderStyle = BorderStyle.FixedSingle;
+
+            //Imagem.
+            PictureBox pic = new PictureBox();
+            pic.Height = 96;
+            pic.Width = 96;
+            pic.SizeMode = PictureBoxSizeMode.StretchImage;
+            pic.Location = new System.Drawing.Point(30, 15);
+            pic.ImageLocation = "D:/Outros/BKP/Desktop/images/Outros/user_icon.png";
+            p.Controls.Add(pic);
+
+            //Label nome do usuário.
+            Label l = new Label();
+            l.Text = "Novo Usuário.";
+            l.Font = new Font("Serif", 12, FontStyle.Bold);
+            l.Location = new System.Drawing.Point(200, 50);
+            l.Width = 250;
+            p.Controls.Add(l);
+
+            //Checked List Box            
+            cklb.Items.Add("Padrão");
+            cklb.Items.Add("Administrador");
+            cklb.Font = new Font("Serif", 9, FontStyle.Regular);
+            cklb.Location = new System.Drawing.Point(150, 110);
+            cklb.MultiColumn = true;
+            cklb.CheckOnClick = true;
+            cklb.Width = 250;
+            cklb.Height = 30;
+            cklb.BorderStyle = BorderStyle.None;
+            cklb.BackColor = Color.White;            
+            p.Controls.Add(cklb);
+
+            //Label Senha Atual.
+            Label lUser = new Label();
+            lUser.Text = "Nome Usuário:";
+            lUser.Font = new Font("Serif", 10, FontStyle.Regular);
+            lUser.Location = new System.Drawing.Point(50, 138);
+            lUser.Width = 100;
+            p.Controls.Add(lUser);
+
+            //Text Box Usuário.
+            //TextBox tbUser = new TextBox();
+            tbUser.Font = new Font("Serif", 12, FontStyle.Regular);
+            tbUser.Location = new System.Drawing.Point(150, 135);
+            tbUser.Width = 300;
+            p.Controls.Add(tbUser);
+
+            //Label Senha.
+            Label lSenha = new Label();
+            lSenha.Text = "Senha:";
+            lSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+            lSenha.Location = new System.Drawing.Point(50, 178);
+            lSenha.Width = 100;
+            p.Controls.Add(lSenha);
+
+            //Text Box Senha.
+            tbSenha.Enabled = true;
+            tbSenha.Font = new Font("Serif", 12, FontStyle.Regular);
+            tbSenha.Location = new System.Drawing.Point(150, 175);
+            tbSenha.Width = 300;
+            tbSenha.UseSystemPasswordChar = true;
+            p.Controls.Add(tbSenha);
+
+            //Confirmar Senha.            
+            tbConfirmar.Font = new Font("Serif", 12, FontStyle.Regular);
+            tbConfirmar.Location = new System.Drawing.Point(150, 205);
+            tbConfirmar.Width = 300;
+            tbConfirmar.UseSystemPasswordChar = true;
+            p.Controls.Add(tbConfirmar);
+
+            //Adicionando o botão confirmar.
+            Button btnConfirm = new Button();
+            btnConfirm.Text = "Confirmar";
+            btnConfirm.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnConfirm.Location = new System.Drawing.Point(270, 245);
+            btnConfirm.Size = new System.Drawing.Size(80, 30);
+            btnConfirm.Cursor = Cursors.Hand;
+
+            btnConfirm.Click += new System.EventHandler(btn_confirm);
+            p.Controls.Add(btnConfirm);
+
+            //Adicionando o botão voltar.
+            Button btnVoltar = new Button();
+            btnVoltar.Text = "Cancelar";
+            btnVoltar.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnVoltar.Location = new System.Drawing.Point(370, 245);
+            btnVoltar.Size = new System.Drawing.Size(80, 30);
+            btnVoltar.Cursor = Cursors.Hand;
+
+            btnVoltar.Click += new System.EventHandler(back_home);
+            p.Controls.Add(btnVoltar);
+
+            //Adicionando o Painel da edição de Usuário ao controle.
+            users_area.Controls.Add(p);
+        }
+        //Função do Botão Confirmar.
+        public void btn_confirm(object sender, EventArgs e)
+        {
+            if (tbUser.Text != string.Empty)
+            {
+                if (tbSenha.Text == tbConfirmar.Text && tbSenha.Text != string.Empty)
+                {
+                    string chkl = null;
+                    if (MessageBox.Show(string.Format("Deseja criar o usuário {0}?", tbUser.Text), "Mensagem do Sistema.",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    {
+                        //Testa cada linha do checklistbox e armazena cada valor separando-os por uma ",".
+
+                        foreach (string s in cklb.CheckedItems)
+                        {
+                            chkl = s;
+                        }
+                        if (chkl == null)
+                        {
+                            chkl = string.Empty;
+                        }
+                       
+                        //Testa se os campos estão vazios
+                        if (chkl == "" || tbUser.Text == "" || tbSenha.Text == "" || tbConfirmar.Text == "")
+                        {
+                            MessageBox.Show("Verifique se as Informações Foram Inseridas Corretamente.",
+                                "Cadastro de Usuário.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        }
+
+                        //-----------------------------------------------------------------------------------
+
+                        if (cfg.Usuario_IndisponivelDAL(tbUser.Text) == false)
+                        {
+                            //testa se ambas as senhas estão iguais
+                            if (tbSenha.Text == tbConfirmar.Text)
+                            {
+                                //Instancia as classes nescessárias.
+                                modelo = new Modelo_Login();
+                                //cfg = new Cfg_BLL();
+
+                                //Passa as informações para a classe.
+                                //Criptografa a senha.
+                                modelo.Nome = tbUser.Text;
+                                modelo.Senha = Criptografar_Md5Hash(tbSenha.Text);
+                                if (chkl == "Administrador")
+                                { chkl = "A"; }
+                                else
+                                { chkl = "P"; }
+                                modelo.Nivel = chkl;
+
+                                //Grava o usuário no banco de dados.
+                                cfg.Gravar_UsuarioDAL(modelo);
+                                MessageBox.Show("Usuário Cadastrado com Sucesso.", "Cadastro de Usuário", MessageBoxButtons.OK,
+                                    MessageBoxIcon.Information);
+
+                                Limpar_Cadastro();
+                                Encher_cbUser();
+                                tbCadUsuario.Focus();
+                            }
+                            else
+                            {
+                                MessageBox.Show("Senha Incorreta!", "Cadastro de Usuário", MessageBoxButtons.OK,
+                                    MessageBoxIcon.Warning);
+                            }
+                        }
+                        else
+                        {
+                            MessageBox.Show("Usuario já Cadastrado", "Cadastro de Usuário", MessageBoxButtons.OK,
+                            MessageBoxIcon.Error);
+                        }
+                                                                        
+                        panel_maker();
+                        cklb.Items.Clear();
+                        tbUser.Text = string.Empty;
+                        tbSenha.Text = string.Empty;
+                        tbConfirmar.Text = string.Empty;                        
+                    }
+                }
+                else
+                {
+                    MessageBox.Show("Verifique as informações inseridas.", "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            }
+            else
+            {
+                MessageBox.Show("Informe o nome do usuário.", "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+        }
+        public void back_home(object sender, EventArgs e)
+        {
+            panel_maker();
+        }
+        public void cklb_SelectedIndexChange(object sender, EventArgs e)
+        {
+            cklb.ClearSelected();
+        }
+        public void cklb_ItemCheck(object sender, ItemCheckEventArgs e)
+        {
+            for (int ix = 0; ix < cklb.Items.Count; ++ix)
+                if (ix != e.Index) cklb.SetItemChecked(ix, false);                        
+        }
+        public void edit_user(object sender, EventArgs e)
+        {
+            Button btn = sender as Button;
+            users_area.Controls.Clear();
+            cklb.Items.Clear();
+
+            Login_DAL login = new Login_DAL();
+            Modelo_Login obj_user = login.Acesso_Login(btn.Name);
+            login = null;
+
+            //Criando o Painel da edição do usuário.
+            Panel p = new Panel();
+            p.Name = "pUserEdit";
+            p.Size = new System.Drawing.Size(500, 300);
+            p.BorderStyle = BorderStyle.FixedSingle;
+
+            //Imagem.
+            PictureBox pic = new PictureBox();
+            pic.Height = 96;
+            pic.Width = 96;
+            pic.SizeMode = PictureBoxSizeMode.StretchImage;
+            pic.Location = new System.Drawing.Point(30, 15);
+            pic.ImageLocation = "D:/Outros/BKP/Desktop/images/Outros/user_icon.png";
+            p.Controls.Add(pic);
+
+            //Label nome do usuário.            
+            user_edit_name.Text = btn.Name;
+            user_edit_name.Font = new Font("Serif", 12, FontStyle.Bold);
+            user_edit_name.Location = new System.Drawing.Point(200, 50);
+            user_edit_name.Width = 250;
+            p.Controls.Add(user_edit_name);
+
+            //Checked List Box            
+            cklb.Items.Add("Padrão");
+            cklb.Items.Add("Administrador");
+            cklb.Font = new Font("Serif", 9, FontStyle.Regular);
+            cklb.Location = new System.Drawing.Point(150, 110);
+            cklb.MultiColumn = true;
+            cklb.CheckOnClick = true;
+            cklb.Width = 250;
+            cklb.Height = 30;
+            cklb.BorderStyle = BorderStyle.None;
+            cklb.BackColor = Color.White;
+            cklb.SelectedIndexChanged += new System.EventHandler(cklb_SelectedIndexChange);
+            cklb.ItemCheck += cklb_ItemCheck;
+
+            p.Controls.Add(cklb);
+
+            //Label Senha Atual.
+            Label lSenha = new Label();
+            lSenha.Text = "Senha Atual";
+            lSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+            lSenha.Location = new System.Drawing.Point(50, 138);
+            lSenha.Width = 100;
+            p.Controls.Add(lSenha);
+
+            //Text Box Senha.            
+            tbSenha.Font = new Font("Serif", 12, FontStyle.Regular);
+            tbSenha.Location = new System.Drawing.Point(150, 135);
+            tbSenha.Width = 300;
+            tbSenha.UseSystemPasswordChar = true;
+            p.Controls.Add(tbSenha);
+
+            //Label Nova Senha.
+            Label lNovaSenha = new Label();
+            lNovaSenha.Text = "Nova Senha:";
+            lNovaSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+            lNovaSenha.Location = new System.Drawing.Point(50, 178);
+            lNovaSenha.Width = 100;
+            p.Controls.Add(lNovaSenha);
+
+            //Nova Senha.            
+            tbNovaSenha.Font = new Font("Serif", 12, FontStyle.Regular);
+            tbNovaSenha.Location = new System.Drawing.Point(150, 175);
+            tbNovaSenha.Width = 300;
+            tbNovaSenha.UseSystemPasswordChar = true;
+            p.Controls.Add(tbNovaSenha);
+
+            //Confimar Nova Senha.            
+            tbConfirmar.Font = new Font("Serif", 12, FontStyle.Regular);
+            tbConfirmar.Location = new System.Drawing.Point(150, 205);
+            tbConfirmar.Width = 300;
+            tbConfirmar.UseSystemPasswordChar = true;
+            p.Controls.Add(tbConfirmar);
+
+            //Adicionando o botão confirmar.
+            Button btnConfirm = new Button();
+            btnConfirm.Text = "Confirmar";
+            btnConfirm.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnConfirm.Location = new System.Drawing.Point(270, 245);
+            btnConfirm.Size = new System.Drawing.Size(80, 30);
+            btnConfirm.Cursor = Cursors.Hand;
+                        
+            p.Controls.Add(btnConfirm);
+
+            //Adicionando o botão voltar.
+            Button btnVoltar = new Button();
+            btnVoltar.Text = "Cancelar";
+            btnVoltar.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnVoltar.Location = new System.Drawing.Point(370, 245);
+            btnVoltar.Size = new System.Drawing.Size(80, 30);
+            btnVoltar.Cursor = Cursors.Hand;
+
+            btnVoltar.Click += new System.EventHandler(back_home);
+            p.Controls.Add(btnVoltar);
+
+            //------------------------------------------------
+
+
+            //Passa os dados de acesso do usuário para a classe login.
+            login = new Login_DAL();
+            Modelo_Login user_atual = login.Acesso_Login(usuario);
+
+            //Ajustando o Painel conforme o nível do usuário atual logado.
+            //Se o nivel do usúario for administrador.
+            //O administrador pode trocar a senha sem confirmar a senha atual.   ##Passível de aprimoramento.
+            if (user_atual.Nivel == "A")
+            {
+                tbSenha.Enabled = false;                
+                btnConfirm.Click += new System.EventHandler(edit_was_admin);              
+            }
+            //Se o nível do usuário for padrão.
+            //O usuário padrão precisa confirmar a senha para realizar a troca.
+            if (user_atual.Nivel == "P")
+            {            
+                btnConfirm.Click += new System.EventHandler(edit);
+                cklb.Enabled = false;
+            }
+                        
+            if (obj_user.Nivel == "A")
+            {
+                cklb.SetItemChecked(1, true);
+            }
+            else
+            {
+                cklb.SetItemChecked(0, true);                
+            }
+
+            //---------------------------------------------
+            
+            //Adicionando o Painel da edição de Usuário ao controle.
+            users_area.Controls.Add(p);
+        }
+        public void edit_was_admin(object sender, EventArgs e)
+        {           
+            modelo = new Modelo_Login();
+            modelo.Nome = user_edit_name.Text;
+            modelo.Senha = Criptografar_Md5Hash(tbNovaSenha.Text);
+                        
+            foreach (string s in cklb.CheckedItems)
+            { 
+                if (s == "Administrador")
+                    modelo.Nivel = "A";
+                else
+                    modelo.Nivel = "P";
+            }
+            if (tbNovaSenha.Text == string.Empty && tbConfirmar.Text == string.Empty)
+            {
+                cfg.Atualizar_Nivel_UsuarioDAL(modelo);                
+                MessageBox.Show("O nível do usuário foi atualizado com Sucesso.", "Editar Usuário.", MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+            }
+            else 
+            {
+                if (tbNovaSenha.Text == tbConfirmar.Text && tbNovaSenha.Text != string.Empty)
+                {
+                    cfg.Atualizar_Senha_UsuarioDAL(modelo);
+                    cfg.Atualizar_Nivel_UsuarioDAL(modelo);
+                    MessageBox.Show("As informações do usuário foram atualizadas com Sucesso.", "Editar Usuário.", MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Verifique as informações inseridas.", "Editar Usuário.", MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                }                
+            }
+
+            panel_maker();
+            cklb.Items.Clear();
+            tbUser.Text = string.Empty;
+            tbSenha.Text = string.Empty;
+            tbConfirmar.Text = string.Empty;
+            tbNovaSenha.Text = string.Empty;
+        }
+        public void edit(object sender, EventArgs e)
+        {
+            modelo = new Modelo_Login();
+            modelo.Nome = user_edit_name.Text;
+            modelo.Senha = Criptografar_Md5Hash(tbNovaSenha.Text);
+            modelo.Nivel = "P";
+            Login_DAL login = new Login_DAL();
+
+            Modelo_Login modelo2 = new Modelo_Login();
+
+            modelo2 = login.Acesso_Login(user_edit_name.Text);
+
+            if (Criptografar_Md5Hash(tbSenha.Text) == modelo2.Senha)
+            {
+                if (tbNovaSenha.Text == tbConfirmar.Text && tbNovaSenha.Text != string.Empty)
+                {
+                    cfg.Atualizar_Senha_UsuarioDAL(modelo);
+                    MessageBox.Show("As informações do usuário foram atualizadas com Sucesso.", "Editar Usuário.", MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+                }
+                else
+                {
+                    MessageBox.Show("Verifique as informações inseridas.", "Editar Usuário.", MessageBoxButtons.OK,
+                    MessageBoxIcon.Information);
+                }
+            }
+            else
+            {
+                MessageBox.Show("A senha informada está incorreta.", "Editar Usuário.", MessageBoxButtons.OK,
+                MessageBoxIcon.Information);
+            }
+                        
+            cklb.Items.Clear();
+            tbUser.Text = string.Empty;
+            tbSenha.Text = string.Empty;
+            tbConfirmar.Text = string.Empty;
+            tbNovaSenha.Text = string.Empty;
+            panel_maker();
+        }
+    }
 }
