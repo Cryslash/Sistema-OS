@@ -15,7 +15,7 @@ namespace Interface_UI
 
         public Home_Dash()
         {            
-            InitializeComponent();
+            InitializeComponent();            
         }
         //Carrega o valor do painel.
         public string Painel_Resumo_Aberto()

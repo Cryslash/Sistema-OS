@@ -28,10 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SplashScreen));
             this.label1 = new System.Windows.Forms.Label();
             this.lbVersão = new System.Windows.Forms.Label();
             this.pbConnect = new System.Windows.Forms.ProgressBar();
             this.label3 = new System.Windows.Forms.Label();
+            this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
             // label1
@@ -40,7 +43,7 @@
             this.label1.BackColor = System.Drawing.Color.Transparent;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.Crimson;
-            this.label1.Location = new System.Drawing.Point(120, 90);
+            this.label1.Location = new System.Drawing.Point(218, 134);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(317, 55);
             this.label1.TabIndex = 0;
@@ -52,7 +55,7 @@
             this.lbVersão.BackColor = System.Drawing.Color.Transparent;
             this.lbVersão.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbVersão.ForeColor = System.Drawing.Color.Black;
-            this.lbVersão.Location = new System.Drawing.Point(292, 147);
+            this.lbVersão.Location = new System.Drawing.Point(403, 193);
             this.lbVersão.Name = "lbVersão";
             this.lbVersão.Size = new System.Drawing.Size(116, 20);
             this.lbVersão.TabIndex = 1;
@@ -60,7 +63,8 @@
             // 
             // pbConnect
             // 
-            this.pbConnect.Location = new System.Drawing.Point(140, 220);
+            this.pbConnect.ForeColor = System.Drawing.Color.Crimson;
+            this.pbConnect.Location = new System.Drawing.Point(237, 243);
             this.pbConnect.MarqueeAnimationSpeed = 30;
             this.pbConnect.Name = "pbConnect";
             this.pbConnect.Size = new System.Drawing.Size(268, 10);
@@ -72,11 +76,21 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(172, 235);
+            this.label3.Location = new System.Drawing.Point(271, 258);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(200, 13);
             this.label3.TabIndex = 3;
             this.label3.Text = "Procurando por Atualizações no Servidor";
+            // 
+            // pictureBox1
+            // 
+            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
+            this.pictureBox1.Location = new System.Drawing.Point(0, 0);
+            this.pictureBox1.Name = "pictureBox1";
+            this.pictureBox1.Size = new System.Drawing.Size(344, 351);
+            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.pictureBox1.TabIndex = 0;
+            this.pictureBox1.TabStop = false;
             // 
             // SplashScreen
             // 
@@ -88,10 +102,12 @@
             this.Controls.Add(this.pbConnect);
             this.Controls.Add(this.lbVersão);
             this.Controls.Add(this.label1);
+            this.Controls.Add(this.pictureBox1);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
             this.Name = "SplashScreen";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Load += new System.EventHandler(this.SplashScreen_Load);
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -103,5 +119,6 @@
         private System.Windows.Forms.Label lbVersão;
         private System.Windows.Forms.ProgressBar pbConnect;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.PictureBox pictureBox1;
     }
 }

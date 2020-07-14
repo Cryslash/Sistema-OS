@@ -111,6 +111,7 @@
             // 
             // pictureBox2
             // 
+            this.pictureBox2.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox2.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox2.Image")));
             this.pictureBox2.Location = new System.Drawing.Point(63, 224);
             this.pictureBox2.Name = "pictureBox2";
@@ -121,6 +122,7 @@
             // 
             // pictureBox1
             // 
+            this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
             this.pictureBox1.Location = new System.Drawing.Point(63, 143);
             this.pictureBox1.Name = "pictureBox1";
@@ -149,11 +151,11 @@
             // 
             this.tbSenha.BackColor = System.Drawing.SystemColors.MenuBar;
             this.tbSenha.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.tbSenha.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbSenha.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbSenha.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbSenha.Location = new System.Drawing.Point(75, 199);
             this.tbSenha.Name = "tbSenha";
-            this.tbSenha.Size = new System.Drawing.Size(170, 22);
+            this.tbSenha.Size = new System.Drawing.Size(170, 24);
             this.tbSenha.TabIndex = 3;
             this.tbSenha.Text = "senha";
             this.tbSenha.Enter += new System.EventHandler(this.tbSenha_Enter);
@@ -164,11 +166,11 @@
             // 
             this.tbNome.BackColor = System.Drawing.SystemColors.MenuBar;
             this.tbNome.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.tbNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbNome.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbNome.Location = new System.Drawing.Point(75, 118);
             this.tbNome.Name = "tbNome";
-            this.tbNome.Size = new System.Drawing.Size(170, 22);
+            this.tbNome.Size = new System.Drawing.Size(170, 24);
             this.tbNome.TabIndex = 2;
             this.tbNome.Text = "usuário";
             this.tbNome.Enter += new System.EventHandler(this.tbNome_Enter);

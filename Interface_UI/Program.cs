@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Runtime.CompilerServices;
 using System.Windows.Forms;
 
 namespace Interface_UI
@@ -14,7 +15,7 @@ namespace Interface_UI
         static void Main()
         {
             Application.EnableVisualStyles();
-            Application.SetCompatibleTextRenderingDefault(false);
+            Application.SetCompatibleTextRenderingDefault(false);            
             fLogin logar = new fLogin();
             if (logar.ShowDialog() == DialogResult.OK)
             {

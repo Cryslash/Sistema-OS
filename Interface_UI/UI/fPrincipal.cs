@@ -37,7 +37,7 @@ namespace Interface_UI
             lblNome_Empresa_1.Text = modelo.Nome;
             lblNome_Empresa_2.Text = modelo.Nome;
             Nivel = user.Nivel;
-            Nivel_de_Acesso();
+            Nivel_de_Acesso();            
         }
         
         // --------- Variáveis --------- \\
@@ -93,18 +93,18 @@ namespace Interface_UI
                 {
                     pLeftBar.Width = pLeftBar.Width - 3; // -1
                     pRightBar.Width = pRightBar.Width + 3; // +1
-                    if (pLeftBar.Width <= 46)   // == 46
-                    {
-                        btnInicio.Visible = true;
-                        btnCliente.Visible = true;
-                        btnOS.Visible = true;
-                        btnRelatorio.Visible = true;
-                        btnLogin.Visible = true;
-                        lblUser.Visible = true;
-                        lblNivel.Visible = true;
-                        btnConfig.Visible = true;
-                        break;
-                    }
+                    //if (pLeftBar.Width <= 46)   // == 46
+                    //{
+                    //    btnInicio.Visible = true;
+                    //    btnCliente.Visible = true;
+                    //    btnOS.Visible = true;
+                    //    btnRelatorio.Visible = true;
+                    //    btnLogin.Visible = true;
+                    //    lblUser.Visible = true;
+                    //    lblNivel.Visible = true;
+                    //    btnConfig.Visible = true;
+                    //    break;
+                    //}
                 }
             }
             else
@@ -125,7 +125,7 @@ namespace Interface_UI
                     {
                         pLeftBar.Width = pLeftBar.Width + 3; //+1
                         pRightBar.Width = pRightBar.Width - 3; // -1
-                        if (pLeftBar.Width == 189) 
+                        if (pLeftBar.Width == 189)
                         {
                             btnInicio.Visible = true;
                             btnCliente.Visible = true;

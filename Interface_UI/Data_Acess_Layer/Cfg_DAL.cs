@@ -118,7 +118,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso", conexao); //WHERE Nivel = 'P'
+                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso Order By Nivel", conexao); //WHERE Nivel = 'P'
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
                 dados.SelectCommand = qrComando;

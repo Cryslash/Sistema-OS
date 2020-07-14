@@ -150,7 +150,7 @@
             // 
             this.btnInicio.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnInicio.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnInicio.Cursor = System.Windows.Forms.Cursors.Default;
+            this.btnInicio.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnInicio.FlatAppearance.BorderSize = 0;
             this.btnInicio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnInicio.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -210,7 +210,7 @@
             this.btnConfig.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.btnConfig.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnConfig.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnConfig.Cursor = System.Windows.Forms.Cursors.Default;
+            this.btnConfig.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnConfig.FlatAppearance.BorderSize = 0;
             this.btnConfig.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnConfig.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -231,7 +231,7 @@
             // 
             this.btnRelatorio.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnRelatorio.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnRelatorio.Cursor = System.Windows.Forms.Cursors.Default;
+            this.btnRelatorio.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRelatorio.FlatAppearance.BorderSize = 0;
             this.btnRelatorio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRelatorio.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -252,7 +252,7 @@
             // 
             this.btnOS.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnOS.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnOS.Cursor = System.Windows.Forms.Cursors.Default;
+            this.btnOS.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOS.FlatAppearance.BorderSize = 0;
             this.btnOS.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOS.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -273,7 +273,7 @@
             // 
             this.btnCliente.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.btnCliente.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnCliente.Cursor = System.Windows.Forms.Cursors.Default;
+            this.btnCliente.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCliente.FlatAppearance.BorderSize = 0;
             this.btnCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnCliente.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
