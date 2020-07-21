@@ -92,6 +92,10 @@
     <Reference Include="System.Drawing" />
     <Reference Include="System.Windows.Forms" />
     <Reference Include="System.Xml" />
+    <Reference Include="Updater, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>.\Updater.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Business_Logic_Layer\Cfg_BLL.cs" />
@@ -110,47 +114,47 @@
     <Compile Include="Models\Item_Servico.cs" />
     <Compile Include="Models\Modelo_Servico.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
-    <Compile Include="UI\Cfg_Dash.cs">
+    <Compile Include="UI - Dash%27s\Cfg_Dash.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Cfg_Dash.Designer.cs">
+    <Compile Include="UI - Dash%27s\Cfg_Dash.Designer.cs">
       <DependentUpon>Cfg_Dash.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\fConnection.cs">
+    <Compile Include="UI - Outros\fConnection.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\fConnection.Designer.cs">
+    <Compile Include="UI - Outros\fConnection.Designer.cs">
       <DependentUpon>fConnection.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\fAjuda.cs">
+    <Compile Include="UI - Outros\fAjuda.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\fAjuda.Designer.cs">
+    <Compile Include="UI - Outros\fAjuda.Designer.cs">
       <DependentUpon>fAjuda.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Relatorio_Dash.cs">
+    <Compile Include="UI - Dash%27s\Relatorio_Dash.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Relatorio_Dash.Designer.cs">
+    <Compile Include="UI - Dash%27s\Relatorio_Dash.Designer.cs">
       <DependentUpon>Relatorio_Dash.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Tela_de_Impressao_Orcamento.cs">
+    <Compile Include="UI - Outros\Tela_de_Impressao_Orcamento.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Tela_de_Impressao_Orcamento.Designer.cs">
+    <Compile Include="UI - Outros\Tela_de_Impressao_Orcamento.Designer.cs">
       <DependentUpon>Tela_de_Impressao_Orcamento.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Home_Dash.cs">
+    <Compile Include="UI - Dash%27s\Home_Dash.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Home_Dash.Designer.cs">
+    <Compile Include="UI - Dash%27s\Home_Dash.Designer.cs">
       <DependentUpon>Home_Dash.cs</DependentUpon>
     </Compile>
     <Compile Include="Business_Logic_Layer\Home_Dash_BLL.cs" />
-    <Compile Include="UI\Servico_Dash.cs">
+    <Compile Include="UI - Dash%27s\Servico_Dash.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Servico_Dash.Designer.cs">
+    <Compile Include="UI - Dash%27s\Servico_Dash.Designer.cs">
       <DependentUpon>Servico_Dash.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\Modelo_Equipamento.cs" />
@@ -160,63 +164,63 @@
     <Compile Include="Data_Acess_Layer\Clientes_DAL.cs" />
     <Compile Include="Data_Acess_Layer\OS_DAL.cs" />
     <Compile Include="Business_Logic_Layer\OS_BLL.cs" />
-    <Compile Include="UI\fPrincipal.cs">
+    <Compile Include="UI - Dash%27s\fPrincipal.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\fPrincipal.Designer.cs">
+    <Compile Include="UI - Dash%27s\fPrincipal.Designer.cs">
       <DependentUpon>fPrincipal.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\Cliente_Dash.cs">
+    <Compile Include="UI - Dash%27s\Cliente_Dash.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Cliente_Dash.Designer.cs">
+    <Compile Include="UI - Dash%27s\Cliente_Dash.Designer.cs">
       <DependentUpon>Cliente_Dash.cs</DependentUpon>
     </Compile>
-    <Compile Include="UI\fLogin.cs">
+    <Compile Include="UI - Outros\fLogin.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\fLogin.Designer.cs">
+    <Compile Include="UI - Outros\fLogin.Designer.cs">
       <DependentUpon>fLogin.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\Modelo_Cliente.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UI\Tela_de_Impressao_Entrada.cs">
+    <Compile Include="UI - Outros\Tela_de_Impressao_Entrada.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="UI\Tela_de_Impressao_Entrada.Designer.cs">
+    <Compile Include="UI - Outros\Tela_de_Impressao_Entrada.Designer.cs">
       <DependentUpon>Tela_de_Impressao_Entrada.cs</DependentUpon>
     </Compile>
     <EmbeddedResource Include="Reports\FolhaEntrada.rdlc" />
     <EmbeddedResource Include="Reports\Orcamento.rdlc" />
-    <EmbeddedResource Include="UI\Cfg_Dash.resx">
+    <EmbeddedResource Include="UI - Dash%27s\Cfg_Dash.resx">
       <DependentUpon>Cfg_Dash.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\fConnection.resx">
+    <EmbeddedResource Include="UI - Outros\fConnection.resx">
       <DependentUpon>fConnection.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\fAjuda.resx">
+    <EmbeddedResource Include="UI - Outros\fAjuda.resx">
       <DependentUpon>fAjuda.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Relatorio_Dash.resx">
+    <EmbeddedResource Include="UI - Dash%27s\Relatorio_Dash.resx">
       <DependentUpon>Relatorio_Dash.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Tela_de_Impressao_Orcamento.resx">
+    <EmbeddedResource Include="UI - Outros\Tela_de_Impressao_Orcamento.resx">
       <DependentUpon>Tela_de_Impressao_Orcamento.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Home_Dash.resx">
+    <EmbeddedResource Include="UI - Dash%27s\Home_Dash.resx">
       <DependentUpon>Home_Dash.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Servico_Dash.resx">
+    <EmbeddedResource Include="UI - Dash%27s\Servico_Dash.resx">
       <DependentUpon>Servico_Dash.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\fPrincipal.resx">
+    <EmbeddedResource Include="UI - Dash%27s\fPrincipal.resx">
       <DependentUpon>fPrincipal.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\Cliente_Dash.resx">
+    <EmbeddedResource Include="UI - Dash%27s\Cliente_Dash.resx">
       <DependentUpon>Cliente_Dash.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="UI\fLogin.resx">
+    <EmbeddedResource Include="UI - Outros\fLogin.resx">
       <DependentUpon>fLogin.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Properties\Resources.resx">
@@ -229,7 +233,7 @@
       <DependentUpon>Resources.resx</DependentUpon>
       <DesignTime>True</DesignTime>
     </Compile>
-    <EmbeddedResource Include="UI\Tela_de_Impressao_Entrada.resx">
+    <EmbeddedResource Include="UI - Outros\Tela_de_Impressao_Entrada.resx">
       <DependentUpon>Tela_de_Impressao_Entrada.cs</DependentUpon>
     </EmbeddedResource>
     <None Include="app.config" />
@@ -258,16 +262,9 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\Updater\Updater\Updater.csproj">
-      <Project>{55845cbe-0f5e-4ecf-b497-f139843d3d6e}</Project>
-      <Name>Updater</Name>
-    </ProjectReference>
-  </ItemGroup>
-  <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Resources\CfgGuias.jpg" />
     <Content Include="SqlServerTypes\readme.htm" />
     <Content Include="SqlServerTypes\x64\msvcr120.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

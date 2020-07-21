@@ -77,7 +77,7 @@ namespace Interface_UI
             if (tbNome.Text == "usuário")
             {
                 tbNome.Text = "";
-                tbNome.ForeColor = Color.Crimson;
+                tbNome.ForeColor = Color.Black;
             }
         }
 
@@ -85,7 +85,7 @@ namespace Interface_UI
         {
             if (tbNome.Text == "")
             {
-                tbNome.ForeColor = Color.LightGray;
+                tbNome.ForeColor = Color.FromArgb(156,152,157);
                 tbNome.Text = "usuário";
             }
         }
@@ -96,7 +96,7 @@ namespace Interface_UI
             {
                 tbSenha.UseSystemPasswordChar = true;
                 tbSenha.Text = "";
-                tbSenha.ForeColor = Color.Crimson;
+                tbSenha.ForeColor = Color.Black;
             }
         }
 
@@ -104,8 +104,8 @@ namespace Interface_UI
         {
             if (tbSenha.Text == "")
             {
-                tbSenha.UseSystemPasswordChar = false;
-                tbSenha.ForeColor = Color.LightGray;
+                tbSenha.UseSystemPasswordChar = false;                
+                tbSenha.ForeColor = Color.FromArgb(156,152,157);
                 tbSenha.Text = "senha";
             }
         }        

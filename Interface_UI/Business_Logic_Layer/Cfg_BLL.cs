@@ -101,6 +101,19 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public String[] Encher_cbCategoriaDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                string[] servicos = cfg.Encher_cbCategoria();
+                return servicos;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public int Buscar_Servico_IDDAL()
         {
             try
@@ -114,24 +127,24 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public void Gravar_ServicoDAL(Modelo_Servico modelo)
+        public void Gravar_ServicoDAL(Modelo_Servico servico)
         {
             try
             {
-                cfg = new Cfg_DAL();
-                cfg.Gravar_Servico(modelo);
+                cfg = new Cfg_DAL();               
+                cfg.Gravar_Servico(servico);
             }
             catch (Exception erro)
             {
                 throw erro;
             }
         }
-        public void Atualizar_ServicoDAL(Modelo_Servico modelo)
+        public void Atualizar_ServicoDAL(Modelo_Servico servico)
         {
             try
             {
                 cfg = new Cfg_DAL();
-                cfg.Atualizar_Servico(modelo);
+                cfg.Atualizar_Servico(servico);
             }
             catch (Exception erro)
             {
@@ -207,6 +220,27 @@ namespace Interface_UI
             {
                 cfg = new Cfg_DAL();
                 cfg.Apagar_Categoria(i);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public int Buscar_CategoriaDAL(string cat)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                int id;
+                if (cat == "Todas")
+                {                    
+                    id = 0;                    
+                }
+                else
+                {
+                    id = cfg.Buscar_Categoria(cat);                    
+                }
+                return id;
             }
             catch (Exception erro)
             {

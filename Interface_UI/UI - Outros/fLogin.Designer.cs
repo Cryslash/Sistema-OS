@@ -152,7 +152,7 @@
             this.tbSenha.BackColor = System.Drawing.SystemColors.MenuBar;
             this.tbSenha.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbSenha.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbSenha.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbSenha.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(152)))), ((int)(((byte)(157)))));
             this.tbSenha.Location = new System.Drawing.Point(75, 199);
             this.tbSenha.Name = "tbSenha";
             this.tbSenha.Size = new System.Drawing.Size(170, 24);
@@ -167,7 +167,7 @@
             this.tbNome.BackColor = System.Drawing.SystemColors.MenuBar;
             this.tbNome.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbNome.ForeColor = System.Drawing.SystemColors.InactiveCaption;
+            this.tbNome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(152)))), ((int)(((byte)(157)))));
             this.tbNome.Location = new System.Drawing.Point(75, 118);
             this.tbNome.Name = "tbNome";
             this.tbNome.Size = new System.Drawing.Size(170, 24);

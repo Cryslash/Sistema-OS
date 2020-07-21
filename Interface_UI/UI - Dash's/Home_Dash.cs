@@ -6,6 +6,7 @@ using System.Drawing;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace Interface_UI
 {
@@ -64,6 +65,125 @@ namespace Interface_UI
             lblEm_Conserto.Text = Painel_Em_Conserto();
             lblAprovacao.Text = Painel_Aguardando_Aprovacao();
             lblRetirar.Text = Painel_A_Retirar();
+        }
+        //Função para coletar os paineis.
+        public static IList<T> GetAllControls<T>(Control control) where T : Control
+        {
+            var lst = new List<T>();
+            foreach (Control item in control.Controls)
+            {
+                var ctr = item as T;
+                if (ctr != null)
+                    lst.Add(ctr);
+                else
+                    lst.AddRange(GetAllControls<T>(item));
+            }
+            return lst;
+        }
+        //Função para Mudar as cores dos paineis.
+        private void changeColor(Object sender)
+        {
+            Panel pn = sender as Panel;
+            TurnOffColors();
+
+            var listPanels = GetAllControls<Panel>(this);
+            foreach (Panel p in listPanels)
+            {
+                if (p.Name == pn.Name)
+                {
+                    if (pn.Name == "pRed")
+                    {
+                        p.BackColor = Color.OrangeRed;
+                        lblNomeAberto.ForeColor = Color.White;
+                        lblAberto.ForeColor = Color.White;
+                        picAberto.Image = imgsBrancas.Images[0];
+                    }
+                    if (pn.Name == "pOrange")
+                    {
+                        p.BackColor = Color.Orange;
+                        lblNomeAprovacao.ForeColor = Color.White;
+                        lblAprovacao.ForeColor = Color.White;
+                        picAguardando.Image = imgsBrancas.Images[1];
+                    }
+                    if (pn.Name == "pYellow")
+                    {
+                        p.BackColor = Color.Gold;
+                        lblNomeOrcamento.ForeColor = Color.White;
+                        lblOrcamentoAprovado.ForeColor = Color.White;
+                        picAprovado.Image = imgsBrancas.Images[2];
+                    }
+                    if (pn.Name == "pGreen")
+                    {
+                        p.BackColor = Color.YellowGreen;
+                        lblNomeExecucao.ForeColor = Color.White;
+                        lblEm_Conserto.ForeColor = Color.White;
+                        picServico.Image = imgsBrancas.Images[3];
+                    }
+                    if (pn.Name == "pGray")
+                    {
+                        p.BackColor = Color.Gray;
+                        lblNomeRetirar.ForeColor = Color.White;
+                        lblRetirar.ForeColor = Color.White;
+                        picRetirar.Image = imgsBrancas.Images[4];
+                    }
+                }
+            }
+        }
+        //Função para "Apagar" as cores dos paineis.
+        private void TurnOffColors()
+        {
+            pRed.BackColor = Color.White;
+            lblNomeAberto.ForeColor = Color.OrangeRed;
+            lblAberto.ForeColor = Color.OrangeRed;
+            picAberto.Image = imgsCores.Images[0];
+
+            pOrange.BackColor = Color.White;
+            lblNomeAprovacao.ForeColor = Color.Orange;
+            lblAprovacao.ForeColor = Color.Orange;
+            picAguardando.Image = imgsCores.Images[1];
+
+            pYellow.BackColor = Color.White;
+            lblNomeOrcamento.ForeColor = Color.Gold;
+            lblOrcamentoAprovado.ForeColor = Color.Gold;
+            picAprovado.Image = imgsCores.Images[2];
+
+            pGreen.BackColor = Color.White;
+            lblNomeExecucao.ForeColor = Color.YellowGreen;
+            lblEm_Conserto.ForeColor = Color.YellowGreen;
+            picServico.Image = imgsCores.Images[3];
+
+            pGray.BackColor = Color.White;
+            lblNomeRetirar.ForeColor = Color.Gray;
+            lblRetirar.ForeColor = Color.Gray;
+            picRetirar.Image = imgsCores.Images[4];
+        }
+        //Função para "Ascender" as cores dos paineis.
+        private void TurnOnColors()
+        {
+            pRed.BackColor = Color.OrangeRed;
+            lblNomeAberto.ForeColor = Color.White;
+            lblAberto.ForeColor = Color.White;
+            picAberto.Image = imgsBrancas.Images[0];
+
+            pOrange.BackColor = Color.Orange;
+            lblNomeAprovacao.ForeColor = Color.White;
+            lblAprovacao.ForeColor = Color.White;
+            picAguardando.Image = imgsBrancas.Images[1];
+
+            pYellow.BackColor = Color.Gold;
+            lblNomeOrcamento.ForeColor = Color.White;
+            lblOrcamentoAprovado.ForeColor = Color.White;
+            picAprovado.Image = imgsBrancas.Images[2];
+
+            pGreen.BackColor = Color.YellowGreen;
+            lblNomeExecucao.ForeColor = Color.White;
+            lblEm_Conserto.ForeColor = Color.White;
+            picServico.Image = imgsBrancas.Images[3];
+
+            //pGray.BackColor = Color.Gray;
+            //lblNomeRetirar.ForeColor = Color.White;
+            //lblRetirar.ForeColor = Color.White;
+            //picRetirar.Image = imgsBrancas.Images[4];
         }
 
         private void Home_Dash_Load(object sender, EventArgs e)
@@ -281,16 +401,17 @@ namespace Interface_UI
             //Reposicionando algumas elementos na instancia serviço.
             instancia_servico.btnOrcamento.Location = new Point(568, 60);
             instancia_servico.dtServicos.Location = new Point(99, 106);
-            instancia_servico.dtServicos.Size = new Size(792, 186);
+            instancia_servico.dtServicos.Size = new Size(792, 186);            
             instancia_servico.ckbEnviarEmail.Location = new Point(700, 67);
 
             //Limpando e passando dados do banco de dados para o datasource da datatable serviços.
             instancia_servico.dtServicos.Columns.Clear();
             instancia_servico.dtServicos.DataSource = osBLL.Encher_Tabela_ServicosDAL(Convert.ToInt32(orcamento.Id));
-            
+                        
             //Reajustando o tamanho das colunas da datatable serviços.
-            instancia_servico.dtServicos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            
+            //instancia_servico.dtServicos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+            instancia_servico.dtServicos.Columns[1].Width = 450;
+
             //Variaveis para a soma do valor total.
             Decimal valor = 0;
             int i = 0;
@@ -366,12 +487,14 @@ namespace Interface_UI
             if (ckbResumo.Checked == true)
             {                
                 dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_FinalizadosDAL();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);                
+                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                TurnOffColors();
             }
             if (ckbResumo.Checked == false)
             {
                 dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_DAL();
                 dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                TurnOnColors();
             }
             dtResumo.ClearSelection();
             btnAtualizar_Orcamento.Enabled = false;
@@ -380,47 +503,72 @@ namespace Interface_UI
         //Filtra a situação "Aberto" e mostra o resultado na datatable Resumo.
         private void picAberto_Click(object sender, EventArgs e)
         {
-            Home_Dash_BLL hdbll = new Home_Dash_BLL();
-            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aberto");
-            dtResumo.ClearSelection();
-            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            ckbResumo.Checked = false;
+            if (ckbResumo.Checked == true) { }
+            else
+            {
+                Home_Dash_BLL hdbll = new Home_Dash_BLL();
+                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aberto");
+                dtResumo.ClearSelection();
+                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                ckbResumo.Checked = false;
+                changeColor(pRed);
+            }
         }
         //Filtra a situação "Aguardando Aprovação" e mostra o resultado na datatable Resumo.
         private void picAguardando_Click(object sender, EventArgs e)
         {
-            Home_Dash_BLL hdbll = new Home_Dash_BLL();
-            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aguardando Aprovação");
-            dtResumo.ClearSelection();
-            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            ckbResumo.Checked = false;
+            if (ckbResumo.Checked == true) { }
+            else
+            {
+                Home_Dash_BLL hdbll = new Home_Dash_BLL();
+                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aguardando Aprovação");
+                dtResumo.ClearSelection();
+                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                ckbResumo.Checked = false;
+                changeColor(pOrange);
+            }
         }
         //Filtra a situação "Orcamento Aprovado" e mostra o resultado na datatable Resumo.
         private void picAprovado_Click(object sender, EventArgs e)
         {
-            Home_Dash_BLL hdbll = new Home_Dash_BLL();
-            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Orçamento Aprovado");
-            dtResumo.ClearSelection();
-            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            ckbResumo.Checked = false;
+            if (ckbResumo.Checked == true) { }
+            else
+            {
+                Home_Dash_BLL hdbll = new Home_Dash_BLL();
+                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Orçamento Aprovado");
+                dtResumo.ClearSelection();
+                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                ckbResumo.Checked = false;
+                changeColor(pYellow);
+            }
         }
         //Filtra a situação "Em Execução" e mostra o resultado na datatable Resumo.
         private void picServico_Click(object sender, EventArgs e)
         {
-            Home_Dash_BLL hdbll = new Home_Dash_BLL();
-            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_Icone_emExecucaoDAL();               
-            dtResumo.ClearSelection();
-            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            ckbResumo.Checked = false;
+            if (ckbResumo.Checked == true) { }
+            else
+            {
+                Home_Dash_BLL hdbll = new Home_Dash_BLL();
+                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_Icone_emExecucaoDAL();
+                dtResumo.ClearSelection();
+                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                ckbResumo.Checked = false;
+                changeColor(pGreen);
+            }
         }
         //Filtra a situação "A Retirar" e mostra o resultado na datatable Resumo.
         private void picRetirar_Click(object sender, EventArgs e)
         {
-            Home_Dash_BLL hdbll = new Home_Dash_BLL();
-            dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Concluído - A Retirar");
-            dtResumo.ClearSelection();
-            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            ckbResumo.Checked = false;
+            if (ckbResumo.Checked == true) { }
+            else
+            {
+                Home_Dash_BLL hdbll = new Home_Dash_BLL();
+                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Concluído - A Retirar");
+                dtResumo.ClearSelection();
+                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                ckbResumo.Checked = false;
+                changeColor(pGray);
+            }
         }
 
         //Testa qual botão tem a proriedade enabled = true e o aciona ao clicar duas vezes na datatable resumo.

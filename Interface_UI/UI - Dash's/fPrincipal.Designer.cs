@@ -126,11 +126,11 @@
             // 
             this.lblNivel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblNivel.AutoSize = true;
-            this.lblNivel.Font = new System.Drawing.Font("Constantia", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNivel.Font = new System.Drawing.Font("Candara", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNivel.ForeColor = System.Drawing.Color.Transparent;
             this.lblNivel.Location = new System.Drawing.Point(65, 679);
             this.lblNivel.Name = "lblNivel";
-            this.lblNivel.Size = new System.Drawing.Size(87, 15);
+            this.lblNivel.Size = new System.Drawing.Size(84, 15);
             this.lblNivel.TabIndex = 11;
             this.lblNivel.Text = "administrador";
             // 
@@ -138,11 +138,11 @@
             // 
             this.lblUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
             this.lblUser.AutoSize = true;
-            this.lblUser.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblUser.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUser.ForeColor = System.Drawing.Color.Transparent;
             this.lblUser.Location = new System.Drawing.Point(48, 657);
             this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(74, 23);
+            this.lblUser.Size = new System.Drawing.Size(72, 23);
             this.lblUser.TabIndex = 10;
             this.lblUser.Text = "Usuário";
             // 
@@ -153,7 +153,7 @@
             this.btnInicio.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnInicio.FlatAppearance.BorderSize = 0;
             this.btnInicio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnInicio.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnInicio.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnInicio.ForeColor = System.Drawing.Color.White;
             this.btnInicio.Image = ((System.Drawing.Image)(resources.GetObject("btnInicio.Image")));
             this.btnInicio.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -213,7 +213,7 @@
             this.btnConfig.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnConfig.FlatAppearance.BorderSize = 0;
             this.btnConfig.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnConfig.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConfig.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnConfig.ForeColor = System.Drawing.Color.White;
             this.btnConfig.Image = ((System.Drawing.Image)(resources.GetObject("btnConfig.Image")));
             this.btnConfig.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -234,7 +234,7 @@
             this.btnRelatorio.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRelatorio.FlatAppearance.BorderSize = 0;
             this.btnRelatorio.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRelatorio.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnRelatorio.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnRelatorio.ForeColor = System.Drawing.Color.White;
             this.btnRelatorio.Image = ((System.Drawing.Image)(resources.GetObject("btnRelatorio.Image")));
             this.btnRelatorio.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -255,7 +255,7 @@
             this.btnOS.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOS.FlatAppearance.BorderSize = 0;
             this.btnOS.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOS.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnOS.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnOS.ForeColor = System.Drawing.Color.White;
             this.btnOS.Image = ((System.Drawing.Image)(resources.GetObject("btnOS.Image")));
             this.btnOS.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -276,7 +276,7 @@
             this.btnCliente.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnCliente.FlatAppearance.BorderSize = 0;
             this.btnCliente.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnCliente.Font = new System.Drawing.Font("Constantia", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCliente.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnCliente.ForeColor = System.Drawing.Color.White;
             this.btnCliente.Image = ((System.Drawing.Image)(resources.GetObject("btnCliente.Image")));
             this.btnCliente.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
@@ -368,7 +368,7 @@
             // 
             this.lblNome_Empresa_2.AutoSize = true;
             this.lblNome_Empresa_2.Font = new System.Drawing.Font("Mistral", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNome_Empresa_2.ForeColor = System.Drawing.Color.Black;
+            this.lblNome_Empresa_2.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
             this.lblNome_Empresa_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblNome_Empresa_2.Location = new System.Drawing.Point(16, 11);
             this.lblNome_Empresa_2.Name = "lblNome_Empresa_2";
@@ -379,7 +379,7 @@
             // 
             // pRightBar
             // 
-            this.pRightBar.BackColor = System.Drawing.Color.Ivory;
+            this.pRightBar.BackColor = System.Drawing.Color.LightYellow;
             this.pRightBar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pRightBar.Controls.Add(this.pictureBox1);
             this.pRightBar.Controls.Add(this.tbPesquisa);
@@ -399,7 +399,7 @@
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(48, 57);
+            this.pictureBox1.Location = new System.Drawing.Point(113, 83);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(24, 24);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -409,14 +409,15 @@
             // tbPesquisa
             // 
             this.tbPesquisa.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.tbPesquisa.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbPesquisa.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbPesquisa.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbPesquisa.Location = new System.Drawing.Point(48, 88);
+            this.tbPesquisa.Location = new System.Drawing.Point(11, 120);
             this.tbPesquisa.Name = "tbPesquisa";
-            this.tbPesquisa.Size = new System.Drawing.Size(125, 19);
+            this.tbPesquisa.Size = new System.Drawing.Size(158, 24);
             this.tbPesquisa.TabIndex = 26;
             this.tbPesquisa.Text = "Pesquisar";
             this.tbPesquisa.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            this.tbPesquisa.Visible = false;
             this.tbPesquisa.TextChanged += new System.EventHandler(this.tbPesquisa_TextChanged);
             this.tbPesquisa.Enter += new System.EventHandler(this.tbPesquisa_Enter);
             this.tbPesquisa.Leave += new System.EventHandler(this.tbPesquisa_Leave);
@@ -430,7 +431,7 @@
             this.pNotificacao.Controls.Add(this.panel7);
             this.pNotificacao.Controls.Add(this.btnFecharNotificacao);
             this.pNotificacao.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pNotificacao.Location = new System.Drawing.Point(3, 194);
+            this.pNotificacao.Location = new System.Drawing.Point(3, 227);
             this.pNotificacao.Name = "pNotificacao";
             this.pNotificacao.Size = new System.Drawing.Size(183, 48);
             this.pNotificacao.TabIndex = 25;
@@ -441,12 +442,12 @@
             // lblMensagem
             // 
             this.lblMensagem.AutoSize = true;
-            this.lblMensagem.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMensagem.Location = new System.Drawing.Point(14, 33);
+            this.lblMensagem.Font = new System.Drawing.Font("Candara", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMensagem.Location = new System.Drawing.Point(10, 33);
             this.lblMensagem.Name = "lblMensagem";
-            this.lblMensagem.Size = new System.Drawing.Size(140, 15);
+            this.lblMensagem.Size = new System.Drawing.Size(155, 18);
             this.lblMensagem.TabIndex = 28;
-            this.lblMensagem.Text = "O SIstema foi atualizado";
+            this.lblMensagem.Text = "O Sistema foi atualizado";
             this.lblMensagem.Visible = false;
             this.lblMensagem.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
             this.lblMensagem.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
@@ -454,10 +455,10 @@
             // lblTitulo
             // 
             this.lblTitulo.AutoSize = true;
-            this.lblTitulo.Font = new System.Drawing.Font("Microsoft Sans Serif", 11.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitulo.Location = new System.Drawing.Point(48, 14);
+            this.lblTitulo.Font = new System.Drawing.Font("Candara", 14.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblTitulo.Location = new System.Drawing.Point(39, 9);
             this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(95, 18);
+            this.lblTitulo.Size = new System.Drawing.Size(103, 23);
             this.lblTitulo.TabIndex = 27;
             this.lblTitulo.Text = "Atualização";
             this.lblTitulo.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
@@ -504,18 +505,18 @@
             // 
             // cklbPesquisar
             // 
-            this.cklbPesquisar.BackColor = System.Drawing.Color.Ivory;
+            this.cklbPesquisar.BackColor = System.Drawing.Color.LightYellow;
             this.cklbPesquisar.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.cklbPesquisar.CheckOnClick = true;
             this.cklbPesquisar.ColumnWidth = 51;
-            this.cklbPesquisar.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cklbPesquisar.Font = new System.Drawing.Font("Candara", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cklbPesquisar.FormattingEnabled = true;
             this.cklbPesquisar.Items.AddRange(new object[] {
             "OS"});
-            this.cklbPesquisar.Location = new System.Drawing.Point(75, 59);
+            this.cklbPesquisar.Location = new System.Drawing.Point(52, 67);
             this.cklbPesquisar.MultiColumn = true;
             this.cklbPesquisar.Name = "cklbPesquisar";
-            this.cklbPesquisar.Size = new System.Drawing.Size(109, 30);
+            this.cklbPesquisar.Size = new System.Drawing.Size(132, 34);
             this.cklbPesquisar.TabIndex = 24;
             this.cklbPesquisar.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.cklbPesquisar_ItemCheck);
             this.cklbPesquisar.SelectedIndexChanged += new System.EventHandler(this.cklbPesquisar_SelectedIndexChanged);
@@ -528,7 +529,7 @@
             this.btnLimpar_Pesquisa.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLimpar_Pesquisa.FlatAppearance.BorderSize = 0;
             this.btnLimpar_Pesquisa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLimpar_Pesquisa.Location = new System.Drawing.Point(171, 91);
+            this.btnLimpar_Pesquisa.Location = new System.Drawing.Point(169, 126);
             this.btnLimpar_Pesquisa.Name = "btnLimpar_Pesquisa";
             this.btnLimpar_Pesquisa.Size = new System.Drawing.Size(15, 15);
             this.btnLimpar_Pesquisa.TabIndex = 23;
@@ -542,11 +543,11 @@
             this.btnNotificacoes.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnNotificacoes.FlatAppearance.BorderSize = 0;
             this.btnNotificacoes.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnNotificacoes.Font = new System.Drawing.Font("Constantia", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnNotificacoes.Font = new System.Drawing.Font("Candara", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnNotificacoes.ForeColor = System.Drawing.Color.White;
             this.btnNotificacoes.Image = ((System.Drawing.Image)(resources.GetObject("btnNotificacoes.Image")));
             this.btnNotificacoes.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnNotificacoes.Location = new System.Drawing.Point(0, 124);
+            this.btnNotificacoes.Location = new System.Drawing.Point(0, 157);
             this.btnNotificacoes.Name = "btnNotificacoes";
             this.btnNotificacoes.Size = new System.Drawing.Size(189, 48);
             this.btnNotificacoes.TabIndex = 16;

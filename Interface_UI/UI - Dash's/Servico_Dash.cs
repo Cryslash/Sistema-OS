@@ -80,8 +80,9 @@ namespace Interface_UI
         public void Encher_CbServicos()
         {
             OS_BLL osBLL = new OS_BLL();
+            Cfg_BLL converter = new Cfg_BLL();
             DataTable tabela = new DataTable();
-            tabela = osBLL.ServicosDAL();
+            tabela = osBLL.ServicosDAL(converter.Buscar_CategoriaDAL(cbCategoria.Text));
             foreach (DataRow row in tabela.Rows)
             {
                 //Monta os itens em cada linha no formato ID - Serviço - Valor
@@ -701,6 +702,12 @@ namespace Interface_UI
                 btnAvancar_2.PerformClick();
                 btnAvancar.PerformClick();
             }
-        }        
+        }
+
+        private void cbServicos_DropDown(object sender, EventArgs e)
+        {
+            cbServicos.Items.Clear();
+            Encher_CbServicos();
+        }
     }
 }

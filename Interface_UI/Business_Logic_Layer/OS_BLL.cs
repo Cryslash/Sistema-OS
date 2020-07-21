@@ -65,13 +65,13 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public DataTable ServicosDAL()
+        public DataTable ServicosDAL(int Cat)
         {
             try
             {
                 osDAL = new OS_DAL();
                 DataTable tabela = new DataTable();
-                tabela = osDAL.Servicos();
+                tabela = osDAL.Servicos(Cat);
                 return tabela;
             }
             catch (Exception erro)

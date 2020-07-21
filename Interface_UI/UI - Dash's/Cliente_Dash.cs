@@ -139,6 +139,7 @@ namespace Interface_UI
             else { cliente.Nome = ""; }
             if (tbCpf.Text != " cpf /cnpj") { cliente.Cpf = tbCpf.Text; }
             else { cliente.Cpf = ""; }
+            if (tbNumero.Text == " nº") { tbNumero.Text = "s/n"; }
             if (tbEndereco.Text != " rua" && tbNumero.Text != " nº") { cliente.Endereco = tbEndereco.Text + ", " + tbNumero.Text; }
             else { cliente.Endereco = ""; }
             if (tbBairro.Text != " bairro") { cliente.Bairro = tbBairro.Text; }
@@ -255,7 +256,7 @@ namespace Interface_UI
         private void fcaCliente_Load(object sender, EventArgs e)
         {
             Listar_Clientes();
-            dtClientes.ClearSelection();
+            dtClientes.ClearSelection();            
         }
 
         private void Corrigir_Cores()
@@ -572,8 +573,13 @@ namespace Interface_UI
                 lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
                 Home_Dash_BLL hdBLL = new Home_Dash_BLL();
                 dtOS.DataSource = hdBLL.Encher_Tabela_OS_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
-                dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                //dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 dtOS.ClearSelection();
+                //Ajustando tamanho das colunas.
+                dtOS.Columns[1].Width = 150;
+                dtOS.Columns[2].Width = 250;
+                dtOS.Columns[3].Width = 150;
+                dtOS.Columns[4].Width = 250;                
             }
         }
 
@@ -660,9 +666,9 @@ namespace Interface_UI
                 rtbCheckList.Text = modelo.ChkList;
                 rtbObsInicial.Text = modelo.Obs;
                 rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
-                dtDescricaoOS.DataSource = osbll.Encher_Tabela_ServicosDAL(modelo.Id);
-                dtDescricaoOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtDescricaoOS.DataSource = osbll.Encher_Tabela_ServicosDAL(modelo.Id);                
                 dtDescricaoOS.ClearSelection();
+                dtDescricaoOS.Columns[1].Width = 350;
             }
         }
 

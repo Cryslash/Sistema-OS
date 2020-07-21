@@ -157,7 +157,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Servico as 'Serviço', Valor FROM Servicos", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT s.ID as 'Cód.', s.Servico as 'Serviço', s.Valor, c.Categoria " +
+                    "FROM Servicos s, Categoria c WHERE c.ID = s.CategoriaID", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -165,6 +166,27 @@ namespace Interface_UI
                 dados.Fill(tabela);
                 conexao.Close();
                 return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Encher_cbCategoria()
+        {
+            try
+            {
+                string server = string_server();
+                string[] servicos = new string[1];
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT Categoria FROM Categoria",conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                  servicos = servicos.Concat(new string[] { dados["Categoria"].ToString() }).ToArray();
+                }
+                return servicos;
             }
             catch (Exception erro)
             {
@@ -201,11 +223,12 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("INSERT INTO Servicos (ID, Servico, Valor) " + 
-                    "VALUES(@id, @servico, @valor)", conexao);
+                SqlCommand qrComando = new SqlCommand("INSERT INTO Servicos (ID, Servico, Valor, CategoriaID) " + 
+                    "VALUES(@id, @servico, @valor, @cat)", conexao);
                 qrComando.Parameters.AddWithValue("@id", modelo.Id);
                 qrComando.Parameters.AddWithValue("@servico", modelo.Servico);
                 qrComando.Parameters.AddWithValue("@valor", modelo.Valor);
+                qrComando.Parameters.AddWithValue("@cat", modelo.Categoria);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -222,9 +245,11 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("UPDATE Servicos SET Servico = @servico, Valor = @valor WHERE ID = @id ", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Servicos SET Servico = @servico, Valor = @valor, " +
+                    "CategoriaID = @cat WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@servico", modelo.Servico);
                 qrComando.Parameters.AddWithValue("@valor", modelo.Valor);
+                qrComando.Parameters.AddWithValue("@cat", modelo.Categoria);
                 qrComando.Parameters.AddWithValue("@id", modelo.Id);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
@@ -283,7 +308,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Categoria, ChkList as 'CheckList' FROM Categoria", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Categoria, ChkList as 'CheckList' FROM Categoria " +
+                    "WHERE ID > 0", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -353,6 +379,30 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public int Buscar_Categoria(string cat)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                int id = new int();
+                SqlCommand qrComando = new SqlCommand("SELECT ID FROM Categoria WHERE Categoria = @cat  ", conexao);
+                qrComando.Parameters.AddWithValue("@cat", cat);
+                conexao.Open();
+                SqlDataReader reader = qrComando.ExecuteReader();
+                while (reader.Read())
+                {
+                    id = Convert.ToInt32(reader["ID"]);
+                }
+                conexao.Close();
+                return id;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
         //Dados da Empresa
         public void Atualizar_Dados(Modelo_Dados_Empresa dados)
         {

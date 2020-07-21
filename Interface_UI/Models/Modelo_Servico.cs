@@ -7,7 +7,7 @@ namespace Interface_UI
 {
     class Modelo_Servico
     {
-        int id;
+        int id, categoria;
         string servico;
         decimal valor;
 
@@ -20,6 +20,11 @@ namespace Interface_UI
         {
             get { return servico; }
             set { servico = value; }
+        }
+        public int Categoria
+        {
+            get { return categoria; }
+            set { categoria = value; }
         }
         public decimal Valor
         {

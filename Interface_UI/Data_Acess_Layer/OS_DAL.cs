@@ -66,14 +66,16 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public DataTable Servicos()
+        public DataTable Servicos(int cat)
         {
             try
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT ID, Servico, Valor FROM Servicos", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, Servico, Valor FROM Servicos s " +
+                    "WHERE CategoriaID = @cat OR CategoriaID = 0", conexao);
+                qrComando.Parameters.AddWithValue("@cat", cat);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
                 dados.SelectCommand = qrComando;
@@ -93,7 +95,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT ID, Categoria, ChkList FROM Categoria", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, Categoria, ChkList FROM Categoria WHERE ID > 0", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
                 dados.SelectCommand = qrComando;
@@ -552,10 +554,12 @@ namespace Interface_UI
                     }
                     else
                     {
-                        qrComando = new SqlCommand("INSERT INTO ServicoOS (OSID, ServicoID) " +
-                                                      "VALUES (@OSID, @ServicoId)", conexao);
+                        qrComando = new SqlCommand("INSERT INTO ServicoOS (OSID, ServicoID, Valor) " +
+                                                      "VALUES (@OSID, @ServicoId, @Valor)", conexao);
                         qrComando.Parameters.AddWithValue("@OSID", i);
                         qrComando.Parameters.AddWithValue("@ServicoId", Convert.ToInt32(tabela.Rows[c]["ID"].ToString()));
+                        qrComando.Parameters.AddWithValue("@Valor", Convert.ToDecimal(tabela.Rows[c]["Valor"].ToString()
+                                                          .Replace("R", "").Replace("$", "")));
                         conexao.Open();
                         qrComando.ExecuteNonQuery();
                         conexao.Close();
@@ -574,7 +578,7 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT s.ID as 'Cód.', s.Servico as 'Serviço/Item', s.Valor " +
+                SqlCommand qrComando = new SqlCommand("SELECT s.ID as 'Cód.', s.Servico as 'Serviço/Item', sos.Valor " +
                                                       "FROM Servicos s, ServicoOS sos " +
                                                       "WHERE s.ID = sos.ServicoID AND sos.OSID = @id", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);

@@ -85,6 +85,9 @@ namespace Interface_UI
 
         private void btnMenu_Click(object sender, EventArgs e)
         {
+            if (tbPesquisa.Visible == true ? tbPesquisa.Visible = false : tbPesquisa.Visible = true)
+            { }
+
             if (pLeftBar.Width == 189)
             {
                 lblNome_Empresa_1.Visible = false;

@@ -98,7 +98,7 @@ namespace Interface_UI
                 else
                     tbAccountPass.Text = cry.Decrypt(email_info[1]);
                 tbTitulo.Text = email_info[2];
-                rtbMenssage.Text = email_info[3];
+                rtbMenssage.Text = email_info[3];                
             }            
               //Passando o ID do Hardware para o textbox HId.
                 tbHId.Text = HardwareID.Get_HardwareId;            
@@ -133,6 +133,7 @@ namespace Interface_UI
             //Ajustando a propriedade de alguns elementos.
              tbServico.Enabled = true;
              tbValor.Enabled = true;
+             cbCategoria.Enabled = true;
              btnNovoServico.Enabled = false;
              btnConfirmarServico.Enabled = true;
              btnCancelarServico.Enabled = true;
@@ -146,6 +147,7 @@ namespace Interface_UI
             //Ajustando a propriedade de alguns elementos.
              tbServico.Enabled = false;
              tbValor.Enabled = false;
+             cbCategoria.Enabled = false;
              btnNovoServico.Enabled = true;
              btnConfirmarServico.Enabled = false;
              btnCancelarServico.Enabled = false;
@@ -159,6 +161,7 @@ namespace Interface_UI
              tbId.Clear();
              tbServico.Clear();
              tbValor.Clear();
+             cbCategoria.Items.Clear();
           }
           private void Atualizar_dtServicos()
           {
@@ -189,14 +192,24 @@ namespace Interface_UI
              Desabilitar_Edicao();
           }
         //Passando as informações contidas na datatable Serviços para os campos para edição.
-          private void btnEditarServico_Click(object sender, EventArgs e)
-          {
-             tbId.Text = dtServicos.SelectedRows[0].Cells[0].Value.ToString();
-             tbServico.Text = dtServicos.SelectedRows[0].Cells[1].Value.ToString();
-             tbValor.Text = dtServicos.SelectedRows[0].Cells[2].Value.ToString();
-             Habilitar_Edicao();       
-          }         
-          private void dtServicos_Click(object sender, EventArgs e)
+        private void btnEditarServico_Click(object sender, EventArgs e)
+        {
+            tbId.Text = dtServicos.SelectedRows[0].Cells[0].Value.ToString();
+            tbServico.Text = dtServicos.SelectedRows[0].Cells[1].Value.ToString();
+            tbValor.Text = dtServicos.SelectedRows[0].Cells[2].Value.ToString();
+            cbCategoria.Text = dtServicos.SelectedRows[0].Cells[3].Value.ToString();
+            Habilitar_Edicao();
+            cbCategoria_DropDown(sender, e);
+            for (int i = 0; i <= cbCategoria.Items.Count - 1; i++)
+            {
+                cbCategoria.SelectedIndex = i;
+                if (cbCategoria.SelectedItem.ToString() == dtServicos.SelectedRows[0].Cells[3].Value.ToString())
+                {                    
+                    break;
+                }
+            }
+        }
+        private void dtServicos_Click(object sender, EventArgs e)
           {
             if (dtServicos.SelectedRows.Count != 0)
             {
@@ -218,6 +231,7 @@ namespace Interface_UI
                 servico.Id = Convert.ToInt32(tbId.Text);
                 servico.Servico = tbServico.Text;
                 servico.Valor = Convert.ToDecimal(tbValor.Text);
+                servico.Categoria = cfg.Buscar_CategoriaDAL(cbCategoria.Text);
                 int teste = cfg.Buscar_Servico_IDDAL() + 1;
          
                 if (tbId.Text == Convert.ToString(teste))
@@ -701,10 +715,12 @@ namespace Interface_UI
                     //Criando o painel para o usuário.
                     Panel p = new Panel();
                     p.Name = "p" + Convert.ToString(row["Usuario"]);
-                    p.Size = new System.Drawing.Size(250, 100);                    
+                    p.Size = new System.Drawing.Size(250, 100);
                     if (obj_user.Nivel == "A")
-                        p.BackColor = Color.Ivory;
-                    p.BorderStyle = BorderStyle.FixedSingle;                    
+                        p.BackColor = Color.LightYellow;
+                    else
+                        p.BackColor = SystemColors.ControlLight;
+                 //   p.BorderStyle = BorderStyle.FixedSingle;                    
 
                     //Imagem.
                     PictureBox pic = new PictureBox();
@@ -720,7 +736,7 @@ namespace Interface_UI
                     //Label com o nome do usuário.
                     Label lbl = new Label();
                     lbl.Text = Convert.ToString(row["Usuario"]);
-                    lbl.Font = new Font("Serif", 9, FontStyle.Bold);
+                    lbl.Font = new Font("Candara", 11, FontStyle.Bold);
                     lbl.Location = new System.Drawing.Point(110, 25);
                     lbl.Size = new System.Drawing.Size(130, 30);
                     p.Controls.Add(lbl);
@@ -739,6 +755,8 @@ namespace Interface_UI
                     btnApagar.Text = "Deletar";
                     btnApagar.Name = Convert.ToString(row["Usuario"]);
                     btnApagar.FlatStyle = FlatStyle.Flat;
+                    btnApagar.FlatAppearance.BorderColor = Color.Black;
+                    btnApagar.BackColor = Color.White;
                     btnApagar.Cursor = Cursors.Hand;
                     btnApagar.Location = new System.Drawing.Point(110, 60);
                     btnApagar.Size = new System.Drawing.Size(55, 28);
@@ -757,7 +775,7 @@ namespace Interface_UI
                     btnEditar.FlatStyle = FlatStyle.Flat;
                     btnEditar.Cursor = Cursors.Hand;
                     btnEditar.FlatAppearance.BorderSize = 0;
-                    btnEditar.BackColor = Color.OrangeRed;
+                    btnEditar.BackColor = Color.Crimson;
                     btnEditar.ForeColor = Color.White;
                     btnEditar.Location = new System.Drawing.Point(175, 60);
                     btnEditar.Size = new System.Drawing.Size(55, 28);
@@ -773,7 +791,8 @@ namespace Interface_UI
                 pUser.Name = "pNewUser";
                 pUser.Size = new System.Drawing.Size(150, 150);  //250, 100
                 pUser.Cursor = Cursors.Hand;
-                pUser.BorderStyle = BorderStyle.FixedSingle;
+                pUser.BackColor = SystemColors.ControlLight;
+             //   pUser.BorderStyle = BorderStyle.FixedSingle;
 
                 //Criando uma label para o painel de novo usuário.
                 Label lblSimbol = new Label();
@@ -788,7 +807,7 @@ namespace Interface_UI
                 //Criando uma label para o painel de novo usuário.
                 Label lblUser = new Label();
                 lblUser.Text = "Novo Usuário";  //Nome do Usuário
-                lblUser.Font = new Font("Serif", 9, FontStyle.Bold);                
+                lblUser.Font = new Font("Candara", 10, FontStyle.Bold);                
                 lblUser.Location = new System.Drawing.Point(32, 110);
                 lblUser.Width = 300;
                 pUser.Controls.Add(lblUser);
@@ -816,7 +835,7 @@ namespace Interface_UI
 
                 //Label nome do usuário.            
                 user_edit_name.Text = usuario;
-                user_edit_name.Font = new Font("Serif", 12, FontStyle.Bold);
+                user_edit_name.Font = new Font("Candara", 14, FontStyle.Bold);
                 user_edit_name.Location = new System.Drawing.Point(200, 50);
                 user_edit_name.Width = 250;
                 p.Controls.Add(user_edit_name);
@@ -824,7 +843,7 @@ namespace Interface_UI
                 //Checked List Box            
                 cklb.Items.Add("Padrão");
                 cklb.Items.Add("Administrador");
-                cklb.Font = new Font("Serif", 9, FontStyle.Regular);
+                cklb.Font = new Font("Candara", 11, FontStyle.Regular);
                 cklb.Location = new System.Drawing.Point(150, 110);
                 cklb.MultiColumn = true;
                 cklb.Width = 250;
@@ -839,14 +858,14 @@ namespace Interface_UI
                 //Label Senha Atual.
                 Label lSenha = new Label();
                 lSenha.Text = "Senha Atual";
-                lSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+                lSenha.Font = new Font("Candara", 13, FontStyle.Regular);
                 lSenha.Location = new System.Drawing.Point(50, 138);
                 lSenha.Width = 100;
                 p.Controls.Add(lSenha);
 
                 //Text Box Senha.                
-                tbSenha.Font = new Font("Serif", 12, FontStyle.Regular);
-                tbSenha.BackColor = Color.Ivory;
+                tbSenha.Font = new Font("Candara", 15, FontStyle.Regular);
+                tbSenha.BackColor = Color.LightYellow;
                 tbSenha.Location = new System.Drawing.Point(150, 135);
                 tbSenha.Width = 300;
                 tbSenha.UseSystemPasswordChar = true;
@@ -855,22 +874,22 @@ namespace Interface_UI
                 //Label Nova Senha.
                 Label lNovaSenha = new Label();
                 lNovaSenha.Text = "Nova Senha:";
-                lNovaSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+                lNovaSenha.Font = new Font("Candara", 13, FontStyle.Regular);
                 lNovaSenha.Location = new System.Drawing.Point(50, 178);
                 lNovaSenha.Width = 100;
                 p.Controls.Add(lNovaSenha);
 
                 //Nova Senha.            
-                tbNovaSenha.Font = new Font("Serif", 12, FontStyle.Regular);
-                tbNovaSenha.BackColor = Color.Ivory;
+                tbNovaSenha.Font = new Font("Candara", 15, FontStyle.Regular);
+                tbNovaSenha.BackColor = Color.LightYellow;
                 tbNovaSenha.Location = new System.Drawing.Point(150, 175);
                 tbNovaSenha.Width = 300;
                 tbNovaSenha.UseSystemPasswordChar = true;
                 p.Controls.Add(tbNovaSenha);
 
                 //Confimar Nova Senha.            
-                tbConfirmar.Font = new Font("Serif", 12, FontStyle.Regular);
-                tbConfirmar.BackColor = Color.Ivory;
+                tbConfirmar.Font = new Font("Candara", 13, FontStyle.Regular);
+                tbConfirmar.BackColor = Color.LightYellow;
                 tbConfirmar.Location = new System.Drawing.Point(150, 205);
                 tbConfirmar.Width = 300;
                 tbConfirmar.UseSystemPasswordChar = true;
@@ -879,7 +898,7 @@ namespace Interface_UI
                 //Adicionando o botão confirmar.
                 Button btnConfirm = new Button();
                 btnConfirm.Text = "Confirmar";
-                btnConfirm.Font = new Font("Serif", 10, FontStyle.Regular);
+                btnConfirm.Font = new Font("Candara", 12, FontStyle.Regular);
                 btnConfirm.FlatStyle = FlatStyle.Flat;
                 btnConfirm.BackColor = Color.OrangeRed;
                 btnConfirm.ForeColor = Color.White;
@@ -930,7 +949,7 @@ namespace Interface_UI
             //Label nome do usuário.
             Label l = new Label();
             l.Text = "Novo Usuário.";
-            l.Font = new Font("Serif", 12, FontStyle.Bold);
+            l.Font = new Font("Candara", 14, FontStyle.Bold);
             l.Location = new System.Drawing.Point(200, 50);
             l.Width = 250;
             p.Controls.Add(l);
@@ -938,7 +957,7 @@ namespace Interface_UI
             //Checked List Box            
             cklb.Items.Add("Padrão");
             cklb.Items.Add("Administrador");
-            cklb.Font = new Font("Serif", 9, FontStyle.Regular);
+            cklb.Font = new Font("Candara", 11, FontStyle.Regular);
             cklb.Location = new System.Drawing.Point(150, 110);
             cklb.MultiColumn = true;
             cklb.CheckOnClick = true;
@@ -953,15 +972,15 @@ namespace Interface_UI
             //Label Senha Atual.
             Label lUser = new Label();
             lUser.Text = "Nome Usuário:";
-            lUser.Font = new Font("Serif", 10, FontStyle.Regular);
+            lUser.Font = new Font("Candara", 12, FontStyle.Regular);
             lUser.Location = new System.Drawing.Point(50, 138);
             lUser.Width = 100;
             p.Controls.Add(lUser);
 
             //Text Box Usuário.
             //TextBox tbUser = new TextBox();
-            tbUser.Font = new Font("Serif", 12, FontStyle.Regular);
-            tbUser.BackColor = Color.Ivory;
+            tbUser.Font = new Font("Candara", 14, FontStyle.Regular);
+            tbUser.BackColor = Color.LightYellow;
             tbUser.Location = new System.Drawing.Point(150, 135);
             tbUser.Width = 300;
             p.Controls.Add(tbUser);
@@ -969,23 +988,23 @@ namespace Interface_UI
             //Label Senha.
             Label lSenha = new Label();
             lSenha.Text = "Senha:";
-            lSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+            lSenha.Font = new Font("Candara", 12, FontStyle.Regular);
             lSenha.Location = new System.Drawing.Point(50, 178);
             lSenha.Width = 100;
             p.Controls.Add(lSenha);
 
             //Text Box Senha.
             tbSenha.Enabled = true;
-            tbSenha.Font = new Font("Serif", 12, FontStyle.Regular);
-            tbSenha.BackColor = Color.Ivory;
+            tbSenha.Font = new Font("Candara", 12, FontStyle.Regular);
+            tbSenha.BackColor = Color.LightYellow;
             tbSenha.Location = new System.Drawing.Point(150, 175);
             tbSenha.Width = 300;
             tbSenha.UseSystemPasswordChar = true;
             p.Controls.Add(tbSenha);
 
             //Confirmar Senha.            
-            tbConfirmar.Font = new Font("Serif", 12, FontStyle.Regular);
-            tbConfirmar.BackColor = Color.Ivory;
+            tbConfirmar.Font = new Font("Candara", 13, FontStyle.Regular);
+            tbConfirmar.BackColor = Color.LightYellow;
             tbConfirmar.Location = new System.Drawing.Point(150, 205);
             tbConfirmar.Width = 300;
             tbConfirmar.UseSystemPasswordChar = true;
@@ -994,7 +1013,7 @@ namespace Interface_UI
             //Adicionando o botão voltar.
             Button btnVoltar = new Button();
             btnVoltar.Text = "Cancelar";
-            btnVoltar.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnVoltar.Font = new Font("Candara", 11, FontStyle.Regular);
             btnVoltar.FlatStyle = FlatStyle.Flat;
             btnVoltar.Location = new System.Drawing.Point(270, 245);
             btnVoltar.Size = new System.Drawing.Size(80, 30);
@@ -1006,7 +1025,7 @@ namespace Interface_UI
             //Adicionando o botão confirmar.
             Button btnConfirm = new Button();
             btnConfirm.Text = "Confirmar";
-            btnConfirm.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnConfirm.Font = new Font("Candara", 11, FontStyle.Regular);
             btnConfirm.FlatStyle = FlatStyle.Flat;
             btnConfirm.BackColor = Color.OrangeRed;
             btnConfirm.ForeColor = Color.White;
@@ -1043,7 +1062,7 @@ namespace Interface_UI
                         }
                        
                         //Testa se os campos estão vazios
-                        if (chkl == "" || tbUser.Text == "" || tbSenha.Text == "" || tbConfirmar.Text == "")
+                        if (tbUser.Text == "" || tbSenha.Text == "" || tbConfirmar.Text == "") //chkl == "" || 
                         {
                             MessageBox.Show("Verifique se as Informações Foram Inseridas Corretamente.",
                                 "Cadastro de Usuário.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -1145,7 +1164,7 @@ namespace Interface_UI
 
             //Label nome do usuário.            
             user_edit_name.Text = btn.Name;
-            user_edit_name.Font = new Font("Serif", 12, FontStyle.Bold);
+            user_edit_name.Font = new Font("Candara", 13, FontStyle.Bold);
             user_edit_name.Location = new System.Drawing.Point(200, 50);
             user_edit_name.Width = 250;
             p.Controls.Add(user_edit_name);
@@ -1153,7 +1172,7 @@ namespace Interface_UI
             //Checked List Box            
             cklb.Items.Add("Padrão");
             cklb.Items.Add("Administrador");
-            cklb.Font = new Font("Serif", 9, FontStyle.Regular);
+            cklb.Font = new Font("Candara", 10, FontStyle.Regular);
             cklb.Location = new System.Drawing.Point(150, 110);
             cklb.MultiColumn = true;
             cklb.CheckOnClick = true;
@@ -1164,19 +1183,23 @@ namespace Interface_UI
             cklb.SelectedIndexChanged += new System.EventHandler(cklb_SelectedIndexChange);
             cklb.ItemCheck += cklb_ItemCheck;
 
+            //protege o usuário admin de ser alterado.
+            if (user_edit_name.Text == "admin" ? cklb.Enabled = false : cklb.Enabled = true){ }
+           
+
             p.Controls.Add(cklb);
 
             //Label Senha Atual.
             Label lSenha = new Label();
             lSenha.Text = "Senha Atual";
-            lSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+            lSenha.Font = new Font("Candara", 11, FontStyle.Regular);
             lSenha.Location = new System.Drawing.Point(50, 138);
             lSenha.Width = 100;
             p.Controls.Add(lSenha);
 
             //Text Box Senha.            
-            tbSenha.Font = new Font("Serif", 12, FontStyle.Regular);
-            tbSenha.BackColor = Color.Ivory;
+            tbSenha.Font = new Font("Candara", 13, FontStyle.Regular);
+            tbSenha.BackColor = Color.LightYellow;
             tbSenha.Location = new System.Drawing.Point(150, 135);
             tbSenha.Width = 300;
             tbSenha.UseSystemPasswordChar = true;
@@ -1185,22 +1208,22 @@ namespace Interface_UI
             //Label Nova Senha.
             Label lNovaSenha = new Label();
             lNovaSenha.Text = "Nova Senha:";
-            lNovaSenha.Font = new Font("Serif", 10, FontStyle.Regular);
+            lNovaSenha.Font = new Font("Candara", 11, FontStyle.Regular);
             lNovaSenha.Location = new System.Drawing.Point(50, 178);
             lNovaSenha.Width = 100;
             p.Controls.Add(lNovaSenha);
 
             //Nova Senha.            
-            tbNovaSenha.Font = new Font("Serif", 12, FontStyle.Regular);
-            tbNovaSenha.BackColor = Color.Ivory;
+            tbNovaSenha.Font = new Font("Candara", 13, FontStyle.Regular);
+            tbNovaSenha.BackColor = Color.LightYellow;
             tbNovaSenha.Location = new System.Drawing.Point(150, 175);
             tbNovaSenha.Width = 300;
             tbNovaSenha.UseSystemPasswordChar = true;
             p.Controls.Add(tbNovaSenha);
 
             //Confimar Nova Senha.            
-            tbConfirmar.Font = new Font("Serif", 12, FontStyle.Regular);
-            tbConfirmar.BackColor = Color.Ivory;
+            tbConfirmar.Font = new Font("Candara", 13, FontStyle.Regular);
+            tbConfirmar.BackColor = Color.LightYellow;
             tbConfirmar.Location = new System.Drawing.Point(150, 205);
             tbConfirmar.Width = 300;
             tbConfirmar.UseSystemPasswordChar = true;
@@ -1209,7 +1232,7 @@ namespace Interface_UI
             //Adicionando o botão voltar.
             Button btnVoltar = new Button();
             btnVoltar.Text = "Cancelar";
-            btnVoltar.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnVoltar.Font = new Font("Candara", 11, FontStyle.Regular);
             btnVoltar.FlatStyle = FlatStyle.Flat;
             btnVoltar.Location = new System.Drawing.Point(270, 245);
             btnVoltar.Size = new System.Drawing.Size(80, 30);
@@ -1221,7 +1244,7 @@ namespace Interface_UI
             //Adicionando o botão confirmar.
             Button btnConfirm = new Button();
             btnConfirm.Text = "Confirmar";
-            btnConfirm.Font = new Font("Serif", 10, FontStyle.Regular);
+            btnConfirm.Font = new Font("Candara", 11, FontStyle.Regular);
             btnConfirm.FlatStyle = FlatStyle.Flat;
             btnConfirm.BackColor = Color.OrangeRed;
             btnConfirm.ForeColor = Color.White;
@@ -1281,6 +1304,9 @@ namespace Interface_UI
                 else
                     modelo.Nivel = "P";
             }
+            if (cklb.CheckedItems.Count == 0)
+                modelo.Nivel = "P";
+
             if (tbNovaSenha.Text == string.Empty && tbConfirmar.Text == string.Empty)
             {
                 cfg.Atualizar_Nivel_UsuarioDAL(modelo);                
@@ -1310,6 +1336,19 @@ namespace Interface_UI
             tbConfirmar.Text = string.Empty;
             tbNovaSenha.Text = string.Empty;
         }
+
+        private void cbCategoria_DropDown(object sender, EventArgs e)
+        {
+            //Preenchendo o CBCategoria na aba de Serviços.
+            cbCategoria.Items.Clear();            
+            string[] categoria = cfg.Encher_cbCategoriaDAL();
+            foreach (string s in categoria)
+            {
+                if (!string.IsNullOrEmpty(s))
+                    cbCategoria.Items.Add(s);
+            }
+        }
+
         public void edit(object sender, EventArgs e)
         {
             modelo = new Modelo_Login();
