@@ -93,35 +93,35 @@ namespace Interface_UI
                 {
                     if (pn.Name == "pRed")
                     {
-                        p.BackColor = Color.OrangeRed;
+                        p.BackColor = Color.FromArgb(242,82,68);
                         lblNomeAberto.ForeColor = Color.White;
                         lblAberto.ForeColor = Color.White;
                         picAberto.Image = imgsBrancas.Images[0];
                     }
                     if (pn.Name == "pOrange")
                     {
-                        p.BackColor = Color.Orange;
+                        p.BackColor = Color.FromArgb(250,151,75);
                         lblNomeAprovacao.ForeColor = Color.White;
                         lblAprovacao.ForeColor = Color.White;
                         picAguardando.Image = imgsBrancas.Images[1];
                     }
                     if (pn.Name == "pYellow")
                     {
-                        p.BackColor = Color.Gold;
+                        p.BackColor = Color.FromArgb(250,218,75);
                         lblNomeOrcamento.ForeColor = Color.White;
                         lblOrcamentoAprovado.ForeColor = Color.White;
                         picAprovado.Image = imgsBrancas.Images[2];
                     }
                     if (pn.Name == "pGreen")
                     {
-                        p.BackColor = Color.YellowGreen;
+                        p.BackColor = Color.FromArgb(101,199,142);
                         lblNomeExecucao.ForeColor = Color.White;
                         lblEm_Conserto.ForeColor = Color.White;
                         picServico.Image = imgsBrancas.Images[3];
                     }
                     if (pn.Name == "pGray")
                     {
-                        p.BackColor = Color.Gray;
+                        p.BackColor = Color.FromArgb(147,147,147);
                         lblNomeRetirar.ForeColor = Color.White;
                         lblRetirar.ForeColor = Color.White;
                         picRetirar.Image = imgsBrancas.Images[4];
@@ -132,58 +132,53 @@ namespace Interface_UI
         //Função para "Apagar" as cores dos paineis.
         private void TurnOffColors()
         {
-            pRed.BackColor = Color.White;
-            lblNomeAberto.ForeColor = Color.OrangeRed;
-            lblAberto.ForeColor = Color.OrangeRed;
+            pRed.BackColor = Color.FromArgb(237, 237, 237);
+            lblNomeAberto.ForeColor = Color.FromArgb(242,82,68);
+            lblAberto.ForeColor = Color.FromArgb(242, 82, 68);
             picAberto.Image = imgsCores.Images[0];
 
-            pOrange.BackColor = Color.White;
-            lblNomeAprovacao.ForeColor = Color.Orange;
-            lblAprovacao.ForeColor = Color.Orange;
+            pOrange.BackColor = Color.FromArgb(237, 237, 237);
+            lblNomeAprovacao.ForeColor = Color.FromArgb(250, 151, 75);
+            lblAprovacao.ForeColor = Color.FromArgb(250, 151, 75);
             picAguardando.Image = imgsCores.Images[1];
 
-            pYellow.BackColor = Color.White;
-            lblNomeOrcamento.ForeColor = Color.Gold;
-            lblOrcamentoAprovado.ForeColor = Color.Gold;
+            pYellow.BackColor = Color.FromArgb(237, 237, 237);
+            lblNomeOrcamento.ForeColor = Color.FromArgb(250, 218, 75);
+            lblOrcamentoAprovado.ForeColor = Color.FromArgb(250, 218, 75);
             picAprovado.Image = imgsCores.Images[2];
 
-            pGreen.BackColor = Color.White;
-            lblNomeExecucao.ForeColor = Color.YellowGreen;
-            lblEm_Conserto.ForeColor = Color.YellowGreen;
+            pGreen.BackColor = Color.FromArgb(237, 237, 237);
+            lblNomeExecucao.ForeColor = Color.FromArgb(111, 199, 142);
+            lblEm_Conserto.ForeColor = Color.FromArgb(111, 199, 142);
             picServico.Image = imgsCores.Images[3];
 
-            pGray.BackColor = Color.White;
-            lblNomeRetirar.ForeColor = Color.Gray;
-            lblRetirar.ForeColor = Color.Gray;
+            pGray.BackColor = Color.FromArgb(237, 237, 237);
+            lblNomeRetirar.ForeColor = Color.FromArgb(147, 147, 147);
+            lblRetirar.ForeColor = Color.FromArgb(147, 147, 147);
             picRetirar.Image = imgsCores.Images[4];
         }
         //Função para "Ascender" as cores dos paineis.
         private void TurnOnColors()
         {
-            pRed.BackColor = Color.OrangeRed;
-            lblNomeAberto.ForeColor = Color.White;
-            lblAberto.ForeColor = Color.White;
+            pRed.BackColor = Color.FromArgb(242, 82, 68);
+            lblNomeAberto.ForeColor = Color.FromArgb(237, 237, 237);
+            lblAberto.ForeColor = Color.FromArgb(237, 237, 237);
             picAberto.Image = imgsBrancas.Images[0];
 
-            pOrange.BackColor = Color.Orange;
-            lblNomeAprovacao.ForeColor = Color.White;
-            lblAprovacao.ForeColor = Color.White;
+            pOrange.BackColor = Color.FromArgb(250, 151, 75);
+            lblNomeAprovacao.ForeColor = Color.FromArgb(237, 237, 237);
+            lblAprovacao.ForeColor = Color.FromArgb(237, 237, 237);
             picAguardando.Image = imgsBrancas.Images[1];
 
-            pYellow.BackColor = Color.Gold;
-            lblNomeOrcamento.ForeColor = Color.White;
-            lblOrcamentoAprovado.ForeColor = Color.White;
+            pYellow.BackColor = Color.FromArgb(250, 218, 75);
+            lblNomeOrcamento.ForeColor = Color.FromArgb(237, 237, 237);
+            lblOrcamentoAprovado.ForeColor = Color.FromArgb(237, 237, 237);
             picAprovado.Image = imgsBrancas.Images[2];
 
-            pGreen.BackColor = Color.YellowGreen;
-            lblNomeExecucao.ForeColor = Color.White;
-            lblEm_Conserto.ForeColor = Color.White;
-            picServico.Image = imgsBrancas.Images[3];
-
-            //pGray.BackColor = Color.Gray;
-            //lblNomeRetirar.ForeColor = Color.White;
-            //lblRetirar.ForeColor = Color.White;
-            //picRetirar.Image = imgsBrancas.Images[4];
+            pGreen.BackColor = Color.FromArgb(111, 199, 142);
+            lblNomeExecucao.ForeColor = Color.FromArgb(237, 237, 237);
+            lblEm_Conserto.ForeColor = Color.FromArgb(237, 237, 237);
+            picServico.Image = imgsBrancas.Images[3];            
         }
 
         private void Home_Dash_Load(object sender, EventArgs e)
@@ -200,7 +195,11 @@ namespace Interface_UI
         public void desabilitar_botoes()
         {
             btnFazer_Orcamento.Enabled = false;
-            btnAtualizar_Orcamento.Enabled = false;            
+            btnAtualizar_Orcamento.Enabled = false;
+            btnFazer_Orcamento.BackColor = Color.FromArgb(147,147,147);
+            btnAtualizar_Orcamento.BackColor = Color.FromArgb(147, 147, 147);
+            btnFazer_Orcamento.Image = imgsButton.Images[0];
+            btnAtualizar_Orcamento.Image = imgsButton.Images[1];
         }
         //Testa se o sexto campo da datatable é "Aberto".
         //Caso seja, abilita o botaão fazer orçamento.
@@ -213,11 +212,15 @@ namespace Interface_UI
                 {
                     desabilitar_botoes();
                     btnFazer_Orcamento.Enabled = true;
+                    btnFazer_Orcamento.BackColor = Color.FromArgb(242,82,68);
+                    btnFazer_Orcamento.Image = imgsButton.Images[2];
                 }
                 if (Convert.ToString(dtResumo.SelectedRows[0].Cells[5].Value) != "Aberto")
                 {
-                    desabilitar_botoes();                    
-                    btnAtualizar_Orcamento.Enabled = true;                    
+                    desabilitar_botoes();
+                    btnAtualizar_Orcamento.Enabled = true;
+                    btnAtualizar_Orcamento.BackColor = Color.FromArgb(242, 82, 68);
+                    btnAtualizar_Orcamento.Image = imgsButton.Images[3];
                 }              
             }
         }
@@ -399,10 +402,11 @@ namespace Interface_UI
             instancia_servico.rtbObsTec.Enabled = false;
 
             //Reposicionando algumas elementos na instancia serviço.
-            instancia_servico.btnOrcamento.Location = new Point(568, 60);
-            instancia_servico.dtServicos.Location = new Point(99, 106);
+            instancia_servico.btnOrcamento.Location = new Point(650, 40);
+            instancia_servico.btnOrcamento.TextImageRelation = TextImageRelation.Overlay;
+            instancia_servico.dtServicos.Location = new Point(99, 115);
             instancia_servico.dtServicos.Size = new Size(792, 186);            
-            instancia_servico.ckbEnviarEmail.Location = new Point(700, 67);
+            instancia_servico.ckbEnviarEmail.Location = new Point(855, 45);
 
             //Limpando e passando dados do banco de dados para o datasource da datatable serviços.
             instancia_servico.dtServicos.Columns.Clear();
@@ -497,6 +501,7 @@ namespace Interface_UI
                 TurnOnColors();
             }
             dtResumo.ClearSelection();
+            desabilitar_botoes();
             btnAtualizar_Orcamento.Enabled = false;
         }
         
@@ -513,6 +518,7 @@ namespace Interface_UI
                 ckbResumo.Checked = false;
                 changeColor(pRed);
             }
+            desabilitar_botoes();
         }
         //Filtra a situação "Aguardando Aprovação" e mostra o resultado na datatable Resumo.
         private void picAguardando_Click(object sender, EventArgs e)
@@ -526,6 +532,7 @@ namespace Interface_UI
                 dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 ckbResumo.Checked = false;
                 changeColor(pOrange);
+                desabilitar_botoes();
             }
         }
         //Filtra a situação "Orcamento Aprovado" e mostra o resultado na datatable Resumo.
@@ -540,6 +547,7 @@ namespace Interface_UI
                 dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 ckbResumo.Checked = false;
                 changeColor(pYellow);
+                desabilitar_botoes();
             }
         }
         //Filtra a situação "Em Execução" e mostra o resultado na datatable Resumo.
@@ -554,6 +562,7 @@ namespace Interface_UI
                 dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 ckbResumo.Checked = false;
                 changeColor(pGreen);
+                desabilitar_botoes();
             }
         }
         //Filtra a situação "A Retirar" e mostra o resultado na datatable Resumo.
@@ -568,6 +577,7 @@ namespace Interface_UI
                 dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
                 ckbResumo.Checked = false;
                 changeColor(pGray);
+                desabilitar_botoes();
             }
         }
 
@@ -611,6 +621,11 @@ namespace Interface_UI
             {
                 picRetirar_Click(sender, e);
             }
+        }
+
+        private void dtResumo_SelectionChanged(object sender, EventArgs e)
+        {
+            dtResumo_Click(sender, e);
         }
     }
 }

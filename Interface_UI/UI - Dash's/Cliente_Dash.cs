@@ -27,6 +27,16 @@ namespace Interface_UI
             btnGravar.Enabled = true;
             btnEditar.Enabled = false;
             btnExcluir.Enabled = false;
+            btnNovo.BackColor = Color.FromArgb(147, 147, 147);
+            btnNovo.Image = imgPretas.Images[0];
+            btnCancelar.BackColor = Color.FromArgb(242,82,68);
+            btnCancelar.Image = imgBrancas.Images[2];
+            btnGravar.BackColor = Color.FromArgb(242,82,68);
+            btnGravar.Image = imgBrancas.Images[1];
+            btnEditar.BackColor = Color.FromArgb(147, 147, 147);
+            btnEditar.Image = imgPretas.Images[3];
+            btnExcluir.BackColor = Color.FromArgb(147, 147, 147);
+            btnExcluir.Image = imgPretas.Images[4];
         }
         public void Desabilitar_Edicao()
         {
@@ -35,6 +45,16 @@ namespace Interface_UI
             btnGravar.Enabled = false;
             btnEditar.Enabled = false;
             btnExcluir.Enabled = false;
+            btnNovo.BackColor = Color.FromArgb(242, 82, 68);
+            btnNovo.Image = imgBrancas.Images[0];
+            btnCancelar.BackColor = Color.FromArgb(147, 147, 147);
+            btnCancelar.Image = imgPretas.Images[2];
+            btnGravar.BackColor = Color.FromArgb(147, 147, 147);
+            btnGravar.Image = imgPretas.Images[1];
+            btnEditar.BackColor = Color.FromArgb(147, 147, 147);
+            btnEditar.Image = imgPretas.Images[3];
+            btnExcluir.BackColor = Color.FromArgb(147, 147, 147);
+            btnExcluir.Image = imgPretas.Images[4];
         }
 
         private void Desabilitar_Campos()
@@ -128,7 +148,7 @@ namespace Interface_UI
             Desabilitar_Edicao();
             Desabilitar_Campos();
             dtClientes.ClearSelection();
-            dtClientes.Enabled = true;
+            dtClientes.Enabled = true;            
         }
 
         private void BtnGravar_Click(object sender, EventArgs e)
@@ -250,6 +270,47 @@ namespace Interface_UI
             {
                 MessageBox.Show("CEP não localizado, verifique se digitou corretamente ou se tem conexão com a internet.", "Informação.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
+        }
+
+        // --------- Tab Control -------- \\
+
+        //private void MoveLine(int W, int L)
+        private void MoveLine(Panel p)
+        {            
+            pLine.Size = new Size(p.Width - 5, 5);
+            pLine.Location = new Point(p.Location.X + 5, 0);
+        }
+
+        private void pCadastro_Click(object sender, EventArgs e)
+        {
+            MoveLine(pCadastro);
+            tabControl1.SelectTab(0);
+        }
+
+        private void pOS_Click(object sender, EventArgs e)
+        {
+            MoveLine(pOS);
+            tabControl1.SelectTab(1);
+        }
+
+        private void pDescricao_Click(object sender, EventArgs e)
+        {
+            MoveLine(pDescricao);
+            tabControl1.SelectTab(2);
+        }
+
+        private void lblCadastro_Click(object sender, EventArgs e)
+        {
+            pCadastro_Click(sender, e);
+        }
+
+        private void lblOS_Click(object sender, EventArgs e)
+        {
+            pOS_Click(sender, e);
+        }
+        private void lbDescricao_Click(object sender, EventArgs e)
+        {
+            pDescricao_Click(sender, e);
         }
 
         // --------- Eventos ---------\\
@@ -569,6 +630,10 @@ namespace Interface_UI
                 {
                     btnEditar.Enabled = true;
                     btnExcluir.Enabled = true;
+                    btnEditar.BackColor = Color.FromArgb(242, 82, 68);
+                    btnEditar.Image = imgBrancas.Images[3];
+                    btnExcluir.BackColor = Color.FromArgb(242, 82, 68);
+                    btnExcluir.Image = imgBrancas.Images[4];
                 }
                 lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
                 Home_Dash_BLL hdBLL = new Home_Dash_BLL();
@@ -578,8 +643,8 @@ namespace Interface_UI
                 //Ajustando tamanho das colunas.
                 dtOS.Columns[1].Width = 150;
                 dtOS.Columns[2].Width = 250;
-                dtOS.Columns[3].Width = 150;
-                dtOS.Columns[4].Width = 250;                
+                dtOS.Columns[3].Width = 200;
+                dtOS.Columns[4].Width = 250;
             }
         }
 
@@ -630,19 +695,21 @@ namespace Interface_UI
             dtClientes.ClearSelection();
             btnEditar.Enabled = false;
             btnExcluir.Enabled = false;
-            lbNomeCliente.Text = "...";
+            btnEditar.BackColor = Color.FromArgb(147, 147, 147);
+            btnEditar.Image = imgPretas.Images[3];
+            btnExcluir.BackColor = Color.FromArgb(147, 147, 147);
+            btnExcluir.Image = imgPretas.Images[4];
+            lbNomeCliente.Text = "Selecione um cliente na aba anterior.";
             for (int i = 0; i < dtOS.RowCount; i++)
             {
                 dtOS.Rows[i].DataGridView.Columns.Clear();
             }
-            lbNomeDescricao.Text = "...";
-            tbEquipamento.Text = "";
-            tbMarca.Text = "";
-            tbModelo.Text = "";
-            tbNumSerie.Text = "";
+            
+            lbNomeDescricao.Text = "Selecione uma OS na aba anterior.";            
+           // dtEquipamento.Rows.Clear();
             rtbCheckList.Text = "";
             rtbObsInicial.Text = "";
-            rtbParecer.Text = "";
+            rtbParecer.Text = "";            
             for (int i = 0; i < dtDescricaoOS.RowCount; i++)
             {
                 dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
@@ -658,38 +725,36 @@ namespace Interface_UI
                 OS_BLL osbll = new OS_BLL();
                 modelo = osbll.Dados_OrcamentoDAL(Convert.ToInt32(dtOS.SelectedRows[0].Cells[0].Value));
                 lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString() + " > OS N°: " + modelo.Id;
-
-                tbEquipamento.Text = modelo.Equipamento;
-                tbMarca.Text = modelo.Marca;
-                tbModelo.Text = modelo.Modelo;
-                tbNumSerie.Text = modelo.Sn;
+                dtEquipamento.Rows.Clear();
+                dtEquipamento.Rows.Add(modelo.Equipamento, modelo.Marca, modelo.Modelo, modelo.Sn);                
                 rtbCheckList.Text = modelo.ChkList;
                 rtbObsInicial.Text = modelo.Obs;
                 rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
                 dtDescricaoOS.DataSource = osbll.Encher_Tabela_ServicosDAL(modelo.Id);                
+                dtDescricaoOS.Columns[0].Width = 70;
+                dtDescricaoOS.Columns[1].Width = 330;
+                dtDescricaoOS.Columns[2].Width = 125;
                 dtDescricaoOS.ClearSelection();
-                dtDescricaoOS.Columns[1].Width = 350;
             }
         }
 
         private void dtOS_DoubleClick(object sender, EventArgs e)
         {
             tabControl1.SelectTab(2);
+            MoveLine(pDescricao);
         }
 
         private void dtClientes_DoubleClick(object sender, EventArgs e)
         {
             tabControl1.SelectTab(1);
+            MoveLine(pOS);
         }
 
         private void tabPage2_MouseClick(object sender, MouseEventArgs e)
         {
             dtOS.ClearSelection();
-            lbNomeDescricao.Text = "...";
-            tbEquipamento.Text = "";
-            tbMarca.Text = "";
-            tbModelo.Text = "";
-            tbNumSerie.Text = "";
+            lbNomeDescricao.Text = "Selecione uma OS na aba anterior.";
+            dtEquipamento.Rows.Clear();           
             rtbCheckList.Text = "";
             rtbObsInicial.Text = "";
             rtbParecer.Text = "";
@@ -725,15 +790,15 @@ namespace Interface_UI
             //Navegar entre as Guias.
             if (e.Control && e.KeyCode == Keys.D1)
             {
-                tabControl1.SelectedTab = tbCad;
+                tabControl1.SelectedTab = pageClientes;
             }
             if (e.Control && e.KeyCode == Keys.D2)
             {
-                tabControl1.SelectedTab = tbOS;
+                tabControl1.SelectedTab = pageOS;
             }
             if (e.Control && e.KeyCode == Keys.D3)
             {
-                tabControl1.SelectedTab = tbDesc;
+                tabControl1.SelectedTab = pageDesc;
             }
         }
 
@@ -745,6 +810,8 @@ namespace Interface_UI
                 {
                     btnEditar.Enabled = true;
                     btnExcluir.Enabled = true;
+                    btnEditar.BackColor = Color.FromArgb(242,82,68);
+                    btnExcluir.BackColor = Color.FromArgb(242,82,68);
                 }
                 lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
                 Home_Dash_BLL hdBLL = new Home_Dash_BLL();
@@ -754,25 +821,11 @@ namespace Interface_UI
             }
         }
 
-        private void dtOS_RowEnter(object sender, DataGridViewCellEventArgs e)
+        private void dtOS_KeyUp(object sender, KeyEventArgs e)
         {
-            if (dtOS.SelectedRows.Count == 1)
+            if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
             {
-                Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
-                OS_BLL osbll = new OS_BLL();
-                modelo = osbll.Dados_OrcamentoDAL(Convert.ToInt32(dtOS.SelectedRows[0].Cells[0].Value));
-                lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString() + " > OS N°: " + modelo.Id;
-
-                tbEquipamento.Text = modelo.Equipamento;
-                tbMarca.Text = modelo.Marca;
-                tbModelo.Text = modelo.Modelo;
-                tbNumSerie.Text = modelo.Sn;
-                rtbCheckList.Text = modelo.ChkList;
-                rtbObsInicial.Text = modelo.Obs;
-                rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
-                dtDescricaoOS.DataSource = osbll.Encher_Tabela_ServicosDAL(modelo.Id);
-                dtDescricaoOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-                dtDescricaoOS.ClearSelection();
+                dtOS_Click(sender, e);
             }
         }
     }

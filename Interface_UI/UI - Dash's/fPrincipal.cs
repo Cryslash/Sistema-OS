@@ -665,7 +665,8 @@ namespace Interface_UI
             Filtro_Pesquisa("home");
             lbMarcador.Top = btnInicio.Top;
             home.fprincipal = this;
-            home.dtResumo.ClearSelection();            
+            home.dtResumo.ClearSelection();
+            home.desabilitar_botoes();
         }
         private void btnLogin_Click(object sender, EventArgs e)
         {

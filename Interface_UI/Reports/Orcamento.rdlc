@@ -52,7 +52,8 @@
                       <TextRun>
                         <Value>=Parameters!Cliente.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -63,7 +64,7 @@
                 <Top>0.53319cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>9.11863cm</Width>
+                <Width>9.81945cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -83,7 +84,8 @@
                       <TextRun>
                         <Value>=Parameters!Endereco.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -94,7 +96,7 @@
                 <Top>1.20375cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.69063cm</Width>
+                <Width>5.51084cm</Width>
                 <ZIndex>1</ZIndex>
                 <Style>
                   <Border>
@@ -115,7 +117,8 @@
                       <TextRun>
                         <Value>=Parameters!Bairro.Value</Value>
                         <Style>
-                          <FontFamily>times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -126,7 +129,7 @@
                 <Top>1.90958cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.69063cm</Width>
+                <Width>5.51084cm</Width>
                 <ZIndex>2</ZIndex>
                 <Style>
                   <Border />
@@ -145,7 +148,8 @@
                       <TextRun>
                         <Value>=Parameters!Cidade_Estado.Value</Value>
                         <Style>
-                          <FontFamily>times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -154,9 +158,9 @@
                 </Paragraphs>
                 <rd:DefaultName>Cidade_Estado</rd:DefaultName>
                 <Top>1.90958cm</Top>
-                <Left>5.21639cm</Left>
+                <Left>6.0366cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.25161cm</Width>
+                <Width>4.13223cm</Width>
                 <ZIndex>3</ZIndex>
                 <Style>
                   <Border />
@@ -175,7 +179,8 @@
                       <TextRun>
                         <Value>=Parameters!Fone1.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -184,9 +189,9 @@
                 </Paragraphs>
                 <rd:DefaultName>Fone1</rd:DefaultName>
                 <Top>1.20375cm</Top>
-                <Left>9.76313cm</Left>
+                <Left>10.34521cm</Left>
                 <Height>0.6cm</Height>
-                <Width>6.15125cm</Width>
+                <Width>5.88667cm</Width>
                 <ZIndex>4</ZIndex>
                 <Style>
                   <Border>
@@ -207,7 +212,8 @@
                       <TextRun>
                         <Value>=Parameters!Fone2.Value</Value>
                         <Style>
-                          <FontFamily>times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -216,9 +222,9 @@
                 </Paragraphs>
                 <rd:DefaultName>Fone2</rd:DefaultName>
                 <Top>1.90958cm</Top>
-                <Left>9.76313cm</Left>
+                <Left>10.34521cm</Left>
                 <Height>0.6cm</Height>
-                <Width>6.15125cm</Width>
+                <Width>5.88667cm</Width>
                 <ZIndex>5</ZIndex>
                 <Style>
                   <Border />
@@ -237,7 +243,8 @@
                       <TextRun>
                         <Value>=Parameters!Email.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -246,9 +253,9 @@
                 </Paragraphs>
                 <rd:DefaultName>Email</rd:DefaultName>
                 <Top>0.53319cm</Top>
-                <Left>9.76313cm</Left>
+                <Left>10.34521cm</Left>
                 <Height>0.6cm</Height>
-                <Width>6.15125cm</Width>
+                <Width>5.88667cm</Width>
                 <ZIndex>6</ZIndex>
                 <Style>
                   <Border>
@@ -269,7 +276,9 @@
                       <TextRun>
                         <Value>Cliente</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <FontWeight>Bold</FontWeight>
                           <TextDecoration>Underline</TextDecoration>
                         </Style>
                       </TextRun>
@@ -281,7 +290,7 @@
                 <Top>0.0441cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.45382cm</Height>
-                <Width>1.30417cm</Width>
+                <Width>1.62167cm</Width>
                 <ZIndex>7</ZIndex>
                 <Style>
                   <Border>
@@ -302,7 +311,8 @@
                       <TextRun>
                         <Value>=Parameters!Cep.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -311,9 +321,9 @@
                 </Paragraphs>
                 <rd:DefaultName>Cep</rd:DefaultName>
                 <Top>1.20375cm</Top>
-                <Left>5.21639cm</Left>
+                <Left>6.0366cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.25161cm</Width>
+                <Width>4.13223cm</Width>
                 <ZIndex>8</ZIndex>
                 <Style>
                   <Border>
@@ -366,7 +376,7 @@
                                 <TextRun>
                                   <Value>CÓD.</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -402,7 +412,7 @@
                                 <TextRun>
                                   <Value>SERVIÇO / ITEM</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -438,7 +448,7 @@
                                 <TextRun>
                                   <Value>VALOR (R$)</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -479,7 +489,8 @@
                                 <TextRun>
                                   <Value>=Fields!Id.Value</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                     <Format>000</Format>
                                   </Style>
                                 </TextRun>
@@ -516,7 +527,8 @@
                                 <TextRun>
                                   <Value>=Fields!Servico.Value</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -550,7 +562,8 @@
                                 <TextRun>
                                   <Value>=Fields!Valor.Value</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -624,7 +637,7 @@
                                 <TextRun>
                                   <Value>TOTAL:</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -660,7 +673,8 @@
                                 <TextRun>
                                   <Value>=Sum(Fields!Valor.Value)</Value>
                                   <Style>
-                                    <FontFamily>Times New Roman</FontFamily>
+                                    <FontFamily>Helvetica</FontFamily>
+                                    <FontSize>9pt</FontSize>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -730,7 +744,7 @@
                       <TextRun>
                         <Value>=Parameters!Clausulas.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
                           <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
@@ -775,7 +789,8 @@
                   <TextRun>
                     <Value>Aprovo o orçamento aqui descrito, e autorizo </Value>
                     <Style>
-                      <FontFamily>Times New Roman</FontFamily>
+                      <FontFamily>Helvetica</FontFamily>
+                      <FontSize>9pt</FontSize>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -786,7 +801,8 @@
                   <TextRun>
                     <Value>                      a execução do mesmo.</Value>
                     <Style>
-                      <FontFamily>Times New Roman</FontFamily>
+                      <FontFamily>Helvetica</FontFamily>
+                      <FontSize>9pt</FontSize>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -830,7 +846,8 @@
                   <TextRun>
                     <Value>assinatura do cliente.</Value>
                     <Style>
-                      <FontFamily>Times New Roman</FontFamily>
+                      <FontFamily>Helvetica</FontFamily>
+                      <FontSize>9pt</FontSize>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -841,7 +858,7 @@
             <Top>13.43118cm</Top>
             <Left>10.26266cm</Left>
             <Height>0.53826cm</Height>
-            <Width>3.16146cm</Width>
+            <Width>3.58479cm</Width>
             <ZIndex>5</ZIndex>
             <Style>
               <Border>
@@ -865,7 +882,8 @@
                       <TextRun>
                         <Value>=Parameters!Equipamento.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -896,7 +914,9 @@
                       <TextRun>
                         <Value>Equipamento</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <FontWeight>Bold</FontWeight>
                           <TextDecoration>Underline</TextDecoration>
                         </Style>
                       </TextRun>
@@ -908,7 +928,7 @@
                 <Top>0.03528cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.57382cm</Height>
-                <Width>2.12438cm</Width>
+                <Width>2.68001cm</Width>
                 <ZIndex>1</ZIndex>
                 <Style>
                   <Border>
@@ -929,7 +949,9 @@
                       <TextRun>
                         <Value>Check List</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <FontWeight>Bold</FontWeight>
                           <TextDecoration>Underline</TextDecoration>
                         </Style>
                       </TextRun>
@@ -941,7 +963,7 @@
                 <Top>1.24438cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>1.8598cm</Width>
+                <Width>2.12438cm</Width>
                 <ZIndex>2</ZIndex>
                 <Style>
                   <Border>
@@ -962,7 +984,7 @@
                       <TextRun>
                         <Value>=Parameters!ChkList.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
                           <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
@@ -1011,7 +1033,9 @@
                       <TextRun>
                         <Value>Obs Iniciais</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <FontWeight>Bold</FontWeight>
                           <TextDecoration>Underline</TextDecoration>
                         </Style>
                       </TextRun>
@@ -1042,7 +1066,8 @@
                       <TextRun>
                         <Value>=Parameters!ObsIniciais.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -1090,7 +1115,8 @@
                       <TextRun>
                         <Value>=Parameters!Observacoes.Value</Value>
                         <Style>
-                          <FontFamily>times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -1119,7 +1145,9 @@
                       <TextRun>
                         <Value>Obs Técnicas</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Helvetica</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <FontWeight>Bold</FontWeight>
                           <TextDecoration>Underline</TextDecoration>
                         </Style>
                       </TextRun>
@@ -1131,7 +1159,7 @@
                 <Top>0.02646cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.4891cm</Height>
-                <Width>2.253cm</Width>
+                <Width>2.68001cm</Width>
                 <ZIndex>1</ZIndex>
                 <Style>
                   <Border>
@@ -1166,7 +1194,8 @@
                   <TextRun>
                     <Value>=Parameters!Previsao.Value</Value>
                     <Style>
-                      <FontFamily>Times New Roman</FontFamily>
+                      <FontFamily>Helvetica</FontFamily>
+                      <FontSize>9pt</FontSize>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -1190,14 +1219,14 @@
             </Style>
           </Textbox>
         </ReportItems>
-        <Height>6.51692in</Height>
+        <Height>5.97525in</Height>
         <Style>
           <Border>
             <Style>None</Style>
           </Border>
         </Style>
       </Body>
-      <Width>6.84252in</Width>
+      <Width>6.98835in</Width>
       <Page>
         <PageHeader>
           <Height>3.37537cm</Height>
@@ -1213,8 +1242,8 @@
                     <TextRun>
                       <Value>Orçamento de Serviços</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>20pt</FontSize>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>19pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1245,8 +1274,8 @@
                     <TextRun>
                       <Value>Número:</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>12pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1278,8 +1307,8 @@
                     <TextRun>
                       <Value>Data:</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>12pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1326,7 +1355,8 @@
                     <TextRun>
                       <Value>=Parameters!Numero.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
+                        <Format>00000</Format>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1361,7 +1391,7 @@
                     <TextRun>
                       <Value>=Parameters!Data.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1409,7 +1439,7 @@
                     <TextRun>
                       <Value>="página " &amp; Globals!PageNumber &amp; "/" &amp; Globals!TotalPages</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
                         <FontSize>9pt</FontSize>
                       </Style>
                     </TextRun>
@@ -1481,8 +1511,8 @@
                     <TextRun>
                       <Value>=Parameters!Nome_Empresa.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>11pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1514,7 +1544,8 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Endereco_1.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>9pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1547,7 +1578,8 @@
                       <Value>=Parameters!Lema.Value</Value>
                       <Style>
                         <FontStyle>Italic</FontStyle>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>9pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1579,7 +1611,8 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Endereco_2.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>9pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1610,7 +1643,10 @@
                   <TextRuns>
                     <TextRun>
                       <Value>Telefone/Whatsapp</Value>
-                      <Style />
+                      <Style>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>9pt</FontSize>
+                      </Style>
                     </TextRun>
                   </TextRuns>
                   <Style>
@@ -1641,7 +1677,8 @@
                     <TextRun>
                       <Value>E-mail</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>9pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1673,7 +1710,8 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Email.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>9pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1705,7 +1743,8 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Telefone.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Helvetica</FontFamily>
+                        <FontSize>9pt</FontSize>
                       </Style>
                     </TextRun>
                   </TextRuns>

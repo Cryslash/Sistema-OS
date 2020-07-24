@@ -47,11 +47,11 @@ namespace Interface_UI
             }
             try
             {
-                chtServicosMes.Series["Servicos"].Points[0].Color = Color.CornflowerBlue;
-                chtServicosMes.Series["Servicos"].Points[1].Color = Color.Orange;
-                chtServicosMes.Series["Servicos"].Points[2].Color = Color.OrangeRed;
-                chtServicosMes.Series["Servicos"].Points[3].Color = Color.SteelBlue;
-                chtServicosMes.Series["Servicos"].Points[4].Color = Color.LightGray;
+                chtServicosMes.Series["Servicos"].Points[0].Color = Color.FromArgb(147, 147, 147);                          
+                chtServicosMes.Series["Servicos"].Points[1].Color = Color.FromArgb(242, 82, 68);
+                chtServicosMes.Series["Servicos"].Points[2].Color = Color.FromArgb(101, 199, 142);
+                chtServicosMes.Series["Servicos"].Points[3].Color = Color.FromArgb(37, 55, 69);
+                chtServicosMes.Series["Servicos"].Points[4].Color = Color.FromArgb(250, 218, 75);
             }
             catch { }
         }
@@ -84,11 +84,11 @@ namespace Interface_UI
             }
             try
             {
-                chtTopServicosQTD.Series["Servicos"].Points[0].Color = Color.CornflowerBlue;
-                chtTopServicosQTD.Series["Servicos"].Points[1].Color = Color.Orange;                
-                chtTopServicosQTD.Series["Servicos"].Points[2].Color = Color.OrangeRed;
-                chtTopServicosQTD.Series["Servicos"].Points[3].Color = Color.SteelBlue;
-                chtTopServicosQTD.Series["Servicos"].Points[4].Color = Color.LightGray;
+                chtTopServicosQTD.Series["Servicos"].Points[0].Color = Color.FromArgb(147, 147, 147);                
+                chtTopServicosQTD.Series["Servicos"].Points[1].Color = Color.FromArgb(242, 82, 68);
+                chtTopServicosQTD.Series["Servicos"].Points[2].Color = Color.FromArgb(101, 199, 142);
+                chtTopServicosQTD.Series["Servicos"].Points[3].Color = Color.FromArgb(37, 55, 69);
+                chtTopServicosQTD.Series["Servicos"].Points[4].Color = Color.FromArgb(250, 218, 75);
             }
             catch { }
         }
@@ -102,7 +102,7 @@ namespace Interface_UI
             Series serie2 = new Series();
             serie2.ChartType = SeriesChartType.Area;
             serie2.Name = "Consertadas";
-            serie2.Color = Color.SkyBlue;
+            //serie2.Color = Color.SkyBlue;
             serie2.BorderWidth = 3;            
             chtAberturaOS.Series.Add(serie2);
 
@@ -147,6 +147,30 @@ namespace Interface_UI
             {
                 metroTabControl1.SelectedTab = mtbUltimosSeisMeses;
             }
+        }
+
+        private void pEsseMes_Click(object sender, EventArgs e)
+        {
+            pLine.Size = new Size(pEsseMes.Width -5, 5);
+            pLine.Location = new Point(pEsseMes.Location.X + 5, 0);
+            metroTabControl1.SelectedTab = mtbEsseMes;
+        }
+
+        private void pUltimosSeisMeses_Click(object sender, EventArgs e)
+        {
+            pLine.Size = new Size(pUltimosSeisMeses.Width -5, 5);
+            pLine.Location = new Point(pUltimosSeisMeses.Location.X + 5, 0);
+            metroTabControl1.SelectedTab = mtbUltimosSeisMeses;
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            pEsseMes_Click(sender, e);
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+            pUltimosSeisMeses_Click(sender, e);
         }
     }
 }
