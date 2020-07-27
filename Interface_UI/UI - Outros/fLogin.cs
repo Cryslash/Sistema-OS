@@ -77,7 +77,7 @@ namespace Interface_UI
             if (tbNome.Text == "usuário")
             {
                 tbNome.Text = "";
-                tbNome.ForeColor = Color.Black;
+                tbNome.ForeColor = Color.FromArgb(51,51,51);
             }
         }
 
@@ -96,7 +96,7 @@ namespace Interface_UI
             {
                 tbSenha.UseSystemPasswordChar = true;
                 tbSenha.Text = "";
-                tbSenha.ForeColor = Color.Black;
+                tbSenha.ForeColor = Color.FromArgb(51,51,51);
             }
         }
 

@@ -7,6 +7,8 @@ using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using System.Reflection;
+using System.Globalization;
+using System.Windows.Forms.DataVisualization.Charting;
 
 namespace Interface_UI
 {
@@ -19,7 +21,7 @@ namespace Interface_UI
         Home_Dash home = new Home_Dash();
         Cfg_Dash cfg = null;
         Relatorio_Dash relatorio = null;
-        string Nivel;
+        string Nivel;               
 
         public fPrincipal(Modelo_Login user)
         {            
@@ -35,9 +37,18 @@ namespace Interface_UI
             Cfg_BLL cfg = new Cfg_BLL();
             modelo = cfg.Buscar_DadosDAL();
             lblNome_Empresa_1.Text = modelo.Nome;
-            lblNome_Empresa_2.Text = modelo.Nome;
+            //lblNome_Empresa_2.Text = modelo.Nome;
             Nivel = user.Nivel;
-            Nivel_de_Acesso();            
+            Nivel_de_Acesso();
+
+           
+            
+                //Notificar("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
+            montarNot("Atualização", String.Format("A atualização {0} já \nesta disponível.", "1.1.5.0"));
+            montarNot("Atualização2", String.Format("A atualização {0} já \nesta disponível.", "1.1.5.0"));
+            Notificar(not);
+               
+            
         }
         
         // --------- Variáveis --------- \\
@@ -120,10 +131,10 @@ namespace Interface_UI
                     btnCliente.Visible = false;
                     btnOS.Visible = false;
                     btnRelatorio.Visible = false;
-                    btnLogin.Visible = false;
-                    lblUser.Visible = false;
-                    lblNivel.Visible = false;
-                    btnConfig.Visible = false;
+                    //btnLogin.Visible = false;
+                    //lblUser.Visible = false;
+                    //lblNivel.Visible = false;
+                    //btnConfig.Visible = false;
                     while (pLeftBar.Width >= 44 && pLeftBar.Width < 189) // >= 46
                     {
                         pLeftBar.Width = pLeftBar.Width + 3; //+1
@@ -134,10 +145,10 @@ namespace Interface_UI
                             btnCliente.Visible = true;
                             btnOS.Visible = true;
                             btnRelatorio.Visible = true;
-                            btnConfig.Visible = true;
-                            btnLogin.Visible = true;
-                            lblUser.Visible = true;
-                            lblNivel.Visible = true;
+                            //btnConfig.Visible = true;
+                            //btnLogin.Visible = true;
+                            //lblUser.Visible = true;
+                            //lblNivel.Visible = true;
                             break;
                         }
                     }
@@ -193,25 +204,217 @@ namespace Interface_UI
         }
 
         private void btnNotificacoes_Click(object sender, EventArgs e)
-        {
-         // if (pRightBar.Width == 46)
-            btnMenu.PerformClick();                                    
-         // pNotificacao.Visible = true;
-                      
+        {         
+            btnMenu.PerformClick();
         }
 
         // --------- Notificações --------- \\
 
-        public void Notificar(string t, string m)
+        string[][] not = new string[][] { new string[] {"",""}, new string[] { "", "" }};
+        
+        private void montarNot(string t, string m)
         {
-            if (pNotificacao.Visible == false)
+            bool tTest = true;
+            bool jTest = true;
+            for (int i = 0; i <= not.Length-1; i++)
             {
-                pNotificacao.Visible = true;
-                lblTitulo.Text = t;
-                lblMensagem.Text = m;
+                for (int j = 0; j < 2; j++)
+                {
+                    if (String.IsNullOrEmpty(not[i][j]))
+                    {
+                        if (jTest == true)
+                        {
+                            not[i][j] = j == 0 ? t : m;
+                            jTest = tTest == false ? false : true;
+                            tTest = false;
+                        }
+                    }
+                }
             }
         }
 
+        //Retorna um tipo de Objeto.
+        public static IList<T> GetAllControls<T>(Control control) where T : Control
+        {
+            var lst = new List<T>();
+            foreach (Control item in control.Controls)
+            {
+                var ctr = item as T;
+                if (ctr != null)
+                    lst.Add(ctr);
+                else
+                    lst.AddRange(GetAllControls<T>(item));
+            }
+            return lst;
+        }
+
+        //Criando um FlowPanel
+        FlowLayoutPanel fp = new FlowLayoutPanel();
+
+        //Função Notificar.        
+        
+        private void Notificar(string[][] not)
+        {
+            fp.FlowDirection = FlowDirection.TopDown;
+            fp.Location = new Point(3, 227);
+            fp.Size = new Size(183, 475);
+            fp.BackColor = Color.FromArgb(237, 237, 237);
+            
+            foreach (string[] s in not)
+            {
+                //Criando a caixa para a mensagem.
+                Panel p = new Panel();
+                p.Name = "p" + s[0];
+                p.BorderStyle = BorderStyle.None;
+                p.Size = new Size(183, 48);
+                //p.Location = new Point(3,227);
+                p.MouseEnter += new System.EventHandler(pNotificacao_MouseEnter);
+                p.MouseLeave += new System.EventHandler(pNotificacao_MouseLeave);
+                p.BackColor = Color.Transparent;
+
+                //Botão Fechar.
+                Label lblClose = new Label();
+                lblClose.Text = "X";
+                lblClose.Font = new Font("Keep Calm Med", 8, FontStyle.Regular);
+                lblClose.ForeColor = Color.Black;
+                lblClose.Location = new Point(168, 5);
+                lblClose.Click += new System.EventHandler(btnFecharNotificacao_Click);                
+                p.Controls.Add(lblClose);
+
+                //Botão Expand/Collapse.
+                Label lblExp = new Label();
+                lblExp.Name = "e" + s[0];
+                lblExp.Text = "v";
+                lblExp.Font = new Font("Calibri", 11, FontStyle.Regular);
+                lblExp.ForeColor = Color.Black;
+                lblExp.Location = new Point(169, 24);
+                lblExp.Click += new System.EventHandler(btnExpand_Click);                
+                p.Controls.Add(lblExp);
+
+                //Título
+                Label lblT = new Label();
+                lblT.Name = "t" + s[0];
+                lblT.Text = s[0];
+                lblT.Font = new Font("Keep Calm Med", 9, FontStyle.Regular);
+                lblT.ForeColor = Color.FromArgb(37, 55, 69);
+                lblT.Location = new Point(42, 14);
+                lblT.MouseEnter += new System.EventHandler(lNotificacao_MouseEnter);
+                lblT.MouseLeave += new System.EventHandler(lNotificacao_MouseLeave);
+                p.Controls.Add(lblT);
+
+                //Mensagem      
+                Label lblM = new Label();
+                lblM.Name = "m" + s[0];
+                lblM.Text = s[1];
+                lblM.Font = new Font("Century Gothic", 9, FontStyle.Regular);
+                lblM.ForeColor = Color.FromArgb(51, 51, 51);
+                lblM.AutoSize = true;
+                lblM.Visible = false;
+                lblM.Location = new Point(5, 38);
+                lblM.MouseEnter += new System.EventHandler(lNotificacao_MouseEnter);
+                lblM.MouseLeave += new System.EventHandler(lNotificacao_MouseLeave);
+                p.Controls.Add(lblM);
+
+                //Marcador
+                Panel pMarquer = new Panel();
+                pMarquer.Name = "pm" +s[0];
+                pMarquer.BackColor = Color.FromArgb(242, 82, 68);
+                pMarquer.Size = new Size(5, 48);
+                pMarquer.Dock = System.Windows.Forms.DockStyle.Left;
+                p.Controls.Add(pMarquer);
+
+                fp.Controls.Add(p);                
+            }
+            pRightBar.Controls.Add(fp);
+        }
+
+        private void pNotificacao_MouseEnter(object sender, EventArgs e)
+        {
+            Panel nome = sender as Panel;
+            nome.BackColor = Color.White;
+            
+            //lblT.Font = new Font(lblT.Font, FontStyle.Underline | FontStyle.Bold);            
+        }
+        private void pNotificacao_MouseLeave(object sender, EventArgs e)
+        {
+            Panel nome = sender as Panel;
+            nome.BackColor = Color.Transparent;            
+        }
+        private void lNotificacao_MouseEnter(object sender, EventArgs e)
+        {
+            Label label = sender as Label;
+            string name = label.Name.Remove(0,1);
+            
+            var listLabels = GetAllControls<Label>(this);
+            foreach (Label l in listLabels)
+            {
+                if (l.Name == "m" + name)
+                    l.Font = new Font(l.Font, FontStyle.Underline);
+            }            
+        }
+        private void lNotificacao_MouseLeave(object sender, EventArgs e)
+        {
+            Label label = sender as Label;
+            string name = label.Name.Remove(0, 1);
+
+            var listLabels = GetAllControls<Label>(this);
+            foreach (Label l in listLabels)
+            {
+                if (l.Name == "m" + name)
+                    l.Font = new Font(l.Font, FontStyle.Regular);
+            }            
+        }
+
+        private void btnFecharNotificacao_Click(object sender, EventArgs e)
+        {
+            //p.Visible = false;
+            //if (p.Height > 48)
+            //{
+            //    btnExpand_Click(sender, e);
+            //}
+        }
+
+        private void btnExpand_Click(object sender, EventArgs e)
+        {
+            Label exp = sender as Label;
+            string name = exp.Name.Remove(0, 1);
+
+            var listPanels = GetAllControls<Panel>(fp);
+            
+                if (exp.Text == "v")
+                {
+                  foreach (Panel p in listPanels)
+                  {
+                    if (p.Name == "p" + name)                    
+                        p.Height = p.Height * 3;
+
+                    exp.Text = "^";
+                    exp.Top = 120;                    
+                  }
+                  var listLabels = GetAllControls<Label>(this);
+                  foreach (Label l in listLabels)
+                  {
+                    if (l.Name == "m" + name)
+                        l.Visible = true;
+                  }
+                }
+                else
+                {
+                  foreach (Panel p in listPanels)
+                  {
+                    if (p.Name == "p" + name)
+                        p.Height = p.Height / 3;
+                    exp.Text = "v";                    
+                    exp.Top = 24;
+                  }
+                  var listLabels = GetAllControls<Label>(this);
+                  foreach (Label l in listLabels)
+                  {
+                    if (l.Name == "m" + name)
+                        l.Visible = false;
+                  }
+                }             
+        }
         // --------- Eventos --------- \\
 
         private void Form1_MouseDown(object sender, MouseEventArgs e)
@@ -273,7 +476,7 @@ namespace Interface_UI
             if (tbPesquisa.Text == "Pesquisar")
             {
                 tbPesquisa.Text = "";
-                tbPesquisa.ForeColor = Color.Black;             
+                tbPesquisa.ForeColor = Color.FromArgb(51,51,51);             
             }
                 instancia_cliente.Desabilitar_Edicao();
                 home.dtResumo.ClearSelection();
@@ -315,12 +518,12 @@ namespace Interface_UI
                     if (versaoDB < versaoSistema)
                     {
                         sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
-                        Notificar("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
+             //           Notificar("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
                     }
                     versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
                     if (versaoDB > versaoSistema)
                     {
-                        Notificar("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
+             //           Notificar("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
                     }
                 }
                 else
@@ -331,7 +534,7 @@ namespace Interface_UI
                     btnRelatorio.Enabled = false;
                     btnConfig.PerformClick();
 
-                    Notificar("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
+             //       Notificar("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
                 }
             }
             else
@@ -342,7 +545,7 @@ namespace Interface_UI
                 btnRelatorio.Enabled = false;
                 btnConfig.PerformClick();
 
-                Notificar("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
+            //    Notificar("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
             }
         }
 
@@ -778,58 +981,6 @@ namespace Interface_UI
             relatorio.Show();
             relatorio.Focus();
             lbMarcador.Top = btnRelatorio.Top;
-        }
-
-        private void Notificacao_MouseEnter()
-        {
-           // pNotificacao.BackColor = Color.White;
-            lblTitulo.Font = new Font(lblTitulo.Font, FontStyle.Underline | FontStyle.Bold);
-            lblMensagem.Font = new Font(lblMensagem.Font, FontStyle.Underline);
-        }
-        private void Notificacao_MouseLeave()
-        {
-           // pNotificacao.BackColor = Color.Transparent;
-            lblTitulo.Font = new Font(lblTitulo.Font, FontStyle.Bold);
-            lblMensagem.Font = new Font(lblMensagem.Font, FontStyle.Regular);
-        }
-
-        private void pNotificacao_MouseEnter(object sender, EventArgs e)
-        {
-            Notificacao_MouseEnter();
-        }
-
-        private void pNotificacao_MouseLeave(object sender, EventArgs e)
-        {
-            Notificacao_MouseLeave();
-        }
-
-        private void btnExpand_Click(object sender, EventArgs e)
-        {
-            if (btnExpand.Text == "v")
-            {
-                pNotificacao.Height = pNotificacao.Height * 3;
-                panel7.Height = pNotificacao.Height;
-                btnExpand.Text = "^";
-                btnExpand.Top = 120;
-                lblMensagem.Visible = true;
-                lblMensagem.Location = new Point(14, 45);
-            }
-            else
-            {
-                pNotificacao.Height = pNotificacao.Height / 3;
-                panel7.Height = pNotificacao.Height;
-                btnExpand.Text = "v";
-                btnExpand.Top = 24;
-            }
-        }
-
-        private void btnFecharNotificacao_Click(object sender, EventArgs e)
-        {
-            pNotificacao.Visible = false;
-            if (pNotificacao.Height > 48)
-            {
-                btnExpand_Click(sender, e);
-            }
         }
 
         private void Nivel_de_Acesso ()

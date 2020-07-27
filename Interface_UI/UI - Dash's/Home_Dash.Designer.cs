@@ -29,9 +29,9 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Home_Dash));
             this.dtResumo = new System.Windows.Forms.DataGridView();
             this.panel3 = new System.Windows.Forms.Panel();
@@ -89,37 +89,37 @@
             this.dtResumo.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtResumo.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtResumo.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle16.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle16.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle16.Padding = new System.Windows.Forms.Padding(0, 7, 0, 7);
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtResumo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.Padding = new System.Windows.Forms.Padding(0, 7, 0, 7);
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtResumo.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
             this.dtResumo.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle17.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
-            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtResumo.DefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.Color.Black;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtResumo.DefaultCellStyle = dataGridViewCellStyle5;
             this.dtResumo.EnableHeadersVisualStyles = false;
             this.dtResumo.Location = new System.Drawing.Point(38, 398);
             this.dtResumo.MultiSelect = false;
             this.dtResumo.Name = "dtResumo";
             this.dtResumo.ReadOnly = true;
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle18.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtResumo.RowHeadersDefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtResumo.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dtResumo.RowHeadersVisible = false;
             this.dtResumo.RowTemplate.Height = 35;
             this.dtResumo.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
@@ -149,10 +149,12 @@
             this.lblNomeExecucao.Size = new System.Drawing.Size(129, 21);
             this.lblNomeExecucao.TabIndex = 15;
             this.lblNomeExecucao.Text = "Em Execução";
+            this.lblNomeExecucao.Click += new System.EventHandler(this.lblNomeExecucao_Click);
             // 
             // lblEm_Conserto
             // 
             this.lblEm_Conserto.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblEm_Conserto.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblEm_Conserto.Font = new System.Drawing.Font("Keep Calm Med", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblEm_Conserto.ForeColor = System.Drawing.Color.White;
             this.lblEm_Conserto.Location = new System.Drawing.Point(0, 143);
@@ -162,6 +164,7 @@
             this.lblEm_Conserto.TabIndex = 14;
             this.lblEm_Conserto.Text = "0";
             this.lblEm_Conserto.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblEm_Conserto.Click += new System.EventHandler(this.lblEm_Conserto_Click);
             // 
             // picServico
             // 
@@ -186,6 +189,7 @@
             // lblOrcamentoAprovado
             // 
             this.lblOrcamentoAprovado.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblOrcamentoAprovado.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblOrcamentoAprovado.Font = new System.Drawing.Font("Keep Calm Med", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOrcamentoAprovado.ForeColor = System.Drawing.Color.White;
             this.lblOrcamentoAprovado.Location = new System.Drawing.Point(0, 143);
@@ -195,6 +199,7 @@
             this.lblOrcamentoAprovado.TabIndex = 13;
             this.lblOrcamentoAprovado.Text = "0";
             this.lblOrcamentoAprovado.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblOrcamentoAprovado.Click += new System.EventHandler(this.lblOrcamentoAprovado_Click);
             // 
             // lblNomeOrcamento
             // 
@@ -207,6 +212,7 @@
             this.lblNomeOrcamento.TabIndex = 12;
             this.lblNomeOrcamento.Text = "Orçamento\r\nAprovado";
             this.lblNomeOrcamento.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNomeOrcamento.Click += new System.EventHandler(this.lblNomeOrcamento_Click);
             // 
             // picAprovado
             // 
@@ -233,15 +239,18 @@
             this.pRed.Controls.Add(this.lblAberto);
             this.pRed.Controls.Add(this.lblNomeAberto);
             this.pRed.Controls.Add(this.picAberto);
+            this.pRed.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pRed.Location = new System.Drawing.Point(132, 85);
             this.pRed.Name = "pRed";
             this.pRed.Size = new System.Drawing.Size(131, 177);
             this.pRed.TabIndex = 38;
+            this.pRed.Click += new System.EventHandler(this.pRed_Click);
             // 
             // lblAberto
             // 
             this.lblAberto.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.lblAberto.BackColor = System.Drawing.Color.Transparent;
+            this.lblAberto.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblAberto.Font = new System.Drawing.Font("Keep Calm Med", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAberto.ForeColor = System.Drawing.Color.White;
             this.lblAberto.Location = new System.Drawing.Point(0, 143);
@@ -251,6 +260,7 @@
             this.lblAberto.TabIndex = 12;
             this.lblAberto.Text = "0";
             this.lblAberto.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblAberto.Click += new System.EventHandler(this.lblAberto_Click);
             // 
             // lblNomeAberto
             // 
@@ -263,6 +273,7 @@
             this.lblNomeAberto.Size = new System.Drawing.Size(109, 21);
             this.lblNomeAberto.TabIndex = 15;
             this.lblNomeAberto.Text = "Em Aberto";
+            this.lblNomeAberto.Click += new System.EventHandler(this.lblNomeAberto_Click);
             // 
             // picAberto
             // 
@@ -319,7 +330,7 @@
             this.btnAtualizar_Orcamento.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnAtualizar_Orcamento.ImageIndex = 1;
             this.btnAtualizar_Orcamento.ImageList = this.imgsButton;
-            this.btnAtualizar_Orcamento.Location = new System.Drawing.Point(260, 320);
+            this.btnAtualizar_Orcamento.Location = new System.Drawing.Point(257, 320);
             this.btnAtualizar_Orcamento.Name = "btnAtualizar_Orcamento";
             this.btnAtualizar_Orcamento.Padding = new System.Windows.Forms.Padding(10, 0, 0, 0);
             this.btnAtualizar_Orcamento.Size = new System.Drawing.Size(195, 48);
@@ -340,7 +351,7 @@
             this.ckbResumo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckbResumo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ckbResumo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.ckbResumo.Location = new System.Drawing.Point(483, 322);
+            this.ckbResumo.Location = new System.Drawing.Point(476, 322);
             this.ckbResumo.Name = "ckbResumo";
             this.ckbResumo.Size = new System.Drawing.Size(256, 46);
             this.ckbResumo.TabIndex = 34;
@@ -359,6 +370,7 @@
             // lblAprovacao
             // 
             this.lblAprovacao.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblAprovacao.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblAprovacao.Font = new System.Drawing.Font("Keep Calm Med", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblAprovacao.ForeColor = System.Drawing.Color.White;
             this.lblAprovacao.Location = new System.Drawing.Point(0, 143);
@@ -368,6 +380,7 @@
             this.lblAprovacao.TabIndex = 13;
             this.lblAprovacao.Text = "0";
             this.lblAprovacao.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblAprovacao.Click += new System.EventHandler(this.lblAprovacao_Click);
             // 
             // lblNomeAprovacao
             // 
@@ -380,6 +393,7 @@
             this.lblNomeAprovacao.TabIndex = 12;
             this.lblNomeAprovacao.Text = "Aguardando\r\nAprovação";
             this.lblNomeAprovacao.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.lblNomeAprovacao.Click += new System.EventHandler(this.lblNomeAprovacao_Click);
             // 
             // picAguardando
             // 
@@ -411,10 +425,12 @@
             this.lblNomeRetirar.Size = new System.Drawing.Size(94, 21);
             this.lblNomeRetirar.TabIndex = 15;
             this.lblNomeRetirar.Text = "A Retirar";
+            this.lblNomeRetirar.Click += new System.EventHandler(this.lblNomeRetirar_Click);
             // 
             // lblRetirar
             // 
             this.lblRetirar.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.lblRetirar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblRetirar.Font = new System.Drawing.Font("Keep Calm Med", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRetirar.ForeColor = System.Drawing.Color.Gray;
             this.lblRetirar.Location = new System.Drawing.Point(0, 143);
@@ -424,6 +440,7 @@
             this.lblRetirar.TabIndex = 12;
             this.lblRetirar.Text = "0";
             this.lblRetirar.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblRetirar.Click += new System.EventHandler(this.lblRetirar_Click);
             // 
             // picRetirar
             // 
@@ -443,10 +460,12 @@
             this.pOrange.Controls.Add(this.lblAprovacao);
             this.pOrange.Controls.Add(this.lblNomeAprovacao);
             this.pOrange.Controls.Add(this.picAguardando);
+            this.pOrange.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pOrange.Location = new System.Drawing.Point(317, 85);
             this.pOrange.Name = "pOrange";
             this.pOrange.Size = new System.Drawing.Size(131, 177);
             this.pOrange.TabIndex = 39;
+            this.pOrange.Click += new System.EventHandler(this.pOrange_Click);
             // 
             // pYellow
             // 
@@ -454,10 +473,12 @@
             this.pYellow.Controls.Add(this.lblOrcamentoAprovado);
             this.pYellow.Controls.Add(this.lblNomeOrcamento);
             this.pYellow.Controls.Add(this.picAprovado);
+            this.pYellow.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pYellow.Location = new System.Drawing.Point(503, 85);
             this.pYellow.Name = "pYellow";
             this.pYellow.Size = new System.Drawing.Size(131, 177);
             this.pYellow.TabIndex = 40;
+            this.pYellow.Click += new System.EventHandler(this.pYellow_Click);
             // 
             // pGreen
             // 
@@ -465,10 +486,12 @@
             this.pGreen.Controls.Add(this.lblEm_Conserto);
             this.pGreen.Controls.Add(this.lblNomeExecucao);
             this.pGreen.Controls.Add(this.picServico);
+            this.pGreen.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pGreen.Location = new System.Drawing.Point(690, 85);
             this.pGreen.Name = "pGreen";
             this.pGreen.Size = new System.Drawing.Size(131, 177);
             this.pGreen.TabIndex = 41;
+            this.pGreen.Click += new System.EventHandler(this.pGreen_Click);
             // 
             // pGray
             // 
@@ -476,10 +499,12 @@
             this.pGray.Controls.Add(this.lblRetirar);
             this.pGray.Controls.Add(this.lblNomeRetirar);
             this.pGray.Controls.Add(this.picRetirar);
+            this.pGray.Cursor = System.Windows.Forms.Cursors.Hand;
             this.pGray.Location = new System.Drawing.Point(874, 85);
             this.pGray.Name = "pGray";
             this.pGray.Size = new System.Drawing.Size(131, 177);
             this.pGray.TabIndex = 42;
+            this.pGray.Click += new System.EventHandler(this.pGray_Click);
             // 
             // imgsBrancas
             // 

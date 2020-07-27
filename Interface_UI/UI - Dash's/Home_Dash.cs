@@ -190,6 +190,7 @@ namespace Interface_UI
             dtResumo.DataSource = hdBLL.Encher_Tabela_Resumo_DAL();
             dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             dtResumo.ClearSelection();
+            dtResumo.Columns[4].Width = 300;
         }
 
         public void desabilitar_botoes()
@@ -412,8 +413,6 @@ namespace Interface_UI
             instancia_servico.dtServicos.Columns.Clear();
             instancia_servico.dtServicos.DataSource = osBLL.Encher_Tabela_ServicosDAL(Convert.ToInt32(orcamento.Id));
                         
-            //Reajustando o tamanho das colunas da datatable serviços.
-            //instancia_servico.dtServicos.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             instancia_servico.dtServicos.Columns[1].Width = 450;
 
             //Variaveis para a soma do valor total.
@@ -490,14 +489,12 @@ namespace Interface_UI
             Home_Dash_BLL hdbll = new Home_Dash_BLL();
             if (ckbResumo.Checked == true)
             {                
-                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_FinalizadosDAL();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_FinalizadosDAL();               
                 TurnOffColors();
             }
             if (ckbResumo.Checked == false)
             {
-                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_DAL();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_DAL();               
                 TurnOnColors();
             }
             dtResumo.ClearSelection();
@@ -513,8 +510,7 @@ namespace Interface_UI
             {
                 Home_Dash_BLL hdbll = new Home_Dash_BLL();
                 dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aberto");
-                dtResumo.ClearSelection();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtResumo.ClearSelection();               
                 ckbResumo.Checked = false;
                 changeColor(pRed);
             }
@@ -528,8 +524,7 @@ namespace Interface_UI
             {
                 Home_Dash_BLL hdbll = new Home_Dash_BLL();
                 dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Aguardando Aprovação");
-                dtResumo.ClearSelection();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtResumo.ClearSelection();               
                 ckbResumo.Checked = false;
                 changeColor(pOrange);
                 desabilitar_botoes();
@@ -543,8 +538,7 @@ namespace Interface_UI
             {
                 Home_Dash_BLL hdbll = new Home_Dash_BLL();
                 dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Orçamento Aprovado");
-                dtResumo.ClearSelection();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtResumo.ClearSelection();              
                 ckbResumo.Checked = false;
                 changeColor(pYellow);
                 desabilitar_botoes();
@@ -558,8 +552,7 @@ namespace Interface_UI
             {
                 Home_Dash_BLL hdbll = new Home_Dash_BLL();
                 dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_Icone_emExecucaoDAL();
-                dtResumo.ClearSelection();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtResumo.ClearSelection();               
                 ckbResumo.Checked = false;
                 changeColor(pGreen);
                 desabilitar_botoes();
@@ -573,8 +566,7 @@ namespace Interface_UI
             {
                 Home_Dash_BLL hdbll = new Home_Dash_BLL();
                 dtResumo.DataSource = hdbll.Encher_Tabela_Resumo_IconesDAL("Concluído - A Retirar");
-                dtResumo.ClearSelection();
-                dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+                dtResumo.ClearSelection();               
                 ckbResumo.Checked = false;
                 changeColor(pGray);
                 desabilitar_botoes();
@@ -626,6 +618,81 @@ namespace Interface_UI
         private void dtResumo_SelectionChanged(object sender, EventArgs e)
         {
             dtResumo_Click(sender, e);
+        }
+
+        private void lblOrcamentoAprovado_Click(object sender, EventArgs e)
+        {
+           picAprovado_Click(sender, e);
+        }
+
+        private void pYellow_Click(object sender, EventArgs e)
+        {
+            picAprovado_Click(sender, e);
+        }
+
+        private void lblAberto_Click(object sender, EventArgs e)
+        {
+            picAberto_Click(sender, e);
+        }
+
+        private void pRed_Click(object sender, EventArgs e)
+        {
+            picAberto_Click(sender, e);
+        }
+
+        private void lblAprovacao_Click(object sender, EventArgs e)
+        {
+            picAguardando_Click(sender, e);
+        }
+
+        private void pOrange_Click(object sender, EventArgs e)
+        {
+            picAguardando_Click(sender, e);
+        }
+
+        private void pGreen_Click(object sender, EventArgs e)
+        {
+            picServico_Click(sender, e);
+        }
+
+        private void lblRetirar_Click(object sender, EventArgs e)
+        {
+            picRetirar_Click(sender, e);
+        }
+
+        private void pGray_Click(object sender, EventArgs e)
+        {
+            picRetirar_Click(sender, e);
+        }
+
+        private void lblEm_Conserto_Click(object sender, EventArgs e)
+        {
+            picServico_Click(sender, e);
+        }
+
+        private void lblNomeAberto_Click(object sender, EventArgs e)
+        {
+            picAberto_Click(sender, e);
+        }
+
+        private void lblNomeAprovacao_Click(object sender, EventArgs e)
+        {
+            picAguardando_Click(sender, e);
+        }
+
+        private void lblNomeOrcamento_Click(object sender, EventArgs e)
+        {
+            picAprovado_Click(sender, e);
+        }
+
+        private void lblNomeExecucao_Click(object sender, EventArgs e)
+        {
+            picServico_Click(sender, e);
+        }
+
+        private void lblNomeRetirar_Click(object sender, EventArgs e)
+        {
+            picRetirar_Click(sender, e);
         }
     }
 }

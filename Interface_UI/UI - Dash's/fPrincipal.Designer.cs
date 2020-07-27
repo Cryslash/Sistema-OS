@@ -32,56 +32,46 @@
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(fPrincipal));
             this.pLeftBar = new System.Windows.Forms.Panel();
             this.lbMarcador = new System.Windows.Forms.Panel();
-            this.btnLogin = new System.Windows.Forms.Button();
-            this.lblNivel = new System.Windows.Forms.Label();
-            this.lblUser = new System.Windows.Forms.Label();
             this.btnInicio = new System.Windows.Forms.Button();
             this.panel4 = new System.Windows.Forms.Panel();
             this.btnMenu = new System.Windows.Forms.Button();
             this.lblNome_Empresa_1 = new System.Windows.Forms.Label();
-            this.btnConfig = new System.Windows.Forms.Button();
             this.btnRelatorio = new System.Windows.Forms.Button();
             this.btnOS = new System.Windows.Forms.Button();
             this.btnCliente = new System.Windows.Forms.Button();
             this.pDashArea = new System.Windows.Forms.Panel();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.btnLogin = new System.Windows.Forms.Button();
+            this.btnConfig = new System.Windows.Forms.Button();
             this.panel3 = new System.Windows.Forms.Panel();
-            this.btnMaximizar = new System.Windows.Forms.Button();
-            this.btnFechar = new System.Windows.Forms.Button();
-            this.btnMinimizar = new System.Windows.Forms.Button();
             this.lblNome_Empresa_2 = new System.Windows.Forms.Label();
             this.pRightBar = new System.Windows.Forms.Panel();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.tbPesquisa = new System.Windows.Forms.MaskedTextBox();
-            this.pNotificacao = new System.Windows.Forms.Panel();
-            this.lblMensagem = new System.Windows.Forms.Label();
-            this.lblTitulo = new System.Windows.Forms.Label();
-            this.btnExpand = new System.Windows.Forms.Label();
-            this.panel7 = new System.Windows.Forms.Panel();
-            this.btnFecharNotificacao = new System.Windows.Forms.Button();
             this.cklbPesquisar = new System.Windows.Forms.CheckedListBox();
             this.btnLimpar_Pesquisa = new System.Windows.Forms.Button();
             this.btnNotificacoes = new System.Windows.Forms.Button();
             this.btnPesquisa = new System.Windows.Forms.Button();
             this.Atualizador = new Updater.Updater();
+            this.pTopButtons = new System.Windows.Forms.Panel();
+            this.lblNivel = new System.Windows.Forms.Label();
+            this.lblUser = new System.Windows.Forms.Label();
+            this.btnFechar = new System.Windows.Forms.Button();
+            this.btnMinimizar = new System.Windows.Forms.Button();
             this.pLeftBar.SuspendLayout();
             this.panel4.SuspendLayout();
             this.panel3.SuspendLayout();
             this.pRightBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            this.pNotificacao.SuspendLayout();
+            this.pTopButtons.SuspendLayout();
             this.SuspendLayout();
             // 
             // pLeftBar
             // 
             this.pLeftBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
             this.pLeftBar.Controls.Add(this.lbMarcador);
-            this.pLeftBar.Controls.Add(this.btnLogin);
-            this.pLeftBar.Controls.Add(this.lblNivel);
-            this.pLeftBar.Controls.Add(this.lblUser);
             this.pLeftBar.Controls.Add(this.btnInicio);
             this.pLeftBar.Controls.Add(this.panel4);
-            this.pLeftBar.Controls.Add(this.btnConfig);
             this.pLeftBar.Controls.Add(this.btnRelatorio);
             this.pLeftBar.Controls.Add(this.btnOS);
             this.pLeftBar.Controls.Add(this.btnCliente);
@@ -99,50 +89,6 @@
             this.lbMarcador.Name = "lbMarcador";
             this.lbMarcador.Size = new System.Drawing.Size(5, 48);
             this.lbMarcador.TabIndex = 17;
-            // 
-            // btnLogin
-            // 
-            this.btnLogin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnLogin.FlatAppearance.BorderSize = 0;
-            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogin.Font = new System.Drawing.Font("Constantia", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnLogin.ForeColor = System.Drawing.Color.White;
-            this.btnLogin.Image = ((System.Drawing.Image)(resources.GetObject("btnLogin.Image")));
-            this.btnLogin.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnLogin.Location = new System.Drawing.Point(0, 650);
-            this.btnLogin.Name = "btnLogin";
-            this.btnLogin.Size = new System.Drawing.Size(46, 48);
-            this.btnLogin.TabIndex = 16;
-            this.toolTip1.SetToolTip(this.btnLogin, "Fazer LogOff, Trocar usuário.");
-            this.btnLogin.UseVisualStyleBackColor = false;
-            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
-            this.btnLogin.MouseHover += new System.EventHandler(this.btnLogin_MouseHover);
-            // 
-            // lblNivel
-            // 
-            this.lblNivel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblNivel.AutoSize = true;
-            this.lblNivel.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNivel.ForeColor = System.Drawing.Color.Transparent;
-            this.lblNivel.Location = new System.Drawing.Point(54, 680);
-            this.lblNivel.Name = "lblNivel";
-            this.lblNivel.Size = new System.Drawing.Size(98, 17);
-            this.lblNivel.TabIndex = 11;
-            this.lblNivel.Text = "administrador";
-            // 
-            // lblUser
-            // 
-            this.lblUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.lblUser.AutoSize = true;
-            this.lblUser.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUser.ForeColor = System.Drawing.Color.Transparent;
-            this.lblUser.Location = new System.Drawing.Point(52, 657);
-            this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(75, 22);
-            this.lblUser.TabIndex = 10;
-            this.lblUser.Text = "Usuário";
             // 
             // btnInicio
             // 
@@ -203,29 +149,6 @@
             this.lblNome_Empresa_1.Size = new System.Drawing.Size(147, 33);
             this.lblNome_Empresa_1.TabIndex = 5;
             this.lblNome_Empresa_1.Text = "CL Informática";
-            // 
-            // btnConfig
-            // 
-            this.btnConfig.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Bottom | System.Windows.Forms.AnchorStyles.Left)));
-            this.btnConfig.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.btnConfig.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnConfig.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnConfig.FlatAppearance.BorderSize = 0;
-            this.btnConfig.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnConfig.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnConfig.ForeColor = System.Drawing.Color.White;
-            this.btnConfig.Image = ((System.Drawing.Image)(resources.GetObject("btnConfig.Image")));
-            this.btnConfig.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnConfig.Location = new System.Drawing.Point(-1, 704);
-            this.btnConfig.Name = "btnConfig";
-            this.btnConfig.Size = new System.Drawing.Size(190, 48);
-            this.btnConfig.TabIndex = 4;
-            this.btnConfig.Text = "       Configurações";
-            this.btnConfig.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.toolTip1.SetToolTip(this.btnConfig, "Configurações gerais do sistema.");
-            this.btnConfig.UseVisualStyleBackColor = false;
-            this.btnConfig.Click += new System.EventHandler(this.btnConfig_Click);
-            this.btnConfig.MouseHover += new System.EventHandler(this.btnConfig_MouseHover);
             // 
             // btnRelatorio
             // 
@@ -306,12 +229,50 @@
             this.toolTip1.ToolTipIcon = System.Windows.Forms.ToolTipIcon.Info;
             this.toolTip1.ToolTipTitle = "Info.";
             // 
+            // btnLogin
+            // 
+            this.btnLogin.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnLogin.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.btnLogin.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnLogin.FlatAppearance.BorderSize = 0;
+            this.btnLogin.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnLogin.Font = new System.Drawing.Font("Constantia", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogin.ForeColor = System.Drawing.Color.White;
+            this.btnLogin.Image = ((System.Drawing.Image)(resources.GetObject("btnLogin.Image")));
+            this.btnLogin.Location = new System.Drawing.Point(419, 7);
+            this.btnLogin.Name = "btnLogin";
+            this.btnLogin.Size = new System.Drawing.Size(48, 48);
+            this.btnLogin.TabIndex = 24;
+            this.toolTip1.SetToolTip(this.btnLogin, "Fazer LogOff, Trocar usuário.");
+            this.btnLogin.UseVisualStyleBackColor = false;
+            this.btnLogin.Click += new System.EventHandler(this.btnLogin_Click);
+            this.btnLogin.MouseHover += new System.EventHandler(this.btnLogin_MouseHover);
+            // 
+            // btnConfig
+            // 
+            this.btnConfig.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnConfig.AutoSize = true;
+            this.btnConfig.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.btnConfig.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnConfig.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnConfig.FlatAppearance.BorderSize = 0;
+            this.btnConfig.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnConfig.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnConfig.ForeColor = System.Drawing.Color.White;
+            this.btnConfig.Image = ((System.Drawing.Image)(resources.GetObject("btnConfig.Image")));
+            this.btnConfig.Location = new System.Drawing.Point(473, 7);
+            this.btnConfig.Name = "btnConfig";
+            this.btnConfig.Size = new System.Drawing.Size(48, 48);
+            this.btnConfig.TabIndex = 23;
+            this.btnConfig.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.toolTip1.SetToolTip(this.btnConfig, "Configurações gerais do sistema.");
+            this.btnConfig.UseVisualStyleBackColor = false;
+            this.btnConfig.Click += new System.EventHandler(this.btnConfig_Click);
+            this.btnConfig.MouseHover += new System.EventHandler(this.btnConfig_MouseHover);
+            // 
             // panel3
             // 
             this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.panel3.Controls.Add(this.btnMaximizar);
-            this.panel3.Controls.Add(this.btnFechar);
-            this.panel3.Controls.Add(this.btnMinimizar);
             this.panel3.Controls.Add(this.lblNome_Empresa_2);
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(189, 0);
@@ -321,54 +282,11 @@
             this.panel3.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseDown);
             this.panel3.MouseMove += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseMove);
             // 
-            // btnMaximizar
-            // 
-            this.btnMaximizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnMaximizar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.btnMaximizar.FlatAppearance.BorderSize = 0;
-            this.btnMaximizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMaximizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMaximizar.Image")));
-            this.btnMaximizar.Location = new System.Drawing.Point(1084, 23);
-            this.btnMaximizar.Name = "btnMaximizar";
-            this.btnMaximizar.Size = new System.Drawing.Size(17, 17);
-            this.btnMaximizar.TabIndex = 4;
-            this.btnMaximizar.UseVisualStyleBackColor = false;
-            this.btnMaximizar.Visible = false;
-            this.btnMaximizar.Click += new System.EventHandler(this.btnMaximizar_Click);
-            // 
-            // btnFechar
-            // 
-            this.btnFechar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnFechar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.btnFechar.FlatAppearance.BorderSize = 0;
-            this.btnFechar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFechar.Image = ((System.Drawing.Image)(resources.GetObject("btnFechar.Image")));
-            this.btnFechar.Location = new System.Drawing.Point(1143, 23);
-            this.btnFechar.Name = "btnFechar";
-            this.btnFechar.Size = new System.Drawing.Size(17, 17);
-            this.btnFechar.TabIndex = 3;
-            this.btnFechar.UseVisualStyleBackColor = false;
-            this.btnFechar.Click += new System.EventHandler(this.btnFechar_Click);
-            // 
-            // btnMinimizar
-            // 
-            this.btnMinimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
-            this.btnMinimizar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.btnMinimizar.FlatAppearance.BorderSize = 0;
-            this.btnMinimizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMinimizar.Image")));
-            this.btnMinimizar.Location = new System.Drawing.Point(1115, 23);
-            this.btnMinimizar.Name = "btnMinimizar";
-            this.btnMinimizar.Size = new System.Drawing.Size(17, 17);
-            this.btnMinimizar.TabIndex = 2;
-            this.btnMinimizar.UseVisualStyleBackColor = false;
-            this.btnMinimizar.Click += new System.EventHandler(this.btnMinimizar_Click);
-            // 
             // lblNome_Empresa_2
             // 
             this.lblNome_Empresa_2.AutoSize = true;
             this.lblNome_Empresa_2.Font = new System.Drawing.Font("Mistral", 26.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNome_Empresa_2.ForeColor = System.Drawing.SystemColors.ControlDarkDark;
+            this.lblNome_Empresa_2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
             this.lblNome_Empresa_2.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.lblNome_Empresa_2.Location = new System.Drawing.Point(16, 11);
             this.lblNome_Empresa_2.Name = "lblNome_Empresa_2";
@@ -383,7 +301,6 @@
             this.pRightBar.BackgroundImageLayout = System.Windows.Forms.ImageLayout.None;
             this.pRightBar.Controls.Add(this.pictureBox1);
             this.pRightBar.Controls.Add(this.tbPesquisa);
-            this.pRightBar.Controls.Add(this.pNotificacao);
             this.pRightBar.Controls.Add(this.cklbPesquisar);
             this.pRightBar.Controls.Add(this.btnLimpar_Pesquisa);
             this.pRightBar.Controls.Add(this.btnNotificacoes);
@@ -399,7 +316,7 @@
             // 
             this.pictureBox1.BackColor = System.Drawing.Color.Transparent;
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(120, 83);
+            this.pictureBox1.Location = new System.Drawing.Point(127, 71);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(24, 24);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -412,7 +329,8 @@
             this.tbPesquisa.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbPesquisa.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbPesquisa.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbPesquisa.Location = new System.Drawing.Point(11, 120);
+            this.tbPesquisa.Location = new System.Drawing.Point(11, 113);
+            this.tbPesquisa.MinimumSize = new System.Drawing.Size(0, 25);
             this.tbPesquisa.Name = "tbPesquisa";
             this.tbPesquisa.Size = new System.Drawing.Size(158, 24);
             this.tbPesquisa.TabIndex = 26;
@@ -423,87 +341,6 @@
             this.tbPesquisa.Enter += new System.EventHandler(this.tbPesquisa_Enter);
             this.tbPesquisa.Leave += new System.EventHandler(this.tbPesquisa_Leave);
             // 
-            // pNotificacao
-            // 
-            this.pNotificacao.BackColor = System.Drawing.Color.Transparent;
-            this.pNotificacao.Controls.Add(this.lblMensagem);
-            this.pNotificacao.Controls.Add(this.lblTitulo);
-            this.pNotificacao.Controls.Add(this.btnExpand);
-            this.pNotificacao.Controls.Add(this.panel7);
-            this.pNotificacao.Controls.Add(this.btnFecharNotificacao);
-            this.pNotificacao.Font = new System.Drawing.Font("Calibri", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pNotificacao.Location = new System.Drawing.Point(3, 227);
-            this.pNotificacao.Name = "pNotificacao";
-            this.pNotificacao.Size = new System.Drawing.Size(183, 48);
-            this.pNotificacao.TabIndex = 25;
-            this.pNotificacao.Visible = false;
-            this.pNotificacao.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
-            this.pNotificacao.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
-            // 
-            // lblMensagem
-            // 
-            this.lblMensagem.AutoSize = true;
-            this.lblMensagem.Font = new System.Drawing.Font("Century Gothic", 9F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMensagem.Location = new System.Drawing.Point(10, 33);
-            this.lblMensagem.Name = "lblMensagem";
-            this.lblMensagem.Size = new System.Drawing.Size(152, 17);
-            this.lblMensagem.TabIndex = 28;
-            this.lblMensagem.Text = "O Sistema foi atualizado";
-            this.lblMensagem.Visible = false;
-            this.lblMensagem.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
-            this.lblMensagem.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
-            // 
-            // lblTitulo
-            // 
-            this.lblTitulo.AutoSize = true;
-            this.lblTitulo.Font = new System.Drawing.Font("Keep Calm Med", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblTitulo.Location = new System.Drawing.Point(38, 9);
-            this.lblTitulo.Name = "lblTitulo";
-            this.lblTitulo.Size = new System.Drawing.Size(94, 19);
-            this.lblTitulo.TabIndex = 27;
-            this.lblTitulo.Text = "Atualização";
-            this.lblTitulo.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
-            this.lblTitulo.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
-            // 
-            // btnExpand
-            // 
-            this.btnExpand.AutoSize = true;
-            this.btnExpand.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnExpand.Font = new System.Drawing.Font("Calibri", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnExpand.Location = new System.Drawing.Point(166, 26);
-            this.btnExpand.Name = "btnExpand";
-            this.btnExpand.Size = new System.Drawing.Size(15, 18);
-            this.btnExpand.TabIndex = 26;
-            this.btnExpand.Text = "v";
-            this.btnExpand.Click += new System.EventHandler(this.btnExpand_Click);
-            this.btnExpand.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
-            this.btnExpand.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
-            // 
-            // panel7
-            // 
-            this.panel7.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(247)))), ((int)(((byte)(82)))), ((int)(((byte)(68)))));
-            this.panel7.Location = new System.Drawing.Point(0, 0);
-            this.panel7.Name = "panel7";
-            this.panel7.Size = new System.Drawing.Size(6, 48);
-            this.panel7.TabIndex = 25;
-            // 
-            // btnFecharNotificacao
-            // 
-            this.btnFecharNotificacao.BackColor = System.Drawing.Color.Transparent;
-            this.btnFecharNotificacao.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnFecharNotificacao.BackgroundImage")));
-            this.btnFecharNotificacao.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.btnFecharNotificacao.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnFecharNotificacao.FlatAppearance.BorderSize = 0;
-            this.btnFecharNotificacao.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnFecharNotificacao.Location = new System.Drawing.Point(166, 2);
-            this.btnFecharNotificacao.Name = "btnFecharNotificacao";
-            this.btnFecharNotificacao.Size = new System.Drawing.Size(15, 15);
-            this.btnFecharNotificacao.TabIndex = 24;
-            this.btnFecharNotificacao.UseVisualStyleBackColor = false;
-            this.btnFecharNotificacao.Click += new System.EventHandler(this.btnFecharNotificacao_Click);
-            this.btnFecharNotificacao.MouseEnter += new System.EventHandler(this.pNotificacao_MouseEnter);
-            this.btnFecharNotificacao.MouseLeave += new System.EventHandler(this.pNotificacao_MouseLeave);
-            // 
             // cklbPesquisar
             // 
             this.cklbPesquisar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
@@ -511,13 +348,14 @@
             this.cklbPesquisar.CheckOnClick = true;
             this.cklbPesquisar.ColumnWidth = 51;
             this.cklbPesquisar.Font = new System.Drawing.Font("Century Gothic", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cklbPesquisar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             this.cklbPesquisar.FormattingEnabled = true;
             this.cklbPesquisar.Items.AddRange(new object[] {
             "OS"});
-            this.cklbPesquisar.Location = new System.Drawing.Point(52, 67);
+            this.cklbPesquisar.Location = new System.Drawing.Point(52, 58);
             this.cklbPesquisar.MultiColumn = true;
             this.cklbPesquisar.Name = "cklbPesquisar";
-            this.cklbPesquisar.Size = new System.Drawing.Size(132, 32);
+            this.cklbPesquisar.Size = new System.Drawing.Size(132, 28);
             this.cklbPesquisar.TabIndex = 24;
             this.cklbPesquisar.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.cklbPesquisar_ItemCheck);
             this.cklbPesquisar.SelectedIndexChanged += new System.EventHandler(this.cklbPesquisar_SelectedIndexChanged);
@@ -530,7 +368,7 @@
             this.btnLimpar_Pesquisa.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLimpar_Pesquisa.FlatAppearance.BorderSize = 0;
             this.btnLimpar_Pesquisa.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLimpar_Pesquisa.Location = new System.Drawing.Point(169, 126);
+            this.btnLimpar_Pesquisa.Location = new System.Drawing.Point(169, 116);
             this.btnLimpar_Pesquisa.Name = "btnLimpar_Pesquisa";
             this.btnLimpar_Pesquisa.Size = new System.Drawing.Size(15, 15);
             this.btnLimpar_Pesquisa.TabIndex = 23;
@@ -566,7 +404,7 @@
             this.btnPesquisa.ForeColor = System.Drawing.Color.White;
             this.btnPesquisa.Image = ((System.Drawing.Image)(resources.GetObject("btnPesquisa.Image")));
             this.btnPesquisa.ImageAlign = System.Drawing.ContentAlignment.MiddleLeft;
-            this.btnPesquisa.Location = new System.Drawing.Point(0, 59);
+            this.btnPesquisa.Location = new System.Drawing.Point(0, 47);
             this.btnPesquisa.Name = "btnPesquisa";
             this.btnPesquisa.Size = new System.Drawing.Size(46, 48);
             this.btnPesquisa.TabIndex = 15;
@@ -577,12 +415,85 @@
             // 
             this.Atualizador.UpdateUrl = "https://sisos-atualizacao.000webhostapp.com/Atualização/UpdateInfo.dat";
             // 
+            // pTopButtons
+            // 
+            this.pTopButtons.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.pTopButtons.Controls.Add(this.btnLogin);
+            this.pTopButtons.Controls.Add(this.btnConfig);
+            this.pTopButtons.Controls.Add(this.lblNivel);
+            this.pTopButtons.Controls.Add(this.lblUser);
+            this.pTopButtons.Controls.Add(this.btnFechar);
+            this.pTopButtons.Controls.Add(this.btnMinimizar);
+            this.pTopButtons.Location = new System.Drawing.Point(767, 0);
+            this.pTopButtons.Name = "pTopButtons";
+            this.pTopButtons.Size = new System.Drawing.Size(592, 62);
+            this.pTopButtons.TabIndex = 20;
+            this.pTopButtons.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseDown);
+            this.pTopButtons.MouseMove += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseMove);
+            // 
+            // lblNivel
+            // 
+            this.lblNivel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblNivel.Font = new System.Drawing.Font("Century Gothic", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblNivel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.lblNivel.Location = new System.Drawing.Point(315, 33);
+            this.lblNivel.Name = "lblNivel";
+            this.lblNivel.Size = new System.Drawing.Size(98, 17);
+            this.lblNivel.TabIndex = 22;
+            this.lblNivel.Text = "administrador";
+            this.lblNivel.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            // 
+            // lblUser
+            // 
+            this.lblUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblUser.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            this.lblUser.Location = new System.Drawing.Point(6, 12);
+            this.lblUser.Name = "lblUser";
+            this.lblUser.Size = new System.Drawing.Size(409, 22);
+            this.lblUser.TabIndex = 21;
+            this.lblUser.Text = "Usuário";
+            this.lblUser.TextAlign = System.Drawing.ContentAlignment.MiddleRight;
+            this.lblUser.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseDown);
+            this.lblUser.MouseMove += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseMove);
+            // 
+            // btnFechar
+            // 
+            this.btnFechar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnFechar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.btnFechar.Cursor = System.Windows.Forms.Cursors.Default;
+            this.btnFechar.FlatAppearance.BorderSize = 0;
+            this.btnFechar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnFechar.Font = new System.Drawing.Font("Microsoft Sans Serif", 48F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnFechar.Image = ((System.Drawing.Image)(resources.GetObject("btnFechar.Image")));
+            this.btnFechar.Location = new System.Drawing.Point(572, 3);
+            this.btnFechar.Name = "btnFechar";
+            this.btnFechar.Size = new System.Drawing.Size(17, 17);
+            this.btnFechar.TabIndex = 20;
+            this.btnFechar.UseVisualStyleBackColor = false;
+            this.btnFechar.Click += new System.EventHandler(this.btnFechar_Click);
+            // 
+            // btnMinimizar
+            // 
+            this.btnMinimizar.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.btnMinimizar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.btnMinimizar.FlatAppearance.BorderSize = 0;
+            this.btnMinimizar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnMinimizar.Image = ((System.Drawing.Image)(resources.GetObject("btnMinimizar.Image")));
+            this.btnMinimizar.Location = new System.Drawing.Point(548, 3);
+            this.btnMinimizar.Name = "btnMinimizar";
+            this.btnMinimizar.Size = new System.Drawing.Size(17, 17);
+            this.btnMinimizar.TabIndex = 19;
+            this.btnMinimizar.UseVisualStyleBackColor = false;
+            this.btnMinimizar.Click += new System.EventHandler(this.btnMinimizar_Click);
+            // 
             // fPrincipal
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.MenuBar;
             this.ClientSize = new System.Drawing.Size(1360, 768);
+            this.Controls.Add(this.pTopButtons);
             this.Controls.Add(this.pRightBar);
             this.Controls.Add(this.panel3);
             this.Controls.Add(this.pDashArea);
@@ -595,7 +506,6 @@
             this.Load += new System.EventHandler(this.fPrincipal_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.fPrincipal_KeyDown);
             this.pLeftBar.ResumeLayout(false);
-            this.pLeftBar.PerformLayout();
             this.panel4.ResumeLayout(false);
             this.panel4.PerformLayout();
             this.panel3.ResumeLayout(false);
@@ -603,8 +513,8 @@
             this.pRightBar.ResumeLayout(false);
             this.pRightBar.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            this.pNotificacao.ResumeLayout(false);
-            this.pNotificacao.PerformLayout();
+            this.pTopButtons.ResumeLayout(false);
+            this.pTopButtons.PerformLayout();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -615,37 +525,31 @@
         private System.Windows.Forms.Panel pLeftBar;
         private System.Windows.Forms.Button btnCliente;
         private System.Windows.Forms.Button btnRelatorio;
-        private System.Windows.Forms.Button btnConfig;
         private System.Windows.Forms.Label lblNome_Empresa_1;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btnMenu;
         private System.Windows.Forms.Panel panel4;
         private System.Windows.Forms.Panel panel3;
-        private System.Windows.Forms.Button btnMaximizar;
-        private System.Windows.Forms.Button btnFechar;
-        private System.Windows.Forms.Button btnMinimizar;
         private System.Windows.Forms.Label lblNome_Empresa_2;
         private System.Windows.Forms.Panel pRightBar;
         private System.Windows.Forms.PictureBox pictureBox1;
         private System.Windows.Forms.Button btnNotificacoes;
         private System.Windows.Forms.Button btnPesquisa;
         private System.Windows.Forms.Button btnLimpar_Pesquisa;
-        private System.Windows.Forms.Label lblNivel;
-        private System.Windows.Forms.Button btnLogin;
-        public System.Windows.Forms.Label lblUser;
         private System.Windows.Forms.CheckedListBox cklbPesquisar;
         public System.Windows.Forms.Button btnOS;
         public System.Windows.Forms.Panel lbMarcador;
         public System.Windows.Forms.Button btnInicio;
         public System.Windows.Forms.Panel pDashArea;
-        private System.Windows.Forms.Panel pNotificacao;
-        private System.Windows.Forms.Label btnExpand;
-        private System.Windows.Forms.Panel panel7;
-        private System.Windows.Forms.Button btnFecharNotificacao;
-        private System.Windows.Forms.Label lblMensagem;
-        private System.Windows.Forms.Label lblTitulo;
         private Updater.Updater Atualizador;
         private System.Windows.Forms.MaskedTextBox tbPesquisa;
+        private System.Windows.Forms.Panel pTopButtons;
+        private System.Windows.Forms.Button btnLogin;
+        private System.Windows.Forms.Button btnConfig;
+        private System.Windows.Forms.Label lblNivel;
+        public System.Windows.Forms.Label lblUser;
+        private System.Windows.Forms.Button btnFechar;
+        private System.Windows.Forms.Button btnMinimizar;
     }
 }
 

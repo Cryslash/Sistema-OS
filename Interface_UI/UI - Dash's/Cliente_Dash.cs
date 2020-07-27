@@ -86,7 +86,7 @@ namespace Interface_UI
             tbFone2.Enabled = true;
             tbEmail.Enabled = true;
             cbEstado.Enabled = true;
-            tbNome.Focus();
+            tbCpf.Focus();
         }
 
         private void Limpar_campos()
@@ -140,6 +140,7 @@ namespace Interface_UI
             Mostrar_Id();
             dtClientes.ClearSelection();
             dtClientes.Enabled = false;
+            limparDtOS();            
         }
 
         private void BtnCancelar_Click(object sender, EventArgs e)
@@ -148,7 +149,9 @@ namespace Interface_UI
             Desabilitar_Edicao();
             Desabilitar_Campos();
             dtClientes.ClearSelection();
-            dtClientes.Enabled = true;            
+            dtClientes.Enabled = true;
+            limparDtOS();
+            lbNomeCliente.Text = "Selecione um cliente na aba anterior.";
         }
 
         private void BtnGravar_Click(object sender, EventArgs e)
@@ -207,7 +210,7 @@ namespace Interface_UI
                                     "Mensagem do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
 
-            }
+            }            
 
             // -------- Função Gravar
             if (dtClientes.Enabled != true)
@@ -237,9 +240,50 @@ namespace Interface_UI
                                     "Mensagem do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-
+            limparDtOS();            
         }
-
+        private void btnEditar_Click(object sender, EventArgs e)
+        {
+            Habilitar_Edicao();
+            Habilitar_Campos();
+            dtClientes.Enabled = true;
+            tbId.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[0].Value);
+            tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[1].Value);
+            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);
+            string endereco = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
+            tbEndereco.Text = endereco.Substring(0, endereco.IndexOf(",")).Trim();
+            tbNumero.Text = endereco.Substring(endereco.IndexOf(",") + 1).Trim();
+            tbBairro.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[4].Value);
+            tbCidade.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[5].Value);
+            tbCep.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[6].Value);
+            cbEstado.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[7].Value);
+            tbFone.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[8].Value);
+            tbFone2.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[9].Value);
+            tbEmail.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[10].Value);
+            Corrigir_Cores();
+            limparDtOS();            
+        }
+        private void btnExcluir_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (MessageBox.Show("Excluir Cliente?", "Mensagem do Sistema",
+                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                {
+                    Clientes_BLL clienteBLL = new Clientes_BLL();
+                    clienteBLL.Excluir_ClienteDAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
+                    MessageBox.Show("Excluido com Sucesso", "Mensagem do Sistema",
+                                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    Listar_Clientes();
+                }
+            }
+            catch (Exception erro)
+            {
+                MessageBox.Show("Erro ao Excluir Cliente." + erro, "Mensagem do Sistema",
+                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            limparDtOS();            
+        }
         // --------- Buscar CEP
         public void BuscarCep(string cep)
         {
@@ -255,10 +299,10 @@ namespace Interface_UI
                         cbEstado.Text = endereco.UF;
                         tbBairro.Text = endereco.Bairro;
                         tbEndereco.Text = endereco.Rua;
-                        tbEndereco.ForeColor = Color.Black;
-                        tbBairro.ForeColor = Color.Black;
-                        tbCidade.ForeColor = Color.Black;
-                        cbEstado.ForeColor = Color.Black;
+                        tbEndereco.ForeColor = Color.FromArgb(51,51,51);
+                        tbBairro.ForeColor = Color.FromArgb(51,51,51);
+                        tbCidade.ForeColor = Color.FromArgb(51,51,51);
+                        cbEstado.ForeColor = Color.FromArgb(51,51,51);
                     }
                     else
                     {
@@ -273,8 +317,7 @@ namespace Interface_UI
         }
 
         // --------- Tab Control -------- \\
-
-        //private void MoveLine(int W, int L)
+                
         private void MoveLine(Panel p)
         {            
             pLine.Size = new Size(p.Width - 5, 5);
@@ -322,23 +365,23 @@ namespace Interface_UI
 
         private void Corrigir_Cores()
         {
-            tbId.ForeColor = Color.Black;
-            tbNome.ForeColor = Color.Black;
-            tbCpf.ForeColor = Color.Black;
-            tbEndereco.ForeColor = Color.Black;
-            tbNumero.ForeColor = Color.Black;
-            tbBairro.ForeColor = Color.Black;
-            tbCidade.ForeColor = Color.Black;
-            cbEstado.ForeColor = Color.Black;
-            tbCep.ForeColor = Color.Black;
-            tbFone.ForeColor = Color.Black;
-            tbFone2.ForeColor = Color.Black; ;
-            tbEmail.ForeColor = Color.Black;
+            tbId.ForeColor = Color.FromArgb(51,51,51);
+            tbNome.ForeColor = Color.FromArgb(51,51,51);
+            tbCpf.ForeColor = Color.FromArgb(51,51,51);
+            tbEndereco.ForeColor = Color.FromArgb(51,51,51);
+            tbNumero.ForeColor = Color.FromArgb(51,51,51);
+            tbBairro.ForeColor = Color.FromArgb(51,51,51);
+            tbCidade.ForeColor = Color.FromArgb(51,51,51);
+            cbEstado.ForeColor = Color.FromArgb(51,51,51);
+            tbCep.ForeColor = Color.FromArgb(51,51,51);
+            tbFone.ForeColor = Color.FromArgb(51,51,51);
+            tbFone2.ForeColor = Color.FromArgb(51,51,51); ;
+            tbEmail.ForeColor = Color.FromArgb(51,51,51);
         }
 
         private void TbId_Enter(object sender, EventArgs e)
         {
-            tbId.ForeColor = Color.Black;
+            tbId.ForeColor = Color.FromArgb(51,51,51);
             if (tbId.Text == " id")
             {
                 tbId.Text = "";
@@ -356,7 +399,7 @@ namespace Interface_UI
 
         private void TbNome_Enter(object sender, EventArgs e)
         {
-            tbNome.ForeColor = Color.Black;
+            tbNome.ForeColor = Color.FromArgb(51,51,51);
             if (tbNome.Text == " nome*")
             {
                 tbNome.Text = "";
@@ -374,7 +417,7 @@ namespace Interface_UI
 
         private void TbCpf_Enter(object sender, EventArgs e)
         {
-            tbCpf.ForeColor = Color.Black;
+            tbCpf.ForeColor = Color.FromArgb(51,51,51);
             if (tbCpf.Text == " cpf /cnpj")
             {
                 tbCpf.Text = "";
@@ -390,6 +433,9 @@ namespace Interface_UI
         private void TbCpf_Leave(object sender, EventArgs e)
         {
             bool isCpf = false;
+
+            if (dtClientes.Enabled == true)
+                isCpf = true;
 
             if (tbCpf.Text == "")
             {
@@ -412,7 +458,7 @@ namespace Interface_UI
 
         private void TbEndereco_Enter(object sender, EventArgs e)
         {
-            tbEndereco.ForeColor = Color.Black;
+            tbEndereco.ForeColor = Color.FromArgb(51,51,51);
             if (tbEndereco.Text == " rua")
             {
                 tbEndereco.Text = "";
@@ -430,7 +476,7 @@ namespace Interface_UI
 
         private void TbNumero_Enter(object sender, EventArgs e)
         {
-            tbNumero.ForeColor = Color.Black;
+            tbNumero.ForeColor = Color.FromArgb(51,51,51);
             if (tbNumero.Text == " nº")
             {
                 tbNumero.Text = "";
@@ -448,7 +494,7 @@ namespace Interface_UI
 
         private void TbBairro_Enter(object sender, EventArgs e)
         {
-            tbBairro.ForeColor = Color.Black;
+            tbBairro.ForeColor = Color.FromArgb(51,51,51);
             if (tbBairro.Text == " bairro")
             {
                 tbBairro.Text = "";
@@ -467,7 +513,7 @@ namespace Interface_UI
 
         private void TbCidade_Enter(object sender, EventArgs e)
         {
-            tbCidade.ForeColor = Color.Black;
+            tbCidade.ForeColor = Color.FromArgb(51,51,51);
             if (tbCidade.Text == " cidade")
             {
                 tbCidade.Text = "";
@@ -485,7 +531,7 @@ namespace Interface_UI
 
         private void TbCep_Enter(object sender, EventArgs e)
         {
-            tbCep.ForeColor = Color.Black;
+            tbCep.ForeColor = Color.FromArgb(51,51,51);
             if (tbCep.Text == " cep")
             {
                 tbCep.Text = "";
@@ -510,7 +556,7 @@ namespace Interface_UI
 
         private void TbFone_Enter(object sender, EventArgs e)
         {
-            tbFone.ForeColor = Color.Black;
+            tbFone.ForeColor = Color.FromArgb(51,51,51);
             if (tbFone.Text == " fone*")
             {
                 tbFone.Text = "";
@@ -549,7 +595,7 @@ namespace Interface_UI
 
         private void TbFone2_Enter(object sender, EventArgs e)
         {
-            tbFone2.ForeColor = Color.Black;
+            tbFone2.ForeColor = Color.FromArgb(51,51,51);
             if (tbFone2.Text == " fone 2")
             {
                 tbFone2.Text = "";
@@ -588,7 +634,7 @@ namespace Interface_UI
 
         private void TbEmail_Enter(object sender, EventArgs e)
         {
-            tbEmail.ForeColor = Color.Black;
+            tbEmail.ForeColor = Color.FromArgb(51,51,51);
             if (tbEmail.Text == " e-mail")
             {
                 tbEmail.Text = "";
@@ -606,7 +652,7 @@ namespace Interface_UI
 
         private void cbEstado_Enter(object sender, EventArgs e)
         {
-            cbEstado.ForeColor = Color.Black;
+            cbEstado.ForeColor = Color.FromArgb(51,51,51);
             if (cbEstado.Text == " uf")
             {
                 cbEstado.Text = "";
@@ -647,47 +693,21 @@ namespace Interface_UI
                 dtOS.Columns[4].Width = 250;
             }
         }
-
-        private void btnExcluir_Click(object sender, EventArgs e)
+        
+        private void limparDtOS()
         {
-            try
+            for (int i = 0; i < dtOS.RowCount; i++)
             {
-                if (MessageBox.Show("Excluir Cliente?", "Mensagem do Sistema",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                {
-                    Clientes_BLL clienteBLL = new Clientes_BLL();
-                    clienteBLL.Excluir_ClienteDAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
-                    MessageBox.Show("Excluido com Sucesso", "Mensagem do Sistema",
-                                     MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Listar_Clientes();
-                }
-            }
-            catch (Exception erro)
-            {
-                MessageBox.Show("Erro ao Excluir Cliente." + erro, "Mensagem do Sistema",
-                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+                dtOS.Rows[i].DataGridView.Columns.Clear();
             }
         }
 
-        private void btnEditar_Click(object sender, EventArgs e)
+        private void limparDtDescricaoOS()
         {
-            Habilitar_Edicao();
-            Habilitar_Campos();
-            dtClientes.Enabled = true;
-            tbId.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[0].Value);
-            tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[1].Value);
-            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);
-            string endereco = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
-            tbEndereco.Text = endereco.Substring(0, endereco.IndexOf(",")).Trim();
-            tbNumero.Text = endereco.Substring(endereco.IndexOf(",") + 1).Trim();
-            tbBairro.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[4].Value);
-            tbCidade.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[5].Value);
-            tbCep.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[6].Value);
-            cbEstado.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[7].Value);
-            tbFone.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[8].Value);
-            tbFone2.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[9].Value);
-            tbEmail.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[10].Value);
-            Corrigir_Cores();
+            for (int i = 0; i < dtDescricaoOS.RowCount; i++)
+            {
+                dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
+            }            
         }
 
         private void tabPage1_MouseClick(object sender, MouseEventArgs e)
@@ -700,31 +720,35 @@ namespace Interface_UI
             btnExcluir.BackColor = Color.FromArgb(147, 147, 147);
             btnExcluir.Image = imgPretas.Images[4];
             lbNomeCliente.Text = "Selecione um cliente na aba anterior.";
-            for (int i = 0; i < dtOS.RowCount; i++)
-            {
-                dtOS.Rows[i].DataGridView.Columns.Clear();
-            }
-            
+            limparDtOS();
             lbNomeDescricao.Text = "Selecione uma OS na aba anterior.";            
            // dtEquipamento.Rows.Clear();
             rtbCheckList.Text = "";
             rtbObsInicial.Text = "";
-            rtbParecer.Text = "";            
-            for (int i = 0; i < dtDescricaoOS.RowCount; i++)
-            {
-                dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
-            }
+            rtbParecer.Text = "";
+            limparDtDescricaoOS();
             tabPage2_MouseClick(sender, e);
         }
 
         private void dtOS_Click(object sender, EventArgs e)
         {
             if (dtOS.SelectedRows.Count == 1)
-            {
+            {                
+                lNumOS.Font = new Font("Keep Calm Med", 18, FontStyle.Bold);
+                lNumOS.ForeColor = Color.FromArgb(242, 62, 68);
+                lNumOS.Height = 50;
+                lNumOS.Location = new Point(lbNomeCliente.Width + 20, 39);
+                lNumOS.Text = " OS: " + Convert.ToString(dtOS.SelectedRows[0].Cells[0].Value);
+               // lNumOS.BringToFront();
+                pageDesc.Controls.Add(lNumOS);
+
                 Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
                 OS_BLL osbll = new OS_BLL();
                 modelo = osbll.Dados_OrcamentoDAL(Convert.ToInt32(dtOS.SelectedRows[0].Cells[0].Value));
-                lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString() + " > OS N°: " + modelo.Id;
+                //lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString() + " > OS N°: " + modelo.Id;
+                lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
+                
+
                 dtEquipamento.Rows.Clear();
                 dtEquipamento.Rows.Add(modelo.Equipamento, modelo.Marca, modelo.Modelo, modelo.Sn);                
                 rtbCheckList.Text = modelo.ChkList;
@@ -758,10 +782,7 @@ namespace Interface_UI
             rtbCheckList.Text = "";
             rtbObsInicial.Text = "";
             rtbParecer.Text = "";
-            for (int i = 0; i < dtDescricaoOS.RowCount; i++)
-            {
-                dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
-            }
+            limparDtDescricaoOS();            
         }
 
         private void fcaCliente_KeyDown(object sender, KeyEventArgs e)
@@ -791,15 +812,28 @@ namespace Interface_UI
             if (e.Control && e.KeyCode == Keys.D1)
             {
                 tabControl1.SelectedTab = pageClientes;
+                MoveLine(pCadastro);
             }
             if (e.Control && e.KeyCode == Keys.D2)
             {
                 tabControl1.SelectedTab = pageOS;
+                MoveLine(pOS);
             }
             if (e.Control && e.KeyCode == Keys.D3)
             {
                 tabControl1.SelectedTab = pageDesc;
+                MoveLine(pDescricao);
             }
+        }
+        //Anular o CTRL + TAB
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.Tab))
+            {
+                //       Fazer nada !!
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
         }
 
         private void dtClientes_RowEnter(object sender, DataGridViewCellEventArgs e)

@@ -57,7 +57,7 @@
             // 
             // panel1
             // 
-            this.panel1.BackColor = System.Drawing.SystemColors.MenuBar;
+            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
             this.panel1.Controls.Add(this.btnSair);
             this.panel1.Controls.Add(this.label4);
             this.panel1.Controls.Add(this.label3);
@@ -133,11 +133,11 @@
             // 
             // btnLogar
             // 
-            this.btnLogar.BackColor = System.Drawing.Color.Crimson;
+            this.btnLogar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(82)))), ((int)(((byte)(68)))));
             this.btnLogar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnLogar.FlatAppearance.BorderSize = 0;
             this.btnLogar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnLogar.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnLogar.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnLogar.ForeColor = System.Drawing.Color.White;
             this.btnLogar.Location = new System.Drawing.Point(69, 284);
             this.btnLogar.Name = "btnLogar";
@@ -149,13 +149,13 @@
             // 
             // tbSenha
             // 
-            this.tbSenha.BackColor = System.Drawing.SystemColors.MenuBar;
+            this.tbSenha.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
             this.tbSenha.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.tbSenha.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbSenha.Font = new System.Drawing.Font("Keep Calm Med", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbSenha.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(152)))), ((int)(((byte)(157)))));
             this.tbSenha.Location = new System.Drawing.Point(75, 199);
             this.tbSenha.Name = "tbSenha";
-            this.tbSenha.Size = new System.Drawing.Size(170, 24);
+            this.tbSenha.Size = new System.Drawing.Size(170, 20);
             this.tbSenha.TabIndex = 3;
             this.tbSenha.Text = "senha";
             this.tbSenha.Enter += new System.EventHandler(this.tbSenha_Enter);
@@ -164,13 +164,13 @@
             // 
             // tbNome
             // 
-            this.tbNome.BackColor = System.Drawing.SystemColors.MenuBar;
+            this.tbNome.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
             this.tbNome.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.tbNome.Font = new System.Drawing.Font("Microsoft Sans Serif", 15.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbNome.Font = new System.Drawing.Font("Keep Calm Med", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbNome.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(156)))), ((int)(((byte)(152)))), ((int)(((byte)(157)))));
             this.tbNome.Location = new System.Drawing.Point(75, 118);
             this.tbNome.Name = "tbNome";
-            this.tbNome.Size = new System.Drawing.Size(170, 24);
+            this.tbNome.Size = new System.Drawing.Size(170, 20);
             this.tbNome.TabIndex = 2;
             this.tbNome.Text = "usuário";
             this.tbNome.Enter += new System.EventHandler(this.tbNome_Enter);

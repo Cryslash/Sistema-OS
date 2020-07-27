@@ -94,8 +94,8 @@
             this.btnVoltar3 = new System.Windows.Forms.Button();
             this.btnAvancar3 = new System.Windows.Forms.Button();
             this.pg4_Situacao = new System.Windows.Forms.TabPage();
-            this.btnAvancar4 = new System.Windows.Forms.Button();
             this.btnVoltar4 = new System.Windows.Forms.Button();
+            this.btnAvancar4 = new System.Windows.Forms.Button();
             this.pSituacao = new System.Windows.Forms.Panel();
             this.label22 = new System.Windows.Forms.Label();
             this.tbUltimaAlteracao = new System.Windows.Forms.TextBox();
@@ -111,6 +111,7 @@
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
             this.lbServicoConcluido = new System.Windows.Forms.Label();
             this.pg5_Entrega = new System.Windows.Forms.TabPage();
+            this.btnVoltar5 = new System.Windows.Forms.Button();
             this.pConcluido = new System.Windows.Forms.Panel();
             this.tbDataRetirada = new System.Windows.Forms.TextBox();
             this.label27 = new System.Windows.Forms.Label();
@@ -122,7 +123,6 @@
             this.lbDataRetirada = new System.Windows.Forms.Label();
             this.label32 = new System.Windows.Forms.Label();
             this.btnReiradaOK = new System.Windows.Forms.Button();
-            this.btnVoltar5 = new System.Windows.Forms.Button();
             this.panel1 = new System.Windows.Forms.Panel();
             this.btnVoltarHome = new System.Windows.Forms.Button();
             this.imagem_equipamento = new System.Windows.Forms.PictureBox();
@@ -160,6 +160,7 @@
             this.tabPage.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
             | System.Windows.Forms.AnchorStyles.Left) 
             | System.Windows.Forms.AnchorStyles.Right)));
+            this.tabPage.Appearance = System.Windows.Forms.TabAppearance.FlatButtons;
             this.tabPage.Controls.Add(this.pg1_OS_Cliente);
             this.tabPage.Controls.Add(this.pg2_Equipamento);
             this.tabPage.Controls.Add(this.pg3_Orcamento);
@@ -189,10 +190,10 @@
             this.pg1_OS_Cliente.Controls.Add(this.tbData);
             this.pg1_OS_Cliente.Controls.Add(this.tbNumeroOS);
             this.pg1_OS_Cliente.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(71)))), ((int)(((byte)(58)))));
-            this.pg1_OS_Cliente.Location = new System.Drawing.Point(4, 22);
+            this.pg1_OS_Cliente.Location = new System.Drawing.Point(4, 25);
             this.pg1_OS_Cliente.Name = "pg1_OS_Cliente";
             this.pg1_OS_Cliente.Padding = new System.Windows.Forms.Padding(3);
-            this.pg1_OS_Cliente.Size = new System.Drawing.Size(1163, 651);
+            this.pg1_OS_Cliente.Size = new System.Drawing.Size(1163, 648);
             this.pg1_OS_Cliente.TabIndex = 0;
             // 
             // label6
@@ -335,8 +336,8 @@
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(71)))), ((int)(((byte)(58)))));
-            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
-            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtClientes.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtClientes.EnableHeadersVisualStyles = false;
@@ -411,10 +412,10 @@
             this.pg2_Equipamento.Controls.Add(this.label8);
             this.pg2_Equipamento.Controls.Add(this.btnVoltar_2);
             this.pg2_Equipamento.Controls.Add(this.btnAvancar_2);
-            this.pg2_Equipamento.Location = new System.Drawing.Point(4, 22);
+            this.pg2_Equipamento.Location = new System.Drawing.Point(4, 25);
             this.pg2_Equipamento.Name = "pg2_Equipamento";
             this.pg2_Equipamento.Padding = new System.Windows.Forms.Padding(3);
-            this.pg2_Equipamento.Size = new System.Drawing.Size(1163, 651);
+            this.pg2_Equipamento.Size = new System.Drawing.Size(1163, 648);
             this.pg2_Equipamento.TabIndex = 1;
             // 
             // cbCategoria
@@ -695,10 +696,10 @@
             this.pg3_Orcamento.Controls.Add(this.label15);
             this.pg3_Orcamento.Controls.Add(this.btnVoltar3);
             this.pg3_Orcamento.Controls.Add(this.btnAvancar3);
-            this.pg3_Orcamento.Location = new System.Drawing.Point(4, 22);
+            this.pg3_Orcamento.Location = new System.Drawing.Point(4, 25);
             this.pg3_Orcamento.Name = "pg3_Orcamento";
             this.pg3_Orcamento.Padding = new System.Windows.Forms.Padding(3);
-            this.pg3_Orcamento.Size = new System.Drawing.Size(1163, 651);
+            this.pg3_Orcamento.Size = new System.Drawing.Size(1163, 648);
             this.pg3_Orcamento.TabIndex = 2;
             // 
             // ckbEnviarEmail
@@ -932,9 +933,9 @@
             dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle4.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.Black;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dtServicos.DefaultCellStyle = dataGridViewCellStyle4;
             this.dtServicos.EnableHeadersVisualStyles = false;
@@ -1031,17 +1032,32 @@
             // pg4_Situacao
             // 
             this.pg4_Situacao.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.pg4_Situacao.Controls.Add(this.btnAvancar4);
             this.pg4_Situacao.Controls.Add(this.btnVoltar4);
+            this.pg4_Situacao.Controls.Add(this.btnAvancar4);
             this.pg4_Situacao.Controls.Add(this.pSituacao);
             this.pg4_Situacao.Controls.Add(this.label30);
             this.pg4_Situacao.Controls.Add(this.pictureBox1);
             this.pg4_Situacao.Controls.Add(this.lbServicoConcluido);
-            this.pg4_Situacao.Location = new System.Drawing.Point(4, 22);
+            this.pg4_Situacao.Location = new System.Drawing.Point(4, 25);
             this.pg4_Situacao.Name = "pg4_Situacao";
             this.pg4_Situacao.Padding = new System.Windows.Forms.Padding(3);
-            this.pg4_Situacao.Size = new System.Drawing.Size(1163, 651);
+            this.pg4_Situacao.Size = new System.Drawing.Size(1163, 648);
             this.pg4_Situacao.TabIndex = 3;
+            // 
+            // btnVoltar4
+            // 
+            this.btnVoltar4.BackColor = System.Drawing.Color.Transparent;
+            this.btnVoltar4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnVoltar4.BackgroundImage")));
+            this.btnVoltar4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnVoltar4.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVoltar4.FlatAppearance.BorderSize = 0;
+            this.btnVoltar4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVoltar4.Location = new System.Drawing.Point(3, 246);
+            this.btnVoltar4.Name = "btnVoltar4";
+            this.btnVoltar4.Size = new System.Drawing.Size(52, 23);
+            this.btnVoltar4.TabIndex = 19;
+            this.btnVoltar4.UseVisualStyleBackColor = false;
+            this.btnVoltar4.Click += new System.EventHandler(this.btnVoltar4_Click);
             // 
             // btnAvancar4
             // 
@@ -1058,21 +1074,6 @@
             this.btnAvancar4.UseVisualStyleBackColor = false;
             this.btnAvancar4.Visible = false;
             this.btnAvancar4.Click += new System.EventHandler(this.btnAvancar4_Click);
-            // 
-            // btnVoltar4
-            // 
-            this.btnVoltar4.BackColor = System.Drawing.Color.Transparent;
-            this.btnVoltar4.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnVoltar4.BackgroundImage")));
-            this.btnVoltar4.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnVoltar4.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnVoltar4.FlatAppearance.BorderSize = 0;
-            this.btnVoltar4.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVoltar4.Location = new System.Drawing.Point(3, 246);
-            this.btnVoltar4.Name = "btnVoltar4";
-            this.btnVoltar4.Size = new System.Drawing.Size(52, 23);
-            this.btnVoltar4.TabIndex = 19;
-            this.btnVoltar4.UseVisualStyleBackColor = false;
-            this.btnVoltar4.Click += new System.EventHandler(this.btnVoltar4_Click);
             // 
             // pSituacao
             // 
@@ -1259,16 +1260,31 @@
             // pg5_Entrega
             // 
             this.pg5_Entrega.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.pg5_Entrega.Controls.Add(this.btnVoltar5);
             this.pg5_Entrega.Controls.Add(this.pConcluido);
             this.pg5_Entrega.Controls.Add(this.lbDataRetirada);
             this.pg5_Entrega.Controls.Add(this.label32);
             this.pg5_Entrega.Controls.Add(this.btnReiradaOK);
-            this.pg5_Entrega.Controls.Add(this.btnVoltar5);
-            this.pg5_Entrega.Location = new System.Drawing.Point(4, 22);
+            this.pg5_Entrega.Location = new System.Drawing.Point(4, 25);
             this.pg5_Entrega.Name = "pg5_Entrega";
             this.pg5_Entrega.Padding = new System.Windows.Forms.Padding(3);
-            this.pg5_Entrega.Size = new System.Drawing.Size(1163, 651);
+            this.pg5_Entrega.Size = new System.Drawing.Size(1163, 648);
             this.pg5_Entrega.TabIndex = 4;
+            // 
+            // btnVoltar5
+            // 
+            this.btnVoltar5.BackColor = System.Drawing.Color.Transparent;
+            this.btnVoltar5.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnVoltar5.BackgroundImage")));
+            this.btnVoltar5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.btnVoltar5.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnVoltar5.FlatAppearance.BorderSize = 0;
+            this.btnVoltar5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnVoltar5.Location = new System.Drawing.Point(3, 246);
+            this.btnVoltar5.Name = "btnVoltar5";
+            this.btnVoltar5.Size = new System.Drawing.Size(52, 23);
+            this.btnVoltar5.TabIndex = 50;
+            this.btnVoltar5.UseVisualStyleBackColor = false;
+            this.btnVoltar5.Click += new System.EventHandler(this.btnVoltar5_Click);
             // 
             // pConcluido
             // 
@@ -1412,21 +1428,6 @@
             this.btnReiradaOK.UseVisualStyleBackColor = false;
             this.btnReiradaOK.Click += new System.EventHandler(this.btnReiradaOK_Click);
             // 
-            // btnVoltar5
-            // 
-            this.btnVoltar5.BackColor = System.Drawing.Color.White;
-            this.btnVoltar5.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("btnVoltar5.BackgroundImage")));
-            this.btnVoltar5.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
-            this.btnVoltar5.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnVoltar5.FlatAppearance.BorderSize = 0;
-            this.btnVoltar5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnVoltar5.Location = new System.Drawing.Point(3, 246);
-            this.btnVoltar5.Name = "btnVoltar5";
-            this.btnVoltar5.Size = new System.Drawing.Size(52, 23);
-            this.btnVoltar5.TabIndex = 50;
-            this.btnVoltar5.UseVisualStyleBackColor = false;
-            this.btnVoltar5.Click += new System.EventHandler(this.btnVoltar5_Click);
-            // 
             // panel1
             // 
             this.panel1.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
@@ -1439,9 +1440,9 @@
             this.panel1.Controls.Add(this.imagem_orcamento);
             this.panel1.Controls.Add(this.imagem_reparo);
             this.panel1.Controls.Add(this.imagem_cliente);
-            this.panel1.Location = new System.Drawing.Point(0, 64);
+            this.panel1.Location = new System.Drawing.Point(0, 52);
             this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(1171, 56);
+            this.panel1.Size = new System.Drawing.Size(1171, 70);
             this.panel1.TabIndex = 6;
             // 
             // btnVoltarHome
@@ -1466,10 +1467,10 @@
             this.imagem_equipamento.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.imagem_equipamento.Cursor = System.Windows.Forms.Cursors.Hand;
             this.imagem_equipamento.Image = ((System.Drawing.Image)(resources.GetObject("imagem_equipamento.Image")));
-            this.imagem_equipamento.Location = new System.Drawing.Point(468, 3);
+            this.imagem_equipamento.Location = new System.Drawing.Point(410, 3);
             this.imagem_equipamento.Name = "imagem_equipamento";
-            this.imagem_equipamento.Size = new System.Drawing.Size(50, 50);
-            this.imagem_equipamento.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.imagem_equipamento.Size = new System.Drawing.Size(64, 64);
+            this.imagem_equipamento.SizeMode = System.Windows.Forms.PictureBoxSizeMode.AutoSize;
             this.imagem_equipamento.TabIndex = 8;
             this.imagem_equipamento.TabStop = false;
             this.imagem_equipamento.Click += new System.EventHandler(this.imagem_equipamento_Click);
@@ -1479,10 +1480,9 @@
             this.imagem_finalizar.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.imagem_finalizar.Cursor = System.Windows.Forms.Cursors.Hand;
             this.imagem_finalizar.Image = ((System.Drawing.Image)(resources.GetObject("imagem_finalizar.Image")));
-            this.imagem_finalizar.Location = new System.Drawing.Point(750, 3);
+            this.imagem_finalizar.Location = new System.Drawing.Point(737, 3);
             this.imagem_finalizar.Name = "imagem_finalizar";
-            this.imagem_finalizar.Size = new System.Drawing.Size(50, 50);
-            this.imagem_finalizar.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.imagem_finalizar.Size = new System.Drawing.Size(64, 64);
             this.imagem_finalizar.TabIndex = 7;
             this.imagem_finalizar.TabStop = false;
             this.imagem_finalizar.Click += new System.EventHandler(this.imagem_finalizar_Click);
@@ -1492,9 +1492,9 @@
             this.imagem_orcamento.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.imagem_orcamento.Cursor = System.Windows.Forms.Cursors.Hand;
             this.imagem_orcamento.Image = ((System.Drawing.Image)(resources.GetObject("imagem_orcamento.Image")));
-            this.imagem_orcamento.Location = new System.Drawing.Point(562, 3);
+            this.imagem_orcamento.Location = new System.Drawing.Point(519, 3);
             this.imagem_orcamento.Name = "imagem_orcamento";
-            this.imagem_orcamento.Size = new System.Drawing.Size(50, 50);
+            this.imagem_orcamento.Size = new System.Drawing.Size(64, 64);
             this.imagem_orcamento.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.imagem_orcamento.TabIndex = 6;
             this.imagem_orcamento.TabStop = false;
@@ -1505,10 +1505,9 @@
             this.imagem_reparo.Anchor = System.Windows.Forms.AnchorStyles.Top;
             this.imagem_reparo.Cursor = System.Windows.Forms.Cursors.Hand;
             this.imagem_reparo.Image = ((System.Drawing.Image)(resources.GetObject("imagem_reparo.Image")));
-            this.imagem_reparo.Location = new System.Drawing.Point(656, 3);
+            this.imagem_reparo.Location = new System.Drawing.Point(628, 3);
             this.imagem_reparo.Name = "imagem_reparo";
-            this.imagem_reparo.Size = new System.Drawing.Size(50, 50);
-            this.imagem_reparo.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            this.imagem_reparo.Size = new System.Drawing.Size(64, 64);
             this.imagem_reparo.TabIndex = 5;
             this.imagem_reparo.TabStop = false;
             this.imagem_reparo.Click += new System.EventHandler(this.imagem_reparo_Click);
@@ -1519,10 +1518,9 @@
             this.imagem_cliente.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.imagem_cliente.Cursor = System.Windows.Forms.Cursors.Hand;
             this.imagem_cliente.Image = ((System.Drawing.Image)(resources.GetObject("imagem_cliente.Image")));
-            this.imagem_cliente.Location = new System.Drawing.Point(374, 3);
+            this.imagem_cliente.Location = new System.Drawing.Point(301, 3);
             this.imagem_cliente.Name = "imagem_cliente";
-            this.imagem_cliente.Size = new System.Drawing.Size(50, 50);
-            this.imagem_cliente.SizeMode = System.Windows.Forms.PictureBoxSizeMode.CenterImage;
+            this.imagem_cliente.Size = new System.Drawing.Size(64, 64);
             this.imagem_cliente.TabIndex = 4;
             this.imagem_cliente.TabStop = false;
             this.imagem_cliente.Click += new System.EventHandler(this.imagem_cliente_Click);
@@ -1531,21 +1529,21 @@
             // 
             this.imagens_verdes.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imagens_verdes.ImageStream")));
             this.imagens_verdes.TransparentColor = System.Drawing.Color.Transparent;
-            this.imagens_verdes.Images.SetKeyName(0, "Menu de usuário masculino_64.png");
-            this.imagens_verdes.Images.SetKeyName(1, "Relatório de sistema_64.png");
-            this.imagens_verdes.Images.SetKeyName(2, "Lista de verificação_64.png");
-            this.imagens_verdes.Images.SetKeyName(3, "Chave inglesa_64.png");
-            this.imagens_verdes.Images.SetKeyName(4, "Selecionado_64.png");
+            this.imagens_verdes.Images.SetKeyName(0, "icons8-menu-de-usuário-masculino-64 (1).png");
+            this.imagens_verdes.Images.SetKeyName(1, "icons8-relatório-de-sistema-64 (1).png");
+            this.imagens_verdes.Images.SetKeyName(2, "icons8-lista-de-verificação-64 (1).png");
+            this.imagens_verdes.Images.SetKeyName(3, "icons8-chave-inglesa-64 (1).png");
+            this.imagens_verdes.Images.SetKeyName(4, "icons8-selecionado-64.png");
             // 
             // imagens_cinzas
             // 
             this.imagens_cinzas.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imagens_cinzas.ImageStream")));
             this.imagens_cinzas.TransparentColor = System.Drawing.Color.Transparent;
-            this.imagens_cinzas.Images.SetKeyName(0, "Menu de usuário masculino_64.png");
-            this.imagens_cinzas.Images.SetKeyName(1, "Relatório de sistema_64.png");
-            this.imagens_cinzas.Images.SetKeyName(2, "Lista de verificação_64.png");
-            this.imagens_cinzas.Images.SetKeyName(3, "Chave inglesa_64.png");
-            this.imagens_cinzas.Images.SetKeyName(4, "Selecionado_64.png");
+            this.imagens_cinzas.Images.SetKeyName(0, "icons8-menu-de-usuário-masculino-64.png");
+            this.imagens_cinzas.Images.SetKeyName(1, "icons8-relatório-de-sistema-64.png");
+            this.imagens_cinzas.Images.SetKeyName(2, "icons8-lista-de-verificação-64.png");
+            this.imagens_cinzas.Images.SetKeyName(3, "icons8-chave-inglesa-64.png");
+            this.imagens_cinzas.Images.SetKeyName(4, "icons8-selecionado-64 (1).png");
             // 
             // fcaServicoBindingSource
             // 
@@ -1585,6 +1583,7 @@
             this.pConcluido.ResumeLayout(false);
             this.pConcluido.PerformLayout();
             this.panel1.ResumeLayout(false);
+            this.panel1.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_equipamento)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_finalizar)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_orcamento)).EndInit();

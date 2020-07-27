@@ -148,6 +148,16 @@ namespace Interface_UI
                 metroTabControl1.SelectedTab = mtbUltimosSeisMeses;
             }
         }
+        //Anular o CTRL + TAB.
+        protected override bool ProcessCmdKey(ref Message msg, Keys keyData)
+        {
+            if (keyData == (Keys.Control | Keys.Tab))
+            {
+                //       Fazer nada !!
+                return true;
+            }
+            return base.ProcessCmdKey(ref msg, keyData);
+        }
 
         private void pEsseMes_Click(object sender, EventArgs e)
         {
