@@ -22,6 +22,17 @@ namespace Updater.UI
         private void SplashScreen_Load(object sender, EventArgs e)
         {            
             lbVersão.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
+            timer1.Start();
+            timer1.Interval = 60000;
+        }
+        private void timer1_Tick(object sender, EventArgs e)
+        {
+            foreach (Form f in Application.OpenForms.OfType<SplashScreen>())
+            {
+
+                f.Dispose();
+                f.Close();
+            }
         }
     }
 }

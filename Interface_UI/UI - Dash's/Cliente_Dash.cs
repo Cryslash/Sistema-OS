@@ -9,6 +9,7 @@ using System.Windows.Forms;
 using System.Data.SqlClient;
 using System.Reflection;
 using Correios.CEP;
+using CPFeCNPJ;
 
 namespace Interface_UI
 {
@@ -56,7 +57,6 @@ namespace Interface_UI
             btnExcluir.BackColor = Color.FromArgb(147, 147, 147);
             btnExcluir.Image = imgPretas.Images[4];
         }
-
         private void Desabilitar_Campos()
         {
             tbNome.Enabled = false;
@@ -72,7 +72,6 @@ namespace Interface_UI
             cbEstado.Enabled = false;
             btnNovo.Focus();
         }
-
         private void Habilitar_Campos()
         {
             tbNome.Enabled = true;
@@ -88,7 +87,6 @@ namespace Interface_UI
             cbEstado.Enabled = true;
             tbCpf.Focus();
         }
-
         private void Limpar_campos()
         {
             tbId.Text = " id";
@@ -108,7 +106,6 @@ namespace Interface_UI
             tbEmail.Text = " e-mail";
             cbEstado.Text = " uf";
         }
-
         private void Mostrar_Id()
         {
             Clientes_DAL clienteDal = new Clientes_DAL();
@@ -116,7 +113,6 @@ namespace Interface_UI
             cliente = clienteDal.Buscar_Id();
             tbId.Text = Convert.ToString(cliente.Id + 1);
         }
-
         public void Listar_Clientes()
         {
             try
@@ -140,9 +136,8 @@ namespace Interface_UI
             Mostrar_Id();
             dtClientes.ClearSelection();
             dtClientes.Enabled = false;
-            limparDtOS();            
+            limparDtOS();
         }
-
         private void BtnCancelar_Click(object sender, EventArgs e)
         {
             Limpar_campos();
@@ -153,7 +148,6 @@ namespace Interface_UI
             limparDtOS();
             lbNomeCliente.Text = "Selecione um cliente na aba anterior.";
         }
-
         private void BtnGravar_Click(object sender, EventArgs e)
         {
             Modelo_Cliente cliente = new Modelo_Cliente();
@@ -179,7 +173,6 @@ namespace Interface_UI
             else { cliente.Cel = ""; }
             if (tbEmail.Text != " e-mail") { cliente.Email = tbEmail.Text; }
             else { cliente.Email = ""; }
-
 
             // -------- Função Editar
             if (dtClientes.Enabled == true)
@@ -209,7 +202,6 @@ namespace Interface_UI
                     MessageBox.Show("Erro ao Editar as informações." + erro,
                                     "Mensagem do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
-
             }            
 
             // -------- Função Gravar
@@ -240,7 +232,8 @@ namespace Interface_UI
                                     "Mensagem do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
-            limparDtOS();            
+            picAuthenticationCPF.Image = null;
+            limparDtOS();
         }
         private void btnEditar_Click(object sender, EventArgs e)
         {
@@ -315,6 +308,22 @@ namespace Interface_UI
                 MessageBox.Show("CEP não localizado, verifique se digitou corretamente ou se tem conexão com a internet.", "Informação.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
+        // ---------- Imagem Validação CPF CNPJ
+        PictureBox picAuthenticationCPF = new PictureBox();
+
+        private void AuthenticationIMG(bool test)
+        {
+            picAuthenticationCPF.Size = new Size(18, 18);
+            picAuthenticationCPF.Location = new Point(330,134);            
+            picAuthenticationCPF.SizeMode = PictureBoxSizeMode.StretchImage;
+
+            picAuthenticationCPF.Image = test == true ? imgPretas.Images[5] : imgPretas.Images[6];
+            var hint = test == true ? "Documento válido." : "Documento inválido.";
+
+            toolTip1.SetToolTip(picAuthenticationCPF, hint);
+
+            pageClientes.Controls.Add(picAuthenticationCPF);
+        }        
 
         // --------- Tab Control -------- \\
                 
@@ -441,6 +450,7 @@ namespace Interface_UI
             {
                 tbCpf.ForeColor = Color.LightGray;
                 tbCpf.Text = " cpf /cnpj";
+                picAuthenticationCPF.Image = null;
             }
 
             if (tbCpf.Text.Length == 11)
@@ -448,11 +458,13 @@ namespace Interface_UI
                 tbCpf.Mask = "000,000,000-00";
                 tbCpf.Text = tbCpf.Text;
                 isCpf = true;
+                AuthenticationIMG(ValidarCPF.IsCpf(tbCpf.Text));
             }
             if (tbCpf.Text.Length == 14 && isCpf == false)
             {
                 tbCpf.Mask = "00,000,000/0000-00";
                 tbCpf.Text = tbCpf.Text;
+                AuthenticationIMG(ValidarCNPJ.IsCnpj(tbCpf.Text));
             }
         }
 

@@ -27,15 +27,15 @@ namespace Updater
             SP = new SplashScreen();
             Application.Run(SP);            
         }
-
+       
         public bool ServerCheck(string s)
         {
             WebRequest request = WebRequest.Create(s);
-            Thread t = new Thread(new ThreadStart(SplashScreen));            
+            Thread t = new Thread(new ThreadStart(SplashScreen));
+            t.Start();
+            //Thread.Sleep(1000);            
             try
-            {
-                t.Start();
-                Thread.Sleep(5000);
+            {                
                 //Envia a requisição e recebe uma resposta ,  não recebendo é lançada uma exceção e o código segue pro catch
                 HttpWebResponse response = (HttpWebResponse)request.GetResponse();
                 //Testa se o status code da resposta foi 200 ,  que é retornado quando a url está online .
@@ -53,24 +53,23 @@ namespace Updater
             {
                 return false;
             }
-            finally
+           finally
             {
-                if (Application.OpenForms.OfType<SplashScreen>().Count() == 1)                
+                if (Application.OpenForms.OfType<SplashScreen>().Count() == 1)
                 {
                     try
                     {
                         //wait(1000);
-                        
                         t.Abort();
                     }
-                    catch (ThreadAbortException )
+                    catch (ThreadAbortException)
                     {
                         Thread.ResetAbort();
                     }
-                   // finally 
-                   // {          
-                   //     t.Abort();
-                   // }
+                    // finally 
+                    // {          
+                    //     t.Abort();
+                    // }
                 }
             }
         }

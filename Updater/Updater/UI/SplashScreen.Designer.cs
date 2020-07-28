@@ -28,12 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
+            this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SplashScreen));
             this.label1 = new System.Windows.Forms.Label();
             this.lbVersão = new System.Windows.Forms.Label();
             this.pbConnect = new System.Windows.Forms.ProgressBar();
             this.label3 = new System.Windows.Forms.Label();
             this.pictureBox1 = new System.Windows.Forms.PictureBox();
+            this.timer1 = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
             this.SuspendLayout();
             // 
@@ -41,11 +43,11 @@
             // 
             this.label1.AutoSize = true;
             this.label1.BackColor = System.Drawing.Color.Transparent;
-            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 36F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label1.ForeColor = System.Drawing.Color.Crimson;
+            this.label1.Font = new System.Drawing.Font("Keep Calm Med", 32F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
             this.label1.Location = new System.Drawing.Point(218, 134);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(317, 55);
+            this.label1.Size = new System.Drawing.Size(305, 58);
             this.label1.TabIndex = 0;
             this.label1.Text = "Sistema O.S.";
             // 
@@ -53,18 +55,18 @@
             // 
             this.lbVersão.AutoSize = true;
             this.lbVersão.BackColor = System.Drawing.Color.Transparent;
-            this.lbVersão.Font = new System.Drawing.Font("Microsoft Sans Serif", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lbVersão.ForeColor = System.Drawing.Color.Black;
-            this.lbVersão.Location = new System.Drawing.Point(403, 193);
+            this.lbVersão.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lbVersão.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(82)))), ((int)(((byte)(68)))));
+            this.lbVersão.Location = new System.Drawing.Point(393, 191);
             this.lbVersão.Name = "lbVersão";
-            this.lbVersão.Size = new System.Drawing.Size(116, 20);
+            this.lbVersão.Size = new System.Drawing.Size(119, 21);
             this.lbVersão.TabIndex = 1;
             this.lbVersão.Text = "Versão: 1.0.0.0";
             // 
             // pbConnect
             // 
             this.pbConnect.ForeColor = System.Drawing.Color.Crimson;
-            this.pbConnect.Location = new System.Drawing.Point(237, 243);
+            this.pbConnect.Location = new System.Drawing.Point(233, 243);
             this.pbConnect.MarqueeAnimationSpeed = 30;
             this.pbConnect.Name = "pbConnect";
             this.pbConnect.Size = new System.Drawing.Size(268, 10);
@@ -74,11 +76,11 @@
             // label3
             // 
             this.label3.AutoSize = true;
-            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.Black;
-            this.label3.Location = new System.Drawing.Point(271, 258);
+            this.label3.Font = new System.Drawing.Font("Century Gothic", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.label3.Location = new System.Drawing.Point(253, 258);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(200, 13);
+            this.label3.Size = new System.Drawing.Size(228, 16);
             this.label3.TabIndex = 3;
             this.label3.Text = "Procurando por Atualizações no Servidor";
             // 
@@ -91,6 +93,10 @@
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
             this.pictureBox1.TabIndex = 0;
             this.pictureBox1.TabStop = false;
+            // 
+            // timer1
+            // 
+            this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
             // 
             // SplashScreen
             // 
@@ -120,5 +126,6 @@
         private System.Windows.Forms.ProgressBar pbConnect;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.Timer timer1;
     }
 }

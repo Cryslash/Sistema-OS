@@ -232,3 +232,4 @@ C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debu
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debug\RdlCompile.compiled
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debug\Interface_UI.fAjuda.resources
 C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\obj\Debug\sistema_CLI.csprojAssemblyReference.cache
+C:\Users\cryst\Documents\Projetos\Interface_UI(24.07.2019)\Interface_UI\bin\Debug\CPFeCNPJ.dll

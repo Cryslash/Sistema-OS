@@ -56,7 +56,7 @@ namespace Interface_UI
                 {
                     MessageBox.Show("Verifique as Informações.", "Mensagem do Sistema",
                                  MessageBoxButtons.OK, MessageBoxIcon.Information);
-                } 
+                }
             }
             catch //(Exception erro)
             {
@@ -94,6 +94,7 @@ namespace Interface_UI
         {
             if (tbSenha.Text == "senha")
             {
+                tbSenha.Font = new Font("Candara", 12, FontStyle.Regular);
                 tbSenha.UseSystemPasswordChar = true;
                 tbSenha.Text = "";
                 tbSenha.ForeColor = Color.FromArgb(51,51,51);
@@ -104,6 +105,7 @@ namespace Interface_UI
         {
             if (tbSenha.Text == "")
             {
+                tbSenha.Font = new Font("Keep Calm Med", 12, FontStyle.Regular);
                 tbSenha.UseSystemPasswordChar = false;                
                 tbSenha.ForeColor = Color.FromArgb(156,152,157);
                 tbSenha.Text = "senha";

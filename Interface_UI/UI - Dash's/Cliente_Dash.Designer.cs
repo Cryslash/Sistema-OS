@@ -175,6 +175,8 @@
             this.imgPretas.Images.SetKeyName(2, "Excluir_32.png");
             this.imgPretas.Images.SetKeyName(3, "Edit User Male.png");
             this.imgPretas.Images.SetKeyName(4, "Remove User Male.png");
+            this.imgPretas.Images.SetKeyName(5, "icons8-selecionado-32.png");
+            this.imgPretas.Images.SetKeyName(6, "icons8-excluir-32.png");
             // 
             // btnEditar
             // 

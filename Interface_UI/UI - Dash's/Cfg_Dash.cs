@@ -92,6 +92,9 @@ namespace Interface_UI
         private void pRegistro_Click(object sender, EventArgs e)
         {
             MoveLine(pRegistro);
+            if (pRegistro.Location.X == 107 )
+                tabControl1.SelectTab(1);
+            else
             tabControl1.SelectTab(4);
         }
 
@@ -149,7 +152,7 @@ namespace Interface_UI
                 //Preechendo campos com informaçoes.
                 Atualizar_dtServicos();
                 Atualizar_dtCategoria();
-                Carregar_Dados_Empresa();                
+                Carregar_Dados_Empresa();
                 //Ajustando a propriedade de alguns elementos.                
                 lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
                 //Preenchendo os campos de envio de email.
@@ -161,8 +164,16 @@ namespace Interface_UI
                 else
                     tbAccountPass.Text = cry.Decrypt(email_info[1]);
                 tbTitulo.Text = email_info[2];
-                rtbMenssage.Text = email_info[3];                
-            }            
+                rtbMenssage.Text = email_info[3];
+            }
+            else 
+            {
+                //Modificando e ocultando alguns paineis do tabcontrol.
+                pUsuario.Visible = false;
+                pServicos.Visible = false;
+                pCategorias.Visible = false;
+                pRegistro.Location = new Point(107, 0);
+            }
               //Passando o ID do Hardware para o textbox HId.
                 tbHId.Text = HardwareID.Get_HardwareId;            
                 if (cfg.Ler_PeriodoDAL() != string.Empty)
@@ -496,6 +507,8 @@ namespace Interface_UI
                  MessageBox.Show("Algumas Alterações só entrarão em vigor depois da próxima reinicialização.",
                      "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                   Carregar_Dados_Empresa();
+                btnDadosEmpresa.BackColor = Color.FromArgb(147, 147, 147);
+                btnDadosEmpresa.Image = imgListBtn.Images[0];
               }
               Desabilitar_Edição_Dados_Empresa();
           }    
@@ -765,6 +778,8 @@ namespace Interface_UI
           {
               Habilitar_Edição_Dados_Empresa();
               tbNomeEmpresa.Focus();
+            btnDadosEmpresa.BackColor = Color.FromArgb(242, 82, 68);
+            btnDadosEmpresa.Image = imgListBtn.Images[1];
           }
 
         ////------------------------------------------------------ Nova interface User
@@ -1006,8 +1021,8 @@ namespace Interface_UI
                 btnConfirm.FlatStyle = FlatStyle.Flat;
                 btnConfirm.BackColor = Color.FromArgb(242,82,68);
                 btnConfirm.ForeColor = Color.White;
-                btnConfirm.Location = new System.Drawing.Point(370, 245);
-                btnConfirm.Size = new System.Drawing.Size(80, 30);
+                btnConfirm.Location = new System.Drawing.Point(365, 245);
+                btnConfirm.Size = new System.Drawing.Size(85, 30);
                 btnConfirm.Cursor = Cursors.Hand;
                 btnConfirm.Click += new System.EventHandler(edit);
 
