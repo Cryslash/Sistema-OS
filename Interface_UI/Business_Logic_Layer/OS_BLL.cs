@@ -79,6 +79,20 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public DataTable ItensDAL(int Cat)
+        {
+            try
+            {
+                osDAL = new OS_DAL();
+                DataTable tabela = new DataTable();
+                tabela = osDAL.Itens(Cat);
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public DataTable CategoriasDAL()
         {
             try
@@ -113,6 +127,20 @@ namespace Interface_UI
                 osDAL = new OS_DAL();
                 DataTable tabela = new DataTable();
                 tabela = osDAL.Buscar_Servico_Por_ID(id);
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public DataTable Buscar_Item_Por_IDDAL(int id)
+        {
+            try
+            {
+                osDAL = new OS_DAL();
+                DataTable tabela = new DataTable();
+                tabela = osDAL.Buscar_Item_Por_ID(id);
                 return tabela;
             }
             catch (Exception erro)

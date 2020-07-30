@@ -163,6 +163,83 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        //Itens
+        public DataTable Encher_Tabela_ItensDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                DataTable tabela = cfg.Encher_Tabela_Itens();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public String[] Encher_cbCategoriaItemDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                string[] servicos = cfg.Encher_cbCategoriaItem();
+                return servicos;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public int Buscar_Item_IDDAL()
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                int i = cfg.Buscar_Item_ID();
+                return i;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Gravar_ItemDAL(Modelo_Item item)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Gravar_Item(item);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Atualizar_ItemDAL(Modelo_Item item)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Atualizar_Item(item);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Apagar_ItemDAL(int i)
+        {
+            try
+            {
+                cfg = new Cfg_DAL();
+                cfg.Apagar_Item(i);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
         //Categoria
         public int Buscar_Categoria_IDDAL()
         {

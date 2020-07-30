@@ -390,12 +390,10 @@ namespace Interface_UI
             instancia_servico.btnAvancar_2.Visible = true;
             instancia_servico.btnAvancar3.Visible = true;
             instancia_servico.btnReset.Visible = false;
-            instancia_servico.cbServicos.Visible = false;
-            instancia_servico.tbItem.Visible = false;
-            instancia_servico.tbPrecoItem.Visible = false;            
+            instancia_servico.cbServicos.Visible = false;            
+            instancia_servico.cbItens.Visible = false;            
             instancia_servico.label17.Visible = false;
-            instancia_servico.label18.Visible = false;
-            instancia_servico.label19.Visible = false;
+            instancia_servico.label18.Visible = false;            
             instancia_servico.cbOrcamento.Visible = false;
             instancia_servico.btnAddServico.Visible = false;
             instancia_servico.btnAddItem.Visible = false;
@@ -413,7 +411,7 @@ namespace Interface_UI
             instancia_servico.dtServicos.Columns.Clear();
             instancia_servico.dtServicos.DataSource = osBLL.Encher_Tabela_ServicosDAL(Convert.ToInt32(orcamento.Id));
                         
-            instancia_servico.dtServicos.Columns[1].Width = 450;
+            instancia_servico.dtServicos.Columns[2].Width = 450;
 
             //Variaveis para a soma do valor total.
             Decimal valor = 0;
@@ -422,7 +420,7 @@ namespace Interface_UI
             //Somando o valor de todos os serviços na datatable serviços e armazenando na variavel valor.
             foreach (DataGridViewRow row in instancia_servico.dtServicos.Rows)
             {
-                valor = valor + Convert.ToDecimal(instancia_servico.dtServicos.Rows[i].Cells[2].Value);               
+                valor = valor + Convert.ToDecimal(instancia_servico.dtServicos.Rows[i].Cells[3].Value);               
                 i++;
             }
 

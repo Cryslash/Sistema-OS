@@ -89,6 +89,20 @@ namespace Interface_UI
                 cbServicos.Items.Add(Convert.ToString(row["ID"]) + " - " + row["Servico"] + " - " + row["Valor"]);
             }
         }
+        //Preenche o combobox Itens com informações do banco de dados.
+        public void Encher_CbItens()
+        {
+            OS_BLL osBLL = new OS_BLL();
+            Cfg_BLL converter = new Cfg_BLL();
+            DataTable tabela = new DataTable();
+            tabela = osBLL.ItensDAL(converter.Buscar_CategoriaDAL(cbCategoria.Text));
+            foreach (DataRow row in tabela.Rows)
+            {
+                //Monta os itens em cada linha no formato ID - Serviço - Valor
+                cbItens.Items.Add(Convert.ToString(row["ID"]) + " - " + row["Item"] + " - " + row["Marca"] +
+                    " - " + row["Modelo"] + " - " + row["Valor"]);
+            }
+        }
         //Preenche o combobox Categoria com informações do banco de dados.
         public void Encher_CbCategoria()
         {
@@ -293,7 +307,8 @@ namespace Interface_UI
                     //Criando uma tabela vazia.
                     DataTable tabela = new DataTable();
                     //Criando e Nomeando as Colunas.
-                    tabela.Columns.Add("ID", typeof(string));
+                    tabela.Columns.Add("Cód. S", typeof(string));
+                    tabela.Columns.Add("Cód. P", typeof(string));
                     tabela.Columns.Add("Servico", typeof(string));
                     tabela.Columns.Add("Valor", typeof(string));
                     
@@ -302,9 +317,15 @@ namespace Interface_UI
                     for (int i = 0; i < cont; i++)
                     {
                         row = tabela.NewRow();
-                        row["ID"] = dtServicos.Rows[i].Cells[0].Value;
-                        row["Servico"] = dtServicos.Rows[i].Cells[1].Value;
-                        row["Valor"] = dtServicos.Rows[i].Cells[2].Value;
+
+                        row["Cód. S"] = dtServicos.Rows[i].Cells[0].Value.ToString() == "-" ?
+                            "-" : dtServicos.Rows[i].Cells[0].Value;
+
+                        row["Cód. P"] = dtServicos.Rows[i].Cells[1].Value.ToString() == "-" ?
+                            "-" : dtServicos.Rows[i].Cells[1].Value;
+
+                        row["Servico"] = dtServicos.Rows[i].Cells[2].Value;
+                        row["Valor"] = dtServicos.Rows[i].Cells[3].Value;
                         tabela.Rows.Add(row);
                     }
                     //Salva no DB as informações; Se o teste for falso apenas monta a tela de impressão
@@ -331,18 +352,25 @@ namespace Interface_UI
                     //Testando se a linha 0 coluna 0 da datatable Serviços possui um id ou não.
                     for (int i = 0; i < cont; i++)
                     {
-                        string teste = Convert.ToString(dtServicos.Rows[i].Cells[0].Value);
-                    //se o teste realizado retornar "-" ou "" passa o valor 0 para a variavel.
-                        if ((teste == "-")||(teste == ""))
+                        
+                        string teste = Convert.ToString(dtServicos.Rows[i].Cells[0].Value);                        
+                        //se o teste realizado retornar "-" ou "" passa o valor 0 para a variavel.
+                        if ((teste == "-")||(teste == "")|| dtServicos.Rows[i].Cells[0].Value == DBNull.Value)
                         {
-                            teste = "0";
+                            teste = "0";                           
+                        }
+                                                
+                        string teste2 = Convert.ToString(dtServicos.Rows[i].Cells[1].Value);
+                        if ((teste2 == "-") || (teste == "") || (dtServicos.Rows[i].Cells[1].Value == DBNull.Value))
+                        {
+                            teste2 = "0";
                         }
                     //Passa as informações para dentro da lista criada.
                     //a lista contém apenas os serviços que não possui ID.
-                        m_item_servico.Add(new Item_Servico(Convert.ToInt32(teste),
-                        Convert.ToString(dtServicos.Rows[i].Cells[1].Value),
+                    m_item_servico.Add(new Item_Servico(Convert.ToInt32(teste), Convert.ToInt32(teste2),
+                    Convert.ToString(dtServicos.Rows[i].Cells[2].Value),
                     //tirando cifrao
-                        Convert.ToDecimal(dtServicos.Rows[i].Cells[2].Value.ToString().Replace("R", "").Replace("$", ""))));
+                        Convert.ToDecimal(dtServicos.Rows[i].Cells[3].Value.ToString().Replace("R", "").Replace("$", ""))));
                     }
                     //Enviar Email se true.
                     bool sendMail = false;
@@ -381,9 +409,9 @@ namespace Interface_UI
                 tabela = osBll.Buscar_Servico_Por_IDDAL(Convert.ToInt32(id));
                 foreach (DataRow row in tabela.Rows)
                 {
-                    dtServicos.Rows.Add(row["ID"], row["Servico"], row["Valor"] + " R$");                    
+                    dtServicos.Rows.Add(row["Cód. S"], "-", row["Servico"], "R$ " + row["Valor"]);
                     valor = valor + Convert.ToDecimal(row["Valor"]);
-                    lbValor.Text = "Valor : " + valor + " R$";
+                    lbValor.Text = "Valor : R$ " + valor;
                 }
             }
             catch
@@ -397,29 +425,50 @@ namespace Interface_UI
         {
             try
             {
-                if (tbItem.Text != string.Empty)
+                OS_BLL osBll = new OS_BLL();
+                DataTable tabela = new DataTable();
+                string id;
+                //pegando o id que vem antes do "-".
+                id = cbItens.Text.Substring(0, cbItens.Text.IndexOf("-")).Trim();
+                tabela = osBll.Buscar_Item_Por_IDDAL(Convert.ToInt32(id));
+                foreach (DataRow row in tabela.Rows)
                 {
-                    if (tbPrecoItem.Text != string.Empty)
-                    {
-                        //adicionando um item ao datatable Serviços.
-                        dtServicos.Rows.Add("-", tbItem.Text,
-                        Convert.ToDecimal(tbPrecoItem.Text).ToString("#,##0.00") + " R$");
-                        valor = valor + Convert.ToDecimal(tbPrecoItem.Text);
-                        //Mostrando o valor total no label Valor.
-                        lbValor.Text = "Valor : " + valor + " R$";
-                    }
-                }
-                else
-                {
-                    MessageBox.Show("Entre com os valores para Item e(ou) preço.", "Mensagem do Sistema",
-                                     MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    dtServicos.Rows.Add("-",row["Cód. P"], row["Item"] + " - " + row["Marca"] + " - " + row["Modelo"], "R$ " + row["Valor"]);
+                    valor = valor + Convert.ToDecimal(row["Valor"]);
+                    lbValor.Text = "Valor : R$ " + valor;
                 }
             }
             catch
             {
-                MessageBox.Show("Verifique as Informações inseridas.", "Mensagem do Sistema",
-                                 MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Selecione uma peça na lista.", "Mensagem do Sistema",
+                                 MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
+
+            //try
+            //{
+            //    if (tbItem.Text != string.Empty)
+            //    {
+            //        if (tbPrecoItem.Text != string.Empty)
+            //        {
+            //            //adicionando um item ao datatable Serviços.
+            //            dtServicos.Rows.Add("-", tbItem.Text,
+            //            Convert.ToDecimal(tbPrecoItem.Text).ToString("#,##0.00") + " R$");
+            //            valor = valor + Convert.ToDecimal(tbPrecoItem.Text);
+            //            //Mostrando o valor total no label Valor.
+            //            lbValor.Text = "Valor : " + valor + " R$";
+            //        }
+            //    }
+            //    else
+            //    {
+            //        MessageBox.Show("Entre com os valores para Item e(ou) preço.", "Mensagem do Sistema",
+            //                         MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //    }
+            //}
+            //catch
+            //{
+            //    MessageBox.Show("Verifique as Informações inseridas.", "Mensagem do Sistema",
+            //                     MessageBoxButtons.OK, MessageBoxIcon.Error);
+            //}
         }
 
         private void btnVoltar4_Click(object sender, EventArgs e)
@@ -528,8 +577,7 @@ namespace Interface_UI
             //Limpa a datatable Serviços de todas as informações inseridas.
             dtServicos.Rows.Clear();
             cbServicos.SelectedIndex = -1;
-            tbItem.Text = "";
-            tbPrecoItem.Text = "";
+            cbItens.SelectedIndex = -1;
             lbValor.Text = "Valor :";
             valor = 0;
         }
@@ -708,6 +756,12 @@ namespace Interface_UI
         {
             cbServicos.Items.Clear();
             Encher_CbServicos();
+        }
+
+        private void cbItens_DropDown(object sender, EventArgs e)
+        {
+            cbItens.Items.Clear();
+            Encher_CbItens();
         }
     }
 }

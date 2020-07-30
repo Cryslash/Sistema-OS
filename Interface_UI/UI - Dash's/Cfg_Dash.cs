@@ -31,10 +31,12 @@ namespace Interface_UI
                 //Se não for remove as paginas do metrotabcontrol.
                 if (n != "administrador")
                 {
-                    tabControl1.TabPages.Remove(mtbGeral);
-                    tabControl1.TabPages.Remove(mtbServicos);
-                    tabControl1.TabPages.Remove(mtbCategorias);                    
-                }
+                tabControl1.TabPages.Remove(mtbGeral);
+                tabControl1.TabPages.Remove(mtbCategorias);
+                tabControl1.TabPages.Remove(mtbServicos);
+                tabControl1.TabPages.Remove(mtbItens);
+
+            }
             //Criando a classe de criptografia
             Cryptography cry = new Cryptography();
             cfg = new Cfg_BLL();
@@ -43,8 +45,9 @@ namespace Interface_UI
             {
                 tabControl1.TabPages.Remove(mtbGeral);
                 tabControl1.TabPages.Remove(mtbUsuarios);
-                tabControl1.TabPages.Remove(mtbServicos);
                 tabControl1.TabPages.Remove(mtbCategorias);
+                tabControl1.TabPages.Remove(mtbServicos);                
+                tabControl1.TabPages.Remove(mtbItens);
             }
             else
             {
@@ -53,8 +56,9 @@ namespace Interface_UI
                 {
                     tabControl1.TabPages.Remove(mtbGeral);
                     tabControl1.TabPages.Remove(mtbUsuarios);
-                    tabControl1.TabPages.Remove(mtbServicos);
                     tabControl1.TabPages.Remove(mtbCategorias);
+                    tabControl1.TabPages.Remove(mtbServicos);
+                    tabControl1.TabPages.Remove(mtbItens);
                 }
             }
         }
@@ -80,13 +84,13 @@ namespace Interface_UI
         private void pServicos_Click(object sender, EventArgs e)
         {
             MoveLine(pServicos);
-            tabControl1.SelectTab(2);
+            tabControl1.SelectTab(3);
         }
 
         private void pCategorias_Click(object sender, EventArgs e)
         {
             MoveLine(pCategorias);
-            tabControl1.SelectTab(3);
+            tabControl1.SelectTab(2);
         }
 
         private void pRegistro_Click(object sender, EventArgs e)
@@ -95,7 +99,18 @@ namespace Interface_UI
             if (pRegistro.Location.X == 107 )
                 tabControl1.SelectTab(1);
             else
+            tabControl1.SelectTab(5);
+        }
+
+        private void pSobre_Click(object sender, EventArgs e)
+        {
             tabControl1.SelectTab(4);
+            MoveLine(pItens);
+        }
+
+        private void lblSobre_Click(object sender, EventArgs e)
+        {
+            pSobre_Click(sender, e);
         }
 
         //Mover pelas Abas clicando nos labels.
@@ -152,6 +167,7 @@ namespace Interface_UI
                 //Preechendo campos com informaçoes.
                 Atualizar_dtServicos();
                 Atualizar_dtCategoria();
+                Atualizar_dtItem();
                 Carregar_Dados_Empresa();
                 //Ajustando a propriedade de alguns elementos.                
                 lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
@@ -170,8 +186,9 @@ namespace Interface_UI
             {
                 //Modificando e ocultando alguns paineis do tabcontrol.
                 pUsuario.Visible = false;
-                pServicos.Visible = false;
                 pCategorias.Visible = false;
+                pServicos.Visible = false;
+                pItens.Visible = false;                
                 pRegistro.Location = new Point(107, 0);
             }
               //Passando o ID do Hardware para o textbox HId.
@@ -195,11 +212,14 @@ namespace Interface_UI
           {
             //Ajustando a propriedade de alguns elementos.
              btnEditarServico.Enabled = false;
-             btnDeletarServico.Enabled = false;
+             btnDeletarServico.Enabled = false;            
              btnEditarCat.Enabled = false;
              btnDeletarCat.Enabled = false;
+             btnEditarItem.Enabled = false;
+             btnExcluirItem.Enabled = false;
              dtServicos.ClearSelection();
              dtCategoria.ClearSelection();
+             dtItens.ClearSelection();
           }         
           //Serviços
           private void Habilitar_Edicao()
@@ -351,9 +371,71 @@ namespace Interface_UI
                        MessageBoxIcon.Error);                    
                 }               
              }            
-          }         
-          //Categoria
-          private void Habilitar_Edicao_CAT()
+          }
+        
+        //Itens
+        private void Habilitar_Edicao_Itens()
+        {
+            //Ajustando a propriedade de alguns elementos.
+            tbItem.Enabled = true;
+            tbItemMarca.Enabled = true;
+            tbItemModelo.Enabled = true;
+            tbItemValor.Enabled = true;
+            cbCategoriaItem.Enabled = true;
+            btnNovoItem.Enabled = false;
+            btnConfirmarItem.Enabled = true;
+            btnCancelarItem.Enabled = true;
+            btnEditarItem.Enabled = false;
+            btnExcluirItem.Enabled = false;
+            dtItens.Enabled = false;
+            tbItem.Focus();
+        }
+        private void Desabilitar_Edicao_Itens()
+        {
+            //Ajustando a propriedade de alguns elementos.
+            tbItem.Enabled = false;
+            tbItemMarca.Enabled = false;
+            tbItemModelo.Enabled = false;
+            tbItemValor.Enabled = false;
+            cbCategoriaItem.Enabled = false;
+            btnNovoItem.Enabled = true;
+            btnConfirmarItem.Enabled = false;
+            btnCancelarItem.Enabled = false;
+            btnEditarItem.Enabled = false;
+            btnExcluirItem.Enabled = false;
+            dtItens.Enabled = true;
+        }
+        //Limpando campos do serviço.
+        private void Limpar_Campos_Itens()
+        {
+            tbItemID.Clear();
+            tbItem.Clear();
+            tbItemMarca.Clear();
+            tbItemModelo.Clear();
+            tbItemValor.Clear();
+            cbCategoriaItem.Items.Clear();
+        }
+        private void Atualizar_dtItem()
+        {
+            //teste para saber se a aba serviço vai está abilitada.
+            if (cfg.Ler_PeriodoDAL() != null && cfg.Ler_PeriodoDAL() != string.Empty)
+            {
+                cfg = new Cfg_BLL();
+                Cryptography cry = new Cryptography();
+                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
+                   Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                {
+                    dtItens.DataSource = cfg.Encher_Tabela_ItensDAL();
+                    dtItens.Columns[1].Width = 200;
+                    dtItens.Columns[2].Width = 200;
+                    dtItens.Columns[3].Width = 200;
+                }
+            }
+        }
+
+
+        //Categoria
+        private void Habilitar_Edicao_CAT()
           {
              tbCategoria.Enabled = true;
              tbChkList.Enabled = true;
@@ -1527,5 +1609,187 @@ namespace Interface_UI
             tbNovaSenha.Text = string.Empty;
             panel_maker();
         }
+
+        //------------------------------- Página Sobre
+        private void picWhatsapp_Click(object sender, EventArgs e)
+        {
+            VisitLink("whatsapp");
+        }
+
+        private void picDiscord_Click(object sender, EventArgs e)
+        {
+            VisitLink("discord");
+        }
+
+        private void mtbRegistro_MouseEnter(object sender, EventArgs e)
+        {
+             picFacebook.Image = imgListMedias.Images[0];
+             picInstagram.Image = imgListMedias.Images[1];
+             picWhatsapp.Image = imgListMedias.Images[2];
+             picDiscord.Image = imgListMedias.Images[3];
+        }
+
+        private void ChangeColor(Object t)
+        {
+            PictureBox pic = t as PictureBox;
+            var name = pic.Name.Remove(0,3);
+
+            if (name == "Facebook")
+                picFacebook.Image = imgListMedias.Images[4];
+            if (name == "Instagram")
+                picInstagram.Image = imgListMedias.Images[5];
+            if (name == "Whatsapp")
+                picWhatsapp.Image = imgListMedias.Images[6];
+            if (name == "Discord")
+                picDiscord.Image = imgListMedias.Images[7];
+        }
+
+        private void picFacebook_MouseEnter(object sender, EventArgs e)
+        {
+            ChangeColor(sender);
+        }
+
+        private void picInstagram_MouseEnter(object sender, EventArgs e)
+        {
+            ChangeColor(sender);
+        }
+        private void picWhatsapp_MouseEnter(object sender, EventArgs e)
+        {
+            ChangeColor(sender);
+        }
+
+        private void picDiscord_MouseEnter(object sender, EventArgs e)
+        {
+            ChangeColor(sender);
+        }
+
+        private void btnNovoItem_Click(object sender, EventArgs e)
+        {
+            Limpar_Campos_Itens();
+            Habilitar_Edicao_Itens();
+            cfg = new Cfg_BLL();
+            //Busca a última ID cadastrada no banco de dados e soma mais 1.
+            tbItemID.Text = Convert.ToString(cfg.Buscar_Item_IDDAL() + 1);
+        }
+
+        private void btnConfirmarItem_Click(object sender, EventArgs e)
+        {
+            if (tbItem.Text == string.Empty || tbItemValor.Text == string.Empty)
+            {
+                MessageBox.Show("Verifique se as informações foram corretamente inseridas",
+                    "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else
+            {
+                cfg = new Cfg_BLL();
+                Modelo_Item item = new Modelo_Item();
+                item.Id = Convert.ToInt32(tbItemID.Text);
+                item.Item = tbItem.Text;
+                item.Marca = tbItemMarca.Text;
+                item.Modelo = tbItemModelo.Text;
+                item.Valor = Convert.ToDecimal(tbItemValor.Text);
+                item.Categoria = cfg.Buscar_CategoriaDAL(cbCategoriaItem.Text);
+                int teste = cfg.Buscar_Item_IDDAL() + 1;
+
+                if (tbItemID.Text == Convert.ToString(teste))
+                {
+                    cfg.Gravar_ItemDAL(item);
+                    MessageBox.Show("Peça Cadastrada com Sucesso.",
+                        "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    cfg.Atualizar_ItemDAL(item);
+                    MessageBox.Show("Peça Atualizada com Sucesso.",
+                        "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                Atualizar_dtItem();
+                Desabilitar_Edicao_Itens();
+            }
+        }
+
+        private void btnCancelarItem_Click(object sender, EventArgs e)
+        {
+            Limpar_Campos_Itens();
+            Desabilitar_Edicao_Itens();            
+        }
+
+        private void btnEditarItem_Click(object sender, EventArgs e)
+        {
+            tbItemID.Text = dtItens.SelectedRows[0].Cells[0].Value.ToString();
+            tbItem.Text = dtItens.SelectedRows[0].Cells[1].Value.ToString();
+            tbItemMarca.Text = dtItens.SelectedRows[0].Cells[2].Value.ToString();
+            tbItemModelo.Text = dtItens.SelectedRows[0].Cells[3].Value.ToString();
+            tbItemValor.Text = dtItens.SelectedRows[0].Cells[4].Value.ToString();
+            cbCategoriaItem.Text = dtItens.SelectedRows[0].Cells[5].Value.ToString();
+            Habilitar_Edicao_Itens();
+            cbCategoriaItem_DropDown(sender, e);
+            for (int i = 0; i <= cbCategoriaItem.Items.Count - 1; i++)
+            {
+                cbCategoriaItem.SelectedIndex = i;
+                if (cbCategoriaItem.SelectedItem.ToString() == dtItens.SelectedRows[0].Cells[5].Value.ToString())
+                {
+                    break;
+                }
+            }
+        }
+
+        private void btnExcluirItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Deseja Excluir a Peça?", "Gerenciar Peças.", MessageBoxButtons.YesNo
+                    , MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                try
+                {
+                    cfg = new Cfg_BLL();
+                    cfg.Apagar_ItemDAL(Convert.ToInt32(dtItens.SelectedRows[0].Cells[0].Value));
+                    MessageBox.Show("Peça Apagada com Sucesso.", "Gerenciar Peças", MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    Atualizar_dtItem();
+                    Desabilitar_Edicao_Itens();
+                    Limpar_Campos_Itens();
+                }
+                catch
+                {
+                    MessageBox.Show("Erro ao Apagar Peça", "Gerenciar Peças.", MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void cbCategoriaItem_DropDown(object sender, EventArgs e)
+        {
+            //Preenchendo o CBCategoria na aba de Serviços.
+            cbCategoriaItem.Items.Clear();
+            string[] categoria = cfg.Encher_cbCategoriaItemDAL();
+            foreach (string s in categoria)
+            {
+                if (!string.IsNullOrEmpty(s))
+                    cbCategoriaItem.Items.Add(s);
+            }
+        }
+
+        private void dtItens_Click(object sender, EventArgs e)
+        {
+            if (dtItens.SelectedRows.Count != 0)
+            {
+                btnEditarItem.Enabled = true;
+                btnExcluirItem.Enabled = true;
+            }
+        }
+
+        private void dtItens_DoubleClick(object sender, EventArgs e)
+        {
+            btnEditarItem.PerformClick();
+        }
+       
+        private void VisitLink(string media)
+        {
+            if (media == "whatsapp")
+            System.Diagnostics.Process.Start("http://web.whatsapp.com/send?phone=5585986052592");
+
+            if (media == "discord")
+                System.Diagnostics.Process.Start("https://discord.gg/smVyFFf");
+        }        
     }
 }

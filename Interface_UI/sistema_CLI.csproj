@@ -115,6 +115,7 @@
     <Compile Include="Models\Modelo_Dados_Empresa.cs" />
     <Compile Include="Models\Modelo_Dados_Orcamento.cs" />
     <Compile Include="Models\Item_Servico.cs" />
+    <Compile Include="Models\Modelo_Item.cs" />
     <Compile Include="Models\Modelo_Servico.cs" />
     <Compile Include="SqlServerTypes\Loader.cs" />
     <Compile Include="UI - Dash%27s\Cfg_Dash.cs">

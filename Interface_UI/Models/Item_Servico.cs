@@ -14,6 +14,13 @@ namespace Interface_UI
             set {id = value;}
         }
 
+        private int id2;
+        public int Id2
+        {
+            get { return id2; }
+            set { id2 = value; }
+        }
+
         private string servico;
         public string Servico
         {
@@ -28,9 +35,10 @@ namespace Interface_UI
             set {valor = value;}
         }
 
-        public Item_Servico(int empid, string empservico, decimal empvalor)
+        public Item_Servico(int empid, int empid2, string empservico, decimal empvalor)
         {
             this.id = empid;
+            this.id2 = empid2;
             this.servico = empservico;
             this.valor = empvalor; 
         }

@@ -277,6 +277,138 @@ namespace Interface_UI
 
                 throw erro;
             }
+        }        
+        // Serviços
+        public DataTable Encher_Tabela_Itens()
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT i.ID as 'Cód.', i.Item as 'Peça', i.Marca, i.Modelo, i.Valor, c.Categoria " +
+                    "FROM Itens i, Categoria c WHERE c.ID = i.CategoriaID", conexao);
+                DataTable tabela = new DataTable();
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Encher_cbCategoriaItem()
+        {
+            try
+            {
+                string server = string_server();
+                string[] servicos = new string[1];
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT Categoria FROM Categoria", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    servicos = servicos.Concat(new string[] { dados["Categoria"].ToString() }).ToArray();
+                }
+                return servicos;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public int Buscar_Item_ID()
+        {
+            try
+            {
+                string server = string_server();
+                int id = new int();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT TOP 1 ID FROM Itens ORDER BY ID DESC", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    id = Convert.ToInt32(dados["ID"]);
+                }
+                conexao.Close();
+                return id;
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+        public void Gravar_Item(Modelo_Item modelo)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("INSERT INTO Itens (ID, Item, Marca, Modelo, Valor, CategoriaID) " +
+                    "VALUES(@id, @item, @marca, @modelo, @valor, @cat)", conexao);
+                qrComando.Parameters.AddWithValue("@id", modelo.Id);
+                qrComando.Parameters.AddWithValue("@item", modelo.Item);
+                qrComando.Parameters.AddWithValue("@marca", modelo.Marca);
+                qrComando.Parameters.AddWithValue("@modelo", modelo.Modelo);    
+                qrComando.Parameters.AddWithValue("@valor", modelo.Valor);
+                qrComando.Parameters.AddWithValue("@cat", modelo.Categoria);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
+        }
+        public void Atualizar_Item(Modelo_Item modelo)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Itens SET Item = @item, Marca = @marca, Modelo = @modelo, Valor = @valor, " +
+                    "CategoriaID = @cat WHERE ID = @id ", conexao);
+                qrComando.Parameters.AddWithValue("@item", modelo.Item);
+                qrComando.Parameters.AddWithValue("@marca", modelo.Marca);
+                qrComando.Parameters.AddWithValue("@modelo", modelo.Modelo);
+                qrComando.Parameters.AddWithValue("@valor", modelo.Valor);
+                qrComando.Parameters.AddWithValue("@cat", modelo.Categoria);
+                qrComando.Parameters.AddWithValue("@id", modelo.Id);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Apagar_Item(int id)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("DELETE FROM Itens WHERE ID = @id ", conexao);
+                qrComando.Parameters.AddWithValue("@id", id);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+
+                throw erro;
+            }
         }
         // Categoria
         public int Buscar_Categoria_ID()
