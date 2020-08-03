@@ -89,10 +89,11 @@ namespace Interface_UI
         }
         private void Limpar_campos()
         {
-            tbId.Text = " id";
+            tbId.Text = "id";
+            tbData.Text = "data/cadastro";
             tbNome.Text = " nome*";
             tbCpf.Mask = "";
-            tbCpf.Text = " cpf /cnpj";
+            tbCpf.Text = " cpf/cnpj";
             tbEndereco.Text = " rua";
             tbNumero.Text = " nº";
             tbBairro.Text = " bairro";
@@ -112,6 +113,7 @@ namespace Interface_UI
             Modelo_Cliente cliente = new Modelo_Cliente();
             cliente = clienteDal.Buscar_Id();
             tbId.Text = Convert.ToString(cliente.Id + 1);
+            tbData.Text = DateTime.Now.ToString("dd/MM/yyyy H:mm");
         }
         public void Listar_Clientes()
         {
@@ -152,27 +154,41 @@ namespace Interface_UI
         {
             Modelo_Cliente cliente = new Modelo_Cliente();
             Clientes_BLL clienteBLL = new Clientes_BLL();
-            if (tbNome.Text != " nome*") { cliente.Nome = tbNome.Text; }
-            else { cliente.Nome = ""; }
-            if (tbCpf.Text != " cpf /cnpj") { cliente.Cpf = tbCpf.Text; }
-            else { cliente.Cpf = ""; }
+
+            cliente.Data = Convert.ToDateTime(tbData.Text);
+            cliente.Nome = tbNome.Text != " nome" ? tbNome.Text : String.Empty;
+            cliente.Cpf = tbCpf.Text != " cpf/cnpj" ? tbCpf.Text : String.Empty;            
             if (tbNumero.Text == " nº") { tbNumero.Text = "s/n"; }
-            if (tbEndereco.Text != " rua" && tbNumero.Text != " nº") { cliente.Endereco = tbEndereco.Text + ", " + tbNumero.Text; }
-            else { cliente.Endereco = ""; }
-            if (tbBairro.Text != " bairro") { cliente.Bairro = tbBairro.Text; }
-            else { cliente.Bairro = ""; }
-            if (tbCidade.Text != " cidade") { cliente.Cidade = tbCidade.Text; }
-            else { cliente.Cidade = ""; }
-            if (tbCep.Text != " cep") { cliente.Cep = tbCep.Text; }
-            else { cliente.Cep = ""; }
-            if (cbEstado.Text != " uf") { cliente.Estado = cbEstado.Text; }
-            else { cliente.Estado = ""; }
-            if (tbFone.Text != " fone*") { cliente.Fone = tbFone.Text; }
-            else { cliente.Fone = ""; }
-            if (tbFone2.Text != " fone 2") { cliente.Cel = tbFone2.Text; }
-            else { cliente.Cel = ""; }
-            if (tbEmail.Text != " e-mail") { cliente.Email = tbEmail.Text; }
-            else { cliente.Email = ""; }
+            cliente.Endereco = (tbEndereco.Text != " rua" && tbNumero.Text != " nº") ? tbEndereco.Text + ", " + tbNumero.Text : String.Empty;
+            cliente.Bairro = tbBairro.Text != " bairro" ? tbBairro.Text : String.Empty;
+            cliente.Cidade = tbCidade.Text != " cidade" ? tbCidade.Text : String.Empty;
+            cliente.Cep = tbCep.Text != " cep" ? tbCep.Text : String.Empty;
+            cliente.Estado = cbEstado.Text != " uf" ? cbEstado.Text : String.Empty;
+            cliente.Fone = tbFone.Text != " fone*" ? tbFone.Text : String.Empty;
+            cliente.Cel = tbFone2.Text != " fone 2" ? tbFone2.Text : String.Empty;
+            cliente.Email = tbEmail.Text != " e-mail" ? tbEmail.Text : String.Empty;
+
+            //if (tbNome.Text != " nome*") { cliente.Nome = tbNome.Text; }
+            //else { cliente.Nome = ""; }
+            //if (tbCpf.Text != " cpf/cnpj") { cliente.Cpf = tbCpf.Text; }
+            //else { cliente.Cpf = ""; }
+            //if (tbNumero.Text == " nº") { tbNumero.Text = "s/n"; }
+            //if (tbEndereco.Text != " rua" && tbNumero.Text != " nº") { cliente.Endereco = tbEndereco.Text + ", " + tbNumero.Text; }
+            //else { cliente.Endereco = ""; }
+            //if (tbBairro.Text != " bairro") { cliente.Bairro = tbBairro.Text; }
+            //else { cliente.Bairro = ""; }
+            //if (tbCidade.Text != " cidade") { cliente.Cidade = tbCidade.Text; }
+            //else { cliente.Cidade = ""; }
+            //if (tbCep.Text != " cep") { cliente.Cep = tbCep.Text; }
+            //else { cliente.Cep = ""; }
+            //if (cbEstado.Text != " uf") { cliente.Estado = cbEstado.Text; }
+            //else { cliente.Estado = ""; }
+            //if (tbFone.Text != " fone*") { cliente.Fone = tbFone.Text; }
+            //else { cliente.Fone = ""; }
+            //if (tbFone2.Text != " fone 2") { cliente.Cel = tbFone2.Text; }
+            //else { cliente.Cel = ""; }
+            //if (tbEmail.Text != " e-mail") { cliente.Email = tbEmail.Text; }
+            //else { cliente.Email = ""; }
 
             // -------- Função Editar
             if (dtClientes.Enabled == true)
@@ -241,18 +257,19 @@ namespace Interface_UI
             Habilitar_Campos();
             dtClientes.Enabled = true;
             tbId.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[0].Value);
-            tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[1].Value);
-            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);
-            string endereco = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
-            tbEndereco.Text = endereco.Substring(0, endereco.IndexOf(",")).Trim();
+            tbData.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
+            tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);
+            tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
+            string endereco = Convert.ToString(dtClientes.SelectedRows[0].Cells[4].Value);
+            tbEndereco.Text = endereco != string.Empty ? endereco.Substring(0, endereco.IndexOf(",")).Trim() : String.Empty;
             tbNumero.Text = endereco.Substring(endereco.IndexOf(",") + 1).Trim();
-            tbBairro.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[4].Value);
-            tbCidade.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[5].Value);
-            tbCep.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[6].Value);
-            cbEstado.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[7].Value);
-            tbFone.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[8].Value);
-            tbFone2.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[9].Value);
-            tbEmail.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[10].Value);
+            tbBairro.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[5].Value);
+            tbCidade.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[6].Value);
+            tbCep.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[7].Value);
+            cbEstado.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[8].Value);
+            tbFone.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[9].Value);
+            tbFone2.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[10].Value);
+            tbEmail.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[11].Value);
             Corrigir_Cores();
             limparDtOS();            
         }
@@ -314,7 +331,7 @@ namespace Interface_UI
         private void AuthenticationIMG(bool test)
         {
             picAuthenticationCPF.Size = new Size(18, 18);
-            picAuthenticationCPF.Location = new Point(330,134);            
+            picAuthenticationCPF.Location = new Point(485,134);            
             picAuthenticationCPF.SizeMode = PictureBoxSizeMode.StretchImage;
 
             picAuthenticationCPF.Image = test == true ? imgPretas.Images[5] : imgPretas.Images[6];
@@ -391,7 +408,7 @@ namespace Interface_UI
         private void TbId_Enter(object sender, EventArgs e)
         {
             tbId.ForeColor = Color.FromArgb(51,51,51);
-            if (tbId.Text == " id")
+            if (tbId.Text == "id")
             {
                 tbId.Text = "";
             }
@@ -402,7 +419,7 @@ namespace Interface_UI
             if (tbId.Text == "")
             {
                 tbId.ForeColor = Color.LightGray;
-                tbId.Text = " id";
+                tbId.Text = "id";
             }
         }
 
@@ -427,7 +444,7 @@ namespace Interface_UI
         private void TbCpf_Enter(object sender, EventArgs e)
         {
             tbCpf.ForeColor = Color.FromArgb(51,51,51);
-            if (tbCpf.Text == " cpf /cnpj")
+            if (tbCpf.Text == " cpf/cnpj")
             {
                 tbCpf.Text = "";
             }
@@ -449,7 +466,7 @@ namespace Interface_UI
             if (tbCpf.Text == "")
             {
                 tbCpf.ForeColor = Color.LightGray;
-                tbCpf.Text = " cpf /cnpj";
+                tbCpf.Text = " cpf/cnpj";
                 picAuthenticationCPF.Image = null;
             }
 
@@ -693,7 +710,7 @@ namespace Interface_UI
                     btnExcluir.BackColor = Color.FromArgb(242, 82, 68);
                     btnExcluir.Image = imgBrancas.Images[4];
                 }
-                lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
+                lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[2].Value.ToString();
                 Home_Dash_BLL hdBLL = new Home_Dash_BLL();
                 dtOS.DataSource = hdBLL.Encher_Tabela_OS_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
                 //dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
@@ -756,9 +773,8 @@ namespace Interface_UI
 
                 Modelo_Dados_Orcamento modelo = new Modelo_Dados_Orcamento();
                 OS_BLL osbll = new OS_BLL();
-                modelo = osbll.Dados_OrcamentoDAL(Convert.ToInt32(dtOS.SelectedRows[0].Cells[0].Value));
-                //lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString() + " > OS N°: " + modelo.Id;
-                lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
+                modelo = osbll.Dados_OrcamentoDAL(Convert.ToInt32(dtOS.SelectedRows[0].Cells[0].Value));                
+                lbNomeDescricao.Text = dtClientes.SelectedRows[0].Cells[2].Value.ToString();
                 
 
                 dtEquipamento.Rows.Clear();
@@ -766,10 +782,18 @@ namespace Interface_UI
                 rtbCheckList.Text = modelo.ChkList;
                 rtbObsInicial.Text = modelo.Obs;
                 rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
-                dtDescricaoOS.DataSource = osbll.Encher_Tabela_ServicosDAL(modelo.Id);                
-                dtDescricaoOS.Columns[0].Width = 70;
-                dtDescricaoOS.Columns[1].Width = 330;
-                dtDescricaoOS.Columns[2].Width = 125;
+                                
+                dtDescricaoOS.Rows.Clear();
+                //dtDescricaoOS.DataSource = osbll.Encher_Tabela_ServicosDAL(modelo.Id);
+                DataTable tabela = osbll.Encher_Tabela_ServicosDAL(modelo.Id);
+
+                foreach (DataRow row in tabela.Rows)
+                {
+                    var codS = row["Cód. S"] == DBNull.Value ? "-" : row["Cód. S"];
+                    var codP = row["Cód. P"] == DBNull.Value ? "-" : row["Cód. P"];
+                                    
+                    dtDescricaoOS.Rows.Add(codS, codP, row[2], row[3]);
+                }                                
                 dtDescricaoOS.ClearSelection();
             }
         }
@@ -859,7 +883,7 @@ namespace Interface_UI
                     btnEditar.BackColor = Color.FromArgb(242,82,68);
                     btnExcluir.BackColor = Color.FromArgb(242,82,68);
                 }
-                lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
+                lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[2].Value.ToString();
                 Home_Dash_BLL hdBLL = new Home_Dash_BLL();
                 dtOS.DataSource = hdBLL.Encher_Tabela_OS_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
                 dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);

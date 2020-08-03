@@ -69,6 +69,9 @@
             this.btnVoltar_2 = new System.Windows.Forms.Button();
             this.btnAvancar_2 = new System.Windows.Forms.Button();
             this.pg3_Orcamento = new System.Windows.Forms.TabPage();
+            this.label19 = new System.Windows.Forms.Label();
+            this.tbNomeTec = new System.Windows.Forms.TextBox();
+            this.cbItens = new System.Windows.Forms.ComboBox();
             this.ckbEnviarEmail = new System.Windows.Forms.CheckBox();
             this.nudConclusao = new System.Windows.Forms.NumericUpDown();
             this.label26 = new System.Windows.Forms.Label();
@@ -82,6 +85,11 @@
             this.label18 = new System.Windows.Forms.Label();
             this.label17 = new System.Windows.Forms.Label();
             this.lbValor = new System.Windows.Forms.Label();
+            this.dtServicos = new System.Windows.Forms.DataGridView();
+            this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.IDPeca = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Servico = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CValor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.cbServicos = new System.Windows.Forms.ComboBox();
             this.label15 = new System.Windows.Forms.Label();
             this.btnVoltar3 = new System.Windows.Forms.Button();
@@ -126,19 +134,14 @@
             this.imagens_verdes = new System.Windows.Forms.ImageList(this.components);
             this.imagens_cinzas = new System.Windows.Forms.ImageList(this.components);
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.cbItens = new System.Windows.Forms.ComboBox();
-            this.dtServicos = new System.Windows.Forms.DataGridView();
             this.fcaServicoBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.ID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IDPeca = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Servico = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CValor = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.tabPage.SuspendLayout();
             this.pg1_OS_Cliente.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtClientes)).BeginInit();
             this.pg2_Equipamento.SuspendLayout();
             this.pg3_Orcamento.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudConclusao)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).BeginInit();
             this.pg4_Situacao.SuspendLayout();
             this.pSituacao.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -150,7 +153,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.imagem_orcamento)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_reparo)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_cliente)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.fcaServicoBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
@@ -674,6 +676,8 @@
             // pg3_Orcamento
             // 
             this.pg3_Orcamento.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.pg3_Orcamento.Controls.Add(this.label19);
+            this.pg3_Orcamento.Controls.Add(this.tbNomeTec);
             this.pg3_Orcamento.Controls.Add(this.cbItens);
             this.pg3_Orcamento.Controls.Add(this.ckbEnviarEmail);
             this.pg3_Orcamento.Controls.Add(this.nudConclusao);
@@ -699,6 +703,41 @@
             this.pg3_Orcamento.Size = new System.Drawing.Size(1163, 648);
             this.pg3_Orcamento.TabIndex = 2;
             // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.label19.Location = new System.Drawing.Point(94, 415);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(176, 21);
+            this.label19.TabIndex = 54;
+            this.label19.Text = "Técnico Responsável:";
+            // 
+            // tbNomeTec
+            // 
+            this.tbNomeTec.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.tbNomeTec.Enabled = false;
+            this.tbNomeTec.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbNomeTec.Location = new System.Drawing.Point(98, 439);
+            this.tbNomeTec.Name = "tbNomeTec";
+            this.tbNomeTec.Size = new System.Drawing.Size(343, 24);
+            this.tbNomeTec.TabIndex = 53;
+            // 
+            // cbItens
+            // 
+            this.cbItens.BackColor = System.Drawing.Color.White;
+            this.cbItens.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.cbItens.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cbItens.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.cbItens.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbItens.FormattingEnabled = true;
+            this.cbItens.Location = new System.Drawing.Point(99, 151);
+            this.cbItens.Name = "cbItens";
+            this.cbItens.Size = new System.Drawing.Size(406, 25);
+            this.cbItens.TabIndex = 52;
+            this.cbItens.DropDown += new System.EventHandler(this.cbItens_DropDown);
+            // 
             // ckbEnviarEmail
             // 
             this.ckbEnviarEmail.AutoSize = true;
@@ -718,7 +757,7 @@
             this.nudConclusao.BackColor = System.Drawing.Color.White;
             this.nudConclusao.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.nudConclusao.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudConclusao.Location = new System.Drawing.Point(943, 367);
+            this.nudConclusao.Location = new System.Drawing.Point(943, 365);
             this.nudConclusao.Name = "nudConclusao";
             this.nudConclusao.Size = new System.Drawing.Size(76, 19);
             this.nudConclusao.TabIndex = 25;
@@ -731,7 +770,7 @@
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label26.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label26.Location = new System.Drawing.Point(677, 366);
+            this.label26.Location = new System.Drawing.Point(677, 364);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(261, 21);
             this.label26.TabIndex = 51;
@@ -760,7 +799,7 @@
             this.label16.BackColor = System.Drawing.Color.Transparent;
             this.label16.Font = new System.Drawing.Font("Keep Calm Med", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label16.Location = new System.Drawing.Point(51, 376);
+            this.label16.Location = new System.Drawing.Point(51, 373);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(194, 37);
             this.label16.TabIndex = 36;
@@ -792,7 +831,7 @@
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label20.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label20.Location = new System.Drawing.Point(95, 418);
+            this.label20.Location = new System.Drawing.Point(94, 474);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(185, 21);
             this.label20.TabIndex = 35;
@@ -805,10 +844,10 @@
             this.rtbObsTec.BackColor = System.Drawing.Color.White;
             this.rtbObsTec.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.rtbObsTec.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rtbObsTec.Location = new System.Drawing.Point(98, 440);
+            this.rtbObsTec.Location = new System.Drawing.Point(98, 498);
             this.rtbObsTec.MaxLength = 200;
             this.rtbObsTec.Name = "rtbObsTec";
-            this.rtbObsTec.Size = new System.Drawing.Size(921, 154);
+            this.rtbObsTec.Size = new System.Drawing.Size(921, 96);
             this.rtbObsTec.TabIndex = 26;
             this.rtbObsTec.Text = "";
             // 
@@ -872,17 +911,88 @@
             this.lbValor.TabIndex = 25;
             this.lbValor.Text = "Valor :";
             // 
+            // dtServicos
+            // 
+            this.dtServicos.AllowUserToAddRows = false;
+            this.dtServicos.AllowUserToDeleteRows = false;
+            this.dtServicos.AllowUserToResizeRows = false;
+            this.dtServicos.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.dtServicos.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dtServicos.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
+            this.dtServicos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.Padding = new System.Windows.Forms.Padding(0, 7, 0, 7);
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtServicos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
+            this.dtServicos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dtServicos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.ID,
+            this.IDPeca,
+            this.Servico,
+            this.CValor});
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtServicos.DefaultCellStyle = dataGridViewCellStyle4;
+            this.dtServicos.EnableHeadersVisualStyles = false;
+            this.dtServicos.Location = new System.Drawing.Point(98, 197);
+            this.dtServicos.MultiSelect = false;
+            this.dtServicos.Name = "dtServicos";
+            this.dtServicos.ReadOnly = true;
+            this.dtServicos.RowHeadersVisible = false;
+            this.dtServicos.RowTemplate.Height = 35;
+            this.dtServicos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dtServicos.Size = new System.Drawing.Size(792, 160);
+            this.dtServicos.TabIndex = 24;
+            // 
+            // ID
+            // 
+            this.ID.HeaderText = "Cód. S";
+            this.ID.Name = "ID";
+            this.ID.ReadOnly = true;
+            this.ID.Width = 83;
+            // 
+            // IDPeca
+            // 
+            this.IDPeca.HeaderText = "Cód. P";
+            this.IDPeca.Name = "IDPeca";
+            this.IDPeca.ReadOnly = true;
+            this.IDPeca.Width = 84;
+            // 
+            // Servico
+            // 
+            this.Servico.HeaderText = "Servico / Peça";
+            this.Servico.Name = "Servico";
+            this.Servico.ReadOnly = true;
+            this.Servico.Width = 500;
+            // 
+            // CValor
+            // 
+            this.CValor.HeaderText = "Valor";
+            this.CValor.Name = "CValor";
+            this.CValor.ReadOnly = true;
+            this.CValor.Width = 125;
+            // 
             // cbServicos
             // 
             this.cbServicos.BackColor = System.Drawing.Color.White;
             this.cbServicos.Cursor = System.Windows.Forms.Cursors.Hand;
             this.cbServicos.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cbServicos.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cbServicos.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbServicos.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbServicos.FormattingEnabled = true;
             this.cbServicos.Location = new System.Drawing.Point(98, 98);
             this.cbServicos.Name = "cbServicos";
-            this.cbServicos.Size = new System.Drawing.Size(406, 29);
+            this.cbServicos.Size = new System.Drawing.Size(406, 25);
             this.cbServicos.TabIndex = 19;
             this.cbServicos.DropDown += new System.EventHandler(this.cbServicos_DropDown);
             // 
@@ -1342,7 +1452,7 @@
             this.panel1.Controls.Add(this.imagem_orcamento);
             this.panel1.Controls.Add(this.imagem_reparo);
             this.panel1.Controls.Add(this.imagem_cliente);
-            this.panel1.Location = new System.Drawing.Point(0, 52);
+            this.panel1.Location = new System.Drawing.Point(0, 60);
             this.panel1.Name = "panel1";
             this.panel1.Size = new System.Drawing.Size(1171, 70);
             this.panel1.TabIndex = 6;
@@ -1447,94 +1557,9 @@
             this.imagens_cinzas.Images.SetKeyName(3, "icons8-chave-inglesa-64.png");
             this.imagens_cinzas.Images.SetKeyName(4, "icons8-selecionado-64 (1).png");
             // 
-            // cbItens
-            // 
-            this.cbItens.BackColor = System.Drawing.Color.White;
-            this.cbItens.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.cbItens.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cbItens.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.cbItens.Font = new System.Drawing.Font("Century Gothic", 12.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbItens.FormattingEnabled = true;
-            this.cbItens.Location = new System.Drawing.Point(99, 151);
-            this.cbItens.Name = "cbItens";
-            this.cbItens.Size = new System.Drawing.Size(406, 29);
-            this.cbItens.TabIndex = 52;
-            this.cbItens.DropDown += new System.EventHandler(this.cbItens_DropDown);
-            // 
-            // dtServicos
-            // 
-            this.dtServicos.AllowUserToAddRows = false;
-            this.dtServicos.AllowUserToDeleteRows = false;
-            this.dtServicos.AllowUserToResizeRows = false;
-            this.dtServicos.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.dtServicos.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            this.dtServicos.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
-            this.dtServicos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.Padding = new System.Windows.Forms.Padding(0, 7, 0, 7);
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtServicos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
-            this.dtServicos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dtServicos.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.ID,
-            this.IDPeca,
-            this.Servico,
-            this.CValor});
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtServicos.DefaultCellStyle = dataGridViewCellStyle4;
-            this.dtServicos.EnableHeadersVisualStyles = false;
-            this.dtServicos.Location = new System.Drawing.Point(98, 197);
-            this.dtServicos.MultiSelect = false;
-            this.dtServicos.Name = "dtServicos";
-            this.dtServicos.ReadOnly = true;
-            this.dtServicos.RowHeadersVisible = false;
-            this.dtServicos.RowTemplate.Height = 35;
-            this.dtServicos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtServicos.Size = new System.Drawing.Size(792, 160);
-            this.dtServicos.TabIndex = 24;
-            // 
             // fcaServicoBindingSource
             // 
             this.fcaServicoBindingSource.DataSource = typeof(Interface_UI.fcaServico);
-            // 
-            // ID
-            // 
-            this.ID.HeaderText = "Cód. S";
-            this.ID.Name = "ID";
-            this.ID.ReadOnly = true;
-            this.ID.Width = 83;
-            // 
-            // IDPeca
-            // 
-            this.IDPeca.HeaderText = "Cód. P";
-            this.IDPeca.Name = "IDPeca";
-            this.IDPeca.ReadOnly = true;
-            this.IDPeca.Width = 84;
-            // 
-            // Servico
-            // 
-            this.Servico.HeaderText = "Servico / Peça";
-            this.Servico.Name = "Servico";
-            this.Servico.ReadOnly = true;
-            this.Servico.Width = 410;
-            // 
-            // CValor
-            // 
-            this.CValor.HeaderText = "Valor";
-            this.CValor.Name = "CValor";
-            this.CValor.ReadOnly = true;
-            this.CValor.Width = 215;
             // 
             // fcaServico
             // 
@@ -1559,6 +1584,7 @@
             this.pg3_Orcamento.ResumeLayout(false);
             this.pg3_Orcamento.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudConclusao)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).EndInit();
             this.pg4_Situacao.ResumeLayout(false);
             this.pg4_Situacao.PerformLayout();
             this.pSituacao.ResumeLayout(false);
@@ -1575,7 +1601,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.imagem_orcamento)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_reparo)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.imagem_cliente)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.dtServicos)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.fcaServicoBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
@@ -1682,5 +1707,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn IDPeca;
         private System.Windows.Forms.DataGridViewTextBoxColumn Servico;
         private System.Windows.Forms.DataGridViewTextBoxColumn CValor;
+        private System.Windows.Forms.Label label19;
+        public System.Windows.Forms.TextBox tbNomeTec;
     }
 }

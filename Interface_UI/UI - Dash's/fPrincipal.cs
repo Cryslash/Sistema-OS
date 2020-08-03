@@ -31,8 +31,11 @@ namespace Interface_UI
             this.MouseMove += new MouseEventHandler(Form1_MouseMove);
             lblUser.Text = user.Nome;
             if (user.Nivel.ToString() == "A")
-            { user.Nivel = "administrador";}
-            else { user.Nivel = "padrão";}
+             user.Nivel = "administrador";
+            if (user.Nivel.ToString() == "P")
+             user.Nivel = "padrão";
+            if (user.Nivel.ToString() == "T")
+             user.Nivel = "técnico";
             lblNivel.Text = user.Nivel;
             Modelo_Dados_Empresa modelo = new Modelo_Dados_Empresa();
             Cfg_BLL cfg = new Cfg_BLL();
@@ -851,32 +854,29 @@ namespace Interface_UI
         {
             if (Application.OpenForms.OfType<fcaCliente>().Count() == 1)
             {
-                instancia_cliente.Hide();
-                instancia_cliente.Dispose();
+                instancia_cliente.Hide();              
             }
             if (Application.OpenForms.OfType<fcaServico>().Count() == 1)
             {
                 try
                 {
                     instancia_servico.Hide();
-                    instancia_servico.Close();
-                    instancia_servico.Dispose();
+                    instancia_servico.Close();                
                 }
                 catch { }                
             }
             if (Application.OpenForms.OfType<Cfg_Dash>().Count() == 1)
             {
-                cfg.Hide();
-                cfg.Dispose();
+                cfg.Hide();             
             }
             if (Application.OpenForms.OfType<Relatorio_Dash>().Count() == 1)
             {
-                relatorio.Hide();
-                relatorio.Dispose();
+                relatorio.Hide();             
             }
 
             home.Dispose();
-            home = new Home_Dash();            
+            home = new Home_Dash();
+            home.fprincipal = this;
             home.Owner = this;
             home.TopLevel = false;
             home.AutoScroll = true;

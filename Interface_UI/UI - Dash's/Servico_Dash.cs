@@ -251,9 +251,9 @@ namespace Interface_UI
             try
             {
                 // Testa se a caixa previsão de conclusão foi preenchida.
-                if(nudConclusao.Value == 0)
+                if(nudConclusao.Value == 0 || dtServicos.Rows.Count == 0)
                 {
-                    MessageBox.Show("Defina a Previsão de Conclusão do Serviço.", "Mensagem do Sistema",
+                    MessageBox.Show("Para Continuar Você Precisa Fornecer os Itens do Orçamento e a Previsão de Conclusão do Serviço.", "Mensagem do Sistema",
                         MessageBoxButtons.OK, MessageBoxIcon.Warning);                   
                 }
                 else
@@ -299,6 +299,7 @@ namespace Interface_UI
                     orcamento.Obs = rtbObsTec.Text;
                     orcamento.Situacao = "Aguardando Aprovação";
                     orcamento.Previsao = Convert.ToInt32(nudConclusao.Value);
+                    orcamento.Tecnico = tbNomeTec.Text;
 
                     //Contando quantas linhas possui a datatable Serviços.
                     int cont = new int();

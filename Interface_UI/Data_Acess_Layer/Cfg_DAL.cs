@@ -110,7 +110,7 @@ namespace Interface_UI
                 throw erro;
             }
         }
-
+     
         public DataTable Encher_Usuario()
         {
             try
@@ -118,7 +118,8 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso Order By Nivel", conexao); //WHERE Nivel = 'P'
+                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso Order By " +
+                    "CASE WHEN Nivel = 'A' THEN 1 WHEN Nivel = 'T' THEN 2 WHEN Nivel = 'P' THEN 3 END", conexao); //WHERE Nivel = 'P'
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
                 dados.SelectCommand = qrComando;

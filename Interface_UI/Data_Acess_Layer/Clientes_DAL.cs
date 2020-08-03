@@ -27,8 +27,8 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("INSERT INTO Clientes (Nome, CPF, Endereco," +
-                          " Bairro, Cidade, Cep, Estado, Telefone1, Telefone2, Email) " +
-                          "Values (@nome, @cpf, @endereco, @bairro, @cidade,@cep, @estado, @fone, @cel, @email)", conexao);
+                          " Bairro, Cidade, Cep, Estado, Telefone1, Telefone2, Email, Data) " +
+                          "Values (@nome, @cpf, @endereco, @bairro, @cidade,@cep, @estado, @fone, @cel, @email, @data)", conexao);
                 qrComando.Parameters.AddWithValue("@nome", cliente.Nome);
                 qrComando.Parameters.AddWithValue("@cpf", cliente.Cpf);
                 qrComando.Parameters.AddWithValue("@endereco", cliente.Endereco);
@@ -39,6 +39,7 @@ namespace Interface_UI
                 qrComando.Parameters.AddWithValue("@fone", cliente.Fone);
                 qrComando.Parameters.AddWithValue("@cel", cliente.Cel);
                 qrComando.Parameters.AddWithValue("@email", cliente.Email);
+                qrComando.Parameters.AddWithValue("@data", cliente.Data);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -178,7 +179,7 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE Clientes SET Nome = @nome, CPF = @cpf, Endereco = @endereco, " +
                                      "Bairro = @bairro, Cidade = @cidade, Cep = @cep, Estado = @estado, Telefone1 = @fone, " +
-                                     "Telefone2 = @cel, Email = @email WHERE ID = @id",conexao);
+                                     "Telefone2 = @cel, Email = @email, Data = @data WHERE ID = @id",conexao);
                 qrComando.Parameters.AddWithValue("@nome",cliente.Nome);
                 qrComando.Parameters.AddWithValue("@cpf",cliente.Cpf);
                 qrComando.Parameters.AddWithValue("@endereco",cliente.Endereco);
@@ -189,6 +190,7 @@ namespace Interface_UI
                 qrComando.Parameters.AddWithValue("@fone",cliente.Fone);
                 qrComando.Parameters.AddWithValue("@cel",cliente.Cel);
                 qrComando.Parameters.AddWithValue("@email",cliente.Email);
+                qrComando.Parameters.AddWithValue("@data", cliente.Data);
                 qrComando.Parameters.AddWithValue("@id", cliente.Id);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();

@@ -56,8 +56,8 @@ namespace Interface_UI
                                                                  " " +modelo2.Modelo+ " NS: " +modelo2.Serial);        
             p[11] = new Microsoft.Reporting.WinForms.ReportParameter("ChkList",modelo2.ChkList);
             p[12] = new Microsoft.Reporting.WinForms.ReportParameter("ObsIniciais", modelo2.OBS);
-            p[13] = new Microsoft.Reporting.WinForms.ReportParameter("Previsao", "O prazo estimado para conclusão do serviço é de "+Convert.ToString(prev)+
-                                                                 " dias úteis, contados, a partir da autorização desse orçamento.");            
+            p[13] = new Microsoft.Reporting.WinForms.ReportParameter("Previsao", "O prazo estimado para conclusão é de "+Convert.ToString(prev)+
+                                                                 " dias úteis, a partir da autorização desse orçamento.");            
             p[14] = new Microsoft.Reporting.WinForms.ReportParameter("Cep", "cep: "+ modelo.Cep);            
             p[15] = new Microsoft.Reporting.WinForms.ReportParameter("Nome_Empresa", modelo3.Nome);
             p[16] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_1", modelo3.Endereco_1);

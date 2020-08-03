@@ -8,12 +8,18 @@ namespace Interface_UI
     public class Modelo_Cliente
     {
         string nome, cpf, endereco, bairro, cidade, estado, cep, fone, cel, email;
+        DateTime data;
         int id;
 
         public int Id
         {
             get { return id; }
             set { id = value; }
+        }
+        public DateTime Data
+        {
+            get { return data; }
+            set { data = value; }
         }
         public string Nome
         {
@@ -65,6 +71,5 @@ namespace Interface_UI
             get {return email ;}
             set {email = value ;}            
         }
-
     }
 }

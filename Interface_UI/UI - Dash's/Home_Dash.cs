@@ -181,6 +181,101 @@ namespace Interface_UI
             picServico.Image = imgsBrancas.Images[3];            
         }
 
+        private void ckbPaineis_CheckedChanged(object sender, EventArgs e)
+        {
+            if (fprincipal.lblNivel.Text == "padrão")
+            { 
+                if (ckbPaineis.Checked == true)
+                    MostrarTodosPaineis();                             
+                if (ckbPaineis.Checked == false)
+                    MostrarPaineisBalcao();
+            }
+            if (fprincipal.lblNivel.Text == "técnico")
+            {
+                if (ckbPaineis.Checked == true)
+                    MostrarTodosPaineis();
+                if (ckbPaineis.Checked == false)
+                    MostrarPaineisLab();
+            }
+        }
+
+        //Mostrar os paineis do Balcão.
+        //Nível padrão.
+        private void MostrarPaineisBalcao()
+        {
+            panel1.Visible = false;
+            pRed.Visible = false;
+
+            panel4.Visible = true;
+            pOrange.Visible = true;
+
+            panel2.Visible = false;
+            pYellow.Visible = false;
+
+            panel3.Visible = true;
+            pGreen.Visible = true;
+            panel3.Location = new Point(499, 81);
+            pGreen.Location = new Point(503, 85);
+
+            panel5.Visible = true;
+            pGray.Visible = true;
+            panel5.Location = new Point(686, 81);
+            pGray.Location = new Point(690, 85);
+        }
+        //Mostrar os paineis do Laboratório tecnico.
+        //Nível = técnico.
+        private void MostrarPaineisLab()
+        {
+            panel1.Visible = true;
+            pRed.Visible = true;
+            panel1.Location = new Point(313, 81);
+            pRed.Location = new Point(317, 85);
+
+            panel4.Visible = false;
+            pOrange.Visible = false;
+
+            panel2.Visible = true;
+            pYellow.Visible = true;
+            panel2.Location = new Point(499, 81);
+            pYellow.Location = new Point(503, 85);
+
+            panel3.Visible = true;
+            pGreen.Visible = true;
+            panel3.Location = new Point(686, 81);
+            pGreen.Location = new Point(690, 85);
+
+            panel5.Visible = false;
+            pGray.Visible = false;
+        }
+        //Mostrar todos os paineis.
+        private void MostrarTodosPaineis()
+        {
+            panel1.Visible = true;
+            pRed.Visible = true;
+            panel1.Location = new Point(128, 81);
+            pRed.Location = new Point(132, 85);
+
+            panel4.Visible = true;
+            pOrange.Visible = true;
+            panel4.Location = new Point(313, 81);
+            pOrange.Location = new Point(317, 85);
+
+            panel2.Visible = true;
+            pYellow.Visible = true;
+            panel2.Location = new Point(499, 81);
+            pYellow.Location = new Point(503, 85);
+
+            panel3.Visible = true;
+            pGreen.Visible = true;
+            panel3.Location = new Point(686, 81);
+            pGreen.Location = new Point(690, 85);
+
+            panel5.Visible = true;
+            pGray.Visible = true;
+            panel5.Location = new Point(870, 81);
+            pGray.Location = new Point(874, 85);
+        }
+
         private void Home_Dash_Load(object sender, EventArgs e)
         {
             Home_Dash_BLL hdBLL = new Home_Dash_BLL();
@@ -191,6 +286,17 @@ namespace Interface_UI
             dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
             dtResumo.ClearSelection();
             dtResumo.Columns[4].Width = 300;
+
+            if (fprincipal.lblNivel.Text == "padrão")
+            {
+                MostrarPaineisBalcao();
+                ckbPaineis.Visible = true;
+            }
+            if (fprincipal.lblNivel.Text == "técnico")
+            {
+                MostrarPaineisLab();
+                ckbPaineis.Visible = true;
+            }
         }
 
         public void desabilitar_botoes()
@@ -234,94 +340,105 @@ namespace Interface_UI
 
         private void btnFazer_Orcamento_Click(object sender, EventArgs e)
         {
-            //Criando e instanciando as classes que serão utilizadas.
-            fcaServico instancia_servico = new fcaServico();
-            Modelo_Dados_Orcamento orcamento = new Modelo_Dados_Orcamento();
-            OS_BLL osBLL = new OS_BLL();
-
-            //Passa os atributos da instancia serviço, que foi criada.
-            instancia_servico.Owner = this;
-            instancia_servico.TopLevel = false;
-            instancia_servico.AutoScroll = true;
-
-            //Esconde a instancia atual da Home Dash.
-            this.Hide();
-
-            //Passa a instancia serviço criada para a instancia serviço do formulário principal.
-            fprincipal.instancia_servico = instancia_servico;
-
-            //Mostra a instancia serviço na dasharea.
-            fprincipal.pDashArea.Controls.Add(instancia_servico);            
-            instancia_servico.Show();
-
-            //Limpa os itens do combobox cliente.
-            instancia_servico.cbCliente.Items.Clear();
-
-            //Carrega os itens do combobox serviços.
-            instancia_servico.Encher_CbServicos();
-
-            //Passa o ID da linha selecionada da datatable resumo para a variável.
-            int id = Convert.ToInt32(dtResumo.SelectedRows[0].Cells[0].Value);       
-            
-            //Passa os dados do banco de dados para a classe.
-            orcamento = osBLL.Dados_OrcamentoDAL(id);
-
-            //Passa as informações da classe para os campos da instancia_serviço.
-            instancia_servico.tbNumeroOS.Text = orcamento.Id.ToString();
-            instancia_servico.tbAtendente.Text = orcamento.Atendente;
-            instancia_servico.tbData.Text = orcamento.Data.ToString();            
-            instancia_servico.dtClientes.DataSource = osBLL.Mostrar_NomeCliente_PorIDDAL(orcamento.ClienteId);
-            //Mudando o estilo do dropdown da combobox categoria.
-            instancia_servico.cbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
-            instancia_servico.cbCategoria.Text = orcamento.Equipamento.ToString();
-            instancia_servico.tbMarca.Text = orcamento.Marca.ToString();
-            instancia_servico.tbModelo.Text = orcamento.Modelo.ToString();
-            instancia_servico.tbNumeroSerie.Text = orcamento.Sn.ToString();
-            instancia_servico.rtbInfoIniciais.Text = orcamento.Obs.ToString();
-            
-            //Muda o texto do botão abrirOS para "Reemitir".
-            instancia_servico.btnAbrirOS.Text = "Reemitir";
-            
-            //Habilita a visualização do botão VoltarHome.
-            instancia_servico.btnVoltarHome.Visible = true;
-
-            //Selecionando os Dados no Banco de Dados, "Splitando" e Armazenando-os em Array's.
-            string[] itensChkList = orcamento.ChkList.ToString().Split(',');
-            instancia_servico.Criar_ChkList();
-
-            //Consultando se os índices das Arrays são iguais aos itens do CHKList, e caso sim, os "Checkando".
-            foreach (string c in itensChkList)
+            if (fprincipal.lblNivel.Text == "padrão")
             {
-                for (int z = 0; z <= instancia_servico.checkedListBoxEqp.Items.Count - 1; z++)
+                MessageBox.Show("Apenas um técnico ou administrador do sistema pode realizar orçamentos.", "Mensagem do Sistema",
+                    MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
+            }
+            else
+            {
+                //Criando e instanciando as classes que serão utilizadas.
+                fcaServico instancia_servico = new fcaServico();
+                Modelo_Dados_Orcamento orcamento = new Modelo_Dados_Orcamento();
+                OS_BLL osBLL = new OS_BLL();
+
+                //Passa os atributos da instancia serviço, que foi criada.
+                instancia_servico.Owner = this;
+                instancia_servico.TopLevel = false;
+                instancia_servico.AutoScroll = true;
+
+                //Esconde a instancia atual da Home Dash.
+                this.Hide();
+
+                //Passa a instancia serviço criada para a instancia serviço do formulário principal.
+                fprincipal.instancia_servico = instancia_servico;
+
+                //Mostra a instancia serviço na dasharea.
+                fprincipal.pDashArea.Controls.Add(instancia_servico);
+                instancia_servico.Show();
+
+                //Limpa os itens do combobox cliente.
+                instancia_servico.cbCliente.Items.Clear();
+
+                //Carrega os itens do combobox serviços.
+                instancia_servico.Encher_CbServicos();
+
+                //Passa o ID da linha selecionada da datatable resumo para a variável.
+                int id = Convert.ToInt32(dtResumo.SelectedRows[0].Cells[0].Value);
+
+                //Passa os dados do banco de dados para a classe.
+                orcamento = osBLL.Dados_OrcamentoDAL(id);
+
+                //Passa as informações da classe para os campos da instancia_serviço.
+                instancia_servico.tbNumeroOS.Text = orcamento.Id.ToString();
+                instancia_servico.tbAtendente.Text = orcamento.Atendente;
+                instancia_servico.tbData.Text = orcamento.Data.ToString();
+                instancia_servico.dtClientes.DataSource = osBLL.Mostrar_NomeCliente_PorIDDAL(orcamento.ClienteId);
+                //Mudando o estilo do dropdown da combobox categoria.
+                instancia_servico.cbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
+                instancia_servico.cbCategoria.Text = orcamento.Equipamento.ToString();
+                instancia_servico.tbMarca.Text = orcamento.Marca.ToString();
+                instancia_servico.tbModelo.Text = orcamento.Modelo.ToString();
+                instancia_servico.tbNumeroSerie.Text = orcamento.Sn.ToString();
+                instancia_servico.rtbInfoIniciais.Text = orcamento.Obs.ToString();
+
+                //Muda o texto do botão abrirOS para "Reemitir".
+                instancia_servico.btnAbrirOS.Text = "Reemitir";
+
+                //Habilita a visualização do botão VoltarHome.
+                instancia_servico.btnVoltarHome.Visible = true;
+
+                //Selecionando os Dados no Banco de Dados, "Splitando" e Armazenando-os em Array's.
+                string[] itensChkList = orcamento.ChkList.ToString().Split(',');
+                instancia_servico.Criar_ChkList();
+
+                //Consultando se os índices das Arrays são iguais aos itens do CHKList, e caso sim, os "Checkando".
+                foreach (string c in itensChkList)
                 {
-                    if (instancia_servico.checkedListBoxEqp.Items[z].ToString() == c)
-                        instancia_servico.checkedListBoxEqp.SetItemChecked(z, true);
+                    for (int z = 0; z <= instancia_servico.checkedListBoxEqp.Items.Count - 1; z++)
+                    {
+                        if (instancia_servico.checkedListBoxEqp.Items[z].ToString() == c)
+                            instancia_servico.checkedListBoxEqp.SetItemChecked(z, true);
+                    }
                 }
-            }                       
 
-            //Ajustando algumas propriedades dos elementos na instancia serviço.
-            instancia_servico.cbCliente.Visible = false;            
-            instancia_servico.cbCategoria.Enabled = false;
-            instancia_servico.tbMarca.Enabled = false;
-            instancia_servico.tbModelo.Enabled = false;
-            instancia_servico.tbNumeroSerie.Enabled = false;
-            instancia_servico.rtbInfoIniciais.Enabled = false;            
-            instancia_servico.btnAvancar_2.Visible = true;
-            instancia_servico.tabPage.SelectTab(2);
-            instancia_servico.imagem_orcamento.Image = instancia_servico.imagens_verdes.Images[2];
-            instancia_servico.imagem_equipamento.Image = instancia_servico.imagens_verdes.Images[1];
+                //Ajustando algumas propriedades dos elementos na instancia serviço.
+                instancia_servico.cbCliente.Visible = false;
+                instancia_servico.cbCategoria.Enabled = false;
+                instancia_servico.tbMarca.Enabled = false;
+                instancia_servico.tbModelo.Enabled = false;
+                instancia_servico.tbNumeroSerie.Enabled = false;
+                instancia_servico.rtbInfoIniciais.Enabled = false;
+                instancia_servico.btnAvancar_2.Visible = true;
+                instancia_servico.tabPage.SelectTab(2);
+                instancia_servico.imagem_orcamento.Image = instancia_servico.imagens_verdes.Images[2];
+                instancia_servico.imagem_equipamento.Image = instancia_servico.imagens_verdes.Images[1];
 
-            //Passa a instancia fprincipal(criada na home_dash) para a instancia fprincipal da serviço criada.
-            instancia_servico.fprincipal = fprincipal;
+                //Passa o nome do Técnico para a instancia serviço.
+                instancia_servico.tbNomeTec.Text = fprincipal.lblUser.Text;
 
-            //Passa a essa instancia(home_dash) para a instancia serviço criada.
-            instancia_servico.home = this;
+                //Passa a instancia fprincipal(criada na home_dash) para a instancia fprincipal da serviço criada.
+                instancia_servico.fprincipal = fprincipal;
 
-            //Molda o as opções do checkbox pesquisa no formulário principal.
-            fprincipal.Filtro_Pesquisa("servico");
+                //Passa a essa instancia(home_dash) para a instancia serviço criada.
+                instancia_servico.home = this;
 
-            //Reposiciona o marcador dos botões no formulário principal.
-            fprincipal.lbMarcador.Top = fprincipal.btnOS.Top;
+                //Molda o as opções do checkbox pesquisa no formulário principal.
+                fprincipal.Filtro_Pesquisa("servico");
+
+                //Reposiciona o marcador dos botões no formulário principal.
+                fprincipal.lbMarcador.Top = fprincipal.btnOS.Top;
+            }
         }      
 
         private void btnAtualizar_Orcamento_Click(object sender, EventArgs e)
@@ -364,6 +481,7 @@ namespace Interface_UI
             instancia_servico.tbUltimaAlteracao.Text = orcamento.UltimaAlteracao.ToString();
             instancia_servico.rtbInfoIniciais.Text = orcamento.Obs.ToString();
             instancia_servico.rtbObsTec.Text = osBLL.Texto_OrcamentoDAL(id).ToString();
+            instancia_servico.tbNomeTec.Text = orcamento.Tecnico;
 
             // Selecionando os Dados no Banco de Dados, "Splitando" e Armazenando-os em Array's.
             string[] itensChkList = orcamento.ChkList.ToString().Split(',');
@@ -408,9 +526,20 @@ namespace Interface_UI
             instancia_servico.ckbEnviarEmail.Location = new Point(855, 45);
 
             //Limpando e passando dados do banco de dados para o datasource da datatable serviços.
-            instancia_servico.dtServicos.Columns.Clear();
-            instancia_servico.dtServicos.DataSource = osBLL.Encher_Tabela_ServicosDAL(Convert.ToInt32(orcamento.Id));
-                        
+            //instancia_servico.dtServicos.Columns.Clear();
+            //instancia_servico.dtServicos.DataSource = osBLL.Encher_Tabela_ServicosDAL(Convert.ToInt32(orcamento.Id));
+            DataTable tabela = osBLL.Encher_Tabela_ServicosDAL(Convert.ToInt32(orcamento.Id));
+
+            foreach (DataRow row in tabela.Rows)
+            {
+                var codS = row["Cód. S"] == DBNull.Value ? "-" : row["Cód. S"];
+                var codP = row["Cód. P"] == DBNull.Value ? "-" : row["Cód. P"];
+                instancia_servico.dtServicos.Rows.Add(codS, codP, row[2],"R$ "+ row[3]);
+            }
+            instancia_servico.dtServicos.ClearSelection();
+
+
+
             instancia_servico.dtServicos.Columns[2].Width = 450;
 
             //Variaveis para a soma do valor total.
@@ -420,7 +549,7 @@ namespace Interface_UI
             //Somando o valor de todos os serviços na datatable serviços e armazenando na variavel valor.
             foreach (DataGridViewRow row in instancia_servico.dtServicos.Rows)
             {
-                valor = valor + Convert.ToDecimal(instancia_servico.dtServicos.Rows[i].Cells[3].Value);               
+                valor = valor + Convert.ToDecimal(instancia_servico.dtServicos.Rows[i].Cells[3].Value.ToString().Replace("R$","").Trim());               
                 i++;
             }
 
@@ -452,7 +581,7 @@ namespace Interface_UI
                 instancia_servico.tabPage.SelectTab(3);
             }
             //Ajustando a propriedade de alguns elementos da instancia serviço.
-            instancia_servico.lbValor.Text = "Valor : " + Convert.ToString(valor) + " R$";                        
+            instancia_servico.lbValor.Text = "Valor : R$ " + Convert.ToString(valor);
             instancia_servico.cbAtual.Text = dtResumo.SelectedRows[0].Cells[5].Value.ToString();
             instancia_servico.imagem_orcamento.Image = instancia_servico.imagens_verdes.Images[2];
             instancia_servico.imagem_equipamento.Image = instancia_servico.imagens_verdes.Images[1];

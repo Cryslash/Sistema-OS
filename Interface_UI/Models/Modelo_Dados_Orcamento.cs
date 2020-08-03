@@ -7,7 +7,7 @@ namespace Interface_UI
 {
     class Modelo_Dados_Orcamento
     {
-        string atendente, situacao, equipamento, marca, modelo, sn, chklist, obs;
+        string atendente, situacao, equipamento, marca, modelo, sn, chklist, obs, tecnico;
         int id, previsao, clienteid;
         DateTime data, ultimaalteracao;
 
@@ -65,6 +65,11 @@ namespace Interface_UI
         {
             get { return obs; }
             set { obs = value; }
+        }
+        public string Tecnico
+        {
+            get { return tecnico; }
+            set { tecnico = value; }
         }
         public DateTime Data
         {

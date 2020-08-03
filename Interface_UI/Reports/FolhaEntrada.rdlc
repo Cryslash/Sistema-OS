@@ -16,8 +16,10 @@
                       <TextRun>
                         <Value>Cliente</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Keep Calm Med</FontFamily>
+                          <FontSize>9pt</FontSize>
                           <TextDecoration>Underline</TextDecoration>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -25,10 +27,10 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Textbox12</rd:DefaultName>
-                <Top>0.0441cm</Top>
-                <Left>0.34937cm</Left>
+                <Top>0.01764cm</Top>
+                <Left>0.32291cm</Left>
                 <Height>0.45382cm</Height>
-                <Width>1.30417cm</Width>
+                <Width>2.253cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -48,7 +50,9 @@
                       <TextRun>
                         <Value>=Parameters!Cliente.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -56,10 +60,10 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Cliente</rd:DefaultName>
-                <Top>0.60375cm</Top>
+                <Top>0.53319cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>9.23737cm</Width>
+                <Width>9.81945cm</Width>
                 <ZIndex>1</ZIndex>
                 <Style>
                   <Border>
@@ -80,7 +84,9 @@
                       <TextRun>
                         <Value>=Parameters!Endereco.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -88,10 +94,10 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Endereco</rd:DefaultName>
-                <Top>1.23903cm</Top>
+                <Top>1.20375cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.69063cm</Width>
+                <Width>5.51084cm</Width>
                 <ZIndex>2</ZIndex>
                 <Style>
                   <Border>
@@ -112,7 +118,9 @@
                       <TextRun>
                         <Value>=Parameters!Cep.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -120,10 +128,10 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Cep</rd:DefaultName>
-                <Top>1.23902cm</Top>
-                <Left>5.21639cm</Left>
+                <Top>1.20375cm</Top>
+                <Left>6.0366cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.37035cm</Width>
+                <Width>4.13223cm</Width>
                 <ZIndex>3</ZIndex>
                 <Style>
                   <Border>
@@ -144,7 +152,9 @@
                       <TextRun>
                         <Value>=Parameters!Bairro.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -155,7 +165,7 @@
                 <Top>1.90958cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.69063cm</Width>
+                <Width>5.51084cm</Width>
                 <ZIndex>4</ZIndex>
                 <Style>
                   <Border>
@@ -176,7 +186,9 @@
                       <TextRun>
                         <Value>=Parameters!Cidade_Estado.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -185,9 +197,9 @@
                 </Paragraphs>
                 <rd:DefaultName>Cidade_Estado</rd:DefaultName>
                 <Top>1.90958cm</Top>
-                <Left>5.2293cm</Left>
+                <Left>6.0366cm</Left>
                 <Height>0.6cm</Height>
-                <Width>4.35744cm</Width>
+                <Width>4.13223cm</Width>
                 <ZIndex>5</ZIndex>
                 <Style>
                   <Border>
@@ -208,7 +220,9 @@
                       <TextRun>
                         <Value>=Parameters!Email.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -216,10 +230,10 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Email</rd:DefaultName>
-                <Top>0.60375cm</Top>
-                <Left>9.76313cm</Left>
+                <Top>0.53319cm</Top>
+                <Left>10.34521cm</Left>
                 <Height>0.6cm</Height>
-                <Width>6.15125cm</Width>
+                <Width>5.88667cm</Width>
                 <ZIndex>6</ZIndex>
                 <Style>
                   <Border>
@@ -240,7 +254,9 @@
                       <TextRun>
                         <Value>=Parameters!Fone1.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -248,10 +264,10 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Fone1</rd:DefaultName>
-                <Top>1.23903cm</Top>
-                <Left>9.76313cm</Left>
+                <Top>1.20375cm</Top>
+                <Left>10.34521cm</Left>
                 <Height>0.6cm</Height>
-                <Width>6.15125cm</Width>
+                <Width>5.88667cm</Width>
                 <ZIndex>7</ZIndex>
                 <Style>
                   <Border>
@@ -272,7 +288,9 @@
                       <TextRun>
                         <Value>=Parameters!Fone2.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -281,9 +299,9 @@
                 </Paragraphs>
                 <rd:DefaultName>Fone2</rd:DefaultName>
                 <Top>1.90958cm</Top>
-                <Left>9.76313cm</Left>
+                <Left>10.34521cm</Left>
                 <Height>0.6cm</Height>
-                <Width>6.15125cm</Width>
+                <Width>5.88667cm</Width>
                 <ZIndex>8</ZIndex>
                 <Style>
                   <Border>
@@ -297,14 +315,14 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>0.10583cm</Top>
-            <Left>0.53438cm</Left>
-            <Height>2.77771cm</Height>
+            <Top>0.13285cm</Top>
+            <Left>0.49953cm</Left>
+            <Height>2.64514cm</Height>
             <Width>16.31125cm</Width>
             <Style>
               <Border>
+                <Color>#333333</Color>
                 <Style>Solid</Style>
-                <Width>1.25pt</Width>
               </Border>
             </Style>
           </Rectangle>
@@ -319,8 +337,10 @@
                       <TextRun>
                         <Value>Equipamento</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Keep Calm Med</FontFamily>
+                          <FontSize>9pt</FontSize>
                           <TextDecoration>Underline</TextDecoration>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -328,10 +348,10 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Textbox12</rd:DefaultName>
-                <Top>0.03528cm</Top>
-                <Left>0.34937cm</Left>
+                <Top>0.00882cm</Top>
+                <Left>0.32291cm</Left>
                 <Height>0.57382cm</Height>
-                <Width>2.12438cm</Width>
+                <Width>2.68001cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -351,8 +371,10 @@
                       <TextRun>
                         <Value>Check List</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Keep Calm Med</FontFamily>
+                          <FontSize>9pt</FontSize>
                           <TextDecoration>Underline</TextDecoration>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -363,7 +385,7 @@
                 <Top>1.24438cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
-                <Width>1.8598cm</Width>
+                <Width>2.253cm</Width>
                 <ZIndex>1</ZIndex>
                 <Style>
                   <Border>
@@ -384,7 +406,9 @@
                       <TextRun>
                         <Value>=Parameters!Equipamento.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -416,7 +440,9 @@
                       <TextRun>
                         <Value>=Parameters!ChkList.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -424,9 +450,9 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>ChkList</rd:DefaultName>
-                <Top>1.87966cm</Top>
+                <Top>1.84438cm</Top>
                 <Left>0.34937cm</Left>
-                <Height>0.6cm</Height>
+                <Height>0.67938cm</Height>
                 <Width>15.56501cm</Width>
                 <ZIndex>3</ZIndex>
                 <Style>
@@ -441,15 +467,15 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>3.00151cm</Top>
-            <Left>0.53438cm</Left>
-            <Height>2.64908cm</Height>
+            <Top>2.88382cm</Top>
+            <Left>0.49953cm</Left>
+            <Height>2.59735cm</Height>
             <Width>16.31125cm</Width>
             <ZIndex>1</ZIndex>
             <Style>
               <Border>
+                <Color>#333333</Color>
                 <Style>Solid</Style>
-                <Width>1.25pt</Width>
               </Border>
             </Style>
           </Rectangle>
@@ -464,8 +490,10 @@
                       <TextRun>
                         <Value>Obs Iniciais</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Keep Calm Med</FontFamily>
+                          <FontSize>9pt</FontSize>
                           <TextDecoration>Underline</TextDecoration>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -473,9 +501,9 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Textbox12</rd:DefaultName>
-                <Left>0.34937cm</Left>
+                <Left>0.32291cm</Left>
                 <Height>0.4891cm</Height>
-                <Width>2.253cm</Width>
+                <Width>2.68001cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -495,7 +523,9 @@
                       <TextRun>
                         <Value>=Parameters!ObsIniciais.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -503,9 +533,9 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>ObsIniciais</rd:DefaultName>
-                <Top>0.47147cm</Top>
+                <Top>0.51556cm</Top>
                 <Left>0.34937cm</Left>
-                <Height>0.6cm</Height>
+                <Height>0.58237cm</Height>
                 <Width>15.56501cm</Width>
                 <ZIndex>1</ZIndex>
                 <Style>
@@ -520,15 +550,15 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>5.75642cm</Top>
-            <Left>0.53438cm</Left>
-            <Height>1.21596cm</Height>
+            <Top>5.5575cm</Top>
+            <Left>0.49953cm</Left>
+            <Height>1.09793cm</Height>
             <Width>16.31125cm</Width>
             <ZIndex>2</ZIndex>
             <Style>
               <Border>
+                <Color>#333333</Color>
                 <Style>Solid</Style>
-                <Width>1.25pt</Width>
               </Border>
             </Style>
           </Rectangle>
@@ -539,9 +569,11 @@
               <Paragraph>
                 <TextRuns>
                   <TextRun>
-                    <Value>Confirmo que entreguei o equipamento aqui           descrito, nas condições citadas nesse documento, e concordo com os seus termos.</Value>
+                    <Value>Confirmo que entreguei o equipamento    aqui descrito, nas condições citadas  nesse documento, e concordo com os                                   seus termos.</Value>
                     <Style>
-                      <FontFamily>Times New Roman</FontFamily>
+                      <FontFamily>Century Gothic</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#333333</Color>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -549,9 +581,9 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox15</rd:DefaultName>
-            <Top>8.65117cm</Top>
+            <Top>8.01617cm</Top>
             <Left>0.84301cm</Left>
-            <Height>1.40202cm</Height>
+            <Height>1.9841cm</Height>
             <Width>6.77881cm</Width>
             <ZIndex>3</ZIndex>
             <Style>
@@ -565,13 +597,14 @@
             </Style>
           </Textbox>
           <Line Name="Line1">
-            <Top>9.44437cm</Top>
+            <Top>8.80937cm</Top>
             <Left>8.00036cm</Left>
             <Height>0cm</Height>
             <Width>7.63292cm</Width>
             <ZIndex>4</ZIndex>
             <Style>
               <Border>
+                <Color>#333333</Color>
                 <Style>Solid</Style>
               </Border>
             </Style>
@@ -585,7 +618,9 @@
                   <TextRun>
                     <Value>assinatura do cliente.</Value>
                     <Style>
-                      <FontFamily>Times New Roman</FontFamily>
+                      <FontFamily>Century Gothic</FontFamily>
+                      <FontSize>9pt</FontSize>
+                      <Color>#333333</Color>
                     </Style>
                   </TextRun>
                 </TextRuns>
@@ -593,10 +628,10 @@
               </Paragraph>
             </Paragraphs>
             <rd:DefaultName>Textbox16</rd:DefaultName>
-            <Top>9.51493cm</Top>
+            <Top>8.87993cm</Top>
             <Left>10.08585cm</Left>
             <Height>0.53826cm</Height>
-            <Width>3.16146cm</Width>
+            <Width>3.61125cm</Width>
             <ZIndex>5</ZIndex>
             <Style>
               <Border>
@@ -620,8 +655,9 @@
                       <TextRun>
                         <Value>=Parameters!Clausulas.Value</Value>
                         <Style>
-                          <FontFamily>Times New Roman</FontFamily>
+                          <FontFamily>Century Gothic</FontFamily>
                           <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
                         </Style>
                       </TextRun>
                     </TextRuns>
@@ -629,7 +665,6 @@
                   </Paragraph>
                 </Paragraphs>
                 <rd:DefaultName>Clausulas</rd:DefaultName>
-                <Top>0.07056cm</Top>
                 <Left>0.34937cm</Left>
                 <Height>0.6cm</Height>
                 <Width>15.56501cm</Width>
@@ -645,15 +680,15 @@
               </Textbox>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>7.07821cm</Top>
-            <Left>0.53438cm</Left>
-            <Height>0.80722cm</Height>
+            <Top>6.77008cm</Top>
+            <Left>0.49953cm</Left>
+            <Height>0.70139cm</Height>
             <Width>16.31125cm</Width>
             <ZIndex>6</ZIndex>
             <Style>
               <Border>
+                <Color>#333333</Color>
                 <Style>Solid</Style>
-                <Width>1.25pt</Width>
               </Border>
             </Style>
           </Rectangle>
@@ -677,8 +712,9 @@
                     <TextRun>
                       <Value>Pedido de Ordem de Serviço</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>20pt</FontSize>
+                        <FontFamily>Keep Calm Med</FontFamily>
+                        <FontSize>19pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -687,9 +723,9 @@
               </Paragraphs>
               <rd:DefaultName>Textbox1</rd:DefaultName>
               <Top>0.63182cm</Top>
-              <Left>5.94995cm</Left>
+              <Left>5.31495cm</Left>
               <Height>0.97042cm</Height>
-              <Width>8.58542cm</Width>
+              <Width>10.79458cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -709,8 +745,9 @@
                     <TextRun>
                       <Value>Número:</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>12pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -719,7 +756,7 @@
               </Paragraphs>
               <rd:DefaultName>Textbox2</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>5.94995cm</Left>
+              <Left>5.31495cm</Left>
               <Height>0.6cm</Height>
               <Width>2.16145cm</Width>
               <ZIndex>1</ZIndex>
@@ -742,8 +779,9 @@
                     <TextRun>
                       <Value>Data:</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>12pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -752,9 +790,9 @@
               </Paragraphs>
               <rd:DefaultName>Textbox3</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>10.42141cm</Left>
+              <Left>9.78641cm</Left>
               <Height>0.6cm</Height>
-              <Width>1.23cm</Width>
+              <Width>1.33583cm</Width>
               <ZIndex>2</ZIndex>
               <Style>
                 <Border>
@@ -782,15 +820,15 @@
               </Style>
             </Image>
             <Line Name="Line3">
-              <Top>3.11078cm</Top>
-              <Left>0.53438cm</Left>
+              <Top>3.12842cm</Top>
+              <Left>0.49953cm</Left>
               <Height>0cm</Height>
               <Width>16.31125cm</Width>
               <ZIndex>4</ZIndex>
               <Style>
                 <Border>
+                  <Color>#333333</Color>
                   <Style>Solid</Style>
-                  <Width>2pt</Width>
                 </Border>
               </Style>
             </Line>
@@ -803,8 +841,9 @@
                     <TextRun>
                       <Value>=Parameters!Numero.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
                         <Format>00000</Format>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -815,7 +854,7 @@
               </Paragraphs>
               <rd:DefaultName>Numero</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>8.28779cm</Left>
+              <Left>7.65279cm</Left>
               <Height>0.6cm</Height>
               <Width>1.95723cm</Width>
               <ZIndex>5</ZIndex>
@@ -838,7 +877,8 @@
                     <TextRun>
                       <Value>=Parameters!Data.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -849,9 +889,9 @@
               </Paragraphs>
               <rd:DefaultName>Data</rd:DefaultName>
               <Top>2.17564cm</Top>
-              <Left>11.79252cm</Left>
+              <Left>11.26335cm</Left>
               <Height>0.6cm</Height>
-              <Width>4.66548cm</Width>
+              <Width>4.34798cm</Width>
               <ZIndex>6</ZIndex>
               <Style>
                 <Border>
@@ -871,22 +911,10 @@
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>3.0525cm</Height>
+          <Height>3.15833cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
-            <Line Name="Line4">
-              <Top>0.45861cm</Top>
-              <Left>0.53438cm</Left>
-              <Height>0cm</Height>
-              <Width>16.31125cm</Width>
-              <Style>
-                <Border>
-                  <Style>Solid</Style>
-                  <Width>2pt</Width>
-                </Border>
-              </Style>
-            </Line>
             <Textbox Name="Lema">
               <CanGrow>true</CanGrow>
               <KeepTogether>true</KeepTogether>
@@ -897,7 +925,9 @@
                       <Value>=Parameters!Lema.Value</Value>
                       <Style>
                         <FontStyle>Italic</FontStyle>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -909,9 +939,8 @@
               <rd:DefaultName>Lema</rd:DefaultName>
               <Top>2.25861cm</Top>
               <Left>3.31314cm</Left>
-              <Height>0.47639cm</Height>
+              <Height>0.6cm</Height>
               <Width>6.27965cm</Width>
-              <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -929,7 +958,9 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Endereco_1.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -943,7 +974,7 @@
               <Left>3.31314cm</Left>
               <Height>0.47639cm</Height>
               <Width>6.27965cm</Width>
-              <ZIndex>2</ZIndex>
+              <ZIndex>1</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -961,7 +992,9 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Endereco_2.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -975,7 +1008,7 @@
               <Left>3.31314cm</Left>
               <Height>0.47639cm</Height>
               <Width>6.27965cm</Width>
-              <ZIndex>3</ZIndex>
+              <ZIndex>2</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -993,8 +1026,10 @@
                     <TextRun>
                       <Value>=Parameters!Nome_Empresa.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>11pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1008,7 +1043,7 @@
               <Left>3.31314cm</Left>
               <Height>0.68806cm</Height>
               <Width>6.27965cm</Width>
-              <ZIndex>4</ZIndex>
+              <ZIndex>3</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1025,7 +1060,7 @@
               <Left>1.03675cm</Left>
               <Height>2.1cm</Height>
               <Width>2.1cm</Width>
-              <ZIndex>5</ZIndex>
+              <ZIndex>4</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1040,7 +1075,11 @@
                   <TextRuns>
                     <TextRun>
                       <Value>Telefone/Whatsapp</Value>
-                      <Style />
+                      <Style>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <Color>#333333</Color>
+                      </Style>
                     </TextRun>
                   </TextRuns>
                   <Style>
@@ -1053,7 +1092,7 @@
               <Left>10.26743cm</Left>
               <Height>0.6cm</Height>
               <Width>4.85479cm</Width>
-              <ZIndex>6</ZIndex>
+              <ZIndex>5</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1071,7 +1110,9 @@
                     <TextRun>
                       <Value>E-mail</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1085,7 +1126,7 @@
               <Left>10.26743cm</Left>
               <Height>0.47639cm</Height>
               <Width>4.85479cm</Width>
-              <ZIndex>7</ZIndex>
+              <ZIndex>6</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1103,7 +1144,9 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Telefone.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1117,7 +1160,7 @@
               <Left>10.26743cm</Left>
               <Height>0.47639cm</Height>
               <Width>4.85479cm</Width>
-              <ZIndex>8</ZIndex>
+              <ZIndex>7</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1135,7 +1178,9 @@
                     <TextRun>
                       <Value>=Parameters!Empresa_Email.Value</Value>
                       <Style>
-                        <FontFamily>Times New Roman</FontFamily>
+                        <FontFamily>Century Gothic</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <Color>#333333</Color>
                       </Style>
                     </TextRun>
                   </TextRuns>
@@ -1147,9 +1192,9 @@
               <rd:DefaultName>Empresa_Email</rd:DefaultName>
               <Top>2.25861cm</Top>
               <Left>10.26743cm</Left>
-              <Height>0.47639cm</Height>
+              <Height>0.6cm</Height>
               <Width>4.85479cm</Width>
-              <ZIndex>9</ZIndex>
+              <ZIndex>8</ZIndex>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -1158,6 +1203,19 @@
                 <PaddingRight>2pt</PaddingRight>
               </Style>
             </Textbox>
+            <Line Name="Line4">
+              <Top>0.49389cm</Top>
+              <Left>0.49953cm</Left>
+              <Height>0cm</Height>
+              <Width>16.31125cm</Width>
+              <ZIndex>9</ZIndex>
+              <Style>
+                <Border>
+                  <Color>#333333</Color>
+                  <Style>Solid</Style>
+                </Border>
+              </Style>
+            </Line>
           </ReportItems>
           <Style>
             <Border>

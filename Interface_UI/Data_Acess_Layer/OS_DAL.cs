@@ -515,7 +515,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.ID, os.ClienteId, os.Atendente, os.DataAbertura, os.UltimaAlteracao, os.Situacao, os.Previsao, " +
-                                                      "e.Equipamento, e.Marca, e.Modelo, e.SN, e.ChkList, e.ObsIniciais " +
+                                                      "e.Equipamento, e.Marca, e.Modelo, e.SN, e.ChkList, e.ObsIniciais, os.Tecnico " +
                                                       "FROM Equipamentos e, OS os " +
                                                       "WHERE e.OSID = os.ID AND os.ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
@@ -541,6 +541,7 @@ namespace Interface_UI
                     modelo.Sn = Convert.ToString(dados["SN"]);
                     modelo.ChkList = Convert.ToString(dados["ChkList"]);
                     modelo.Obs = Convert.ToString(dados["ObsIniciais"]);
+                    modelo.Tecnico = Convert.ToString(dados["Tecnico"]);
                 }
                 conexao.Close();
                 return modelo;
@@ -556,13 +557,14 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("UPDATE OS SET Parecer = @OBS, Situacao = @SIT, AberturaOrcamento =@DATA, UltimaAlteracao =@DATA, Previsao =@Prev " +
-                                                      "WHERE ID = @ID", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE OS SET Parecer = @OBS, Situacao = @SIT, AberturaOrcamento =@DATA, UltimaAlteracao =@DATA, " +
+                    " Previsao =@Prev, Tecnico = @TEC WHERE ID = @ID", conexao);
                 qrComando.Parameters.AddWithValue("@OBS", modelo.Obs);
                 qrComando.Parameters.AddWithValue("@SIT", modelo.Situacao);
                 qrComando.Parameters.AddWithValue("@DATA", DateTime.Now);
                 qrComando.Parameters.AddWithValue("@prev", modelo.Previsao);
                 qrComando.Parameters.AddWithValue("@ID", modelo.Id);
+                qrComando.Parameters.AddWithValue("@TEC", modelo.Tecnico);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
