@@ -5,9 +5,9 @@ using System.Text;
 
 namespace Interface_UI
 {
-    class Modelo_Dados_Orcamento
+    public class Modelo_Dados_Orcamento
     {
-        string atendente, situacao, equipamento, marca, modelo, sn, chklist, obs, tecnico;
+        string atendente, situacao, equipamento, marca, modelo, sn, chklist, obs, tecnico, parecer;
         int id, previsao, clienteid;
         DateTime data, ultimaalteracao;
 
@@ -70,6 +70,11 @@ namespace Interface_UI
         {
             get { return tecnico; }
             set { tecnico = value; }
+        }
+        public string Parecer
+        {
+            get { return parecer; }
+            set { parecer = value; }
         }
         public DateTime Data
         {

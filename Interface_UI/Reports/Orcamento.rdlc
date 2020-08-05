@@ -1288,8 +1288,41 @@
                 <rd:DefaultName>Textbox12</rd:DefaultName>
                 <Left>0.32291cm</Left>
                 <Height>0.4891cm</Height>
-                <Width>3.15626cm</Width>
+                <Width>2.60535cm</Width>
                 <ZIndex>1</ZIndex>
+                <Style>
+                  <Border>
+                    <Style>None</Style>
+                  </Border>
+                  <PaddingLeft>2pt</PaddingLeft>
+                  <PaddingRight>2pt</PaddingRight>
+                  <PaddingTop>2pt</PaddingTop>
+                  <PaddingBottom>2pt</PaddingBottom>
+                </Style>
+              </Textbox>
+              <Textbox Name="Textbox20">
+                <CanGrow>true</CanGrow>
+                <KeepTogether>true</KeepTogether>
+                <Paragraphs>
+                  <Paragraph>
+                    <TextRuns>
+                      <TextRun>
+                        <Value>=Parameters!Tecnico.Value</Value>
+                        <Style>
+                          <FontFamily>Century Gothic</FontFamily>
+                          <FontSize>9pt</FontSize>
+                          <Color>#333333</Color>
+                        </Style>
+                      </TextRun>
+                    </TextRuns>
+                    <Style />
+                  </Paragraph>
+                </Paragraphs>
+                <rd:DefaultName>Textbox12</rd:DefaultName>
+                <Left>3.02076cm</Left>
+                <Height>0.4891cm</Height>
+                <Width>12.80973cm</Width>
+                <ZIndex>2</ZIndex>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -1304,7 +1337,7 @@
             <KeepTogether>true</KeepTogether>
             <Top>6.77008cm</Top>
             <Left>0.49953cm</Left>
-            <Height>1.02439cm</Height>
+            <Height>1.04501cm</Height>
             <Width>16.31125cm</Width>
             <ZIndex>8</ZIndex>
             <Style>
@@ -2046,6 +2079,10 @@
       <AllowBlank>true</AllowBlank>
       <Prompt>ReportParameter1</Prompt>
     </ReportParameter>
+    <ReportParameter Name="Tecnico">
+      <DataType>String</DataType>
+      <Prompt>ReportParameter1</Prompt>
+    </ReportParameter>
   </ReportParameters>
   <ReportParametersLayout>
     <GridLayoutDefinition>
@@ -2166,6 +2203,11 @@
           <ColumnIndex>2</ColumnIndex>
           <RowIndex>6</RowIndex>
           <ParameterName>Clausulas</ParameterName>
+        </CellDefinition>
+        <CellDefinition>
+          <ColumnIndex>3</ColumnIndex>
+          <RowIndex>6</RowIndex>
+          <ParameterName>Tecnico</ParameterName>
         </CellDefinition>
       </CellDefinitions>
     </GridLayoutDefinition>

@@ -81,12 +81,38 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public string[] Grafico_Balanco_Ultimos_Seis_MesesDAL()
+        public string[] Grafico_Balanco_Ultimos_Seis_MesesTotalDAL()
         {
             try
             {
                 relatorio = new Relatorio_DAL();
-                string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_Meses();
+                string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesTotal();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Grafico_Balanco_Ultimos_Seis_MesesServicosDAL()
+        {
+            try
+            {
+                relatorio = new Relatorio_DAL();
+                string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesServicos();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Grafico_Balanco_Ultimos_Seis_MesesItensDAL()
+        {
+            try
+            {
+                relatorio = new Relatorio_DAL();
+                string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesItens();
                 return s;
             }
             catch (Exception erro)
@@ -133,12 +159,25 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public string Painel_ReceitaDAL()
+        public string Painel_ReceitaServicosDAL()
         {
             try
             {
                 relatorio = new Relatorio_DAL();
-                string s = relatorio.Painel_Receita();
+                string s = relatorio.Painel_ReceitaServicos();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string Painel_ReceitaPecasDAL()
+        {
+            try
+            {
+                relatorio = new Relatorio_DAL();
+                string s = relatorio.Painel_ReceitaPecas();
                 return s;
             }
             catch (Exception erro)

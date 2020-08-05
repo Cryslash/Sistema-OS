@@ -51,10 +51,19 @@ namespace Interface_UI
                 tabControl1.TabPages.Remove(mtbCategorias);
                 tabControl1.TabPages.Remove(mtbServicos);                
                 tabControl1.TabPages.Remove(mtbItens);
+                pGeral.Visible = false;
+                pUsuario.Visible = false;
+                pCategorias.Visible = false;
+                pServicos.Visible = false;
+                pItens.Visible = false;
+                pRegistro.Location = new Point(0,0);
+                MoveLine(pRegistro);
             }
             else
             {
-                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) >
+                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
+                { }
+                else if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) >
                     Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
                 {
                     tabControl1.TabPages.Remove(mtbGeral);
@@ -62,6 +71,13 @@ namespace Interface_UI
                     tabControl1.TabPages.Remove(mtbCategorias);
                     tabControl1.TabPages.Remove(mtbServicos);
                     tabControl1.TabPages.Remove(mtbItens);
+                    pGeral.Visible = false;
+                    pUsuario.Visible = false;
+                    pCategorias.Visible = false;
+                    pServicos.Visible = false;
+                    pItens.Visible = false;
+                    pRegistro.Location = new Point(0, 0);
+                    MoveLine(pRegistro);
                 }
             }
         }
@@ -99,9 +115,11 @@ namespace Interface_UI
         private void pRegistro_Click(object sender, EventArgs e)
         {
             MoveLine(pRegistro);
-            if (pRegistro.Location.X == 107 )
+            if (pRegistro.Location.X == 107)
                 tabControl1.SelectTab(1);
-            else
+            else if (pRegistro.Location.X == 0)
+                tabControl1.SelectTab(0);
+            else if (pRegistro.Location.X == 546)
             tabControl1.SelectTab(5);
         }
 
@@ -172,8 +190,6 @@ namespace Interface_UI
                 Atualizar_dtCategoria();
                 Atualizar_dtItem();
                 Carregar_Dados_Empresa();
-                //Ajustando a propriedade de alguns elementos.                
-                lblVersao.Text = "Versão: " + Assembly.GetEntryAssembly().GetName().Version.ToString();
                 //Preenchendo os campos de envio de email.
                 string[] email_info = new string[4];
                 email_info = cfg.Buscar_Conta_EmailDAL();
@@ -195,21 +211,35 @@ namespace Interface_UI
                 pRegistro.Location = new Point(107, 0);
             }
               //Passando o ID do Hardware para o textbox HId.
-                tbHId.Text = HardwareID.Get_HardwareId;            
-                if (cfg.Ler_PeriodoDAL() != string.Empty)
+             tbHId.Text = HardwareID.Get_HardwareId;            
+            if (cfg.Ler_PeriodoDAL() != string.Empty)
+            {
+                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
                 {
-                //Verifica se o a chave de acesso é válida.
-                if (cfg.Ler_RegistroDAL() != string.Empty && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                    if (cfg.Ler_RegistroDAL() != string.Empty)
+                    {
+                        tbKey.Text = cfg.Ler_RegistroDAL();
+                        tbKey.Enabled = false;
+                        lblPeriodo.Text = String.Format("O Sistema está permanentemente ativado.");
+                        lblPeriodo.Visible = true;
+                        btnRegistrar.Enabled = false;
+                    }
+                }
+                else
                 {
-                    //Passa as informações da chave de acesso para os campos.
-                    tbKey.Text = cfg.Ler_RegistroDAL();
-                    tbKey.Enabled = false;
-                    lblPeriodo.Text = String.Format("O Sistema está ativado para uso do dia {0}\n até o dia {1}.", cfg.Ler_Data_AtivacaoDAL().ToString("dd/MM/yyyy"),
-                        cry.Decrypt(cfg.Ler_PeriodoDAL()));
-                    lblPeriodo.Visible = true;
-                    btnRegistrar.Enabled = false;
+                    //Verifica se o a chave de acesso é válida. 
+                    if (cfg.Ler_RegistroDAL() != string.Empty && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
+                    {
+                        //Passa as informações da chave de acesso para os campos.
+                        tbKey.Text = cfg.Ler_RegistroDAL();
+                        tbKey.Enabled = false;
+                        lblPeriodo.Text = String.Format("O Sistema está ativado para uso do dia {0}\n até o dia {1}.", cfg.Ler_Data_AtivacaoDAL().ToString("dd/MM/yyyy"),
+                            cry.Decrypt(cfg.Ler_PeriodoDAL()));
+                        lblPeriodo.Visible = true;
+                        btnRegistrar.Enabled = false;
+                    }
                 }
-                }
+            }
           }
           private void Cfg_Dash_Click(object sender, EventArgs e)
           {
@@ -267,7 +297,14 @@ namespace Interface_UI
             {
                 cfg = new Cfg_BLL();
                 Cryptography cry = new Cryptography();
-                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
+                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
+                {
+                    dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();
+                    dtServicos.Columns[1].Width = 450;
+                    dtServicos.Columns[2].Width = 175;
+                    dtServicos.Columns[3].Width = 175;
+                }
+                else if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
                    Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
                 {
                     dtServicos.DataSource = cfg.Encher_Tabela_ServicosDAL();
@@ -425,7 +462,14 @@ namespace Interface_UI
             {
                 cfg = new Cfg_BLL();
                 Cryptography cry = new Cryptography();
-                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
+                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
+                {
+                    dtItens.DataSource = cfg.Encher_Tabela_ItensDAL();
+                    dtItens.Columns[1].Width = 200;
+                    dtItens.Columns[2].Width = 200;
+                    dtItens.Columns[3].Width = 200;
+                }
+                else if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
                    Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
                 {
                     dtItens.DataSource = cfg.Encher_Tabela_ItensDAL();
@@ -486,12 +530,18 @@ namespace Interface_UI
             {
                 cfg = new Cfg_BLL();
                 Cryptography cry = new Cryptography();
-                if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
+                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
+                {
+                    dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();
+                    dtCategoria.Columns[1].Width = 200;
+                    dtCategoria.Columns[2].Width = 600;
+                }
+                else if (Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <=
                Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())))
                 {
                     dtCategoria.DataSource = cfg.Encher_Tabela_CategoriaDAL();
                     dtCategoria.Columns[1].Width = 200;
-                    dtCategoria.Columns[2].Width = 600;                    
+                    dtCategoria.Columns[2].Width = 600;
                 }
             }
           }         
@@ -700,10 +750,13 @@ namespace Interface_UI
                   if (tbHId.Text == HId)
                   {
                       string days = key.Substring(key.IndexOf(" ")).Trim();
-                      Cfg_BLL cfg = new Cfg_BLL();                      
+                      Cfg_BLL cfg = new Cfg_BLL();
                       cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(days));
-                      MessageBox.Show(string.Format("O sistema foi Ativado para uso até {0}.", days),"Registro do Sistema.",MessageBoxButtons.OK,MessageBoxIcon.Information);
-    
+                      if (days.Length == 5)
+                        MessageBox.Show(string.Format("O sistema foi Permanentemente Ativado."), "Registro do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                      else
+                        MessageBox.Show(string.Format("O sistema foi Ativado para uso até {0}.", days),"Registro do Sistema.",MessageBoxButtons.OK,MessageBoxIcon.Information);
+                      
                       fLogin login = new fLogin();
                       login.Show();
                       Application.Restart();
@@ -1792,59 +1845,7 @@ namespace Interface_UI
             panel_maker();
         }
 
-        //------------------------------- Página Sobre
-        private void picWhatsapp_Click(object sender, EventArgs e)
-        {
-            VisitLink("whatsapp");
-        }
-
-        private void picDiscord_Click(object sender, EventArgs e)
-        {
-            VisitLink("discord");
-        }
-
-        private void mtbRegistro_MouseEnter(object sender, EventArgs e)
-        {
-             picFacebook.Image = imgListMedias.Images[0];
-             picInstagram.Image = imgListMedias.Images[1];
-             picWhatsapp.Image = imgListMedias.Images[2];
-             picDiscord.Image = imgListMedias.Images[3];
-        }
-
-        private void ChangeColor(Object t)
-        {
-            PictureBox pic = t as PictureBox;
-            var name = pic.Name.Remove(0,3);
-
-            if (name == "Facebook")
-                picFacebook.Image = imgListMedias.Images[4];
-            if (name == "Instagram")
-                picInstagram.Image = imgListMedias.Images[5];
-            if (name == "Whatsapp")
-                picWhatsapp.Image = imgListMedias.Images[6];
-            if (name == "Discord")
-                picDiscord.Image = imgListMedias.Images[7];
-        }
-
-        private void picFacebook_MouseEnter(object sender, EventArgs e)
-        {
-            ChangeColor(sender);
-        }
-
-        private void picInstagram_MouseEnter(object sender, EventArgs e)
-        {
-            ChangeColor(sender);
-        }
-        private void picWhatsapp_MouseEnter(object sender, EventArgs e)
-        {
-            ChangeColor(sender);
-        }
-
-        private void picDiscord_MouseEnter(object sender, EventArgs e)
-        {
-            ChangeColor(sender);
-        }
-
+        
         private void btnNovoItem_Click(object sender, EventArgs e)
         {
             Limpar_Campos_Itens();
@@ -1975,14 +1976,5 @@ namespace Interface_UI
         {
             btnEditarItem.PerformClick();
         }
-
-        private void VisitLink(string media)
-        {
-            if (media == "whatsapp")
-            System.Diagnostics.Process.Start("http://web.whatsapp.com/send?phone=5585986052592");
-
-            if (media == "discord")
-                System.Diagnostics.Process.Start("https://discord.gg/smVyFFf");
-        }        
     }
 }

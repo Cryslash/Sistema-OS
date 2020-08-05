@@ -116,11 +116,15 @@ namespace Interface_UI
         {
             List<string> lista = Ultimos_Seis_Meses();
             relatorio = new Relatorio_BLL();
-            string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesDAL();
+            string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesServicosDAL();
+            string[] s2 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesItensDAL();
+            string[] s3 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesTotalDAL();
 
             for (int i = 0; i <= 5; i++)
             {
-                chtReceita.Series["Receita"].Points.AddXY(lista[5-i], s[5-i]);
+                chtReceita.Series["Servicos"].Points.AddXY(lista[5-i], s[5-i]);
+                chtReceita.Series["Itens"].Points.AddXY(lista[5 - i], s2[5 - i]);
+                chtReceita.Series["Total"].Points.AddXY(lista[5 - i], s3[5 - i]);
             }            
         }        
         private void Relatorio_Dash_Load(object sender, EventArgs e)
@@ -133,8 +137,10 @@ namespace Interface_UI
             Desenhar_Grafico_Top_Five_QTD();
             Encher_Paineis();
             lbTotalEntradas.Text = relatorio.Painel_Total_EntradasDAL();
-            lbReceita.Text = "R$ "+ relatorio.Painel_ReceitaDAL();
-           // metroTabControl1.TabPages.Remove(mtbPointToPoint);
+            
+            lblReceitaPeca.Text = "R$ " + relatorio.Painel_ReceitaPecasDAL();
+            lblReceitaServicos.Text = "R$ " + relatorio.Painel_ReceitaServicosDAL();
+            lbReceita.Text = "R$ " + Convert.ToString(Convert.ToDecimal(lblReceitaPeca.Text.Replace("R$ ","")) + Convert.ToDecimal(lblReceitaServicos.Text.Replace("R$ ", "")));
         }
 
         private void Relatorio_Dash_KeyDown(object sender, KeyEventArgs e)

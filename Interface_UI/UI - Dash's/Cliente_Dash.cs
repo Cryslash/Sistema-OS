@@ -735,7 +735,8 @@ namespace Interface_UI
         {
             for (int i = 0; i < dtDescricaoOS.RowCount; i++)
             {
-                dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
+                //  dtDescricaoOS.Rows[i].DataGridView.Columns.Clear();
+                dtDescricaoOS.Rows[i].DataGridView.Rows.Clear();
             }            
         }
 
@@ -750,11 +751,6 @@ namespace Interface_UI
             btnExcluir.Image = imgPretas.Images[4];
             lbNomeCliente.Text = "Selecione um cliente na aba anterior.";
             limparDtOS();
-            lbNomeDescricao.Text = "Selecione uma OS na aba anterior.";            
-           // dtEquipamento.Rows.Clear();
-            rtbCheckList.Text = "";
-            rtbObsInicial.Text = "";
-            rtbParecer.Text = "";
             limparDtDescricaoOS();
             tabPage2_MouseClick(sender, e);
         }
@@ -780,6 +776,7 @@ namespace Interface_UI
                 dtEquipamento.Rows.Clear();
                 dtEquipamento.Rows.Add(modelo.Equipamento, modelo.Marca, modelo.Modelo, modelo.Sn);                
                 rtbCheckList.Text = modelo.ChkList;
+                tbNomeTec.Text = modelo.Tecnico;
                 rtbObsInicial.Text = modelo.Obs;
                 rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
                                 
@@ -814,7 +811,8 @@ namespace Interface_UI
         {
             dtOS.ClearSelection();
             lbNomeDescricao.Text = "Selecione uma OS na aba anterior.";
-            dtEquipamento.Rows.Clear();           
+            dtEquipamento.Rows.Clear();
+            tbNomeTec.Text = "";
             rtbCheckList.Text = "";
             rtbObsInicial.Text = "";
             rtbParecer.Text = "";

@@ -30,14 +30,14 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Cfg_Dash));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.btnDeletarServico = new System.Windows.Forms.Button();
             this.btnEditarServico = new System.Windows.Forms.Button();
@@ -159,20 +159,6 @@
             this.tbItem = new System.Windows.Forms.TextBox();
             this.tbItemID = new System.Windows.Forms.TextBox();
             this.mtbRegistro = new System.Windows.Forms.TabPage();
-            this.lblVersao = new System.Windows.Forms.Label();
-            this.picFacebook = new System.Windows.Forms.PictureBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label7 = new System.Windows.Forms.Label();
-            this.label4 = new System.Windows.Forms.Label();
-            this.pictureBox1 = new System.Windows.Forms.PictureBox();
-            this.linkLabel1 = new System.Windows.Forms.LinkLabel();
-            this.picInstagram = new System.Windows.Forms.PictureBox();
-            this.picDiscord = new System.Windows.Forms.PictureBox();
-            this.picWhatsapp = new System.Windows.Forms.PictureBox();
-            this.label32 = new System.Windows.Forms.Label();
-            this.label6 = new System.Windows.Forms.Label();
-            this.label3 = new System.Windows.Forms.Label();
-            this.label2 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
             this.btnCopyToClipboard = new System.Windows.Forms.Button();
@@ -197,7 +183,6 @@
             this.lblUsuarios = new System.Windows.Forms.Label();
             this.pGeral = new System.Windows.Forms.Panel();
             this.lblGeral = new System.Windows.Forms.Label();
-            this.imgListMedias = new System.Windows.Forms.ImageList(this.components);
             this.tabControl1.SuspendLayout();
             this.mtbGeral.SuspendLayout();
             this.panel1.SuspendLayout();
@@ -219,11 +204,6 @@
             this.panel17.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtItens)).BeginInit();
             this.mtbRegistro.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picFacebook)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picInstagram)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picDiscord)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picWhatsapp)).BeginInit();
             this.panel8.SuspendLayout();
             this.panel2.SuspendLayout();
             this.pItens.SuspendLayout();
@@ -1244,23 +1224,23 @@
             this.dtCategoria.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtCategoria.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtCategoria.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle17.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle17.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle17.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle17.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle17.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle17.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtCategoria.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle17;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtCategoria.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dtCategoria.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle18.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle18.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtCategoria.DefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtCategoria.DefaultCellStyle = dataGridViewCellStyle2;
             this.dtCategoria.EnableHeadersVisualStyles = false;
             this.dtCategoria.Location = new System.Drawing.Point(24, 122);
             this.dtCategoria.MultiSelect = false;
@@ -1426,30 +1406,30 @@
             this.dtServicos.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtServicos.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtServicos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle19.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle19.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle19.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtServicos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtServicos.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dtServicos.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle20.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle20.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle20.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            dataGridViewCellStyle20.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
-            dataGridViewCellStyle20.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle20.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtServicos.DefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle4.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
+            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtServicos.DefaultCellStyle = dataGridViewCellStyle4;
             this.dtServicos.EnableHeadersVisualStyles = false;
             this.dtServicos.Location = new System.Drawing.Point(24, 187);
             this.dtServicos.MultiSelect = false;
             this.dtServicos.Name = "dtServicos";
             this.dtServicos.ReadOnly = true;
-            dataGridViewCellStyle21.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtServicos.RowHeadersDefaultCellStyle = dataGridViewCellStyle21;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtServicos.RowHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dtServicos.RowHeadersVisible = false;
             this.dtServicos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtServicos.Size = new System.Drawing.Size(900, 250);
@@ -1658,30 +1638,30 @@
             this.dtItens.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtItens.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtItens.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
-            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle22.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle22.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle22.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle22.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            dataGridViewCellStyle22.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dtItens.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle22;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtItens.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dtItens.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle23.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle23.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle23.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
-            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dtItens.DefaultCellStyle = dataGridViewCellStyle23;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
+            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtItens.DefaultCellStyle = dataGridViewCellStyle7;
             this.dtItens.EnableHeadersVisualStyles = false;
             this.dtItens.Location = new System.Drawing.Point(24, 187);
             this.dtItens.MultiSelect = false;
             this.dtItens.Name = "dtItens";
             this.dtItens.ReadOnly = true;
-            dataGridViewCellStyle24.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dtItens.RowHeadersDefaultCellStyle = dataGridViewCellStyle24;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtItens.RowHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dtItens.RowHeadersVisible = false;
             this.dtItens.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dtItens.Size = new System.Drawing.Size(900, 250);
@@ -1761,20 +1741,6 @@
             // mtbRegistro
             // 
             this.mtbRegistro.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.mtbRegistro.Controls.Add(this.lblVersao);
-            this.mtbRegistro.Controls.Add(this.picFacebook);
-            this.mtbRegistro.Controls.Add(this.label10);
-            this.mtbRegistro.Controls.Add(this.label7);
-            this.mtbRegistro.Controls.Add(this.label4);
-            this.mtbRegistro.Controls.Add(this.pictureBox1);
-            this.mtbRegistro.Controls.Add(this.linkLabel1);
-            this.mtbRegistro.Controls.Add(this.picInstagram);
-            this.mtbRegistro.Controls.Add(this.picDiscord);
-            this.mtbRegistro.Controls.Add(this.picWhatsapp);
-            this.mtbRegistro.Controls.Add(this.label32);
-            this.mtbRegistro.Controls.Add(this.label6);
-            this.mtbRegistro.Controls.Add(this.label3);
-            this.mtbRegistro.Controls.Add(this.label2);
             this.mtbRegistro.Controls.Add(this.label8);
             this.mtbRegistro.Controls.Add(this.panel8);
             this.mtbRegistro.Location = new System.Drawing.Point(4, 33);
@@ -1782,170 +1748,6 @@
             this.mtbRegistro.Size = new System.Drawing.Size(1163, 671);
             this.mtbRegistro.TabIndex = 4;
             this.mtbRegistro.Text = "Registro";
-            this.mtbRegistro.MouseEnter += new System.EventHandler(this.mtbRegistro_MouseEnter);
-            // 
-            // lblVersao
-            // 
-            this.lblVersao.AutoSize = true;
-            this.lblVersao.BackColor = System.Drawing.Color.Transparent;
-            this.lblVersao.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblVersao.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.lblVersao.Location = new System.Drawing.Point(257, 385);
-            this.lblVersao.Name = "lblVersao";
-            this.lblVersao.Size = new System.Drawing.Size(119, 21);
-            this.lblVersao.TabIndex = 70;
-            this.lblVersao.Text = "Versão: 1.1.2.0";
-            // 
-            // picFacebook
-            // 
-            this.picFacebook.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.picFacebook.Image = ((System.Drawing.Image)(resources.GetObject("picFacebook.Image")));
-            this.picFacebook.Location = new System.Drawing.Point(511, 471);
-            this.picFacebook.Name = "picFacebook";
-            this.picFacebook.Size = new System.Drawing.Size(64, 64);
-            this.picFacebook.TabIndex = 83;
-            this.picFacebook.TabStop = false;
-            this.picFacebook.MouseEnter += new System.EventHandler(this.picFacebook_MouseEnter);
-            // 
-            // label10
-            // 
-            this.label10.AutoSize = true;
-            this.label10.BackColor = System.Drawing.Color.Transparent;
-            this.label10.Font = new System.Drawing.Font("Keep Calm Med", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label10.Location = new System.Drawing.Point(27, 565);
-            this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(202, 30);
-            this.label10.TabIndex = 82;
-            this.label10.Text = "Agradecimentos";
-            // 
-            // label7
-            // 
-            this.label7.AutoSize = true;
-            this.label7.BackColor = System.Drawing.Color.Transparent;
-            this.label7.Font = new System.Drawing.Font("Keep Calm Med", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label7.Location = new System.Drawing.Point(506, 423);
-            this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(184, 30);
-            this.label7.TabIndex = 81;
-            this.label7.Text = "Nossas Páginas";
-            // 
-            // label4
-            // 
-            this.label4.AutoSize = true;
-            this.label4.BackColor = System.Drawing.Color.Transparent;
-            this.label4.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label4.Location = new System.Drawing.Point(27, 606);
-            this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(402, 21);
-            this.label4.TabIndex = 80;
-            this.label4.Text = "Jonatas Furtado(Designer), MatthiWare(Updater).";
-            // 
-            // pictureBox1
-            // 
-            this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(708, 548);
-            this.pictureBox1.Name = "pictureBox1";
-            this.pictureBox1.Size = new System.Drawing.Size(18, 18);
-            this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
-            this.pictureBox1.TabIndex = 79;
-            this.pictureBox1.TabStop = false;
-            // 
-            // linkLabel1
-            // 
-            this.linkLabel1.AutoSize = true;
-            this.linkLabel1.Location = new System.Drawing.Point(507, 544);
-            this.linkLabel1.Name = "linkLabel1";
-            this.linkLabel1.Size = new System.Drawing.Size(198, 21);
-            this.linkLabel1.TabIndex = 78;
-            this.linkLabel1.TabStop = true;
-            this.linkLabel1.Text = "crystofherlinsdev.com.br";
-            // 
-            // picInstagram
-            // 
-            this.picInstagram.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.picInstagram.Image = ((System.Drawing.Image)(resources.GetObject("picInstagram.Image")));
-            this.picInstagram.Location = new System.Drawing.Point(587, 471);
-            this.picInstagram.Name = "picInstagram";
-            this.picInstagram.Size = new System.Drawing.Size(64, 64);
-            this.picInstagram.TabIndex = 77;
-            this.picInstagram.TabStop = false;
-            this.picInstagram.MouseEnter += new System.EventHandler(this.picInstagram_MouseEnter);
-            // 
-            // picDiscord
-            // 
-            this.picDiscord.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.picDiscord.Image = ((System.Drawing.Image)(resources.GetObject("picDiscord.Image")));
-            this.picDiscord.Location = new System.Drawing.Point(740, 471);
-            this.picDiscord.Name = "picDiscord";
-            this.picDiscord.Size = new System.Drawing.Size(64, 64);
-            this.picDiscord.TabIndex = 76;
-            this.picDiscord.TabStop = false;
-            this.picDiscord.Click += new System.EventHandler(this.picDiscord_Click);
-            this.picDiscord.MouseEnter += new System.EventHandler(this.picDiscord_MouseEnter);
-            // 
-            // picWhatsapp
-            // 
-            this.picWhatsapp.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.picWhatsapp.Image = ((System.Drawing.Image)(resources.GetObject("picWhatsapp.Image")));
-            this.picWhatsapp.Location = new System.Drawing.Point(663, 471);
-            this.picWhatsapp.Name = "picWhatsapp";
-            this.picWhatsapp.Size = new System.Drawing.Size(64, 64);
-            this.picWhatsapp.TabIndex = 75;
-            this.picWhatsapp.TabStop = false;
-            this.picWhatsapp.Click += new System.EventHandler(this.picWhatsapp_Click);
-            this.picWhatsapp.MouseEnter += new System.EventHandler(this.picWhatsapp_MouseEnter);
-            // 
-            // label32
-            // 
-            this.label32.AutoSize = true;
-            this.label32.BackColor = System.Drawing.Color.Transparent;
-            this.label32.Font = new System.Drawing.Font("Keep Calm Med", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label32.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label32.Location = new System.Drawing.Point(27, 423);
-            this.label32.Name = "label32";
-            this.label32.Size = new System.Drawing.Size(215, 30);
-            this.label32.TabIndex = 74;
-            this.label32.Text = "Desenvolvido por";
-            // 
-            // label6
-            // 
-            this.label6.AutoSize = true;
-            this.label6.BackColor = System.Drawing.Color.Transparent;
-            this.label6.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label6.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label6.Location = new System.Drawing.Point(27, 494);
-            this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(395, 63);
-            this.label6.TabIndex = 73;
-            this.label6.Text = "Propriedade Intelectual protegida por licença de\r\nsoftware proprietário conforme " +
-    "a lei Nº 9.610, de\r\n19 de fevereiro de 1998.";
-            // 
-            // label3
-            // 
-            this.label3.AutoSize = true;
-            this.label3.BackColor = System.Drawing.Color.Transparent;
-            this.label3.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label3.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label3.Location = new System.Drawing.Point(28, 464);
-            this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(339, 21);
-            this.label3.TabIndex = 72;
-            this.label3.Text = "Crystofher de Lima Lins.  Copyright © - 2020";
-            // 
-            // label2
-            // 
-            this.label2.AutoSize = true;
-            this.label2.BackColor = System.Drawing.Color.Transparent;
-            this.label2.Font = new System.Drawing.Font("Keep Calm Med", 42F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label2.Location = new System.Drawing.Point(19, 305);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(359, 76);
-            this.label2.TabIndex = 71;
-            this.label2.Text = "SistemaOS";
             // 
             // label8
             // 
@@ -2221,19 +2023,6 @@
             this.lblGeral.Text = "Geral";
             this.lblGeral.Click += new System.EventHandler(this.lblGeral_Click);
             // 
-            // imgListMedias
-            // 
-            this.imgListMedias.ImageStream = ((System.Windows.Forms.ImageListStreamer)(resources.GetObject("imgListMedias.ImageStream")));
-            this.imgListMedias.TransparentColor = System.Drawing.Color.Transparent;
-            this.imgListMedias.Images.SetKeyName(0, "icons8-facebook-64.png");
-            this.imgListMedias.Images.SetKeyName(1, "icons8-instagram-64.png");
-            this.imgListMedias.Images.SetKeyName(2, "icons8-whatsapp-64.png");
-            this.imgListMedias.Images.SetKeyName(3, "icons8-logo-discord-64.png");
-            this.imgListMedias.Images.SetKeyName(4, "icons8-facebook-64 (1).png");
-            this.imgListMedias.Images.SetKeyName(5, "icons8-instagram-64.png");
-            this.imgListMedias.Images.SetKeyName(6, "icons8-whatsapp-64.png");
-            this.imgListMedias.Images.SetKeyName(7, "icons8-logo-discord-64.png");
-            // 
             // Cfg_Dash
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -2285,11 +2074,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dtItens)).EndInit();
             this.mtbRegistro.ResumeLayout(false);
             this.mtbRegistro.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picFacebook)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picInstagram)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picDiscord)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.picWhatsapp)).EndInit();
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
             this.panel2.ResumeLayout(false);
@@ -2434,22 +2218,7 @@
         private System.Windows.Forms.ImageList imgListBtn;
         private System.Windows.Forms.Panel pItens;
         private System.Windows.Forms.Label lblSobre;
-        private System.Windows.Forms.ImageList imgListMedias;
         private System.Windows.Forms.Label lblServicosTítulo;
-        private System.Windows.Forms.PictureBox picFacebook;
-        private System.Windows.Forms.Label label10;
-        private System.Windows.Forms.Label label7;
-        private System.Windows.Forms.Label label4;
-        private System.Windows.Forms.PictureBox pictureBox1;
-        private System.Windows.Forms.LinkLabel linkLabel1;
-        private System.Windows.Forms.PictureBox picInstagram;
-        private System.Windows.Forms.PictureBox picDiscord;
-        private System.Windows.Forms.PictureBox picWhatsapp;
-        private System.Windows.Forms.Label label32;
-        private System.Windows.Forms.Label label6;
-        private System.Windows.Forms.Label label3;
-        private System.Windows.Forms.Label label2;
-        private System.Windows.Forms.Label lblVersao;
         private System.Windows.Forms.TabPage mtbItens;
         private System.Windows.Forms.Label label11;
         private System.Windows.Forms.Panel panel17;

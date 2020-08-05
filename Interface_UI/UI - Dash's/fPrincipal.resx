@@ -160,13 +160,12 @@
         DD7R2GsW+Wv8ATT58r+8939hr1kM2AY1Vt9osml3M05M/DO67ge5YGJHOU7BSgAAAABJRU5ErkJggg==
 </value>
   </data>
-  <data name="btnMenu.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAADxJREFUWEft
-        0yEOAEAQwkD+/+k7U4skWdHRJFVE0jlvjEzHboaMpI63zJDp2M2QkdTxlhkyHbsZMpKuSD77Lj3fujth
-        aQAAAABJRU5ErkJggg==
-</value>
-  </data>
+  <metadata name="toolTip1.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>238, 7</value>
+  </metadata>
+  <metadata name="Atualizador.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+    <value>335, 7</value>
+  </metadata>
   <data name="btnLogin.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
         iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAA1lJREFUWEft
@@ -202,6 +201,22 @@
         tz+EXAHlh7DUMpSlRn+ODbkM5VeV3Ih0m+3AUB7eRnTkWzFQeBi54fvLYeSLDXgYEYXHcWw/y6972D3V
         uAYHH2MGP46B/h8kZi1NWPRBMjZlr4If+IOkCJKw+k+yIkixDorhQ5QUds1V/1D2Dqnq0LXl9hg2Jcqq
         hRQ7un9MjnG4CILfSCW95BBvdeAAAAAASUVORK5CYII=
+</value>
+  </data>
+  <data name="btnFechar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAANJJREFUWEft
+        kW0KwjAQRHMEj+aRvKHeSPOQQNjO7sayQn/kwYCmmY/SttlclfeftIwyV2iZnw0Je0DZgHvX7ftTwjPu
+        WEoGEMzZs0uN4Ixn3LEjVF6IMlDw6uLcjpjLuWMHqrwQz6BGZOXg5blEBjsiK4coT5IZ5hEoKocs70Bm
+        oGy8ORqfwyPLOxAZ5nLefP4c3ogoT+IZbDn/UTbCy3NRBlU+yEaovBBleHRxZssH8wjuzqi8EM9AsCof
+        8MyWQ9mAs+wBpwdUaxllrtBmczVa+wBXoNJ9fy6M2wAAAABJRU5ErkJggg==
+</value>
+  </data>
+  <data name="btnMinimizar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+    <value>
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAFBJREFUWEft
+        zrEKACAIRVH//6drchFDLQOHe+ANDcYVYKr1aWneccfSygcBAggggAACCHgO0Hd1yr5Dpw+qU/YdKh8E
+        CLgO6F6ad9wxYBqRDdpIu0V+fWMnAAAAAElFTkSuQmCC
 </value>
   </data>
   <data name="pictureBox1.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
@@ -242,23 +257,11 @@
         M39xB4XZiWWKr8xPUbwAREbD29DWhbsAAAAASUVORK5CYII=
 </value>
   </data>
-  <metadata name="Atualizador.TrayLocation" type="System.Drawing.Point, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
-    <value>335, 7</value>
-  </metadata>
-  <data name="btnFechar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+  <data name="btnMenu.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
     <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAANJJREFUWEft
-        kW0KwjAQRHMEj+aRvKHeSPOQQNjO7sayQn/kwYCmmY/SttlclfeftIwyV2iZnw0Je0DZgHvX7ftTwjPu
-        WEoGEMzZs0uN4Ixn3LEjVF6IMlDw6uLcjpjLuWMHqrwQz6BGZOXg5blEBjsiK4coT5IZ5hEoKocs70Bm
-        oGy8ORqfwyPLOxAZ5nLefP4c3ogoT+IZbDn/UTbCy3NRBlU+yEaovBBleHRxZssH8wjuzqi8EM9AsCof
-        8MyWQ9mAs+wBpwdUaxllrtBmczVa+wBXoNJ9fy6M2wAAAABJRU5ErkJggg==
-</value>
-  </data>
-  <data name="btnMinimizar.Image" type="System.Drawing.Bitmap, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
-    <value>
-        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAAFBJREFUWEft
-        zrEKACAIRVH//6drchFDLQOHe+ANDcYVYKr1aWneccfSygcBAggggAACCHgO0Hd1yr5Dpw+qU/YdKh8E
-        CLgO6F6ad9wxYBqRDdpIu0V+fWMnAAAAAElFTkSuQmCC
+        iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABGdBTUEAALGPC/xhBQAAADxJREFUWEft
+        0yEOAEAQwkD+/+k7U4skWdHRJFVE0jlvjEzHboaMpI63zJDp2M2QkdTxlhkyHbsZMpKuSD77Lj3fujth
+        aQAAAABJRU5ErkJggg==
 </value>
   </data>
   <metadata name="$this.TrayHeight" type="System.Int32, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">

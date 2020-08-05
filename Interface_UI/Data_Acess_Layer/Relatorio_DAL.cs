@@ -190,7 +190,7 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public string[] Grafico_Balanco_Ultimos_Seis_Meses() //chtReceita
+        public string[] Grafico_Balanco_Ultimos_Seis_MesesTotal() //chtReceita
         {
             try
             {
@@ -200,6 +200,50 @@ namespace Interface_UI
                                                       "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' "+
                                                       "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
                                                       "ios.OSID = os.ID AND os.Situacao = 'Concluído' ",conexao);
+                
+                SqlDataAdapter dados = new SqlDataAdapter();
+                DataTable tabela = new DataTable();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                string[] s = new string[7];
+                int n = 0;
+                foreach (DataRow row in tabela.Rows)
+                {
+                    DateTime data = Convert.ToDateTime(tabela.Rows[n]["UltimaAlteracao"]);
+                    for (int i = 0; i <= 5; i++)
+                    {
+                        if (data.Month == DateTime.Now.AddMonths(-i).Month)
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + Convert.ToInt32(tabela.Rows[n]["Valor"]));
+                        }
+                        else
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 0);
+                        }
+                    }
+                    n++;
+                }
+                conexao.Close();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string[] Grafico_Balanco_Ultimos_Seis_MesesServicos() //chtReceita
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                //SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, sos.Valor FROM ServicoOS sos, Servicos s, OS os "+
+                //                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' "+
+                //                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
+                //                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' ",conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, sos.Valor FROM ServicoOS sos, Servicos s, OS os " +
+                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído'", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 DataTable tabela = new DataTable();
                 dados.SelectCommand = qrComando;
@@ -230,6 +274,45 @@ namespace Interface_UI
             {
                 throw erro;
             } 
+        }
+        public string[] Grafico_Balanco_Ultimos_Seis_MesesItens() //chtReceita
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
+                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' ", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                DataTable tabela = new DataTable();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                string[] s = new string[7];
+                int n = 0;
+                foreach (DataRow row in tabela.Rows)
+                {
+                    DateTime data = Convert.ToDateTime(tabela.Rows[n]["UltimaAlteracao"]);
+                    for (int i = 0; i <= 5; i++)
+                    {
+                        if (data.Month == DateTime.Now.AddMonths(-i).Month)
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + Convert.ToInt32(tabela.Rows[n]["Valor"]));
+                        }
+                        else
+                        {
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 0);
+                        }
+                    }
+                    n++;
+                }
+                conexao.Close();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
         }
         //Consultas Painel
         public string Painel_Relatorios(string s)
@@ -279,7 +362,7 @@ namespace Interface_UI
                 throw erro;
             }
         }
-        public string Painel_Receita()
+        public string Painel_ReceitaServicos()
         {
             try
             {
@@ -289,14 +372,39 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, sos.Valor FROM ServicoOS sos, Servicos s, OS os "+
                                                       "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' "+
-                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP) "+ 
-                                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE ios.OSID = os.ID AND os.Situacao = 'Concluído' "+
-                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP)", conexao);
+                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao)" +
+                                                      " = YEAR(CURRENT_TIMESTAMP) ", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
                 conexao.Open();
                 dados.Fill(tabela);                
                 foreach(DataRow row in tabela.Rows)
+                {
+                    i = i + Convert.ToDecimal(row[1]);
+                }
+                conexao.Close();
+                return Convert.ToString(i);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public string Painel_ReceitaPecas()
+        {
+            try
+            {
+                string server = string_server();
+                decimal i = new decimal();
+                DataTable tabela = new DataTable();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE ios.OSID = os.ID AND os.Situacao = 'Concluído' " +
+                                                      "AND MONTH(os.UltimaAlteracao) = MONTH(CURRENT_TIMESTAMP) AND YEAR(os.UltimaAlteracao) = YEAR(CURRENT_TIMESTAMP)", conexao);
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                foreach (DataRow row in tabela.Rows)
                 {
                     i = i + Convert.ToDecimal(row[1]);
                 }

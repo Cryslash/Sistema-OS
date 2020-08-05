@@ -10,6 +10,7 @@ using System.Reflection;
 using System.Globalization;
 using System.Windows.Forms.DataVisualization.Charting;
 using Updater.UI;
+using Interface_UI.UI___Outros;
 
 namespace Interface_UI
 {
@@ -22,6 +23,7 @@ namespace Interface_UI
         Home_Dash home = new Home_Dash();
         Cfg_Dash cfg = null;
         Relatorio_Dash relatorio = null;
+        fSobre sobre = null;
         string Nivel;               
 
         public fPrincipal(Modelo_Login user)
@@ -113,7 +115,8 @@ namespace Interface_UI
                     btnInicio.Visible = false;
                     btnCliente.Visible = false;
                     btnOS.Visible = false;
-                    btnRelatorio.Visible = false;                    
+                    btnRelatorio.Visible = false;
+                    btnSobre.Visible = false;
                     while (pLeftBar.Width >= 44 && pLeftBar.Width < 189) // >= 46
                     {
                         pLeftBar.Width = pLeftBar.Width + 3; //+1
@@ -123,7 +126,8 @@ namespace Interface_UI
                             btnInicio.Visible = true;
                             btnCliente.Visible = true;
                             btnOS.Visible = true;
-                            btnRelatorio.Visible = true;                            
+                            btnRelatorio.Visible = true;
+                            btnSobre.Visible = true;
                             break;
                         }
                     }
@@ -476,7 +480,7 @@ namespace Interface_UI
 
         private void btnRelatorio_MouseHover(object sender, EventArgs e)
         {
-            toolTip1.ToolTipTitle = "Relatórios.  ctrl+f4";
+            toolTip1.ToolTipTitle = "Métricas.  ctrl+f4";
         }
 
         private void btnLogin_MouseHover(object sender, EventArgs e)
@@ -488,7 +492,11 @@ namespace Interface_UI
         {
             toolTip1.ToolTipTitle = "Configurações.  ctrl+f8";
         }
-        
+
+        private void btnSobre_MouseHover(object sender, EventArgs e)
+        {
+            toolTip1.ToolTipTitle = "Sobre. ctrl+f9";
+        }
         private void tbPesquisa_Enter(object sender, EventArgs e)
         {
             if (tbPesquisa.Text == "Pesquisar")
@@ -516,7 +524,24 @@ namespace Interface_UI
             home.dtResumo.ClearSelection();
             home.desabilitar_botoes();
         }
-        
+
+        private void InicializarSistema()
+        {
+            btnInicio.PerformClick();
+            Sis_BLL sis = new Sis_BLL();
+            Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
+            Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
+            if (versaoDB < versaoSistema)
+            {
+                sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
+                montarNot("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
+            }
+            versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
+            if (versaoDB > versaoSistema)
+            {
+                montarNot("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
+            }
+        }
         private void fPrincipal_Load(object sender, EventArgs e)
         {
             pRightBar.Width = 46;
@@ -524,25 +549,16 @@ namespace Interface_UI
             Cfg_BLL cfg = new Cfg_BLL();
             Cryptography cry = new Cryptography();
 
-            if (cfg.Ler_PeriodoDAL() != "")
+            if (cfg.Ler_PeriodoDAL() != string.Empty)
             {
-                if (cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())) 
-                    && cfg.Ler_Data_AtivacaoDAL() < DateTime.Now)
+                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
                 {
-                    btnInicio.PerformClick();
-                    Sis_BLL sis = new Sis_BLL();
-                    Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
-                    Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
-                    if (versaoDB < versaoSistema)
-                    {
-                        sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
-                        montarNot("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
-                    }
-                    versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
-                    if (versaoDB > versaoSistema)
-                    {
-                        montarNot("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
-                    }
+                    InicializarSistema();
+                }
+                else if ((cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())) 
+                    && cfg.Ler_Data_AtivacaoDAL() < DateTime.Now))
+                {
+                    InicializarSistema();
                 }
                 else
                 {
@@ -552,7 +568,7 @@ namespace Interface_UI
                     btnRelatorio.Enabled = false;
                     btnConfig.PerformClick();
 
-                     montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
+                     montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte\npara adquiri-la.");
                 }
             }
             else
@@ -1057,6 +1073,50 @@ namespace Interface_UI
             {
                 btnPesquisa.PerformClick();
             }
+        }
+
+        private void btnSobre_Click(object sender, EventArgs e)
+        {
+            if (Application.OpenForms.OfType<fcaCliente>().Count() == 1)
+            {
+                instancia_cliente.Hide();
+            }
+            if (Application.OpenForms.OfType<Home_Dash>().Count() == 1)
+            {
+                home.Hide();
+            }
+            if (Application.OpenForms.OfType<fcaServico>().Count() == 1)
+            {
+                try
+                {
+                    instancia_servico.Close();
+                    instancia_servico.Hide();
+                }
+                catch { }
+            }
+            if (Application.OpenForms.OfType<Relatorio_Dash>().Count() == 1)
+            {
+                relatorio.Hide();
+            }
+            if (Application.OpenForms.OfType<Cfg_Dash>().Count() == 1)
+            {
+                cfg.Close();
+            }
+            if (Application.OpenForms.OfType<fSobre>().Count() == 1)
+            {
+                sobre.Close();
+            }
+
+            sobre = new fSobre();
+                        
+            sobre.Owner = this;
+            sobre.TopLevel = false;
+            sobre.AutoScroll = true;
+            pDashArea.Controls.Clear();
+            pDashArea.Controls.Add(sobre);
+            sobre.Show();
+            sobre.Focus();
+            lbMarcador.Top = btnSobre.Top;
         }
     }
 }

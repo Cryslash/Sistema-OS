@@ -559,7 +559,7 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("UPDATE OS SET Parecer = @OBS, Situacao = @SIT, AberturaOrcamento =@DATA, UltimaAlteracao =@DATA, " +
                     " Previsao =@Prev, Tecnico = @TEC WHERE ID = @ID", conexao);
-                qrComando.Parameters.AddWithValue("@OBS", modelo.Obs);
+                qrComando.Parameters.AddWithValue("@OBS", modelo.Parecer);
                 qrComando.Parameters.AddWithValue("@SIT", modelo.Situacao);
                 qrComando.Parameters.AddWithValue("@DATA", DateTime.Now);
                 qrComando.Parameters.AddWithValue("@prev", modelo.Previsao);

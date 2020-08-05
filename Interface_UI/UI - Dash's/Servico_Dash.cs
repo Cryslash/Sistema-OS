@@ -296,10 +296,11 @@ namespace Interface_UI
 
                     //Passando os dados do orçamento.
                     orcamento.Id = Convert.ToInt32(tbNumeroOS.Text);
-                    orcamento.Obs = rtbObsTec.Text;
+                    //orcamento.Obs = rtbInfoIniciais.Text;
                     orcamento.Situacao = "Aguardando Aprovação";
                     orcamento.Previsao = Convert.ToInt32(nudConclusao.Value);
                     orcamento.Tecnico = tbNomeTec.Text;
+                    orcamento.Parecer = rtbObsTec.Text;
 
                     //Contando quantas linhas possui a datatable Serviços.
                     int cont = new int();
@@ -330,12 +331,12 @@ namespace Interface_UI
                         tabela.Rows.Add(row);
                     }
                     //Salva no DB as informações; Se o teste for falso apenas monta a tela de impressão
-                    if (cbServicos.Visible == true)  
+                    if (cbServicos.Visible == true)
                     {
                         OS_BLL osBLL = new OS_BLL();
                         osBLL.Gravar_Observacoes_OrcamentoDAL(orcamento);
                         int idTabela = Convert.ToInt32(tbNumeroOS.Text);
-                        osBLL.Gravar_Itens_ServicosDAL(tabela, idTabela);                        
+                        osBLL.Gravar_Itens_ServicosDAL(tabela, idTabela);
                     }
                     //Atualiza a Data da Emissao do Orçamento
                     if (btnOrcamento.Text == "Reemitir")
@@ -380,9 +381,10 @@ namespace Interface_UI
                         sendMail = true;
                     }
                     //Chama a tela de impressão de orçamento.
-                    Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, dados, Convert.ToInt32(
-                                                                        tbNumeroOS.Text), rtbObsTec.Text.ToString(),
-                                                                        m_item_servico, orcamento.Previsao, sendMail);                    
+                    //Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, dados, Convert.ToInt32(
+                    //                                                    tbNumeroOS.Text), rtbObsTec.Text.ToString(),
+                    //                                                    m_item_servico, orcamento.Previsao, sendMail);
+                    Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, orcamento, dados, m_item_servico, sendMail);
                     impressao.Show();
                     MessageBox.Show("Orçamento realizado com sucesso.", "Mensagem do Sistema",
                           MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -444,32 +446,6 @@ namespace Interface_UI
                 MessageBox.Show("Selecione uma peça na lista.", "Mensagem do Sistema",
                                  MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
-            //try
-            //{
-            //    if (tbItem.Text != string.Empty)
-            //    {
-            //        if (tbPrecoItem.Text != string.Empty)
-            //        {
-            //            //adicionando um item ao datatable Serviços.
-            //            dtServicos.Rows.Add("-", tbItem.Text,
-            //            Convert.ToDecimal(tbPrecoItem.Text).ToString("#,##0.00") + " R$");
-            //            valor = valor + Convert.ToDecimal(tbPrecoItem.Text);
-            //            //Mostrando o valor total no label Valor.
-            //            lbValor.Text = "Valor : " + valor + " R$";
-            //        }
-            //    }
-            //    else
-            //    {
-            //        MessageBox.Show("Entre com os valores para Item e(ou) preço.", "Mensagem do Sistema",
-            //                         MessageBoxButtons.OK, MessageBoxIcon.Information);
-            //    }
-            //}
-            //catch
-            //{
-            //    MessageBox.Show("Verifique as Informações inseridas.", "Mensagem do Sistema",
-            //                     MessageBoxButtons.OK, MessageBoxIcon.Error);
-            //}
         }
 
         private void btnVoltar4_Click(object sender, EventArgs e)

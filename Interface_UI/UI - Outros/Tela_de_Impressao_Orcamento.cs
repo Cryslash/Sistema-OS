@@ -15,8 +15,10 @@ namespace Interface_UI
     {
         bool sendMail = false;
         string cpf = string.Empty;
-        public Tela_de_Impressao_Orcamento (Modelo_Cliente modelo,Modelo_Equipamento modelo2, Modelo_Dados_Empresa modelo3,
-                                  int num, string obs, List<Item_Servico> itemservico, int prev, bool send)
+        //public Tela_de_Impressao_Orcamento (Modelo_Cliente modelo,Modelo_Equipamento orcamento, Modelo_Dados_Empresa dados_empresa,
+        // int num, string obs, List<Item_Servico> itemservico, int prev, bool send)
+        public Tela_de_Impressao_Orcamento(Modelo_Cliente cliente, Modelo_Equipamento equipamento, Modelo_Dados_Orcamento orcamento, Modelo_Dados_Empresa dados_empresa,
+                                  List<Item_Servico> itemservico, bool send)
         {
             InitializeComponent();
 
@@ -26,47 +28,49 @@ namespace Interface_UI
             reportViewer1.LocalReport.EnableExternalImages = true;
 
             Microsoft.Reporting.WinForms.ReportParameter[] p = new
-            Microsoft.Reporting.WinForms.ReportParameter[23];
+            Microsoft.Reporting.WinForms.ReportParameter[24 ];
 
-            if (modelo.Cpf == "0")
-            { modelo.Cpf = "";}
-            if (modelo.Endereco == "")
-            { modelo.Endereco = "Endereço 1:"; }
-            if (modelo.Bairro == "")
-            { modelo.Bairro = "Endereço 2:"; }
-            if (modelo.Cidade == "")
-            { modelo.Cidade = ""; }
-            else { modelo.Cidade += "/"; }
-            if (modelo.Cep == "0")
-            { modelo.Cep = ""; }
-            if (modelo.Fone == "0")
-            { modelo.Fone = ""; }
+            if (cliente.Cpf == "0")
+            { cliente.Cpf = "";}
+            if (cliente.Endereco == "")
+            { cliente.Endereco = "Endereço 1:"; }
+            if (cliente.Bairro == "")
+            { cliente.Bairro = "Endereço 2:"; }
+            if (cliente.Cidade == "")
+            { cliente.Cidade = ""; }
+            else { cliente.Cidade += "/"; }
+            if (cliente.Cep == "0")
+            { cliente.Cep = ""; }
+            if (cliente.Fone == "0")
+            { cliente.Fone = ""; }
 
-            p[0] = new Microsoft.Reporting.WinForms.ReportParameter("Cliente", modelo.Nome+" "+modelo.Cpf);            
-            p[1] = new Microsoft.Reporting.WinForms.ReportParameter("Endereco", modelo.Endereco);            
-            p[2] = new Microsoft.Reporting.WinForms.ReportParameter("Bairro", modelo.Bairro);            
-            p[3] = new Microsoft.Reporting.WinForms.ReportParameter("Cidade_Estado", modelo.Cidade + modelo.Estado);
-            p[4] = new Microsoft.Reporting.WinForms.ReportParameter("Fone1", "tel.: "+ modelo.Cel);
-            p[5] = new Microsoft.Reporting.WinForms.ReportParameter("Fone2", "tel(2): "+ modelo.Fone);
-            p[6] = new Microsoft.Reporting.WinForms.ReportParameter("Email", "email: "+ modelo.Email);
-            p[7] = new Microsoft.Reporting.WinForms.ReportParameter("Observacoes", obs);
-            p[8] = new Microsoft.Reporting.WinForms.ReportParameter("Numero", Convert.ToString(num));
-            p[9] = new Microsoft.Reporting.WinForms.ReportParameter("Data", DateTime.Now.ToString());
-            p[10] = new Microsoft.Reporting.WinForms.ReportParameter("Equipamento", modelo2.Nome+" - "+modelo2.Marca+ 
-                                                                 " " +modelo2.Modelo+ " NS: " +modelo2.Serial);        
-            p[11] = new Microsoft.Reporting.WinForms.ReportParameter("ChkList",modelo2.ChkList);
-            p[12] = new Microsoft.Reporting.WinForms.ReportParameter("ObsIniciais", modelo2.OBS);
-            p[13] = new Microsoft.Reporting.WinForms.ReportParameter("Previsao", "O prazo estimado para conclusão é de "+Convert.ToString(prev)+
-                                                                 " dias úteis, a partir da autorização desse orçamento.");            
-            p[14] = new Microsoft.Reporting.WinForms.ReportParameter("Cep", "cep: "+ modelo.Cep);            
-            p[15] = new Microsoft.Reporting.WinForms.ReportParameter("Nome_Empresa", modelo3.Nome);
-            p[16] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_1", modelo3.Endereco_1);
-            p[17] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_2", modelo3.Endereco_2);
-            p[18] = new Microsoft.Reporting.WinForms.ReportParameter("Lema", modelo3.Lema);
-            p[19] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Telefone", modelo3.Telefone);
-            p[20] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Email", modelo3.Email);
-            p[21] = new Microsoft.Reporting.WinForms.ReportParameter("Logo", "file://" + modelo3.Logo);
-            p[22] = new Microsoft.Reporting.WinForms.ReportParameter("Clausulas", modelo3.Clausulas);
+            p[0] = new Microsoft.Reporting.WinForms.ReportParameter("Cliente", cliente.Nome+" "+cliente.Cpf);            
+            p[1] = new Microsoft.Reporting.WinForms.ReportParameter("Endereco", cliente.Endereco);            
+            p[2] = new Microsoft.Reporting.WinForms.ReportParameter("Bairro", cliente.Bairro);            
+            p[3] = new Microsoft.Reporting.WinForms.ReportParameter("Cidade_Estado", cliente.Cidade + cliente.Estado);
+            p[4] = new Microsoft.Reporting.WinForms.ReportParameter("Fone1", "tel.: "+ cliente.Cel);
+            p[5] = new Microsoft.Reporting.WinForms.ReportParameter("Fone2", "tel(2): "+ cliente.Fone);
+            p[6] = new Microsoft.Reporting.WinForms.ReportParameter("Email", "email: "+ cliente.Email);
+            p[14] = new Microsoft.Reporting.WinForms.ReportParameter("Cep", "cep: " + cliente.Cep);
+            p[9] = new Microsoft.Reporting.WinForms.ReportParameter("Data", DateTime.Now.ToString());            
+            p[10] = new Microsoft.Reporting.WinForms.ReportParameter("Equipamento", equipamento.Nome + " - " + equipamento.Marca +
+                                                                 " " +equipamento.Modelo+ " NS: " +equipamento.Serial);       
+            p[11] = new Microsoft.Reporting.WinForms.ReportParameter("ChkList",equipamento.ChkList);            
+            p[12] = new Microsoft.Reporting.WinForms.ReportParameter("ObsIniciais", equipamento.OBS);
+            p[7] = new Microsoft.Reporting.WinForms.ReportParameter("Observacoes", orcamento.Parecer);
+            p[8] = new Microsoft.Reporting.WinForms.ReportParameter("Numero", orcamento.Id.ToString());            
+            p[13] = new Microsoft.Reporting.WinForms.ReportParameter("Previsao", "O prazo estimado para conclusão é de " + Convert.ToString(orcamento.Previsao) +
+                                                                 " dias úteis, a partir da autorização desse orçamento.");
+            p[23] = new Microsoft.Reporting.WinForms.ReportParameter("Tecnico", "(Técnico Responsável: "+orcamento.Tecnico+")");            
+            p[15] = new Microsoft.Reporting.WinForms.ReportParameter("Nome_Empresa", dados_empresa.Nome);
+            p[16] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_1", dados_empresa.Endereco_1);
+            p[17] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_2", dados_empresa.Endereco_2);
+            p[18] = new Microsoft.Reporting.WinForms.ReportParameter("Lema", dados_empresa.Lema);
+            p[19] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Telefone", dados_empresa.Telefone);
+            p[20] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Email", dados_empresa.Email);
+            p[21] = new Microsoft.Reporting.WinForms.ReportParameter("Logo", "file://" + dados_empresa.Logo);
+            p[22] = new Microsoft.Reporting.WinForms.ReportParameter("Clausulas", dados_empresa.Clausulas);
+            
             reportViewer1.LocalReport.SetParameters(p);
 
             var obj = itemservico[0].GetType();
@@ -98,7 +102,7 @@ namespace Interface_UI
             reportViewer1.RefreshReport();
 
             sendMail = send;
-            cpf = modelo.Cpf;
+            cpf = cliente.Cpf;
         }
 
         private void Tela_de_Impressao_Load(object sender, EventArgs e)
