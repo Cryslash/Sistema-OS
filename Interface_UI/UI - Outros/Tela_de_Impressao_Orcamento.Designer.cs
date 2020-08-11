@@ -50,7 +50,8 @@
             this.Controls.Add(this.reportViewer1);
             this.Name = "Tela_de_Impressao_Orcamento";
             this.Text = "Impressão";
-            this.Load += new System.EventHandler(this.Tela_de_Impressao_Load);            
+            this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.Tela_de_Impressao_Orcamento_FormClosing);
+            this.Load += new System.EventHandler(this.Tela_de_Impressao_Load);
             this.ResumeLayout(false);
 
         }

@@ -124,6 +124,33 @@ namespace Interface_UI
         private void reportViewer1_Print(object sender, ReportPrintEventArgs e)
         {
             e.PrinterSettings.Copies = 2;
-        }      
+        }
+        private Form retornar_fPrincipal()
+        {
+            Form F = null;
+            foreach (Form f in Application.OpenForms.OfType<fPrincipal>())
+            {
+                if (f.Name == "fPrincipal")
+                    F = f;
+            }
+            return F;
+        }
+
+        private void Tela_de_Impressao_Orcamento_FormClosing(object sender, FormClosingEventArgs e)
+        {
+            Form f = retornar_fPrincipal();
+
+            foreach (Panel p in f.Controls.OfType<Panel>())
+            {
+                if (p.Name == "pLeftBar")
+                {
+                    foreach (Button b in p.Controls.OfType<Button>())
+                    {
+                        if (b.Name == "btnInicio")
+                            b.PerformClick();
+                    }
+                }
+            }
+        }
     }
 }

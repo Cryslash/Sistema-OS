@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Xml.Serialization;
+using System.Xml.Linq;
 using System.IO;
 using System.Security.Cryptography;
 using System.Threading.Tasks;
@@ -21,15 +22,21 @@ namespace Interface_UI
          public string Server { get; set; }
          public string User { get; set; }
          public string Pass { get; set; }
-         public void Save(string filename)
-         {
-             using (var stream = new FileStream(filename, FileMode.Create))
-             {
-                 var xml = new XmlSerializer(typeof(XML_DB_Info));
-                 xml.Serialize(stream, this);
-             }
-         }
-         public static XML_DB_Info LoadFromFile(string filename)
+         public string Version { get; set; }
+         public string Date { get; set; }
+         public string NewVersion { get; set; }
+         public string LogoPath { get; set; }
+
+
+        public void Save(string filename)
+        {
+            using (var stream = new FileStream(filename, FileMode.Create))
+            {
+                var xml = new XmlSerializer(typeof(XML_DB_Info));
+                xml.Serialize(stream, this);
+            }
+        }
+        public static XML_DB_Info LoadFromFile(string filename)
          {
              using (var stream = new FileStream(filename, FileMode.Open))
              {
@@ -37,6 +44,43 @@ namespace Interface_UI
                  return (XML_DB_Info)xml.Deserialize(stream);
              }
          }        
+        public static void EditVersion(string s)
+        {
+            string val = XML_DB_Info.LoadFromFile("cfg.xml").Version;
+            XDocument xmlDoc = XDocument.Load("cfg.xml");
+            foreach (var item in (from item in xmlDoc.Descendants("XML_DB_Info")
+                                  where item.Element("Version").Value == val
+                                  select item).ToList())
+            {
+                item.Element("Version").Value = s;
+                item.Element("Date").Value = DateTime.Now.ToString("dd/MM/yyyy H:mm");
+            }
+            xmlDoc.Save("cfg.xml");
+        }       
+        public static void EditNewVersion(string s)
+        {
+            string val = XML_DB_Info.LoadFromFile("cfg.xml").NewVersion;
+            XDocument xmlDoc = XDocument.Load("cfg.xml");
+            foreach (var item in (from item in xmlDoc.Descendants("XML_DB_Info")
+                                  where item.Element("NewVersion").Value == val
+                                  select item).ToList())
+            {
+                item.Element("NewVersion").Value = s;
+            }
+            xmlDoc.Save("cfg.xml");
+        }
+        public static void EditLogoPath(string path)
+        {
+            string val = XML_DB_Info.LoadFromFile("cfg.xml").LogoPath;
+            XDocument xmlDoc = XDocument.Load("cfg.xml");
+            foreach (var item in (from item in xmlDoc.Descendants("XML_DB_Info")
+                                  where item.Element("LogoPath").Value == val
+                                  select item).ToList())
+            {
+                item.Element("LogoPath").Value = path;
+            }
+            xmlDoc.Save("cfg.xml");
+        }
     }
 
     public class Cryptography

@@ -9,7 +9,7 @@ namespace Interface_UI
 {
     class OS_DAL
     {        
-        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("cfg.xml");
         Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
 

@@ -38,6 +38,9 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
             this.btnDeletarServico = new System.Windows.Forms.Button();
             this.btnEditarServico = new System.Windows.Forms.Button();
@@ -159,6 +162,16 @@
             this.tbItem = new System.Windows.Forms.TextBox();
             this.tbItemID = new System.Windows.Forms.TextBox();
             this.mtbRegistro = new System.Windows.Forms.TabPage();
+            this.pBuscarPC = new System.Windows.Forms.Panel();
+            this.btnCancelScan = new System.Windows.Forms.Button();
+            this.lblIpTest = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.tbPcScan = new System.Windows.Forms.TextBox();
+            this.btnScan = new System.Windows.Forms.Button();
+            this.dtScanPC = new System.Windows.Forms.DataGridView();
+            this.IP = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.hostName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.serialkey = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.label8 = new System.Windows.Forms.Label();
             this.panel8 = new System.Windows.Forms.Panel();
             this.btnCopyToClipboard = new System.Windows.Forms.Button();
@@ -204,6 +217,8 @@
             this.panel17.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtItens)).BeginInit();
             this.mtbRegistro.SuspendLayout();
+            this.pBuscarPC.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dtScanPC)).BeginInit();
             this.panel8.SuspendLayout();
             this.panel2.SuspendLayout();
             this.pItens.SuspendLayout();
@@ -1402,7 +1417,7 @@
             this.dtServicos.AllowUserToAddRows = false;
             this.dtServicos.AllowUserToDeleteRows = false;
             this.dtServicos.AllowUserToResizeRows = false;
-            this.dtServicos.BackgroundColor = System.Drawing.Color.White;
+            this.dtServicos.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
             this.dtServicos.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.dtServicos.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
             this.dtServicos.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
@@ -1432,7 +1447,7 @@
             this.dtServicos.RowHeadersDefaultCellStyle = dataGridViewCellStyle5;
             this.dtServicos.RowHeadersVisible = false;
             this.dtServicos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtServicos.Size = new System.Drawing.Size(900, 250);
+            this.dtServicos.Size = new System.Drawing.Size(900, 288);
             this.dtServicos.StandardTab = true;
             this.dtServicos.TabIndex = 50;
             this.dtServicos.Click += new System.EventHandler(this.dtServicos_Click);
@@ -1508,6 +1523,7 @@
             // 
             // mtbItens
             // 
+            this.mtbItens.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
             this.mtbItens.Controls.Add(this.label11);
             this.mtbItens.Controls.Add(this.panel17);
             this.mtbItens.Location = new System.Drawing.Point(4, 33);
@@ -1515,7 +1531,6 @@
             this.mtbItens.Size = new System.Drawing.Size(1163, 671);
             this.mtbItens.TabIndex = 5;
             this.mtbItens.Text = "Itens";
-            this.mtbItens.UseVisualStyleBackColor = true;
             this.mtbItens.Click += new System.EventHandler(this.Cfg_Dash_Click);
             // 
             // label11
@@ -1741,6 +1756,7 @@
             // mtbRegistro
             // 
             this.mtbRegistro.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.mtbRegistro.Controls.Add(this.pBuscarPC);
             this.mtbRegistro.Controls.Add(this.label8);
             this.mtbRegistro.Controls.Add(this.panel8);
             this.mtbRegistro.Location = new System.Drawing.Point(4, 33);
@@ -1748,6 +1764,146 @@
             this.mtbRegistro.Size = new System.Drawing.Size(1163, 671);
             this.mtbRegistro.TabIndex = 4;
             this.mtbRegistro.Text = "Registro";
+            // 
+            // pBuscarPC
+            // 
+            this.pBuscarPC.Controls.Add(this.btnCancelScan);
+            this.pBuscarPC.Controls.Add(this.lblIpTest);
+            this.pBuscarPC.Controls.Add(this.label2);
+            this.pBuscarPC.Controls.Add(this.tbPcScan);
+            this.pBuscarPC.Controls.Add(this.btnScan);
+            this.pBuscarPC.Controls.Add(this.dtScanPC);
+            this.pBuscarPC.Location = new System.Drawing.Point(26, 321);
+            this.pBuscarPC.Name = "pBuscarPC";
+            this.pBuscarPC.Size = new System.Drawing.Size(1084, 299);
+            this.pBuscarPC.TabIndex = 58;
+            this.pBuscarPC.Visible = false;
+            // 
+            // btnCancelScan
+            // 
+            this.btnCancelScan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.btnCancelScan.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnCancelScan.Enabled = false;
+            this.btnCancelScan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnCancelScan.Font = new System.Drawing.Font("Candara", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnCancelScan.Location = new System.Drawing.Point(485, 41);
+            this.btnCancelScan.Name = "btnCancelScan";
+            this.btnCancelScan.Size = new System.Drawing.Size(73, 39);
+            this.btnCancelScan.TabIndex = 93;
+            this.btnCancelScan.Text = "Cancelar";
+            this.btnCancelScan.UseVisualStyleBackColor = false;
+            this.btnCancelScan.Click += new System.EventHandler(this.btnCancelScan_Click);
+            // 
+            // lblIpTest
+            // 
+            this.lblIpTest.AutoSize = true;
+            this.lblIpTest.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblIpTest.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.lblIpTest.Location = new System.Drawing.Point(21, 71);
+            this.lblIpTest.Name = "lblIpTest";
+            this.lblIpTest.Size = new System.Drawing.Size(45, 21);
+            this.lblIpTest.TabIndex = 92;
+            this.lblIpTest.Text = "ping";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.label2.Location = new System.Drawing.Point(21, 22);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(348, 21);
+            this.label2.TabIndex = 91;
+            this.label2.Text = "Endereço da rede - Classe C (255.255.255.0)";
+            // 
+            // tbPcScan
+            // 
+            this.tbPcScan.BackColor = System.Drawing.Color.White;
+            this.tbPcScan.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.tbPcScan.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbPcScan.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.tbPcScan.Location = new System.Drawing.Point(25, 48);
+            this.tbPcScan.Name = "tbPcScan";
+            this.tbPcScan.Size = new System.Drawing.Size(344, 20);
+            this.tbPcScan.TabIndex = 90;
+            // 
+            // btnScan
+            // 
+            this.btnScan.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.btnScan.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnScan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnScan.Font = new System.Drawing.Font("Candara", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnScan.Location = new System.Drawing.Point(401, 41);
+            this.btnScan.Name = "btnScan";
+            this.btnScan.Size = new System.Drawing.Size(73, 39);
+            this.btnScan.TabIndex = 89;
+            this.btnScan.Text = "Pesquisar";
+            this.btnScan.UseVisualStyleBackColor = false;
+            this.btnScan.Click += new System.EventHandler(this.btnScan_Click);
+            // 
+            // dtScanPC
+            // 
+            this.dtScanPC.AllowUserToAddRows = false;
+            this.dtScanPC.AllowUserToDeleteRows = false;
+            this.dtScanPC.AllowUserToResizeRows = false;
+            this.dtScanPC.BackgroundColor = System.Drawing.Color.White;
+            this.dtScanPC.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.dtScanPC.CellBorderStyle = System.Windows.Forms.DataGridViewCellBorderStyle.None;
+            this.dtScanPC.ColumnHeadersBorderStyle = System.Windows.Forms.DataGridViewHeaderBorderStyle.None;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dtScanPC.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle9;
+            this.dtScanPC.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dtScanPC.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.IP,
+            this.hostName,
+            this.serialkey});
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.FromArgb(((int)(((byte)(147)))), ((int)(((byte)(147)))), ((int)(((byte)(147)))));
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dtScanPC.DefaultCellStyle = dataGridViewCellStyle10;
+            this.dtScanPC.EnableHeadersVisualStyles = false;
+            this.dtScanPC.Location = new System.Drawing.Point(25, 94);
+            this.dtScanPC.MultiSelect = false;
+            this.dtScanPC.Name = "dtScanPC";
+            this.dtScanPC.ReadOnly = true;
+            dataGridViewCellStyle11.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.dtScanPC.RowHeadersDefaultCellStyle = dataGridViewCellStyle11;
+            this.dtScanPC.RowHeadersVisible = false;
+            this.dtScanPC.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
+            this.dtScanPC.Size = new System.Drawing.Size(1030, 192);
+            this.dtScanPC.StandardTab = true;
+            this.dtScanPC.TabIndex = 53;
+            // 
+            // IP
+            // 
+            this.IP.HeaderText = "Endereço IP";
+            this.IP.Name = "IP";
+            this.IP.ReadOnly = true;
+            this.IP.Width = 130;
+            // 
+            // hostName
+            // 
+            this.hostName.HeaderText = "Nome do Host";
+            this.hostName.Name = "hostName";
+            this.hostName.ReadOnly = true;
+            this.hostName.Width = 250;
+            // 
+            // serialkey
+            // 
+            this.serialkey.HeaderText = "Serial Key";
+            this.serialkey.Name = "serialkey";
+            this.serialkey.ReadOnly = true;
+            this.serialkey.Width = 450;
             // 
             // label8
             // 
@@ -2074,6 +2230,9 @@
             ((System.ComponentModel.ISupportInitialize)(this.dtItens)).EndInit();
             this.mtbRegistro.ResumeLayout(false);
             this.mtbRegistro.PerformLayout();
+            this.pBuscarPC.ResumeLayout(false);
+            this.pBuscarPC.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dtScanPC)).EndInit();
             this.panel8.ResumeLayout(false);
             this.panel8.PerformLayout();
             this.panel2.ResumeLayout(false);
@@ -2240,5 +2399,15 @@
         public System.Windows.Forms.TextBox tbItemModelo;
         private System.Windows.Forms.Label label44;
         public System.Windows.Forms.TextBox tbItemMarca;
+        private System.Windows.Forms.Panel pBuscarPC;
+        private System.Windows.Forms.DataGridView dtScanPC;
+        private System.Windows.Forms.Button btnScan;
+        private System.Windows.Forms.Label label2;
+        public System.Windows.Forms.TextBox tbPcScan;
+        private System.Windows.Forms.Label lblIpTest;
+        private System.Windows.Forms.Button btnCancelScan;
+        private System.Windows.Forms.DataGridViewTextBoxColumn IP;
+        private System.Windows.Forms.DataGridViewTextBoxColumn hostName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn serialkey;
     }
 }

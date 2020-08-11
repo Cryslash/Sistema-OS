@@ -13,6 +13,10 @@ using System.IO;
 using System.Runtime.Remoting.Channels;
 using Microsoft.ReportingServices.ReportProcessing.ReportObjectModel;
 using System.Windows.Forms.VisualStyles;
+using System.Net;
+using System.Net.NetworkInformation;
+using System.Threading;
+using System.Management;
 
 namespace Interface_UI
 {   
@@ -49,7 +53,7 @@ namespace Interface_UI
                 tabControl1.TabPages.Remove(mtbGeral);
                 tabControl1.TabPages.Remove(mtbUsuarios);
                 tabControl1.TabPages.Remove(mtbCategorias);
-                tabControl1.TabPages.Remove(mtbServicos);                
+                tabControl1.TabPages.Remove(mtbServicos);
                 tabControl1.TabPages.Remove(mtbItens);
                 pGeral.Visible = false;
                 pUsuario.Visible = false;
@@ -80,6 +84,8 @@ namespace Interface_UI
                     MoveLine(pRegistro);
                 }
             }
+
+            Control.CheckForIllegalCrossThreadCalls = false;
         }
         //Mover pelas Abas clicando nos paineis.
         private void MoveLine(Panel p)
@@ -628,6 +634,7 @@ namespace Interface_UI
               else
               {
                   cfg = new Cfg_BLL();
+                
                   Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
                   dados.Nome = tbNomeEmpresa.Text;
                   dados.Endereco_1 = tbEndereco1.Text;
@@ -635,10 +642,12 @@ namespace Interface_UI
                   dados.Telefone = tbTelefone.Text;
                   dados.Email = tbEmail.Text;
                   dados.Lema = tbLema.Text;
-                  dados.Logo = tbLogo.Text;
+                  //dados.Logo = tbLogo.Text;
                   dados.Clausulas = rtbClausulas.Text;
                   
                  cfg.Atualizar_DadosDAL(dados);
+                 XML_DB_Info.EditLogoPath(tbLogo.Text);
+
                  MessageBox.Show("Algumas Alterações só entrarão em vigor depois da próxima reinicialização.",
                      "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                   Carregar_Dados_Empresa();
@@ -649,6 +658,7 @@ namespace Interface_UI
           }    
           private void Carregar_Dados_Empresa()
           {
+              XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
               Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
               Cfg_BLL cfg = new Cfg_BLL();
               dados = cfg.Buscar_DadosDAL();
@@ -659,7 +669,8 @@ namespace Interface_UI
               tbTelefone.Text = dados.Telefone;
               tbEmail.Text = dados.Email;
               tbLema.Text = dados.Lema;
-              tbLogo.Text = dados.Logo;
+            // tbLogo.Text = dados.Logo;
+              tbLogo.Text = xml.LogoPath;
               rtbClausulas.Text = dados.Clausulas;
               //Preenchendo o PreView com os dados.
               lblNomeEmpresa.Text = dados.Nome;
@@ -669,9 +680,10 @@ namespace Interface_UI
               lblTelefone.Text = dados.Telefone;
               lblEmail.Text = dados.Email;
               rtbPreviewClausulas.Text = dados.Clausulas;
-              if (dados.Logo != string.Empty)
+              //if (dados.Logo != string.Empty)
+              if (xml.LogoPath != string.Empty)
               {
-                  pbLogo.Image = Image.FromFile(dados.Logo);
+                  pbLogo.Image = Image.FromFile(xml.LogoPath);
               }
 
               //Criando variaveis de posicionamento.
@@ -948,8 +960,141 @@ namespace Interface_UI
             btnDadosEmpresa.Image = imgListBtn.Images[1];
           }
 
+        //--- Peças
+        private void btnNovoItem_Click(object sender, EventArgs e)
+        {
+            Limpar_Campos_Itens();
+            Habilitar_Edicao_Itens();
+            cfg = new Cfg_BLL();
+            //Busca a última ID cadastrada no banco de dados e soma mais 1.
+            tbItemID.Text = Convert.ToString(cfg.Buscar_Item_IDDAL() + 1);
+        }
+
+        private void btnConfirmarItem_Click(object sender, EventArgs e)
+        {
+            if (tbItem.Text == string.Empty || tbItemValor.Text == string.Empty)
+            {
+                MessageBox.Show("Verifique se as informações foram corretamente inseridas",
+                    "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            }
+            else
+            {
+                cfg = new Cfg_BLL();
+                Modelo_Item item = new Modelo_Item();
+                item.Id = Convert.ToInt32(tbItemID.Text);
+                item.Item = tbItem.Text;
+                item.Marca = tbItemMarca.Text;
+                item.Modelo = tbItemModelo.Text;
+                item.Valor = Convert.ToDecimal(tbItemValor.Text);
+                item.Categoria = cfg.Buscar_CategoriaDAL(cbCategoriaItem.Text);
+                int teste = cfg.Buscar_Item_IDDAL() + 1;
+
+                if (tbItemID.Text == Convert.ToString(teste))
+                {
+                    cfg.Gravar_ItemDAL(item);
+                    MessageBox.Show("Peça Cadastrada com Sucesso.",
+                        "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                else
+                {
+                    cfg.Atualizar_ItemDAL(item);
+                    MessageBox.Show("Peça Atualizada com Sucesso.",
+                        "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+                Atualizar_dtItem();
+                Desabilitar_Edicao_Itens();
+            }
+        }
+
+        private void btnCancelarItem_Click(object sender, EventArgs e)
+        {
+            Limpar_Campos_Itens();
+            Desabilitar_Edicao_Itens();
+        }
+
+        private void btnEditarItem_Click(object sender, EventArgs e)
+        {
+            tbItemID.Text = dtItens.SelectedRows[0].Cells[0].Value.ToString();
+            tbItem.Text = dtItens.SelectedRows[0].Cells[1].Value.ToString();
+            tbItemMarca.Text = dtItens.SelectedRows[0].Cells[2].Value.ToString();
+            tbItemModelo.Text = dtItens.SelectedRows[0].Cells[3].Value.ToString();
+            tbItemValor.Text = dtItens.SelectedRows[0].Cells[4].Value.ToString();
+            cbCategoriaItem.Text = dtItens.SelectedRows[0].Cells[5].Value.ToString();
+            Habilitar_Edicao_Itens();
+            cbCategoriaItem_DropDown(sender, e);
+            for (int i = 0; i <= cbCategoriaItem.Items.Count - 1; i++)
+            {
+                cbCategoriaItem.SelectedIndex = i;
+                if (cbCategoriaItem.SelectedItem.ToString() == dtItens.SelectedRows[0].Cells[5].Value.ToString())
+                {
+                    break;
+                }
+            }
+        }
+
+        private void btnExcluirItem_Click(object sender, EventArgs e)
+        {
+            if (MessageBox.Show("Deseja Excluir a Peça?", "Gerenciar Peças.", MessageBoxButtons.YesNo
+                    , MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                try
+                {
+                    cfg = new Cfg_BLL();
+                    cfg.Apagar_ItemDAL(Convert.ToInt32(dtItens.SelectedRows[0].Cells[0].Value));
+                    MessageBox.Show("Peça Apagada com Sucesso.", "Gerenciar Peças", MessageBoxButtons.OK,
+                        MessageBoxIcon.Information);
+                    Atualizar_dtItem();
+                    Desabilitar_Edicao_Itens();
+                    Limpar_Campos_Itens();
+                }
+                catch
+                {
+                    MessageBox.Show("Erro ao Apagar Peça", "Gerenciar Peças.", MessageBoxButtons.OK,
+                        MessageBoxIcon.Error);
+                }
+            }
+        }
+
+        private void cbCategoriaItem_DropDown(object sender, EventArgs e)
+        {
+            //Preenchendo o CBCategoria na aba de Serviços.
+            cbCategoriaItem.Items.Clear();
+            string[] categoria = cfg.Encher_cbCategoriaItemDAL();
+            foreach (string s in categoria)
+            {
+                if (!string.IsNullOrEmpty(s))
+                    cbCategoriaItem.Items.Add(s);
+            }
+        }
+        private void cbCategoria_DropDown(object sender, EventArgs e)
+        {
+            //Preenchendo o CBCategoria na aba de Serviços.
+            cbCategoria.Items.Clear();
+            string[] categoria = cfg.Encher_cbCategoriaDAL();
+            foreach (string s in categoria)
+            {
+                if (!string.IsNullOrEmpty(s))
+                    cbCategoria.Items.Add(s);
+            }
+        }
+
+        private void dtItens_Click(object sender, EventArgs e)
+        {
+            if (dtItens.SelectedRows.Count != 0)
+            {
+                btnEditarItem.Enabled = true;
+                btnExcluirItem.Enabled = true;
+            }
+        }
+
+        private void dtItens_DoubleClick(object sender, EventArgs e)
+        {
+            btnEditarItem.PerformClick();
+        }
+
+
         ////------------------------------------------------------ Nova interface User
-        
+
         //criando os textboxes para a criação do novo usuário.
         TextBox tbUser = new TextBox();
         TextBox tbSenha = new TextBox();
@@ -1796,7 +1941,6 @@ namespace Interface_UI
             tbConfirmar.Text = string.Empty;
             tbNovaSenha.Text = string.Empty;
         }
-
         public void edit(object sender, EventArgs e)
         {
             modelo = new Modelo_Login();
@@ -1845,136 +1989,106 @@ namespace Interface_UI
             panel_maker();
         }
 
-        
-        private void btnNovoItem_Click(object sender, EventArgs e)
+        Thread t = null;
+        private void btnScan_Click(object sender, EventArgs e)
         {
-            Limpar_Campos_Itens();
-            Habilitar_Edicao_Itens();
-            cfg = new Cfg_BLL();
-            //Busca a última ID cadastrada no banco de dados e soma mais 1.
-            tbItemID.Text = Convert.ToString(cfg.Buscar_Item_IDDAL() + 1);
+            t = new Thread(() => localScan(tbPcScan.Text));
+            t.Start();
+           
+            btnCancelScan.Enabled = true;
+            btnScan.Enabled = false;
         }
 
-        private void btnConfirmarItem_Click(object sender, EventArgs e)
+        private void btnCancelScan_Click(object sender, EventArgs e)
         {
-            if (tbItem.Text == string.Empty || tbItemValor.Text == string.Empty)
+            t.Suspend();
+            btnScan.Enabled = true;
+            btnCancelScan.Enabled = false;
+        }
+
+        //---------Local Scan
+        private void localScan(string subnet)
+        {
+            Ping myping;
+            PingReply reply;
+            IPAddress addres;
+            IPHostEntry host;
+
+            //IPHostEntry Host = default(IPHostEntry);
+            //string Hostname = null;
+            //Hostname = System.Environment.MachineName;
+            //Host = Dns.GetHostEntry(Hostname);
+            //foreach (IPAddress IP in Host.AddressList)
+            //{
+            //    if (IP.AddressFamily == System.Net.Sockets.AddressFamily.InterNetwork)
+            //    {
+            //        host = Dns.GetHostEntry(IP);
+            //        dtScanPC.Rows.Add(IP.ToString(), host.HostName,string.Empty);
+            //    }
+            //}
+            string myIp = default(string);
+            foreach (IPAddress ip in System.Net.Dns.GetHostEntry(System.Net.Dns.GetHostName()).AddressList)//.GetValue(3).ToString());
             {
-                MessageBox.Show("Verifique se as informações foram corretamente inseridas",
-                    "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                myIp = ip.ToString().Contains(tbPcScan.Text) == true ? ip.ToString() : string.Empty;
             }
-            else
+
+            for (int i = 1; i < 255; i++)
             {
-                cfg = new Cfg_BLL();
-                Modelo_Item item = new Modelo_Item();
-                item.Id = Convert.ToInt32(tbItemID.Text);
-                item.Item = tbItem.Text;
-                item.Marca = tbItemMarca.Text;
-                item.Modelo = tbItemModelo.Text;
-                item.Valor = Convert.ToDecimal(tbItemValor.Text);
-                item.Categoria = cfg.Buscar_CategoriaDAL(cbCategoriaItem.Text);
-                int teste = cfg.Buscar_Item_IDDAL() + 1;
+                string subnetn = "." + i.ToString();
+                myping = new Ping();
+                reply = myping.Send(subnet + subnetn, 900);
+                string[] system_info = new string[0];
 
-                if (tbItemID.Text == Convert.ToString(teste))
+                lblIpTest.Text = subnet + subnetn;
+                if (reply.Status == IPStatus.Success)
                 {
-                    cfg.Gravar_ItemDAL(item);
-                    MessageBox.Show("Peça Cadastrada com Sucesso.",
-                        "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                else
-                {
-                    cfg.Atualizar_ItemDAL(item);
-                    MessageBox.Show("Peça Atualizada com Sucesso.",
-                        "Gerenciar Peças.", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                }
-                Atualizar_dtItem();
-                Desabilitar_Edicao_Itens();
-            }
-        }
+                    try
+                    {
+                        addres = IPAddress.Parse(subnet + subnetn);
+                        host = Dns.GetHostEntry(addres);
 
-        private void btnCancelarItem_Click(object sender, EventArgs e)
-        {
-            Limpar_Campos_Itens();
-            Desabilitar_Edicao_Itens();            
-        }
+                        var key = addres.ToString() == myIp ? tbKey.Text : string.Empty;                        
 
-        private void btnEditarItem_Click(object sender, EventArgs e)
-        {
-            tbItemID.Text = dtItens.SelectedRows[0].Cells[0].Value.ToString();
-            tbItem.Text = dtItens.SelectedRows[0].Cells[1].Value.ToString();
-            tbItemMarca.Text = dtItens.SelectedRows[0].Cells[2].Value.ToString();
-            tbItemModelo.Text = dtItens.SelectedRows[0].Cells[3].Value.ToString();
-            tbItemValor.Text = dtItens.SelectedRows[0].Cells[4].Value.ToString();
-            cbCategoriaItem.Text = dtItens.SelectedRows[0].Cells[5].Value.ToString();
-            Habilitar_Edicao_Itens();
-            cbCategoriaItem_DropDown(sender, e);
-            for (int i = 0; i <= cbCategoriaItem.Items.Count - 1; i++)
-            {
-                cbCategoriaItem.SelectedIndex = i;
-                if (cbCategoriaItem.SelectedItem.ToString() == dtItens.SelectedRows[0].Cells[5].Value.ToString())
-                {
-                    break;
+                        dtScanPC.Rows.Add(subnet + subnetn, host.HostName, key);
+                        
+                        //if (!string.IsNullOrEmpty(host.HostName))
+                        // {
+                        //    system_info = systemInformation(addres.ToString());
+                        // }
+
+                        //var key = system_info[0] == Environment.MachineName ? tbKey.Text : string.Empty;
+
+                        //dtScanPC.Rows.Add(subnet + subnetn, system_info[0], system_info[1] +" - "+ system_info[2], key);
+                    }
+                    catch { }
                 }
             }
         }
 
-        private void btnExcluirItem_Click(object sender, EventArgs e)
-        {
-            if (MessageBox.Show("Deseja Excluir a Peça?", "Gerenciar Peças.", MessageBoxButtons.YesNo
-                    , MessageBoxIcon.Question) == DialogResult.Yes)
+        public string[] systemInformation(string host)
+        {            
+            //string temp = null;
+            string[] _searchClass = { "Win32_ComputerSystem", "Win32_OperatingSystem", "Win32_BaseBoard", "Win32_BIOS" };
+            string[] param = { "Caption", "Caption", "Product", "Description" };
+            string[] info = new string[0];
+
+            for (int i = 0; i <= _searchClass.Length - 1; i++)
             {
                 try
                 {
-                    cfg = new Cfg_BLL();
-                    cfg.Apagar_ItemDAL(Convert.ToInt32(dtItens.SelectedRows[0].Cells[0].Value));
-                    MessageBox.Show("Peça Apagada com Sucesso.", "Gerenciar Peças", MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-                    Atualizar_dtItem();
-                    Desabilitar_Edicao_Itens();
-                    Limpar_Campos_Itens();
+                    ManagementObjectSearcher searcher = new ManagementObjectSearcher("\\\\" + host + "\\root\\CIMV2", "SELECT *FROM " + _searchClass[i]);
+                    foreach (ManagementObject obj in searcher.Get())
+                    {
+                        info = info.Concat(new string[] { obj.GetPropertyValue(param[i]).ToString() }).ToArray();
+                    }
                 }
-                catch
+                catch (Exception ex) 
                 {
-                    MessageBox.Show("Erro ao Apagar Peça", "Gerenciar Peças.", MessageBoxButtons.OK,
-                        MessageBoxIcon.Error);
+                    MessageBox.Show("Error in WMI query.\n\n" + ex.ToString(), "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    //break; 
                 }
             }
-        }
-
-        private void cbCategoriaItem_DropDown(object sender, EventArgs e)
-        {
-            //Preenchendo o CBCategoria na aba de Serviços.
-            cbCategoriaItem.Items.Clear();
-            string[] categoria = cfg.Encher_cbCategoriaItemDAL();
-            foreach (string s in categoria)
-            {
-                if (!string.IsNullOrEmpty(s))
-                    cbCategoriaItem.Items.Add(s);
-            }
-        }
-        private void cbCategoria_DropDown(object sender, EventArgs e)
-        {
-            //Preenchendo o CBCategoria na aba de Serviços.
-            cbCategoria.Items.Clear();            
-            string[] categoria = cfg.Encher_cbCategoriaDAL();
-            foreach (string s in categoria)
-            {
-                if (!string.IsNullOrEmpty(s))
-                    cbCategoria.Items.Add(s);
-            }
-        }
-
-        private void dtItens_Click(object sender, EventArgs e)
-        {
-            if (dtItens.SelectedRows.Count != 0)
-            {
-                btnEditarItem.Enabled = true;
-                btnExcluirItem.Enabled = true;
-            }
-        }
-
-        private void dtItens_DoubleClick(object sender, EventArgs e)
-        {
-            btnEditarItem.PerformClick();
+            return info;
         }
     }
 }

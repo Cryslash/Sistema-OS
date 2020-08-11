@@ -134,25 +134,25 @@ namespace Interface_UI
             imagem_cliente.Focus();
         }
         //Limpa os Campos.
-        private void Limpar_CamposOS()
-        {
-            OS_BLL osBLL = new OS_BLL();
-            tbNumeroOS.Text = Convert.ToString(osBLL.Buscar_Num_OSDAL() + 1);
-            tbData.Text = DateTime.Now.ToString();
-            cbCliente.Text = "";
-            dtClientes.DataSource = null;
-            dtClientes.Rows.Clear();            
-            cbCategoria.Text = "";
-            tbMarca.Text = "";
-            tbModelo.Text = "";            
-            tbNumeroSerie.Text = "";
-            rtbInfoIniciais.Text = "";
-            foreach (int i in checkedListBoxEqp.CheckedIndices)
-            {
-                checkedListBoxEqp.SetItemCheckState(i, CheckState.Unchecked);
-            }
-            checkedListBoxEqp.ClearSelected();
-        }
+        //private void Limpar_CamposOS()
+        //{
+        //    OS_BLL osBLL = new OS_BLL();
+        //    tbNumeroOS.Text = Convert.ToString(osBLL.Buscar_Num_OSDAL() + 1);
+        //    tbData.Text = DateTime.Now.ToString();
+        //    cbCliente.Text = "";
+        //    dtClientes.DataSource = null;
+        //    dtClientes.Rows.Clear();            
+        //    cbCategoria.Text = "";
+        //    tbMarca.Text = "";
+        //    tbModelo.Text = "";            
+        //    tbNumeroSerie.Text = "";
+        //    rtbInfoIniciais.Text = "";
+        //    foreach (int i in checkedListBoxEqp.CheckedIndices)
+        //    {
+        //        checkedListBoxEqp.SetItemCheckState(i, CheckState.Unchecked);
+        //    }
+        //    checkedListBoxEqp.ClearSelected();
+        //}
 
         private void btnAbrirOS_Click(object sender, EventArgs e)
         {
@@ -209,30 +209,32 @@ namespace Interface_UI
                     }
 
                     //Passa as informações do Cliente para a classe.
-                    cliente.Nome = dtClientes.Rows[0].Cells[1].Value.ToString(); 
-                    cliente.Cpf = dtClientes.Rows[0].Cells[2].Value.ToString(); 
-                    cliente.Endereco = dtClientes.Rows[0].Cells[3].Value.ToString();
-                    cliente.Bairro = dtClientes.Rows[0].Cells[4].Value.ToString();
-                    cliente.Cidade = dtClientes.Rows[0].Cells[5].Value.ToString();
-                    cliente.Estado = dtClientes.Rows[0].Cells[7].Value.ToString();
-                    cliente.Cep = dtClientes.Rows[0].Cells[6].Value.ToString();
-                    cliente.Email = dtClientes.Rows[0].Cells[10].Value.ToString();
-                    cliente.Fone = dtClientes.Rows[0].Cells[8].Value.ToString();
+                    cliente.Nome = dtClientes.Rows[0].Cells[2].Value.ToString(); 
+                    cliente.Cpf = dtClientes.Rows[0].Cells[3].Value.ToString(); 
+                    cliente.Endereco = dtClientes.Rows[0].Cells[4].Value.ToString();
+                    cliente.Bairro = dtClientes.Rows[0].Cells[5].Value.ToString();
+                    cliente.Cidade = dtClientes.Rows[0].Cells[6].Value.ToString();
+                    cliente.Estado = dtClientes.Rows[0].Cells[8].Value.ToString();
+                    cliente.Cep = dtClientes.Rows[0].Cells[7].Value.ToString();
+                    cliente.Email = dtClientes.Rows[0].Cells[11].Value.ToString();
+                    cliente.Fone = dtClientes.Rows[0].Cells[10].Value.ToString();
                     cliente.Cel = dtClientes.Rows[0].Cells[9].Value.ToString();
                                         
                     //Busca os dados da empresa no banco de dados.
                     empresa = cfg.Buscar_DadosDAL();
-
+                    XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
+                    empresa.Logo = xml.LogoPath;
                     //Chama a tela de impressão de folha da entrada.
-                    Tela_de_Impressao_Entrada impressao2 = new Tela_de_Impressao_Entrada(cliente, equipamento, empresa, Convert.ToInt32(
-                                                                        tbNumeroOS.Text));
+                    Tela_de_Impressao_Entrada impressao2 = new Tela_de_Impressao_Entrada(cliente, equipamento, empresa, Convert.ToInt32(tbNumeroOS.Text));
                     impressao2.Show();
+                   
                     MessageBox.Show("Abertura realizada com Sucesso, Aguardando Orçamento.", "Mensagem do Sistema",
-                                    MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    Limpar_CamposOS();
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);                   
+                    
+                    //Limpar_CamposOS();
 
                     //Clica no botão inicio para chamar a instancia da HomeDash.
-                    fprincipal.btnInicio.PerformClick();
+                    //fprincipal.btnInicio.PerformClick();
                 }
                 else
                 {
@@ -250,7 +252,7 @@ namespace Interface_UI
         {
             try
             {
-                // Testa se a caixa previsão de conclusão foi preenchida.
+                // Testa se os campos obrigatórios foram preenchidos.
                 if(nudConclusao.Value == 0 || dtServicos.Rows.Count == 0)
                 {
                     MessageBox.Show("Para Continuar Você Precisa Fornecer os Itens do Orçamento e a Previsão de Conclusão do Serviço.", "Mensagem do Sistema",
@@ -293,6 +295,8 @@ namespace Interface_UI
                     }
                     equipamento.ChkList = chkl;                    
                     dados = cfg.Buscar_DadosDAL();
+                    XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
+                    dados.Logo = xml.LogoPath;
 
                     //Passando os dados do orçamento.
                     orcamento.Id = Convert.ToInt32(tbNumeroOS.Text);
@@ -381,16 +385,13 @@ namespace Interface_UI
                         sendMail = true;
                     }
                     //Chama a tela de impressão de orçamento.
-                    //Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, dados, Convert.ToInt32(
-                    //                                                    tbNumeroOS.Text), rtbObsTec.Text.ToString(),
-                    //                                                    m_item_servico, orcamento.Previsao, sendMail);
                     Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, orcamento, dados, m_item_servico, sendMail);
                     impressao.Show();
                     MessageBox.Show("Orçamento realizado com sucesso.", "Mensagem do Sistema",
                           MessageBoxButtons.OK, MessageBoxIcon.Information);
                     
                     //Clica no botão inicio para chamar a instancia da HomeDash.
-                    fprincipal.btnInicio.PerformClick();
+                    //fprincipal.btnInicio.PerformClick();
                 }
             }
             catch (Exception erro)

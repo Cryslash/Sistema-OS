@@ -4,6 +4,7 @@ using System.ComponentModel;
 using System.Data;
 using System.Drawing;
 using System.Linq;
+using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
@@ -76,6 +77,11 @@ namespace Interface_UI.UI___Outros
 
             if (media == "discord")
                 System.Diagnostics.Process.Start("https://discord.gg/smVyFFf");
+        }
+
+        private void fSobre_Load(object sender, EventArgs e)
+        {
+            lblVersao.Text = String.Format("Versão: {0}",Assembly.GetEntryAssembly().GetName().Version.ToString());
         }
     }
 }

@@ -26,7 +26,11 @@ namespace Interface_UI
                 gravar.Server = tbServerDB.Text;
                 gravar.User = tbUserDB.Text;
                 gravar.Pass = cry.Encrypt(tbPassDB.Text);
-                gravar.Save("conexao.xml");
+                gravar.Version = String.Empty;
+                gravar.Date = String.Empty;
+                gravar.NewVersion = String.Empty;
+                gravar.LogoPath = String.Empty;
+                gravar.Save("cfg.xml"); //conexão.xml
                 MessageBox.Show("As Informações Foram Salvas.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }
@@ -38,7 +42,7 @@ namespace Interface_UI
 
         private void fConnection_Load(object sender, EventArgs e)
         {
-            XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+            XML_DB_Info DB = XML_DB_Info.LoadFromFile("cfg.xml");
           //  Cryptography cry = new Cryptography();
             tbServerDB.Text = DB.Server;
             tbUserDB.Text = DB.User;

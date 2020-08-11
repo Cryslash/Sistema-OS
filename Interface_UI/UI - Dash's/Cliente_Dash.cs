@@ -142,11 +142,11 @@ namespace Interface_UI
         }
         private void BtnCancelar_Click(object sender, EventArgs e)
         {
+            dtClientes.Enabled = true;
+            dtClientes.ClearSelection();
             Limpar_campos();
             Desabilitar_Edicao();
             Desabilitar_Campos();
-            dtClientes.ClearSelection();
-            dtClientes.Enabled = true;
             limparDtOS();
             lbNomeCliente.Text = "Selecione um cliente na aba anterior.";
         }
@@ -257,7 +257,7 @@ namespace Interface_UI
             Habilitar_Campos();
             dtClientes.Enabled = true;
             tbId.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[0].Value);
-            tbData.Text = dtClientes.SelectedRows[0].Cells[1].Value.ToString();
+            tbData.Text = Convert.ToDateTime(dtClientes.SelectedRows[0].Cells[1].Value).ToString("dd/MM/yyyy H:mm");
             tbNome.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[2].Value);
             tbCpf.Text = Convert.ToString(dtClientes.SelectedRows[0].Cells[3].Value);
             string endereco = Convert.ToString(dtClientes.SelectedRows[0].Cells[4].Value);

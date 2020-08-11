@@ -102,9 +102,8 @@ namespace Updater
                             updateForm.ShowDialog();
                         }
                         else
-                        {
-                            Version_DAL ver = new Version_DAL();
-                            ver.Gravar_Alerta_Versao(onlineVersion.ToString());
+                        {                           
+                            XML_DB_Info.EditNewVersion(onlineVersion.ToString());
                         }
 
                     }

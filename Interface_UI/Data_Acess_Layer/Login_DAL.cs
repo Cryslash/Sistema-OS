@@ -11,7 +11,7 @@ namespace Interface_UI
     {
         //string server = @"Data Source=.\SQLEXPRESS;Initial Catalog=CL_DB;User Id=sa;pwd=123";
         // A senha do Banco de dados(123) criptogravada é: "h3dNdLeE1Dw="(sem aspas)
-        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("cfg.xml");
         Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
 

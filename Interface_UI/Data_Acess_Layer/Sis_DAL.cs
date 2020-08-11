@@ -9,7 +9,7 @@ namespace Interface_UI
 {
     class Sis_DAL
     {        
-        XML_DB_Info DB = XML_DB_Info.LoadFromFile("conexao.xml");
+        XML_DB_Info DB = XML_DB_Info.LoadFromFile("cfg.xml");
         Cryptography cry = new Cryptography();
         SqlConnection conexao = null;
 
@@ -20,7 +20,7 @@ namespace Interface_UI
             return server;
         }
 
-        public string Checar_Versao()
+        public string Checar_Versao()      // Não Utilizado
         {
             try
             {
@@ -43,7 +43,7 @@ namespace Interface_UI
             }
         }
 
-        public void Gravar_Versao(string s)
+        public void Gravar_Versao(string s)  // Não Utilizado
         {
             try
             {
@@ -62,7 +62,7 @@ namespace Interface_UI
             }
         }
 
-        public string Verificar_Alerta_Versao()
+        public string Verificar_Alerta_Versao() //Não Utilizado
         {
             try
             {

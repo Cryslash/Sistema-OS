@@ -58,7 +58,7 @@
             this.lblVersao.BackColor = System.Drawing.Color.Transparent;
             this.lblVersao.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblVersao.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.lblVersao.Location = new System.Drawing.Point(295, 162);
+            this.lblVersao.Location = new System.Drawing.Point(328, 162);
             this.lblVersao.Name = "lblVersao";
             this.lblVersao.Size = new System.Drawing.Size(119, 21);
             this.lblVersao.TabIndex = 84;
@@ -212,9 +212,9 @@
             this.label2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
             this.label2.Location = new System.Drawing.Point(57, 82);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(359, 76);
+            this.label2.Size = new System.Drawing.Size(408, 76);
             this.label2.TabIndex = 85;
-            this.label2.Text = "SistemaOS";
+            this.label2.Text = "Sistema O.S.";
             // 
             // imgListMedias
             // 
@@ -254,6 +254,7 @@
             this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "fSobre";
             this.Text = "fSobre";
+            this.Load += new System.EventHandler(this.fSobre_Load);
             this.MouseEnter += new System.EventHandler(this.fSobre_MouseEnter);
             ((System.ComponentModel.ISupportInitialize)(this.picFacebook)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).EndInit();

@@ -528,15 +528,21 @@ namespace Interface_UI
         private void InicializarSistema()
         {
             btnInicio.PerformClick();
-            Sis_BLL sis = new Sis_BLL();
+            //Sis_BLL sis = new Sis_BLL();
             Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
-            Version versaoDB = Version.Parse(sis.Checar_VersaoDAL());
+            //Version versaoDB = Version.Parse(sis.Checar_VersaoDAL()); //
+            XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");     //
+            Version versaoDB = Version.Parse(xml.Version);            //
             if (versaoDB < versaoSistema)
             {
-                sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());
+                //sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());    //
+                XML_DB_Info.EditVersion(Assembly.GetEntryAssembly().GetName().Version.ToString());  //
+
                 montarNot("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
             }
-            versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL());
+            //versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL()); //
+            versaoDB = Version.Parse(xml.NewVersion);                    //
+
             if (versaoDB > versaoSistema)
             {
                 montarNot("Atualização", String.Format("A atualização {0} já \nesta disponível.", versaoDB.ToString()));
@@ -579,7 +585,7 @@ namespace Interface_UI
                 btnRelatorio.Enabled = false;
                 btnConfig.PerformClick();
 
-                montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte para\nadquiri-la.");
+                montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte\npara adquiri-la.");
             }
         }
 
