@@ -21,15 +21,16 @@ namespace Interface_UI
             if (tbServerDB.Text != "" && tbUserDB.Text != "" && tbPassDB.Text != "")
             {
                 XML_DB_Info gravar = new XML_DB_Info();
+                XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
                 Cryptography cry = new Cryptography();
 
                 gravar.Server = tbServerDB.Text;
                 gravar.User = tbUserDB.Text;
                 gravar.Pass = cry.Encrypt(tbPassDB.Text);
-                gravar.Version = String.Empty;
-                gravar.Date = String.Empty;
-                gravar.NewVersion = String.Empty;
-                gravar.LogoPath = String.Empty;
+                gravar.Version = xml.Version;
+                gravar.Date = xml.Date;
+                gravar.NewVersion = xml.NewVersion;
+                gravar.LogoPath = xml.LogoPath;
                 gravar.Save("cfg.xml"); //conexão.xml
                 MessageBox.Show("As Informações Foram Salvas.", "Aviso do Sistema", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
