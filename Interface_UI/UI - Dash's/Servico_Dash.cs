@@ -226,10 +226,9 @@ namespace Interface_UI
                     empresa.Logo = xml.LogoPath;
                     //Chama a tela de impressão de folha da entrada.
                     Tela_de_Impressao_Entrada impressao2 = new Tela_de_Impressao_Entrada(cliente, equipamento, empresa, Convert.ToInt32(tbNumeroOS.Text));
-                    impressao2.Show();
-                   
                     MessageBox.Show("Abertura realizada com Sucesso, Aguardando Orçamento.", "Mensagem do Sistema",
-                        MessageBoxButtons.OK, MessageBoxIcon.Information);                   
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    impressao2.ShowDialog();                    
                     
                     //Limpar_CamposOS();
 
@@ -384,11 +383,13 @@ namespace Interface_UI
                     {
                         sendMail = true;
                     }
+                                        
                     //Chama a tela de impressão de orçamento.
                     Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, orcamento, dados, m_item_servico, sendMail);
-                    impressao.Show();
                     MessageBox.Show("Orçamento realizado com sucesso.", "Mensagem do Sistema",
                           MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    impressao.ShowDialog();
+                    
                     
                     //Clica no botão inicio para chamar a instancia da HomeDash.
                     //fprincipal.btnInicio.PerformClick();

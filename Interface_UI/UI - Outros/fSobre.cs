@@ -92,7 +92,7 @@ namespace Interface_UI.UI___Outros
             lblServer.Text = String.Format("Endereço do Servidor: {0}.", xml.Server);
             lblTipo.Text = periodo.Length == 5 ? "Tipo de ativação: Permanete." : "Tipo de ativação: Temporária.";
             lblPeriodo.Text = periodo.Length == 5 ? "O sistema está ativado até: Permanete." : String.Format("O sistema está ativo até: {0}.", periodo);
-            lblHardwareID.Text = String.Format("HardwareID da Maquina Primária: \n{0}", cfg.Ler_HardwareIDDAL());
+            lblHardwareID.Text = String.Format("HardwareID da Máquina Primária: \n{0}", cfg.Ler_HardwareIDDAL());
         }
     }
 }

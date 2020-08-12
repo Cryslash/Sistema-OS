@@ -507,7 +507,7 @@
             this.lbReceita.Anchor = System.Windows.Forms.AnchorStyles.Right;
             this.lbReceita.Font = new System.Drawing.Font("Keep Calm Med", 18F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lbReceita.ForeColor = System.Drawing.Color.White;
-            this.lbReceita.Location = new System.Drawing.Point(150, 72);
+            this.lbReceita.Location = new System.Drawing.Point(150, 71);
             this.lbReceita.Name = "lbReceita";
             this.lbReceita.Size = new System.Drawing.Size(266, 29);
             this.lbReceita.TabIndex = 15;
@@ -520,7 +520,7 @@
             this.label2.BackColor = System.Drawing.Color.Transparent;
             this.label2.Font = new System.Drawing.Font("Keep Calm Med", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.White;
-            this.label2.Location = new System.Drawing.Point(129, 37);
+            this.label2.Location = new System.Drawing.Point(129, 23);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(253, 30);
             this.label2.TabIndex = 16;
