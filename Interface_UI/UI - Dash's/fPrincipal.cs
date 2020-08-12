@@ -1035,7 +1035,7 @@ namespace Interface_UI
 
         private void fPrincipal_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.F12)
+            if (e.KeyCode == Keys.F10)
             {
                 if (MessageBox.Show("Deseja abrir a página de ajuda?", "Mensagem do sistema.", MessageBoxButtons.YesNo,
                     MessageBoxIcon.Question) == DialogResult.Yes)
@@ -1074,6 +1074,10 @@ namespace Interface_UI
             if (e.Control && e.KeyCode == Keys.F8)
             {
                 btnConfig.PerformClick();
+            }
+            if (e.Control && e.KeyCode == Keys.F9)
+            {
+                btnSobre.PerformClick();
             }
             if (e.Control && e.KeyCode == Keys.F)
             {

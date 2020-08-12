@@ -81,7 +81,18 @@ namespace Interface_UI.UI___Outros
 
         private void fSobre_Load(object sender, EventArgs e)
         {
+            XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
+            Cfg_BLL cfg = new Cfg_BLL();
+            Cryptography cry = new Cryptography();
+            string periodo = cry.Decrypt(cfg.Ler_PeriodoDAL());
+
             lblVersao.Text = String.Format("Versão: {0}",Assembly.GetEntryAssembly().GetName().Version.ToString());
+            lblVersao2.Text = String.Format("Versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString());
+            lblData.Text = String.Format("Data da Atualização: {0}.", xml.Date);
+            lblServer.Text = String.Format("Endereço do Servidor: {0}.", xml.Server);
+            lblTipo.Text = periodo.Length == 5 ? "Tipo de ativação: Permanete." : "Tipo de ativação: Temporária.";
+            lblPeriodo.Text = periodo.Length == 5 ? "O sistema está ativado até: Permanete." : String.Format("O sistema está ativo até: {0}.", periodo);
+            lblHardwareID.Text = String.Format("HardwareID da Maquina Primária: \n{0}", cfg.Ler_HardwareIDDAL());
         }
     }
 }

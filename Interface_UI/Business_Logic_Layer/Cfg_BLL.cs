@@ -433,6 +433,31 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public string Ler_HardwareIDDAL()
+        {
+            try
+            {
+                Cfg_DAL cfg = new Cfg_DAL();
+                string HID = cfg.Ler_HardwareID();
+                return HID;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+        public void Gravar_HardwareID(string HID)
+        {
+            try
+            {
+                Cfg_DAL cfg = new Cfg_DAL();
+                cfg.Gravar_HardwareID(HID);
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
 
 
     }

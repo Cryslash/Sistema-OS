@@ -684,6 +684,47 @@ namespace Interface_UI
             }
         }
 
+        public string Ler_HardwareID()
+        {
+            try
+            {
+                string server = string_server();
+                string HID= default(string);
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT HardwareID FROM Sistema WHERE ID = 1", conexao);
+                conexao.Open();
+                SqlDataReader dados = qrComando.ExecuteReader();
+                while (dados.Read())
+                {
+                    HID = dados["HardwareID"].ToString();
+                }
+                conexao.Close();
+                return HID;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+
+        public void Gravar_HardwareID(string HID)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("UPDATE Sistema SET HardwareID = @hid WHERE ID = 1 ", conexao);
+                qrComando.Parameters.AddWithValue("@hid", HID);
+                conexao.Open();
+                qrComando.ExecuteNonQuery();
+                conexao.Close();
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }    
+        }
+
         // Enviar Email
         public string[] Buscar_Conta_Email()
         {

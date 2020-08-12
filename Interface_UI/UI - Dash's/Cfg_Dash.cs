@@ -216,8 +216,19 @@ namespace Interface_UI
                 pItens.Visible = false;                
                 pRegistro.Location = new Point(107, 0);
             }
-              //Passando o ID do Hardware para o textbox HId.
-             tbHId.Text = HardwareID.Get_HardwareId;            
+            //Testando se o HardwareID da máquina é igual ao HID salvo no DB.
+            //O HID salvo no DB é o HID da máquina que fez a ativação do sistema.
+            string HID = cfg.Ler_HardwareIDDAL();
+            if (HID == HardwareID.Get_HardwareId || HID == string.Empty)
+            {
+                //Passando o ID do Hardware para o textbox HId.
+                tbHId.Text = HardwareID.Get_HardwareId;
+            }
+            else
+            {
+                tbHId.Text = "Essa instalação está operando em caráter secundário.";
+                btnRegistrar.Visible = false;
+            }
             if (cfg.Ler_PeriodoDAL() != string.Empty)
             {
                 if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
@@ -753,8 +764,7 @@ namespace Interface_UI
           }    
           private void btnRegistrar_Click(object sender, EventArgs e)
           {
-
-            if (tbKey.Text != string.Empty)
+              if (tbKey.Text != string.Empty)
               {
                   Cryptography cry = new Cryptography();
                   string key = cry.SerialKeyDecrypt(tbKey.Text);
@@ -764,6 +774,7 @@ namespace Interface_UI
                       string days = key.Substring(key.IndexOf(" ")).Trim();
                       Cfg_BLL cfg = new Cfg_BLL();
                       cfg.Gravar_RegistroDAL(tbKey.Text, cry.Encrypt(days));
+                      cfg.Gravar_HardwareID(HId);
                       if (days.Length == 5)
                         MessageBox.Show(string.Format("O sistema foi Permanentemente Ativado."), "Registro do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                       else
