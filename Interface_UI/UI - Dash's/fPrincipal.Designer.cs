@@ -228,7 +228,7 @@
             this.btnSobre.Size = new System.Drawing.Size(48, 48);
             this.btnSobre.TabIndex = 25;
             this.btnSobre.Text = "?";
-            this.toolTip1.SetToolTip(this.btnSobre, "Contato, redes sociais.");
+            this.toolTip1.SetToolTip(this.btnSobre, "Informações, contato, redes sociais.");
             this.btnSobre.UseVisualStyleBackColor = false;
             this.btnSobre.Click += new System.EventHandler(this.btnSobre_Click);
             this.btnSobre.MouseHover += new System.EventHandler(this.btnSobre_MouseHover);

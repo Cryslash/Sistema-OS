@@ -360,6 +360,8 @@ namespace Interface_UI
         {
             MoveLine(pOS);
             tabControl1.SelectTab(1);
+            if (dtClientes.SelectedRows.Count == 0)
+                limparDtOS();
         }
 
         private void pDescricao_Click(object sender, EventArgs e)
