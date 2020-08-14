@@ -147,11 +147,11 @@ namespace Interface_UI
         {
             if (e.Control && e.KeyCode == Keys.D1)
             {
-                metroTabControl1.SelectedTab = mtbEsseMes;
+                tabControl1.SelectedTab = mtbEsseMes;
             }
             if (e.Control && e.KeyCode == Keys.D2)
             {
-                metroTabControl1.SelectedTab = mtbUltimosSeisMeses;
+                tabControl1.SelectedTab = mtbUltimosSeisMeses;
             }
         }
         //Anular o CTRL + TAB.
@@ -169,14 +169,14 @@ namespace Interface_UI
         {
             pLine.Size = new Size(pEsseMes.Width -5, 5);
             pLine.Location = new Point(pEsseMes.Location.X + 5, 0);
-            metroTabControl1.SelectedTab = mtbEsseMes;
+            tabControl1.SelectedTab = mtbEsseMes;
         }
 
         private void pUltimosSeisMeses_Click(object sender, EventArgs e)
         {
             pLine.Size = new Size(pUltimosSeisMeses.Width -5, 5);
             pLine.Location = new Point(pUltimosSeisMeses.Location.X + 5, 0);
-            metroTabControl1.SelectedTab = mtbUltimosSeisMeses;
+            tabControl1.SelectedTab = mtbUltimosSeisMeses;
         }
 
         private void label3_Click(object sender, EventArgs e)
@@ -187,6 +187,26 @@ namespace Interface_UI
         private void label11_Click(object sender, EventArgs e)
         {
             pUltimosSeisMeses_Click(sender, e);
+        }
+
+        private void chtAberturaOS_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chtTopServicosQTD_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chtTopServicos_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void chtReceita_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
