@@ -89,6 +89,8 @@ namespace Interface_UI
             instancia_cliente.Focus();
             Filtro_Pesquisa("cliente");
             lbMarcador.Top = btnCliente.Top;
+
+            block();
         }
 
         private void btnMenu_Click(object sender, EventArgs e)
@@ -193,7 +195,7 @@ namespace Interface_UI
         // --------- Notificações --------- \\
 
         string[][] not = new string[][] { new string[] {"",""}, new string[] { "", "" }, new string[] { "", "" }, new string[] { "", "" }};
-        private void montarNot(string t, string m)
+        public void montarNot(string t, string m)
         {
             bool tTest = true;
             bool jTest = true;
@@ -502,7 +504,7 @@ namespace Interface_UI
             if (tbPesquisa.Text == "Pesquisar")
             {
                 tbPesquisa.Text = "";
-                tbPesquisa.ForeColor = Color.FromArgb(51,51,51);             
+                tbPesquisa.ForeColor = Color.FromArgb(51,51,51);
             }
                 instancia_cliente.Desabilitar_Edicao();
                 home.dtResumo.ClearSelection();
@@ -514,7 +516,7 @@ namespace Interface_UI
             if (tbPesquisa.Text == "")
             {
                 tbPesquisa.ForeColor = Color.LightGray;
-                tbPesquisa.Text = "Pesquisar";                
+                tbPesquisa.Text = "Pesquisar";
             }
             if (tbPesquisa.Text == "Pesquisar")
             {
@@ -528,20 +530,16 @@ namespace Interface_UI
         private void InicializarSistema()
         {
             btnInicio.PerformClick();
-            //Sis_BLL sis = new Sis_BLL();
             Version versaoSistema = Assembly.GetEntryAssembly().GetName().Version;
-            //Version versaoDB = Version.Parse(sis.Checar_VersaoDAL()); //
-            XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");     //
-            Version versaoDB = Version.Parse(xml.Version);            //
+            XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
+            Version versaoDB = Version.Parse(xml.Version);
             if (versaoDB < versaoSistema)
             {
-                //sis.Gravar_VersaoDAL(Assembly.GetEntryAssembly().GetName().Version.ToString());    //
-                XML_DB_Info.EditVersion(Assembly.GetEntryAssembly().GetName().Version.ToString());  //
+                XML_DB_Info.EditVersion(Assembly.GetEntryAssembly().GetName().Version.ToString());
 
                 montarNot("Atualização", String.Format("O sistema foi Atualizado para \na versão: {0}.", Assembly.GetEntryAssembly().GetName().Version.ToString()));
             }
-            //versaoDB = Version.Parse(sis.Verificar_Alerta_VersaoDAL()); //
-            versaoDB = Version.Parse(xml.NewVersion);                    //
+            versaoDB = Version.Parse(xml.NewVersion);
 
             if (versaoDB > versaoSistema)
             {
@@ -552,40 +550,13 @@ namespace Interface_UI
         {
             pRightBar.Width = 46;
             Atualizador.AutoUpdate();
-            Cfg_BLL cfg = new Cfg_BLL();
-            Cryptography cry = new Cryptography();
 
-            if (cfg.Ler_PeriodoDAL() != string.Empty)
-            {
-                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
-                {
-                    InicializarSistema();
-                }
-                else if ((cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL())) 
-                    && cfg.Ler_Data_AtivacaoDAL() < DateTime.Now))
-                {
-                    InicializarSistema();
-                }
-                else
-                {
-                    btnInicio.Enabled = false;
-                    btnCliente.Enabled = false;
-                    btnOS.Enabled = false;
-                    btnRelatorio.Enabled = false;
-                    btnConfig.PerformClick();
-
-                     montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte\npara adquiri-la.");
-                }
-            }
+            SerialKey SK = new SerialKey();
+            if (SK.Validator() == true)
+                InicializarSistema();
             else
             {
-                btnInicio.Enabled = false;
-                btnCliente.Enabled = false;
-                btnOS.Enabled = false;
-                btnRelatorio.Enabled = false;
-                btnConfig.PerformClick();
-
-                montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte\npara adquiri-la.");
+                block();
             }
         }
 
@@ -820,7 +791,18 @@ namespace Interface_UI
             pictureBox1.Focus();
         }
 
-        private void btnOS_Click(object sender, EventArgs e)
+        private void block()
+        {
+            //Protege contra alteração na data
+            SerialKey SK = new SerialKey();
+            if (SK.Validator() == false)
+            {
+                SK.block();
+                montarNot("Registro", "Verificamos que você não \npossui uma chave de licen-\nça válida. Contate o supor-\nte para adquiri-la.");
+            }
+        }
+
+    private void btnOS_Click(object sender, EventArgs e)
         {
             if (Application.OpenForms.OfType<fcaCliente>().Count() == 1)
             {                
@@ -870,6 +852,8 @@ namespace Interface_UI
             lbMarcador.Top = btnOS.Top;
             instancia_servico.fprincipal = this;
             instancia_servico.home = home;
+
+            block();
         }
 
         private void btnInicio_Click(object sender, EventArgs e)
@@ -911,6 +895,8 @@ namespace Interface_UI
             home.fprincipal = this;
             home.dtResumo.ClearSelection();
             home.desabilitar_botoes();
+
+            block();
         }
         private void btnLogin_Click(object sender, EventArgs e)
         {
@@ -1022,6 +1008,8 @@ namespace Interface_UI
             relatorio.Show();
             relatorio.Focus();
             lbMarcador.Top = btnRelatorio.Top;
+
+            block();
         }
 
         private void Nivel_de_Acesso ()

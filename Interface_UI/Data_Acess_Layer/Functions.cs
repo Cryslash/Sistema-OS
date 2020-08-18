@@ -11,6 +11,7 @@ using System.Management;
 using System.Net;
 using System.Net.Mail;
 using Microsoft.Reporting.WinForms;
+using System.Windows.Forms;
 
 namespace Interface_UI
 {
@@ -254,6 +255,72 @@ namespace Interface_UI
 
             memoryStream.Close();
             memoryStream.Dispose();
+        }
+    }
+
+    public class SerialKey
+    {
+        public bool Validator()
+        {
+            Cfg_BLL cfg = new Cfg_BLL();
+            Cryptography cry = new Cryptography();
+
+            if (cfg.Ler_PeriodoDAL() != string.Empty)
+            {
+                if (cry.Decrypt(cfg.Ler_PeriodoDAL()).Length == 5)
+                {
+                    return true;
+                }
+                else if ((cfg.Ler_RegistroDAL() != "" && Convert.ToDateTime(DateTime.Now.ToString("dd/MM/yyyy")) <= Convert.ToDateTime(cry.Decrypt(cfg.Ler_PeriodoDAL()))
+                    && cfg.Ler_Data_AtivacaoDAL() < DateTime.Now))
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            else
+            {
+                return false;                
+                //montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte\npara adquiri-la.");
+            }
+        }
+
+        public void block()
+        {
+            Form F = null;
+            foreach (Form f in Application.OpenForms.OfType<fPrincipal>())
+            {
+                if (f.Name == "fPrincipal")
+                {
+                    F = f;
+                }
+            }
+
+            if (F != null)
+            {
+                foreach (Panel p in F.Controls.OfType<Panel>())
+                {
+                    if (p.Name == "pLeftBar")
+                    {
+                        foreach (Button b in p.Controls.OfType<Button>())
+                        {
+                            if (b.Name != "btnSobre")
+                                b.Enabled = false;
+                        }
+                    }
+                    if (p.Name == "pTopButtons")
+                    {
+                        foreach (Button b in p.Controls.OfType<Button>())
+                        {
+                            if (b.Name == "btnConfig")
+                                b.PerformClick();
+                        }
+                    }
+                }
+            }
         }
     }
 }

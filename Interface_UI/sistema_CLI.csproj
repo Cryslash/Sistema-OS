@@ -101,7 +101,7 @@
     <Compile Include="Data_Acess_Layer\Orcamento_DAL.cs" />
     <Compile Include="Data_Acess_Layer\Relatorio_DAL.cs" />
     <Compile Include="Data_Acess_Layer\Sis_DAL.cs" />
-    <Compile Include="Data_Acess_Layer\XML_DB_Info.cs" />
+    <Compile Include="Data_Acess_Layer\Functions.cs" />
     <Compile Include="Models\Modelo_Categoria.cs" />
     <Compile Include="Models\Modelo_Dados_Empresa.cs" />
     <Compile Include="Models\Modelo_Dados_Orcamento.cs" />

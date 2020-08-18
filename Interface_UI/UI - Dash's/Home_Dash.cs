@@ -336,9 +336,21 @@ namespace Interface_UI
         {
             desabilitar_botoes();
             dtResumo.ClearSelection();
-        }        
+        }
 
-        private void btnFazer_Orcamento_Click(object sender, EventArgs e)
+        //Protege contra alteração na data
+        private void block()
+        {
+            SerialKey SK = new SerialKey();
+
+            if (SK.Validator() == false)
+            {
+                SK.block();
+                fprincipal.montarNot("Registro", "Verificamos que você não \npossui uma chave de licen-\nça válida. Contate o supor-\nte para adquiri-la.");
+            }
+        }
+
+    private void btnFazer_Orcamento_Click(object sender, EventArgs e)
         {
             if (fprincipal.lblNivel.Text == "padrão")
             {
@@ -439,6 +451,8 @@ namespace Interface_UI
                 //Reposiciona o marcador dos botões no formulário principal.
                 fprincipal.lbMarcador.Top = fprincipal.btnOS.Top;
             }
+            //Protege contra alterações na data.
+            block();
         }      
 
         private void btnAtualizar_Orcamento_Click(object sender, EventArgs e)
@@ -608,6 +622,9 @@ namespace Interface_UI
 
             //Reposiciona o marcador dos botões no formulário principal.
             fprincipal.lbMarcador.Top = fprincipal.btnOS.Top;
+
+            //protege contra alterações na data.
+            block();
         }
 
         //Ao clicar no checkbox Resumo, filtra as O.S.'s em situações finalizadas e mostra na datatable resumo o resultado.
