@@ -33,7 +33,7 @@
             this.pLeftBar = new System.Windows.Forms.Panel();
             this.lbMarcador = new System.Windows.Forms.Panel();
             this.btnInicio = new System.Windows.Forms.Button();
-            this.panel4 = new System.Windows.Forms.Panel();
+            this.pTitle = new System.Windows.Forms.Panel();
             this.btnMenu = new System.Windows.Forms.Button();
             this.lblNome_Empresa_1 = new System.Windows.Forms.Label();
             this.btnRelatorio = new System.Windows.Forms.Button();
@@ -60,7 +60,7 @@
             this.btnFechar = new System.Windows.Forms.Button();
             this.btnMinimizar = new System.Windows.Forms.Button();
             this.pLeftBar.SuspendLayout();
-            this.panel4.SuspendLayout();
+            this.pTitle.SuspendLayout();
             this.panel3.SuspendLayout();
             this.pRightBar.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.pictureBox1)).BeginInit();
@@ -72,7 +72,7 @@
             this.pLeftBar.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
             this.pLeftBar.Controls.Add(this.lbMarcador);
             this.pLeftBar.Controls.Add(this.btnInicio);
-            this.pLeftBar.Controls.Add(this.panel4);
+            this.pLeftBar.Controls.Add(this.pTitle);
             this.pLeftBar.Controls.Add(this.btnRelatorio);
             this.pLeftBar.Controls.Add(this.btnOS);
             this.pLeftBar.Controls.Add(this.btnCliente);
@@ -114,16 +114,16 @@
             this.btnInicio.Click += new System.EventHandler(this.btnInicio_Click);
             this.btnInicio.MouseHover += new System.EventHandler(this.btnInicio_MouseHover);
             // 
-            // panel4
+            // pTitle
             // 
-            this.panel4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(82)))), ((int)(((byte)(68)))));
-            this.panel4.Controls.Add(this.btnMenu);
-            this.panel4.Controls.Add(this.lblNome_Empresa_1);
-            this.panel4.Dock = System.Windows.Forms.DockStyle.Top;
-            this.panel4.Location = new System.Drawing.Point(0, 0);
-            this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(189, 62);
-            this.panel4.TabIndex = 7;
+            this.pTitle.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(242)))), ((int)(((byte)(82)))), ((int)(((byte)(68)))));
+            this.pTitle.Controls.Add(this.btnMenu);
+            this.pTitle.Controls.Add(this.lblNome_Empresa_1);
+            this.pTitle.Dock = System.Windows.Forms.DockStyle.Top;
+            this.pTitle.Location = new System.Drawing.Point(0, 0);
+            this.pTitle.Name = "pTitle";
+            this.pTitle.Size = new System.Drawing.Size(189, 62);
+            this.pTitle.TabIndex = 7;
             // 
             // btnMenu
             // 
@@ -456,7 +456,7 @@
             this.lblNivel.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblNivel.Font = new System.Drawing.Font("Century Gothic", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblNivel.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.lblNivel.Location = new System.Drawing.Point(315, 31);
+            this.lblNivel.Location = new System.Drawing.Point(323, 31);
             this.lblNivel.Name = "lblNivel";
             this.lblNivel.Size = new System.Drawing.Size(98, 17);
             this.lblNivel.TabIndex = 22;
@@ -468,7 +468,7 @@
             this.lblUser.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.lblUser.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblUser.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.lblUser.Location = new System.Drawing.Point(6, 13);
+            this.lblUser.Location = new System.Drawing.Point(14, 13);
             this.lblUser.Name = "lblUser";
             this.lblUser.Size = new System.Drawing.Size(409, 22);
             this.lblUser.TabIndex = 21;
@@ -526,8 +526,8 @@
             this.Load += new System.EventHandler(this.fPrincipal_Load);
             this.KeyDown += new System.Windows.Forms.KeyEventHandler(this.fPrincipal_KeyDown);
             this.pLeftBar.ResumeLayout(false);
-            this.panel4.ResumeLayout(false);
-            this.panel4.PerformLayout();
+            this.pTitle.ResumeLayout(false);
+            this.pTitle.PerformLayout();
             this.panel3.ResumeLayout(false);
             this.panel3.PerformLayout();
             this.pRightBar.ResumeLayout(false);
@@ -548,7 +548,7 @@
         private System.Windows.Forms.Label lblNome_Empresa_1;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btnMenu;
-        private System.Windows.Forms.Panel panel4;
+        private System.Windows.Forms.Panel pTitle;
         private System.Windows.Forms.Panel panel3;
         private System.Windows.Forms.Label lblNome_Empresa_2;
         private System.Windows.Forms.Panel pRightBar;

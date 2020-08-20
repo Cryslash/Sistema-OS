@@ -188,25 +188,5 @@ namespace Interface_UI
         {
             pUltimosSeisMeses_Click(sender, e);
         }
-
-        private void chtAberturaOS_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void chtTopServicosQTD_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void chtTopServicos_Click(object sender, EventArgs e)
-        {
-
-        }
-
-        private void chtReceita_Click(object sender, EventArgs e)
-        {
-
-        }
     }
 }

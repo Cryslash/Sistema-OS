@@ -251,148 +251,155 @@ namespace Interface_UI
         {
             try
             {
-                // Testa se os campos obrigatórios foram preenchidos.
-                if(nudConclusao.Value == 0 || dtServicos.Rows.Count == 0)
+                if (fprincipal.lblNivel.Text == "padrão" && btnOrcamento.Text == "Fazer Orçamento")
                 {
-                    MessageBox.Show("Para Continuar Você Precisa Fornecer os Itens do Orçamento e a Previsão de Conclusão do Serviço.", "Mensagem do Sistema",
-                        MessageBoxButtons.OK, MessageBoxIcon.Warning);                   
+                    MessageBox.Show("Apenas um técnico ou administrador do sistema pode realizar orçamentos.", "Mensagem do Sistema",
+                        MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
                 }
-                else
-
-                // Confirmação de ação
-                if (MessageBox.Show("Prosseguir com a Abertura de Orçamento?", "Mensagem do Sistema",
-                    MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                else 
                 {
-                    // Cria e Instancia as classes que serão utilizadas.
-                    Orcamento_BLL orcamentoBll = new Orcamento_BLL();
-                    Cfg_BLL cfg = new Cfg_BLL();
-
-                    Modelo_Dados_Orcamento orcamento = new Modelo_Dados_Orcamento();
-                    Modelo_Cliente cliente = new Modelo_Cliente();
-                    Modelo_Equipamento equipamento = new Modelo_Equipamento();
-                    Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
-                
-                    // Passa os valores para a classe Modelo_Equipamento.
-                    equipamento.Nome = cbCategoria.Text;
-                    equipamento.Marca = tbMarca.Text;
-                    equipamento.Modelo = tbModelo.Text;
-                    equipamento.Serial = tbNumeroSerie.Text;
-                    equipamento.OBS = rtbInfoIniciais.Text;
-
-                    //Testa cada linha do checklistbox e armazena cada valor separando-os por uma ",".
-                    string chkl = null;
-                    foreach (string s in checkedListBoxEqp.CheckedItems)
+                    // Testa se os campos obrigatórios foram preenchidos.
+                    if (nudConclusao.Value == 0 || dtServicos.Rows.Count == 0)
                     {
+                        MessageBox.Show("Para Continuar Você Precisa Fornecer os Itens do Orçamento e a Previsão de Conclusão do Serviço.", "Mensagem do Sistema",
+                            MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    }
+                    else
+
+                    // Confirmação de ação
+                    if (MessageBox.Show("Prosseguir com a Abertura de Orçamento?", "Mensagem do Sistema",
+                        MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+                    {
+                        // Cria e Instancia as classes que serão utilizadas.
+                        Orcamento_BLL orcamentoBll = new Orcamento_BLL();
+                        Cfg_BLL cfg = new Cfg_BLL();
+
+                        Modelo_Dados_Orcamento orcamento = new Modelo_Dados_Orcamento();
+                        Modelo_Cliente cliente = new Modelo_Cliente();
+                        Modelo_Equipamento equipamento = new Modelo_Equipamento();
+                        Modelo_Dados_Empresa dados = new Modelo_Dados_Empresa();
+
+                        // Passa os valores para a classe Modelo_Equipamento.
+                        equipamento.Nome = cbCategoria.Text;
+                        equipamento.Marca = tbMarca.Text;
+                        equipamento.Modelo = tbModelo.Text;
+                        equipamento.Serial = tbNumeroSerie.Text;
+                        equipamento.OBS = rtbInfoIniciais.Text;
+
+                        //Testa cada linha do checklistbox e armazena cada valor separando-os por uma ",".
+                        string chkl = null;
+                        foreach (string s in checkedListBoxEqp.CheckedItems)
+                        {
+                            if (chkl == null)
+                                chkl = s;
+                            else
+                                chkl = chkl + "," + s;
+                        }
                         if (chkl == null)
-                            chkl = s;
-                        else
-                            chkl = chkl + "," + s;
-                    }
-                    if (chkl == null)
-                    {
-                        chkl = "";
-                    }
-                    equipamento.ChkList = chkl;                    
-                    dados = cfg.Buscar_DadosDAL();
-                    XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
-                    dados.Logo = xml.LogoPath;
-
-                    //Passando os dados do orçamento.
-                    orcamento.Id = Convert.ToInt32(tbNumeroOS.Text);
-                    //orcamento.Obs = rtbInfoIniciais.Text;
-                    orcamento.Situacao = "Aguardando Aprovação";
-                    orcamento.Previsao = Convert.ToInt32(nudConclusao.Value);
-                    orcamento.Tecnico = tbNomeTec.Text;
-                    orcamento.Parecer = rtbObsTec.Text;
-
-                    //Contando quantas linhas possui a datatable Serviços.
-                    int cont = new int();
-                    cont = dtServicos.Rows.Count;
-                    
-                    //Criando uma tabela vazia.
-                    DataTable tabela = new DataTable();
-                    //Criando e Nomeando as Colunas.
-                    tabela.Columns.Add("Cód. S", typeof(string));
-                    tabela.Columns.Add("Cód. P", typeof(string));
-                    tabela.Columns.Add("Servico", typeof(string));
-                    tabela.Columns.Add("Valor", typeof(string));
-                    
-                    //Passando os dados da datatable Serviços para as linhas da nova tabela.
-                    DataRow row;
-                    for (int i = 0; i < cont; i++)
-                    {
-                        row = tabela.NewRow();
-
-                        row["Cód. S"] = dtServicos.Rows[i].Cells[0].Value.ToString() == "-" ?
-                            "-" : dtServicos.Rows[i].Cells[0].Value;
-
-                        row["Cód. P"] = dtServicos.Rows[i].Cells[1].Value.ToString() == "-" ?
-                            "-" : dtServicos.Rows[i].Cells[1].Value;
-
-                        row["Servico"] = dtServicos.Rows[i].Cells[2].Value;
-                        row["Valor"] = dtServicos.Rows[i].Cells[3].Value;
-                        tabela.Rows.Add(row);
-                    }
-                    //Salva no DB as informações; Se o teste for falso apenas monta a tela de impressão
-                    if (cbServicos.Visible == true)
-                    {
-                        OS_BLL osBLL = new OS_BLL();
-                        osBLL.Gravar_Observacoes_OrcamentoDAL(orcamento);
-                        int idTabela = Convert.ToInt32(tbNumeroOS.Text);
-                        osBLL.Gravar_Itens_ServicosDAL(tabela, idTabela);
-                    }
-                    //Atualiza a Data da Emissao do Orçamento
-                    if (btnOrcamento.Text == "Reemitir")
-                    {
-                        OS_BLL osBLL = new OS_BLL();
-                        osBLL.Gravar_Observacoes_OrcamentoDAL(orcamento);
-                    }
-                    // Coletando as informações do Cliente atravez do ID.
-                    int id = Convert.ToInt32(dtClientes.Rows[0].Cells[0].Value);
-                    cliente = orcamentoBll.Dados_do_ClienteDAL(id);
-
-                    //Criando uma Lista;
-                    List<Item_Servico> m_item_servico = new List<Item_Servico>();
-
-                    //Testando se a linha 0 coluna 0 da datatable Serviços possui um id ou não.
-                    for (int i = 0; i < cont; i++)
-                    {
-                        
-                        string teste = Convert.ToString(dtServicos.Rows[i].Cells[0].Value);                        
-                        //se o teste realizado retornar "-" ou "" passa o valor 0 para a variavel.
-                        if ((teste == "-")||(teste == "")|| dtServicos.Rows[i].Cells[0].Value == DBNull.Value)
                         {
-                            teste = "0";                           
+                            chkl = "";
                         }
-                                                
-                        string teste2 = Convert.ToString(dtServicos.Rows[i].Cells[1].Value);
-                        if ((teste2 == "-") || (teste == "") || (dtServicos.Rows[i].Cells[1].Value == DBNull.Value))
+                        equipamento.ChkList = chkl;
+                        dados = cfg.Buscar_DadosDAL();
+                        XML_DB_Info xml = XML_DB_Info.LoadFromFile("cfg.xml");
+                        dados.Logo = xml.LogoPath;
+
+                        //Passando os dados do orçamento.
+                        orcamento.Id = Convert.ToInt32(tbNumeroOS.Text);
+                        //orcamento.Obs = rtbInfoIniciais.Text;
+                        orcamento.Situacao = "Aguardando Aprovação";
+                        orcamento.Previsao = Convert.ToInt32(nudConclusao.Value);
+                        orcamento.Tecnico = tbNomeTec.Text;
+                        orcamento.Parecer = rtbObsTec.Text;
+
+                        //Contando quantas linhas possui a datatable Serviços.
+                        int cont = new int();
+                        cont = dtServicos.Rows.Count;
+
+                        //Criando uma tabela vazia.
+                        DataTable tabela = new DataTable();
+                        //Criando e Nomeando as Colunas.
+                        tabela.Columns.Add("Cód. S", typeof(string));
+                        tabela.Columns.Add("Cód. P", typeof(string));
+                        tabela.Columns.Add("Servico", typeof(string));
+                        tabela.Columns.Add("Valor", typeof(string));
+
+                        //Passando os dados da datatable Serviços para as linhas da nova tabela.
+                        DataRow row;
+                        for (int i = 0; i < cont; i++)
                         {
-                            teste2 = "0";
+                            row = tabela.NewRow();
+
+                            row["Cód. S"] = dtServicos.Rows[i].Cells[0].Value.ToString() == "-" ?
+                                "-" : dtServicos.Rows[i].Cells[0].Value;
+
+                            row["Cód. P"] = dtServicos.Rows[i].Cells[1].Value.ToString() == "-" ?
+                                "-" : dtServicos.Rows[i].Cells[1].Value;
+
+                            row["Servico"] = dtServicos.Rows[i].Cells[2].Value;
+                            row["Valor"] = dtServicos.Rows[i].Cells[3].Value;
+                            tabela.Rows.Add(row);
                         }
-                    //Passa as informações para dentro da lista criada.
-                    //a lista contém apenas os serviços que não possui ID.
-                    m_item_servico.Add(new Item_Servico(Convert.ToInt32(teste), Convert.ToInt32(teste2),
-                    Convert.ToString(dtServicos.Rows[i].Cells[2].Value),
-                    //tirando cifrao
-                        Convert.ToDecimal(dtServicos.Rows[i].Cells[3].Value.ToString().Replace("R", "").Replace("$", ""))));
+                        //Salva no DB as informações; Se o teste for falso apenas monta a tela de impressão
+                        if (cbServicos.Visible == true)
+                        {
+                            OS_BLL osBLL = new OS_BLL();
+                            osBLL.Gravar_Observacoes_OrcamentoDAL(orcamento);
+                            int idTabela = Convert.ToInt32(tbNumeroOS.Text);
+                            osBLL.Gravar_Itens_ServicosDAL(tabela, idTabela);
+                        }
+                        //Atualiza a Data da Emissao do Orçamento
+                        if (btnOrcamento.Text == "Reemitir")
+                        {
+                            OS_BLL osBLL = new OS_BLL();
+                            osBLL.Gravar_Observacoes_OrcamentoDAL(orcamento);
+                        }
+                        // Coletando as informações do Cliente atravez do ID.
+                        int id = Convert.ToInt32(dtClientes.Rows[0].Cells[0].Value);
+                        cliente = orcamentoBll.Dados_do_ClienteDAL(id);
+
+                        //Criando uma Lista;
+                        List<Item_Servico> m_item_servico = new List<Item_Servico>();
+
+                        //Testando se a linha 0 coluna 0 da datatable Serviços possui um id ou não.
+                        for (int i = 0; i < cont; i++)
+                        {
+
+                            string teste = Convert.ToString(dtServicos.Rows[i].Cells[0].Value);
+                            //se o teste realizado retornar "-" ou "" passa o valor 0 para a variavel.
+                            if ((teste == "-") || (teste == "") || dtServicos.Rows[i].Cells[0].Value == DBNull.Value)
+                            {
+                                teste = "0";
+                            }
+
+                            string teste2 = Convert.ToString(dtServicos.Rows[i].Cells[1].Value);
+                            if ((teste2 == "-") || (teste == "") || (dtServicos.Rows[i].Cells[1].Value == DBNull.Value))
+                            {
+                                teste2 = "0";
+                            }
+                            //Passa as informações para dentro da lista criada.
+                            //a lista contém apenas os serviços que não possui ID.
+                            m_item_servico.Add(new Item_Servico(Convert.ToInt32(teste), Convert.ToInt32(teste2),
+                            Convert.ToString(dtServicos.Rows[i].Cells[2].Value),
+                                //tirando cifrao
+                                Convert.ToDecimal(dtServicos.Rows[i].Cells[3].Value.ToString().Replace("R", "").Replace("$", ""))));
+                        }
+                        //Enviar Email se true.
+                        bool sendMail = false;
+                        if (ckbEnviarEmail.Checked == true)
+                        {
+                            sendMail = true;
+                        }
+
+                        //Chama a tela de impressão de orçamento.
+                        Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, orcamento, dados, m_item_servico, sendMail);
+                        MessageBox.Show("Orçamento realizado com sucesso.", "Mensagem do Sistema",
+                              MessageBoxButtons.OK, MessageBoxIcon.Information);
+                        impressao.ShowDialog();
+
+                        //Clica no botão inicio para chamar a instancia da HomeDash.
+                        //fprincipal.btnInicio.PerformClick();
                     }
-                    //Enviar Email se true.
-                    bool sendMail = false;
-                    if (ckbEnviarEmail.Checked == true)
-                    {
-                        sendMail = true;
-                    }
-                                        
-                    //Chama a tela de impressão de orçamento.
-                    Tela_de_Impressao_Orcamento impressao = new Tela_de_Impressao_Orcamento(cliente, equipamento, orcamento, dados, m_item_servico, sendMail);
-                    MessageBox.Show("Orçamento realizado com sucesso.", "Mensagem do Sistema",
-                          MessageBoxButtons.OK, MessageBoxIcon.Information);
-                    impressao.ShowDialog();
-                    
-                    
-                    //Clica no botão inicio para chamar a instancia da HomeDash.
-                    //fprincipal.btnInicio.PerformClick();
                 }
             }
             catch (Exception erro)

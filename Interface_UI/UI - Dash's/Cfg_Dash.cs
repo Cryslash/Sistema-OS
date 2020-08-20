@@ -659,9 +659,25 @@ namespace Interface_UI
                  cfg.Atualizar_DadosDAL(dados);
                  XML_DB_Info.EditLogoPath(tbLogo.Text);
 
-                 MessageBox.Show("Algumas Alterações só entrarão em vigor depois da próxima reinicialização.",
+                 MessageBox.Show("As informações foram inseridas com sucesso.",
                      "Mensagem do Sistema.", MessageBoxButtons.OK, MessageBoxIcon.Information);
                   Carregar_Dados_Empresa();
+
+                Form F = null;
+                foreach (Form f in Application.OpenForms.OfType<fPrincipal>())                
+                if (f.Name == "fPrincipal")
+                  F = f;
+                
+                foreach (Panel p in F.Controls.OfType<Panel>())
+                {
+                    if (p.Name == "pLeftBar")                    
+                    foreach (Panel p2 in p.Controls.OfType<Panel>())                        
+                      if (p2.Name == "pTitle")                            
+                      foreach (Label l in p2.Controls.OfType<Label>())                                
+                        if (l.Name == "lblNome_Empresa_1")
+                        l.Text = tbNomeEmpresa.Text;
+                }
+
                 btnDadosEmpresa.BackColor = Color.FromArgb(147, 147, 147);
                 btnDadosEmpresa.Image = imgListBtn.Images[0];
               }

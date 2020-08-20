@@ -283,8 +283,7 @@ namespace Interface_UI
             }
             else
             {
-                return false;                
-                //montarNot("Registro", "Verificamos que você não \npossui uma chave de licença\nválida. Contate o suporte\npara adquiri-la.");
+                return false;
             }
         }
 

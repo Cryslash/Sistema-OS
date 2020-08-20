@@ -76,7 +76,7 @@
             // 
             this.picFacebook.Cursor = System.Windows.Forms.Cursors.Hand;
             this.picFacebook.Image = ((System.Drawing.Image)(resources.GetObject("picFacebook.Image")));
-            this.picFacebook.Location = new System.Drawing.Point(69, 501);
+            this.picFacebook.Location = new System.Drawing.Point(71, 404);
             this.picFacebook.Name = "picFacebook";
             this.picFacebook.Size = new System.Drawing.Size(64, 64);
             this.picFacebook.TabIndex = 97;
@@ -89,7 +89,7 @@
             this.label10.BackColor = System.Drawing.Color.Transparent;
             this.label10.Font = new System.Drawing.Font("Keep Calm Med", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label10.Location = new System.Drawing.Point(65, 364);
+            this.label10.Location = new System.Drawing.Point(65, 521);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(202, 30);
             this.label10.TabIndex = 96;
@@ -101,7 +101,7 @@
             this.label7.BackColor = System.Drawing.Color.Transparent;
             this.label7.Font = new System.Drawing.Font("Keep Calm Med", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label7.Location = new System.Drawing.Point(64, 453);
+            this.label7.Location = new System.Drawing.Point(65, 356);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(184, 30);
             this.label7.TabIndex = 95;
@@ -113,7 +113,7 @@
             this.label4.BackColor = System.Drawing.Color.Transparent;
             this.label4.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label4.Location = new System.Drawing.Point(65, 405);
+            this.label4.Location = new System.Drawing.Point(65, 562);
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(402, 21);
             this.label4.TabIndex = 94;
@@ -122,7 +122,7 @@
             // pictureBox1
             // 
             this.pictureBox1.Image = ((System.Drawing.Image)(resources.GetObject("pictureBox1.Image")));
-            this.pictureBox1.Location = new System.Drawing.Point(265, 580);
+            this.pictureBox1.Location = new System.Drawing.Point(265, 483);
             this.pictureBox1.Name = "pictureBox1";
             this.pictureBox1.Size = new System.Drawing.Size(14, 14);
             this.pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
@@ -133,7 +133,7 @@
             // 
             this.linkLabel1.AutoSize = true;
             this.linkLabel1.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.linkLabel1.Location = new System.Drawing.Point(65, 574);
+            this.linkLabel1.Location = new System.Drawing.Point(65, 477);
             this.linkLabel1.Name = "linkLabel1";
             this.linkLabel1.Size = new System.Drawing.Size(198, 21);
             this.linkLabel1.TabIndex = 92;
@@ -144,7 +144,7 @@
             // 
             this.picInstagram.Cursor = System.Windows.Forms.Cursors.Hand;
             this.picInstagram.Image = ((System.Drawing.Image)(resources.GetObject("picInstagram.Image")));
-            this.picInstagram.Location = new System.Drawing.Point(145, 501);
+            this.picInstagram.Location = new System.Drawing.Point(147, 404);
             this.picInstagram.Name = "picInstagram";
             this.picInstagram.Size = new System.Drawing.Size(64, 64);
             this.picInstagram.TabIndex = 91;
@@ -155,7 +155,7 @@
             // 
             this.picDiscord.Cursor = System.Windows.Forms.Cursors.Hand;
             this.picDiscord.Image = ((System.Drawing.Image)(resources.GetObject("picDiscord.Image")));
-            this.picDiscord.Location = new System.Drawing.Point(298, 501);
+            this.picDiscord.Location = new System.Drawing.Point(300, 404);
             this.picDiscord.Name = "picDiscord";
             this.picDiscord.Size = new System.Drawing.Size(64, 64);
             this.picDiscord.TabIndex = 90;
@@ -167,7 +167,7 @@
             // 
             this.picWhatsapp.Cursor = System.Windows.Forms.Cursors.Hand;
             this.picWhatsapp.Image = ((System.Drawing.Image)(resources.GetObject("picWhatsapp.Image")));
-            this.picWhatsapp.Location = new System.Drawing.Point(221, 501);
+            this.picWhatsapp.Location = new System.Drawing.Point(223, 404);
             this.picWhatsapp.Name = "picWhatsapp";
             this.picWhatsapp.Size = new System.Drawing.Size(64, 64);
             this.picWhatsapp.TabIndex = 89;
@@ -279,7 +279,7 @@
             this.lblPeriodo.BackColor = System.Drawing.Color.Transparent;
             this.lblPeriodo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblPeriodo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.lblPeriodo.Location = new System.Drawing.Point(594, 416);
+            this.lblPeriodo.Location = new System.Drawing.Point(594, 428);
             this.lblPeriodo.Name = "lblPeriodo";
             this.lblPeriodo.Size = new System.Drawing.Size(227, 21);
             this.lblPeriodo.TabIndex = 105;
@@ -291,7 +291,7 @@
             this.lblHardwareID.BackColor = System.Drawing.Color.Transparent;
             this.lblHardwareID.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblHardwareID.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.lblHardwareID.Location = new System.Drawing.Point(594, 445);
+            this.lblHardwareID.Location = new System.Drawing.Point(594, 457);
             this.lblHardwareID.Name = "lblHardwareID";
             this.lblHardwareID.Size = new System.Drawing.Size(282, 21);
             this.lblHardwareID.TabIndex = 104;
@@ -303,7 +303,7 @@
             this.label11.BackColor = System.Drawing.Color.Transparent;
             this.label11.Font = new System.Drawing.Font("Keep Calm Med", 16F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label11.Location = new System.Drawing.Point(593, 346);
+            this.label11.Location = new System.Drawing.Point(593, 356);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(284, 30);
             this.label11.TabIndex = 103;
@@ -327,7 +327,7 @@
             this.lblTipo.BackColor = System.Drawing.Color.Transparent;
             this.lblTipo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTipo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.lblTipo.Location = new System.Drawing.Point(594, 387);
+            this.lblTipo.Location = new System.Drawing.Point(594, 399);
             this.lblTipo.Name = "lblTipo";
             this.lblTipo.Size = new System.Drawing.Size(148, 21);
             this.lblTipo.TabIndex = 106;

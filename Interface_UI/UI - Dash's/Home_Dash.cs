@@ -351,14 +351,7 @@ namespace Interface_UI
         }
 
     private void btnFazer_Orcamento_Click(object sender, EventArgs e)
-        {
-            if (fprincipal.lblNivel.Text == "padrão")
-            {
-                MessageBox.Show("Apenas um técnico ou administrador do sistema pode realizar orçamentos.", "Mensagem do Sistema",
-                    MessageBoxButtons.OKCancel, MessageBoxIcon.Warning);
-            }
-            else
-            {
+        {           
                 //Criando e instanciando as classes que serão utilizadas.
                 fcaServico instancia_servico = new fcaServico();
                 Modelo_Dados_Orcamento orcamento = new Modelo_Dados_Orcamento();
@@ -450,7 +443,7 @@ namespace Interface_UI
 
                 //Reposiciona o marcador dos botões no formulário principal.
                 fprincipal.lbMarcador.Top = fprincipal.btnOS.Top;
-            }
+            
             //Protege contra alterações na data.
             block();
         }      
