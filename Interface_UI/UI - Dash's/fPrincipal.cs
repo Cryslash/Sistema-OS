@@ -804,56 +804,64 @@ namespace Interface_UI
 
     private void btnOS_Click(object sender, EventArgs e)
         {
-            if (Application.OpenForms.OfType<fcaCliente>().Count() == 1)
-            {                
-                instancia_cliente.Hide();                
-            }
-            if (Application.OpenForms.OfType<Home_Dash>().Count() == 1)
+            if (lblUser.Text == "admin")
             {
-                home.Hide();                
+                MessageBox.Show("O usuário admin não pode ser utilizado para abrir O.S ou orçamentos. Utilize outro usuário para realizar a operação.",
+                    "Mensagem do Sistema.",MessageBoxButtons.OK,MessageBoxIcon.Warning);
             }
-            if (Application.OpenForms.OfType<fcaServico>().Count() == 1)
+            else
             {
-                try
+                if (Application.OpenForms.OfType<fcaCliente>().Count() == 1)
                 {
-                    instancia_servico.Close();
-                    pDashArea.Controls.Clear();                    
+                    instancia_cliente.Hide();
                 }
-                catch { }
-            }
-            if (Application.OpenForms.OfType<Relatorio_Dash>().Count() == 1)
-            {
-                relatorio.Hide();                
-            }
-            if (Application.OpenForms.OfType<Cfg_Dash>().Count() == 1)
-            {
-                cfg.Hide();                
-            }
-            
-            instancia_servico = new fcaServico();
-            instancia_servico.fcaServico_Load(sender, e);
-            instancia_servico.Owner = this;
-            instancia_servico.TopLevel = false;
-            instancia_servico.AutoScroll = true;
-            pDashArea.Controls.Clear();
-            pDashArea.Controls.Add(instancia_servico);
-            instancia_servico.Show();
-            instancia_servico.Focus();
-            instancia_servico.cbCliente.Items.Clear();
-            instancia_servico.tbAtendente.Text = lblUser.Text;
-            instancia_servico.Encher_CbCliente();
-            instancia_servico.cbServicos.Items.Clear();
-            instancia_servico.cbCategoria.Items.Clear();
-            instancia_servico.Encher_CbCategoria();
-            instancia_servico.checkedListBoxEqp.Items.Clear();
-            instancia_servico.Encher_CbServicos();          
-            instancia_servico.tabPage.SelectTab(0);
-            Filtro_Pesquisa("servico");
-            lbMarcador.Top = btnOS.Top;
-            instancia_servico.fprincipal = this;
-            instancia_servico.home = home;
+                if (Application.OpenForms.OfType<Home_Dash>().Count() == 1)
+                {
+                    home.Hide();
+                }
+                if (Application.OpenForms.OfType<fcaServico>().Count() == 1)
+                {
+                    try
+                    {
+                        instancia_servico.Close();
+                        pDashArea.Controls.Clear();
+                    }
+                    catch { }
+                }
+                if (Application.OpenForms.OfType<Relatorio_Dash>().Count() == 1)
+                {
+                    relatorio.Hide();
+                }
+                if (Application.OpenForms.OfType<Cfg_Dash>().Count() == 1)
+                {
+                    cfg.Hide();
+                }
 
-            block();
+                instancia_servico = new fcaServico();
+                instancia_servico.fcaServico_Load(sender, e);
+                instancia_servico.Owner = this;
+                instancia_servico.TopLevel = false;
+                instancia_servico.AutoScroll = true;
+                pDashArea.Controls.Clear();
+                pDashArea.Controls.Add(instancia_servico);
+                instancia_servico.Show();
+                instancia_servico.Focus();
+                instancia_servico.cbCliente.Items.Clear();
+                instancia_servico.tbAtendente.Text = lblUser.Text;
+                instancia_servico.Encher_CbCliente();
+                instancia_servico.cbServicos.Items.Clear();
+                instancia_servico.cbCategoria.Items.Clear();
+                instancia_servico.Encher_CbCategoria();
+                instancia_servico.checkedListBoxEqp.Items.Clear();
+                instancia_servico.Encher_CbServicos();
+                instancia_servico.tabPage.SelectTab(0);
+                Filtro_Pesquisa("servico");
+                lbMarcador.Top = btnOS.Top;
+                instancia_servico.fprincipal = this;
+                instancia_servico.home = home;
+
+                block();
+            }
         }
 
         private void btnInicio_Click(object sender, EventArgs e)
