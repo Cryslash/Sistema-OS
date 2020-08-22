@@ -113,7 +113,7 @@ namespace Interface_UI
                 Clientes_BLL bll = new Clientes_BLL();
                 DataTable tabela = bll.Pesquisar_Cliente_CPFDAL(cpf);
                 Mail mail = new Mail();
-                string email = Convert.ToString(tabela.Rows[0][10]);
+                string email = Convert.ToString(tabela.Rows[0][11]);
                 mail.sendMail(reportViewer1, email);
 
                 MessageBox.Show("Email enviado com sucesso.", "Mensagem do Sistema",

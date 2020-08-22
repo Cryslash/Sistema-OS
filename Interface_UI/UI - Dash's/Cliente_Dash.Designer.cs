@@ -142,6 +142,7 @@
             this.tbCpf.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbCpf.Location = new System.Drawing.Point(290, 131);
             this.tbCpf.Name = "tbCpf";
+            this.tbCpf.ResetOnSpace = false;
             this.tbCpf.Size = new System.Drawing.Size(192, 24);
             this.tbCpf.TabIndex = 17;
             this.tbCpf.Text = " cpf/cnpj";
@@ -394,6 +395,7 @@
             this.tbNumero.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbNumero.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbNumero.Location = new System.Drawing.Point(716, 131);
+            this.tbNumero.MaxLength = 10;
             this.tbNumero.Name = "tbNumero";
             this.tbNumero.Size = new System.Drawing.Size(104, 24);
             this.tbNumero.TabIndex = 23;
@@ -423,6 +425,7 @@
             this.tbEmail.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbEmail.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbEmail.Location = new System.Drawing.Point(38, 227);
+            this.tbEmail.MaxLength = 50;
             this.tbEmail.Name = "tbEmail";
             this.tbEmail.Size = new System.Drawing.Size(444, 24);
             this.tbEmail.TabIndex = 21;
@@ -532,6 +535,7 @@
             this.tbCidade.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbCidade.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbCidade.Location = new System.Drawing.Point(518, 227);
+            this.tbCidade.MaxLength = 50;
             this.tbCidade.Name = "tbCidade";
             this.tbCidade.Size = new System.Drawing.Size(285, 24);
             this.tbCidade.TabIndex = 26;
@@ -548,6 +552,7 @@
             this.tbBairro.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbBairro.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbBairro.Location = new System.Drawing.Point(518, 196);
+            this.tbBairro.MaxLength = 50;
             this.tbBairro.Name = "tbBairro";
             this.tbBairro.Size = new System.Drawing.Size(395, 24);
             this.tbBairro.TabIndex = 25;
@@ -565,6 +570,7 @@
             this.tbEndereco.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbEndereco.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbEndereco.Location = new System.Drawing.Point(518, 164);
+            this.tbEndereco.MaxLength = 90;
             this.tbEndereco.Name = "tbEndereco";
             this.tbEndereco.Size = new System.Drawing.Size(395, 24);
             this.tbEndereco.TabIndex = 24;
@@ -582,6 +588,7 @@
             this.tbNome.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbNome.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbNome.Location = new System.Drawing.Point(38, 164);
+            this.tbNome.MaxLength = 50;
             this.tbNome.Name = "tbNome";
             this.tbNome.Size = new System.Drawing.Size(444, 24);
             this.tbNome.TabIndex = 18;
