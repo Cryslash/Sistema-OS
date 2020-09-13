@@ -28,7 +28,7 @@ namespace Interface_UI
             reportViewer1.LocalReport.EnableExternalImages = true;
 
             Microsoft.Reporting.WinForms.ReportParameter[] p = new
-            Microsoft.Reporting.WinForms.ReportParameter[24 ];
+            Microsoft.Reporting.WinForms.ReportParameter[25];
 
             if (cliente.Cpf == "0")
             { cliente.Cpf = "";}
@@ -61,7 +61,8 @@ namespace Interface_UI
             p[8] = new Microsoft.Reporting.WinForms.ReportParameter("Numero", orcamento.Id.ToString());            
             p[13] = new Microsoft.Reporting.WinForms.ReportParameter("Previsao", "O prazo estimado para conclusão é de " + Convert.ToString(orcamento.Previsao) +
                                                                  " dias úteis, a partir da autorização desse orçamento.");
-            p[23] = new Microsoft.Reporting.WinForms.ReportParameter("Tecnico", "(Técnico Responsável: "+orcamento.Tecnico+")");            
+            p[23] = new Microsoft.Reporting.WinForms.ReportParameter("Tecnico", "(Técnico Responsável: "+orcamento.Tecnico+")");
+            p[24] = new Microsoft.Reporting.WinForms.ReportParameter("Desconto", orcamento.Desconto.ToString());
             p[15] = new Microsoft.Reporting.WinForms.ReportParameter("Nome_Empresa", dados_empresa.Nome);
             p[16] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_1", dados_empresa.Endereco_1);
             p[17] = new Microsoft.Reporting.WinForms.ReportParameter("Empresa_Endereco_2", dados_empresa.Endereco_2);

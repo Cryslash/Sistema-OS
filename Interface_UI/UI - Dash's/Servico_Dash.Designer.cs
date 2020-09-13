@@ -69,6 +69,8 @@
             this.btnVoltar_2 = new System.Windows.Forms.Button();
             this.btnAvancar_2 = new System.Windows.Forms.Button();
             this.pg3_Orcamento = new System.Windows.Forms.TabPage();
+            this.tbDesconto = new System.Windows.Forms.TextBox();
+            this.lblDesconto = new System.Windows.Forms.Label();
             this.label19 = new System.Windows.Forms.Label();
             this.tbNomeTec = new System.Windows.Forms.TextBox();
             this.cbItens = new System.Windows.Forms.ComboBox();
@@ -336,7 +338,7 @@
             dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
             dataGridViewCellStyle2.Font = new System.Drawing.Font("Century Gothic", 11.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(217)))), ((int)(((byte)(71)))), ((int)(((byte)(58)))));
             dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.White;
             dataGridViewCellStyle2.SelectionForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
             dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
@@ -676,6 +678,8 @@
             // pg3_Orcamento
             // 
             this.pg3_Orcamento.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.pg3_Orcamento.Controls.Add(this.tbDesconto);
+            this.pg3_Orcamento.Controls.Add(this.lblDesconto);
             this.pg3_Orcamento.Controls.Add(this.label19);
             this.pg3_Orcamento.Controls.Add(this.tbNomeTec);
             this.pg3_Orcamento.Controls.Add(this.cbItens);
@@ -703,12 +707,35 @@
             this.pg3_Orcamento.Size = new System.Drawing.Size(1163, 648);
             this.pg3_Orcamento.TabIndex = 2;
             // 
+            // tbDesconto
+            // 
+            this.tbDesconto.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.tbDesconto.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tbDesconto.Location = new System.Drawing.Point(539, 371);
+            this.tbDesconto.Name = "tbDesconto";
+            this.tbDesconto.Size = new System.Drawing.Size(115, 24);
+            this.tbDesconto.TabIndex = 56;
+            this.tbDesconto.Leave += new System.EventHandler(this.tbDesconto_Leave);
+            // 
+            // lblDesconto
+            // 
+            this.lblDesconto.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Left) 
+            | System.Windows.Forms.AnchorStyles.Right)));
+            this.lblDesconto.AutoSize = true;
+            this.lblDesconto.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblDesconto.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.lblDesconto.Location = new System.Drawing.Point(376, 372);
+            this.lblDesconto.Name = "lblDesconto";
+            this.lblDesconto.Size = new System.Drawing.Size(149, 21);
+            this.lblDesconto.TabIndex = 55;
+            this.lblDesconto.Text = "Aplicar Desconto:";
+            // 
             // label19
             // 
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label19.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label19.Location = new System.Drawing.Point(94, 415);
+            this.label19.Location = new System.Drawing.Point(94, 428);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(176, 21);
             this.label19.TabIndex = 54;
@@ -719,7 +746,7 @@
             this.tbNomeTec.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.tbNomeTec.Enabled = false;
             this.tbNomeTec.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.tbNomeTec.Location = new System.Drawing.Point(98, 439);
+            this.tbNomeTec.Location = new System.Drawing.Point(98, 452);
             this.tbNomeTec.Name = "tbNomeTec";
             this.tbNomeTec.Size = new System.Drawing.Size(343, 24);
             this.tbNomeTec.TabIndex = 53;
@@ -757,7 +784,7 @@
             this.nudConclusao.BackColor = System.Drawing.Color.White;
             this.nudConclusao.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.nudConclusao.Font = new System.Drawing.Font("Century Gothic", 9.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.nudConclusao.Location = new System.Drawing.Point(943, 365);
+            this.nudConclusao.Location = new System.Drawing.Point(943, 374);
             this.nudConclusao.Name = "nudConclusao";
             this.nudConclusao.Size = new System.Drawing.Size(76, 19);
             this.nudConclusao.TabIndex = 25;
@@ -770,7 +797,7 @@
             this.label26.AutoSize = true;
             this.label26.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label26.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label26.Location = new System.Drawing.Point(677, 364);
+            this.label26.Location = new System.Drawing.Point(677, 373);
             this.label26.Name = "label26";
             this.label26.Size = new System.Drawing.Size(261, 21);
             this.label26.TabIndex = 51;
@@ -785,7 +812,7 @@
             this.btnReset.FlatAppearance.BorderSize = 0;
             this.btnReset.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnReset.Image = ((System.Drawing.Image)(resources.GetObject("btnReset.Image")));
-            this.btnReset.Location = new System.Drawing.Point(594, 154);
+            this.btnReset.Location = new System.Drawing.Point(983, 241);
             this.btnReset.Name = "btnReset";
             this.btnReset.Size = new System.Drawing.Size(36, 29);
             this.btnReset.TabIndex = 24;
@@ -799,7 +826,7 @@
             this.label16.BackColor = System.Drawing.Color.Transparent;
             this.label16.Font = new System.Drawing.Font("Keep Calm Med", 20.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label16.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(55)))), ((int)(((byte)(69)))));
-            this.label16.Location = new System.Drawing.Point(51, 373);
+            this.label16.Location = new System.Drawing.Point(51, 386);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(194, 37);
             this.label16.TabIndex = 36;
@@ -831,7 +858,7 @@
             this.label20.AutoSize = true;
             this.label20.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label20.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.label20.Location = new System.Drawing.Point(94, 474);
+            this.label20.Location = new System.Drawing.Point(94, 487);
             this.label20.Name = "label20";
             this.label20.Size = new System.Drawing.Size(185, 21);
             this.label20.TabIndex = 35;
@@ -844,7 +871,7 @@
             this.rtbObsTec.BackColor = System.Drawing.Color.White;
             this.rtbObsTec.BorderStyle = System.Windows.Forms.BorderStyle.None;
             this.rtbObsTec.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.rtbObsTec.Location = new System.Drawing.Point(98, 498);
+            this.rtbObsTec.Location = new System.Drawing.Point(98, 511);
             this.rtbObsTec.MaxLength = 200;
             this.rtbObsTec.Name = "rtbObsTec";
             this.rtbObsTec.Size = new System.Drawing.Size(921, 96);
@@ -951,7 +978,7 @@
             this.dtServicos.RowHeadersVisible = false;
             this.dtServicos.RowTemplate.Height = 35;
             this.dtServicos.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtServicos.Size = new System.Drawing.Size(792, 160);
+            this.dtServicos.Size = new System.Drawing.Size(879, 160);
             this.dtServicos.TabIndex = 24;
             // 
             // ID
@@ -973,7 +1000,7 @@
             this.Servico.HeaderText = "Servico / Peça";
             this.Servico.Name = "Servico";
             this.Servico.ReadOnly = true;
-            this.Servico.Width = 500;
+            this.Servico.Width = 587;
             // 
             // CValor
             // 
@@ -1703,11 +1730,13 @@
         public System.Windows.Forms.CheckBox ckbEnviarEmail;
         public System.Windows.Forms.ComboBox cbItens;
         public System.Windows.Forms.DataGridView dtServicos;
+        private System.Windows.Forms.Label label19;
+        public System.Windows.Forms.TextBox tbNomeTec;
+        public System.Windows.Forms.TextBox tbDesconto;
         private System.Windows.Forms.DataGridViewTextBoxColumn ID;
         private System.Windows.Forms.DataGridViewTextBoxColumn IDPeca;
         private System.Windows.Forms.DataGridViewTextBoxColumn Servico;
         private System.Windows.Forms.DataGridViewTextBoxColumn CValor;
-        private System.Windows.Forms.Label label19;
-        public System.Windows.Forms.TextBox tbNomeTec;
+        public System.Windows.Forms.Label lblDesconto;
     }
 }

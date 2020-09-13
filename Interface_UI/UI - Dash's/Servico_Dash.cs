@@ -309,6 +309,7 @@ namespace Interface_UI
                         //orcamento.Obs = rtbInfoIniciais.Text;
                         orcamento.Situacao = "Aguardando Aprovação";
                         orcamento.Previsao = Convert.ToInt32(nudConclusao.Value);
+                        orcamento.Desconto = Convert.ToDecimal(tbDesconto.Text);
                         orcamento.Tecnico = tbNomeTec.Text;
                         orcamento.Parecer = rtbObsTec.Text;
 
@@ -748,6 +749,23 @@ namespace Interface_UI
         {
             cbItens.Items.Clear();
             Encher_CbItens();
+        }
+
+        private void tbDesconto_Leave(object sender, EventArgs e)
+        {
+            
+            if (tbDesconto.Text == string.Empty)
+                tbDesconto.Text = "0";
+            
+            //Soma o valor total do orçamento.
+            decimal total = default(decimal);
+            for (int i = 0; i < dtServicos.Rows.Count; i++)
+            {
+                total = total + Convert.ToDecimal(Convert.ToString(dtServicos.Rows[i].Cells[3].Value).Replace("R$ ",""));
+            }
+                        
+            lbValor.Text = "Valor : R$ " + Convert.ToString(total - Convert.ToDecimal(tbDesconto.Text));
+            tbDesconto.Text = Convert.ToDecimal(tbDesconto.Text).ToString("0.00");
         }
     }
 }

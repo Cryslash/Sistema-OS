@@ -102,6 +102,8 @@
             this.lblOS = new System.Windows.Forms.Label();
             this.pCadastro = new System.Windows.Forms.Panel();
             this.lblCadastro = new System.Windows.Forms.Label();
+            this.tbDesconto = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
             this.tabControl1.SuspendLayout();
             this.pageClientes.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dtClientes)).BeginInit();
@@ -692,6 +694,8 @@
             // pageDesc
             // 
             this.pageDesc.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
+            this.pageDesc.Controls.Add(this.tbDesconto);
+            this.pageDesc.Controls.Add(this.label4);
             this.pageDesc.Controls.Add(this.tbNomeTec);
             this.pageDesc.Controls.Add(this.label3);
             this.pageDesc.Controls.Add(this.lNumOS);
@@ -719,7 +723,7 @@
             this.tbNomeTec.Enabled = false;
             this.tbNomeTec.Location = new System.Drawing.Point(34, 316);
             this.tbNomeTec.Name = "tbNomeTec";
-            this.tbNomeTec.Size = new System.Drawing.Size(591, 20);
+            this.tbNomeTec.Size = new System.Drawing.Size(387, 20);
             this.tbNomeTec.TabIndex = 43;
             // 
             // label3
@@ -1099,6 +1103,26 @@
             this.lblCadastro.Text = "Clientes";
             this.lblCadastro.Click += new System.EventHandler(this.lblCadastro_Click);
             // 
+            // tbDesconto
+            // 
+            this.tbDesconto.BorderStyle = System.Windows.Forms.BorderStyle.None;
+            this.tbDesconto.Enabled = false;
+            this.tbDesconto.Location = new System.Drawing.Point(431, 316);
+            this.tbDesconto.Name = "tbDesconto";
+            this.tbDesconto.Size = new System.Drawing.Size(194, 20);
+            this.tbDesconto.TabIndex = 45;
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
+            this.label4.Location = new System.Drawing.Point(427, 293);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(91, 21);
+            this.label4.TabIndex = 44;
+            this.label4.Text = "Descontos";
+            // 
             // fcaCliente
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -1198,5 +1222,7 @@
         private System.Windows.Forms.TextBox tbData;
         private System.Windows.Forms.TextBox tbNomeTec;
         private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.TextBox tbDesconto;
+        private System.Windows.Forms.Label label4;
     }
 }

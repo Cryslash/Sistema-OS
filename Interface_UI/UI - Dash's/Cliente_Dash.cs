@@ -760,7 +760,7 @@ namespace Interface_UI
         private void dtOS_Click(object sender, EventArgs e)
         {
             if (dtOS.SelectedRows.Count == 1)
-            {                
+            {
                 lNumOS.Font = new Font("Keep Calm Med", 18, FontStyle.Bold);
                 lNumOS.ForeColor = Color.FromArgb(242, 62, 68);
                 lNumOS.Height = 50;
@@ -779,6 +779,7 @@ namespace Interface_UI
                 dtEquipamento.Rows.Add(modelo.Equipamento, modelo.Marca, modelo.Modelo, modelo.Sn);                
                 rtbCheckList.Text = modelo.ChkList;
                 tbNomeTec.Text = modelo.Tecnico;
+                tbDesconto.Text = Convert.ToString(modelo.Desconto);
                 rtbObsInicial.Text = modelo.Obs;
                 rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
                                 

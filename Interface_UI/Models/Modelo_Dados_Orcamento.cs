@@ -9,6 +9,7 @@ namespace Interface_UI
     {
         string atendente, situacao, equipamento, marca, modelo, sn, chklist, obs, tecnico, parecer;
         int id, previsao, clienteid;
+        decimal desconto;
         DateTime data, ultimaalteracao;
 
         public int Id
@@ -75,6 +76,11 @@ namespace Interface_UI
         {
             get { return parecer; }
             set { parecer = value; }
+        }
+        public decimal Desconto
+        {
+            get { return desconto; }
+            set { desconto = value; }
         }
         public DateTime Data
         {

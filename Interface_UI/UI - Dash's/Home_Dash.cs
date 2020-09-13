@@ -499,6 +499,7 @@ namespace Interface_UI
                 instancia_servico.tbMarca.Text = orcamento.Marca.ToString();
                 instancia_servico.tbModelo.Text = orcamento.Modelo.ToString();
                 instancia_servico.tbNumeroSerie.Text = orcamento.Sn.ToString();
+                instancia_servico.tbDesconto.Text = orcamento.Desconto.ToString();
                 instancia_servico.nudConclusao.Value = orcamento.Previsao;
                 instancia_servico.tbUltimaAlteracao.Text = orcamento.UltimaAlteracao.ToString();
                 instancia_servico.rtbInfoIniciais.Text = orcamento.Obs.ToString();
@@ -537,13 +538,15 @@ namespace Interface_UI
                 instancia_servico.cbOrcamento.Visible = false;
                 instancia_servico.btnAddServico.Visible = false;
                 instancia_servico.btnAddItem.Visible = false;
+                instancia_servico.tbDesconto.Enabled = false;
+                instancia_servico.lblDesconto.Text = "Desconto Aplicado:";
                 instancia_servico.nudConclusao.Enabled = false;
                 instancia_servico.rtbObsTec.Enabled = false;
 
                 //Reposicionando algumas elementos na instancia serviço.
                 instancia_servico.btnOrcamento.Location = new Point(650, 40);
                 instancia_servico.btnOrcamento.TextImageRelation = TextImageRelation.Overlay;
-                instancia_servico.dtServicos.Location = new Point(99, 115);
+                instancia_servico.dtServicos.Location = new Point(98, 115);
                 instancia_servico.dtServicos.Size = new Size(792, 186);
                 instancia_servico.ckbEnviarEmail.Location = new Point(855, 45);
 
@@ -603,7 +606,8 @@ namespace Interface_UI
                     instancia_servico.tabPage.SelectTab(3);
                 }
                 //Ajustando a propriedade de alguns elementos da instancia serviço.
-                instancia_servico.lbValor.Text = "Valor : R$ " + Convert.ToString(valor);
+                var desconto = Convert.ToDecimal(instancia_servico.tbDesconto.Text);
+                instancia_servico.lbValor.Text = "Valor : R$ " + Convert.ToString(valor - desconto);
                 instancia_servico.cbAtual.Text = dtResumo.SelectedRows[0].Cells[5].Value.ToString();
                 instancia_servico.imagem_orcamento.Image = instancia_servico.imagens_verdes.Images[2];
                 instancia_servico.imagem_equipamento.Image = instancia_servico.imagens_verdes.Images[1];
