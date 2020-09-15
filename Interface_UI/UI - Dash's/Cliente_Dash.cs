@@ -779,7 +779,7 @@ namespace Interface_UI
                 dtEquipamento.Rows.Add(modelo.Equipamento, modelo.Marca, modelo.Modelo, modelo.Sn);                
                 rtbCheckList.Text = modelo.ChkList;
                 tbNomeTec.Text = modelo.Tecnico;
-                tbDesconto.Text = Convert.ToString(modelo.Desconto);
+                tbDesconto.Text = modelo.Desconto.ToString("0.00");
                 rtbObsInicial.Text = modelo.Obs;
                 rtbParecer.Text = osbll.Texto_OrcamentoDAL(modelo.Id).ToString();
                                 

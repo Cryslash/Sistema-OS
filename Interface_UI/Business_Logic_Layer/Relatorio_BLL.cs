@@ -120,6 +120,19 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public string[] Grafico_Balanco_Ultimos_Seis_MesesDescontosDAL()
+        {
+            try
+            {
+                relatorio = new Relatorio_DAL();
+                string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesDescontos();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public string[] Grafico_Consertos_Ultimos_Seis_MesesDAL()
         {
             try
@@ -185,5 +198,18 @@ namespace Interface_UI
                 throw erro;
             }
         }
-    }  
+        public string Painel_DescontosDAL()
+        {
+            try
+            {
+                relatorio = new Relatorio_DAL();
+                string s = relatorio.Painel_Descontos();
+                return s;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
+    }
 }

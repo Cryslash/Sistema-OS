@@ -436,6 +436,9 @@ namespace Interface_UI
                 instancia_servico.imagem_orcamento.Image = instancia_servico.imagens_verdes.Images[2];
                 instancia_servico.imagem_equipamento.Image = instancia_servico.imagens_verdes.Images[1];
 
+                //Formata o campo de desconto "0.00"
+                instancia_servico.tbDesconto.Text = "0,00";
+
                 //Passa o nome do Técnico para a instancia serviço.
                 instancia_servico.tbNomeTec.Text = fprincipal.lblUser.Text;
 

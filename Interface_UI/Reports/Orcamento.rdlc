@@ -765,7 +765,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>descontos:</Value>
+                                  <Value>DESCONTOS</Value>
                                   <Style>
                                     <FontFamily>Keep Calm Med</FontFamily>
                                     <FontSize>9pt</FontSize>
@@ -828,7 +828,6 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
-                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                   </TablixCells>
@@ -914,7 +913,7 @@
                             <Paragraph>
                               <TextRuns>
                                 <TextRun>
-                                  <Value>TOTAL:</Value>
+                                  <Value>TOTAL</Value>
                                   <Style>
                                     <FontFamily>Keep Calm Med</FontFamily>
                                     <FontSize>9pt</FontSize>
@@ -940,6 +939,7 @@
                             <PaddingBottom>2pt</PaddingBottom>
                           </Style>
                         </Textbox>
+                        <rd:Selected>true</rd:Selected>
                       </CellContents>
                     </TablixCell>
                     <TablixCell>
@@ -1067,6 +1067,9 @@
             <Height>0.70139cm</Height>
             <Width>16.31125cm</Width>
             <ZIndex>2</ZIndex>
+            <Visibility>
+              <Hidden>=Parameters!Clausulas.Value = ""</Hidden>
+            </Visibility>
             <Style>
               <Border>
                 <Color>#333333</Color>
