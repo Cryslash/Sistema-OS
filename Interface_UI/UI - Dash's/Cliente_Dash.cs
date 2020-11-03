@@ -722,6 +722,7 @@ namespace Interface_UI
                 dtOS.Columns[2].Width = 250;
                 dtOS.Columns[3].Width = 200;
                 dtOS.Columns[4].Width = 250;
+                ckbOcultar.Checked = false;
             }
         }
         
@@ -898,6 +899,25 @@ namespace Interface_UI
             {
                 dtOS_Click(sender, e);
             }
+        }
+
+        private void checkBox1_CheckedChanged(object sender, EventArgs e)
+        {
+            Home_Dash_BLL hdBLL = new Home_Dash_BLL();
+            if (ckbOcultar.Checked == true)
+            {
+                dtOS.DataSource = hdBLL.Encher_Tabela_OS_Ocultar_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
+            }
+            if (ckbOcultar.Checked == false)
+            {
+                dtOS.DataSource = hdBLL.Encher_Tabela_OS_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
+            }
+            dtOS.ClearSelection();
+            //Ajustando tamanho das colunas.
+            dtOS.Columns[1].Width = 150;
+            dtOS.Columns[2].Width = 250;
+            dtOS.Columns[3].Width = 200;
+            dtOS.Columns[4].Width = 250;
         }
     }
 }

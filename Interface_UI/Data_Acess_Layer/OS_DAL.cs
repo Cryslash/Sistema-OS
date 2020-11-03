@@ -508,6 +508,30 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public DataTable Encher_Tabela_OS_Ocultar(int id)
+        {
+            try
+            {
+                string server = string_server();
+                conexao = new SqlConnection(server);
+                SqlCommand qrComando = new SqlCommand("SELECT os.ID as 'OS(num)',os.DataAbertura as 'Abertura',os.Atendente, " +
+                                                      "os.UltimaAlteracao as 'Última Alteração', os.Situacao as 'Situação' " +
+                                                      "FROM OS os, Clientes c WHERE os.ClienteId = c.ID AND c.ID = @id " +
+                                                      "AND os.Situacao != 'Cancelado'", conexao);
+                qrComando.Parameters.AddWithValue("@id", id);
+                DataTable tabela = new DataTable();
+                SqlDataAdapter dados = new SqlDataAdapter();
+                dados.SelectCommand = qrComando;
+                conexao.Open();
+                dados.Fill(tabela);
+                conexao.Close();
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public Modelo_Dados_Orcamento Dados_Orcamento(int id)
         {
             try

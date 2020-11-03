@@ -114,64 +114,69 @@ namespace Interface_UI
         }
         private void Desenhar_Grafico_Receita()
         {
-            List<string> lista = Ultimos_Seis_Meses();
-            relatorio = new Relatorio_BLL();
-            string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesServicosDAL();
-            string[] s2 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesItensDAL();
-            string[] s3 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesTotalDAL();
-            string[] s4 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesDescontosDAL();
-            for (int i = 0; i <= 5; i++)
+            try
             {
-                chtReceita.Series["Servicos"].Points.AddXY(lista[5-i], s[5-i].Replace(",", "."));
-                chtReceita.Series["Itens"].Points.AddXY(lista[5 - i], s2[5 - i].Replace(",", "."));
-                chtReceita.Series["Total"].Points.AddXY(lista[5 - i], Convert.ToString(Convert.ToDecimal(s3[5 - i]) - Convert.ToDecimal(s4[5 - i])).Replace(",","."));
-                chtReceita.Series["Descontos"].Points.AddXY(lista[5 - i], s4[5 - i].Replace(",", "."));
-            }
+                List<string> lista = Ultimos_Seis_Meses();
+                relatorio = new Relatorio_BLL();
+                string[] s = relatorio.Grafico_Balanco_Ultimos_Seis_MesesServicosDAL();
+                string[] s2 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesItensDAL();
+                string[] s3 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesTotalDAL();
+                string[] s4 = relatorio.Grafico_Balanco_Ultimos_Seis_MesesDescontosDAL();
+                for (int i = 0; i <= 5; i++)
+                {
+                    chtReceita.Series["Servicos"].Points.AddXY(lista[5 - i], s[5 - i].Replace(",", "."));
+                    chtReceita.Series["Itens"].Points.AddXY(lista[5 - i], s2[5 - i].Replace(",", "."));
+                    chtReceita.Series["Total"].Points.AddXY(lista[5 - i], Convert.ToString(Convert.ToDecimal(s3[5 - i]) - Convert.ToDecimal(s4[5 - i])).Replace(",", "."));
+                    chtReceita.Series["Descontos"].Points.AddXY(lista[5 - i], s4[5 - i].Replace(",", "."));
+                }
 
-            foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Total"].Points)
-            {
-                if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
+                foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Total"].Points)
                 {
-                    point.IsEmpty = true;
+                    if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
+                    {
+                        point.IsEmpty = true;
+                    }
+                    else
+                    {
+                        point.IsEmpty = false;
+                    }
                 }
-                else
+                foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Descontos"].Points)
                 {
-                    point.IsEmpty = false;
+                    if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
+                    {
+                        point.IsEmpty = true;
+                    }
+                    else
+                    {
+                        point.IsEmpty = false;
+                    }
+                }
+                foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Servicos"].Points)
+                {
+                    if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
+                    {
+                        point.IsEmpty = true;
+                    }
+                    else
+                    {
+                        point.IsEmpty = false;
+                    }
+                }
+                foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Itens"].Points)
+                {
+                    if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
+                    {
+                        point.IsEmpty = true;
+                    }
+                    else
+                    {
+                        point.IsEmpty = false;
+                    }
                 }
             }
-            foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Descontos"].Points)
-            {
-                if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
-                {
-                    point.IsEmpty = true;
-                }
-                else
-                {
-                    point.IsEmpty = false;
-                }
-            }
-            foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Servicos"].Points)
-            {
-                if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
-                {
-                    point.IsEmpty = true;
-                }
-                else
-                {
-                    point.IsEmpty = false;
-                }
-            }
-            foreach (System.Windows.Forms.DataVisualization.Charting.DataPoint point in chtReceita.Series["Itens"].Points)
-            {
-                if (point.YValues.Length > 0 && (double)point.YValues.GetValue(0) == 0)
-                {
-                    point.IsEmpty = true;
-                }
-                else
-                {
-                    point.IsEmpty = false;
-                }
-            }
+            catch
+            { }            
         }        
         private void Relatorio_Dash_Load(object sender, EventArgs e)
         {

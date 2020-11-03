@@ -426,6 +426,7 @@ namespace Interface_UI
                     valor = valor + Convert.ToDecimal(row["Valor"]);
                     lbValor.Text = "Valor : R$ " + valor;
                 }
+                cbServicos.SelectedIndex = -1;
             }
             catch
             {
@@ -450,6 +451,7 @@ namespace Interface_UI
                     valor = valor + Convert.ToDecimal(row["Valor"]);
                     lbValor.Text = "Valor : R$ " + valor;
                 }
+                cbItens.SelectedIndex = -1;
             }
             catch
             {

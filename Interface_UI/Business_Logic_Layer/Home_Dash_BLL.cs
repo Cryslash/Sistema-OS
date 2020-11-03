@@ -150,6 +150,20 @@ namespace Interface_UI
                 throw erro;
             }
         }
+        public DataTable Encher_Tabela_OS_Ocultar_DAL(int id)
+        {
+            try
+            {
+                osDAL = new OS_DAL();
+                DataTable tabela = new DataTable();
+                tabela = osDAL.Encher_Tabela_OS_Ocultar(id);
+                return tabela;
+            }
+            catch (Exception erro)
+            {
+                throw erro;
+            }
+        }
         public DataTable Pesquisar_OSDAL(int i)
         {
             try

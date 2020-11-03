@@ -2092,6 +2092,23 @@ namespace Interface_UI
             }
         }
 
+        private void cbCategoria_KeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.KeyCode == Keys.Down || e.KeyCode == Keys.Up)
+            {
+                if (cbCategoria.Text == string.Empty)
+                {
+                    cbCategoria.Items.Clear();
+                    string[] categoria = cfg.Encher_cbCategoriaDAL();
+                    foreach (string s in categoria)
+                    {
+                        if (!string.IsNullOrEmpty(s))
+                            cbCategoria.Items.Add(s);
+                    }
+                }
+            }
+        }
+
         public string[] systemInformation(string host)
         {            
             //string temp = null;
