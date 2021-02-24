@@ -769,5 +769,17 @@ namespace Interface_UI
             lbValor.Text = "Valor : R$ " + Convert.ToString(total - Convert.ToDecimal(tbDesconto.Text));
             tbDesconto.Text = Convert.ToDecimal(tbDesconto.Text).ToString("0.00");
         }
+
+        private void btnCancelarOS_Click(object sender, EventArgs e)
+        {
+            Orcamento_BLL orc = new Orcamento_BLL();
+            if (MessageBox.Show("Deseja Cancelar a OS?", "Mensagem do Sistema.", MessageBoxButtons.YesNo,
+                MessageBoxIcon.Question) == DialogResult.Yes)
+            {
+                orc.Atualizar_OrcamentoDAL(Convert.ToInt32(tbNumeroOS.Text), "Cancelado");
+                fprincipal.btnInicio.PerformClick();
+            }
+
+        }
     }
 }

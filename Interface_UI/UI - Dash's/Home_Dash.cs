@@ -545,6 +545,7 @@ namespace Interface_UI
                 instancia_servico.lblDesconto.Text = "Desconto Aplicado:";
                 instancia_servico.nudConclusao.Enabled = false;
                 instancia_servico.rtbObsTec.Enabled = false;
+                instancia_servico.btnCancelarOS.Visible = false;
 
                 //Reposicionando algumas elementos na instancia serviço.
                 instancia_servico.btnOrcamento.Location = new Point(650, 40);

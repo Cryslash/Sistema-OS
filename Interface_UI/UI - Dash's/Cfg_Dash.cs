@@ -207,13 +207,13 @@ namespace Interface_UI
                 tbTitulo.Text = email_info[2];
                 rtbMenssage.Text = email_info[3];
             }
-            else 
+            else
             {
                 //Modificando e ocultando alguns paineis do tabcontrol.
                 pUsuario.Visible = false;
                 pCategorias.Visible = false;
                 pServicos.Visible = false;
-                pItens.Visible = false;                
+                pItens.Visible = false;
                 pRegistro.Location = new Point(107, 0);
             }
             //Testando se o HardwareID da máquina é igual ao HID salvo no DB.

@@ -338,7 +338,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(12F, 24F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.ClientSize = new System.Drawing.Size(1171, 768);
+            this.ClientSize = new System.Drawing.Size(1177, 768);
             this.Controls.Add(this.lblTipo);
             this.Controls.Add(this.lblPeriodo);
             this.Controls.Add(this.lblHardwareID);

@@ -124,7 +124,7 @@
             this.dtResumo.RowHeadersVisible = false;
             this.dtResumo.RowTemplate.Height = 35;
             this.dtResumo.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dtResumo.Size = new System.Drawing.Size(1081, 334);
+            this.dtResumo.Size = new System.Drawing.Size(1087, 334);
             this.dtResumo.StandardTab = true;
             this.dtResumo.TabIndex = 0;
             this.dtResumo.SelectionChanged += new System.EventHandler(this.dtResumo_SelectionChanged);
@@ -133,7 +133,6 @@
             // 
             // panel3
             // 
-            this.panel3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.panel3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(101)))), ((int)(((byte)(199)))), ((int)(((byte)(142)))));
             this.panel3.Location = new System.Drawing.Point(686, 81);
             this.panel3.Name = "panel3";
@@ -180,7 +179,6 @@
             // 
             // panel2
             // 
-            this.panel2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.panel2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(218)))), ((int)(((byte)(75)))));
             this.panel2.Location = new System.Drawing.Point(499, 81);
             this.panel2.Name = "panel2";
@@ -352,7 +350,7 @@
             this.ckbResumo.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.ckbResumo.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.ckbResumo.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(51)))), ((int)(((byte)(51)))), ((int)(((byte)(51)))));
-            this.ckbResumo.Location = new System.Drawing.Point(476, 321);
+            this.ckbResumo.Location = new System.Drawing.Point(482, 321);
             this.ckbResumo.Name = "ckbResumo";
             this.ckbResumo.Size = new System.Drawing.Size(256, 46);
             this.ckbResumo.TabIndex = 34;
@@ -547,7 +545,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.ClientSize = new System.Drawing.Size(1171, 768);
+            this.ClientSize = new System.Drawing.Size(1177, 768);
             this.Controls.Add(this.ckbPaineis);
             this.Controls.Add(this.pGray);
             this.Controls.Add(this.pGreen);

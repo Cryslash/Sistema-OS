@@ -241,7 +241,7 @@
             this.pDashArea.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pDashArea.Location = new System.Drawing.Point(189, 0);
             this.pDashArea.Name = "pDashArea";
-            this.pDashArea.Size = new System.Drawing.Size(1171, 768);
+            this.pDashArea.Size = new System.Drawing.Size(1177, 768);
             this.pDashArea.TabIndex = 1;
             // 
             // toolTip1
@@ -297,7 +297,7 @@
             this.panel3.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel3.Location = new System.Drawing.Point(189, 0);
             this.panel3.Name = "panel3";
-            this.panel3.Size = new System.Drawing.Size(1171, 62);
+            this.panel3.Size = new System.Drawing.Size(1177, 62);
             this.panel3.TabIndex = 2;
             this.panel3.MouseDown += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseDown);
             this.panel3.MouseMove += new System.Windows.Forms.MouseEventHandler(this.panel3_MouseMove);
@@ -326,7 +326,7 @@
             this.pRightBar.Controls.Add(this.btnNotificacoes);
             this.pRightBar.Controls.Add(this.btnPesquisa);
             this.pRightBar.Dock = System.Windows.Forms.DockStyle.Right;
-            this.pRightBar.Location = new System.Drawing.Point(1171, 62);
+            this.pRightBar.Location = new System.Drawing.Point(1177, 62);
             this.pRightBar.Name = "pRightBar";
             this.pRightBar.Size = new System.Drawing.Size(189, 706);
             this.pRightBar.TabIndex = 3;
@@ -512,7 +512,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.MenuBar;
-            this.ClientSize = new System.Drawing.Size(1360, 768);
+            this.ClientSize = new System.Drawing.Size(1366, 768);
             this.Controls.Add(this.pTopButtons);
             this.Controls.Add(this.pRightBar);
             this.Controls.Add(this.panel3);

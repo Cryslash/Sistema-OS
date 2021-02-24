@@ -428,7 +428,7 @@
             this.panel5.Dock = System.Windows.Forms.DockStyle.Top;
             this.panel5.Location = new System.Drawing.Point(0, 0);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(1171, 60);
+            this.panel5.Size = new System.Drawing.Size(1177, 60);
             this.panel5.TabIndex = 55;
             // 
             // openFileDialog1
@@ -455,7 +455,7 @@
             this.tabControl1.Location = new System.Drawing.Point(0, 60);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
-            this.tabControl1.Size = new System.Drawing.Size(1171, 708);
+            this.tabControl1.Size = new System.Drawing.Size(1177, 708);
             this.tabControl1.TabIndex = 58;
             // 
             // mtbGeral
@@ -468,7 +468,7 @@
             this.mtbGeral.Controls.Add(this.panel6);
             this.mtbGeral.Location = new System.Drawing.Point(4, 33);
             this.mtbGeral.Name = "mtbGeral";
-            this.mtbGeral.Size = new System.Drawing.Size(1163, 671);
+            this.mtbGeral.Size = new System.Drawing.Size(1169, 671);
             this.mtbGeral.TabIndex = 0;
             this.mtbGeral.Text = "Geral";
             // 
@@ -2193,7 +2193,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(237)))), ((int)(((byte)(237)))), ((int)(((byte)(237)))));
-            this.ClientSize = new System.Drawing.Size(1171, 768);
+            this.ClientSize = new System.Drawing.Size(1177, 768);
             this.Controls.Add(this.panel2);
             this.Controls.Add(this.tabControl1);
             this.Controls.Add(this.panel5);

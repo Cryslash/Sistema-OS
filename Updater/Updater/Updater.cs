@@ -25,7 +25,7 @@ namespace Updater
         public void SplashScreen()
         {
             SP = new SplashScreen();
-            Application.Run(SP);            
+            Application.Run(SP);
         }
        
         public bool ServerCheck(string s)
@@ -33,6 +33,7 @@ namespace Updater
             WebRequest request = WebRequest.Create(s);
             Thread t = new Thread(new ThreadStart(SplashScreen));
             t.Start();
+            
             //Thread.Sleep(1000);            
             try
             {                
@@ -60,11 +61,11 @@ namespace Updater
                     try
                     {
                         //wait(1000);
-                        t.Abort();
+                          t.Abort();
                     }
                     catch (ThreadAbortException)
                     {
-                        Thread.ResetAbort();
+                      Thread.ResetAbort();
                     }
                     // finally 
                     // {          

@@ -713,6 +713,7 @@ namespace Interface_UI
                     btnExcluir.Image = imgBrancas.Images[4];
                 }
                 lbNomeCliente.Text = dtClientes.SelectedRows[0].Cells[2].Value.ToString();
+                ckbOcultar.Visible = true;
                 Home_Dash_BLL hdBLL = new Home_Dash_BLL();
                 dtOS.DataSource = hdBLL.Encher_Tabela_OS_DAL(Convert.ToInt32(dtClientes.SelectedRows[0].Cells[0].Value));
                 //dtOS.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
@@ -753,6 +754,7 @@ namespace Interface_UI
             btnExcluir.BackColor = Color.FromArgb(147, 147, 147);
             btnExcluir.Image = imgPretas.Images[4];
             lbNomeCliente.Text = "Selecione um cliente na aba anterior.";
+            ckbOcultar.Visible = false;
             limparDtOS();
             limparDtDescricaoOS();
             tabPage2_MouseClick(sender, e);
