@@ -284,12 +284,12 @@ namespace Interface_UI
             //Preenche a datatable Resumo com as informações do banco de dados.
             dtResumo.DataSource = hdBLL.Encher_Tabela_Resumo_DAL();
             //dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
-            dtResumo.Columns[0].Width = 75; // id
-            dtResumo.Columns[1].Width = 130; // data/hora            
-            dtResumo.Columns[2].Width = 210; // nome
-            dtResumo.Columns[3].Width = 130; // equipamento
-            dtResumo.Columns[4].Width = 375; // observações
-            dtResumo.Columns[5].Width = 165; // situação
+            dtResumo.Columns[0].Width = 70; // id
+            dtResumo.Columns[1].Width = 135; // data/hora            
+            dtResumo.Columns[2].Width = 198; // nome
+            dtResumo.Columns[3].Width = 128; // equipamento
+            dtResumo.Columns[4].Width = 345; // observações
+            dtResumo.Columns[5].Width = 210; // situação
             dtResumo.ClearSelection();
 
             if (fprincipal.lblNivel.Text == "padrão")

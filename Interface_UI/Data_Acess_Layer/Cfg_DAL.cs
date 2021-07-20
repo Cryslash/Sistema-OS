@@ -182,7 +182,7 @@ namespace Interface_UI
                 string server = string_server();
                 string[] servicos = new string[1];
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT Categoria FROM Categoria",conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT Categoria FROM Categoria WHERE EstaAtivo = 1", conexao);
                 conexao.Open();
                 SqlDataReader dados = qrComando.ExecuteReader();
                 while (dados.Read())
@@ -311,7 +311,7 @@ namespace Interface_UI
                 string server = string_server();
                 string[] servicos = new string[1];
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT Categoria FROM Categoria", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT Categoria FROM Categoria WHERE EstaAtivo = 1", conexao);
                 conexao.Open();
                 SqlDataReader dados = qrComando.ExecuteReader();
                 while (dados.Read())

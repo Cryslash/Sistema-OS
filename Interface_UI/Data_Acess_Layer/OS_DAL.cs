@@ -74,7 +74,7 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT ID, Servico, Valor FROM Servicos s " +
-                    "WHERE CategoriaID = @cat OR CategoriaID = 0", conexao);
+                    "WHERE CategoriaID = @cat OR CategoriaID = 0 AND EstaAtivo = 1", conexao);
                 qrComando.Parameters.AddWithValue("@cat", cat);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
@@ -96,7 +96,7 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
                 SqlCommand qrComando = new SqlCommand("SELECT ID, Item, Marca, Modelo, Valor FROM Itens " +
-                    "WHERE CategoriaID = @cat OR CategoriaID = 0", conexao);
+                    "WHERE CategoriaID = @cat OR CategoriaID = 0 AND EstaAtivo = 1", conexao);
                 qrComando.Parameters.AddWithValue("@cat", cat);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
@@ -118,7 +118,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT ID, Categoria, ChkList FROM Categoria WHERE ID > 0", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, Categoria, ChkList FROM Categoria WHERE ID > 0 AND EstaAtivo = 1", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
                 dados.SelectCommand = qrComando;
@@ -138,7 +138,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 string s = "";
-                SqlCommand qrComando = new SqlCommand("SELECT ChkList FROM Categoria WHERE Categoria = @categoria", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ChkList FROM Categoria WHERE Categoria = @categoria AND EstaAtivo = 1", conexao);
                 qrComando.Parameters.AddWithValue("@categoria", nome);
                 conexao.Open();
                 SqlDataReader dados = qrComando.ExecuteReader();
