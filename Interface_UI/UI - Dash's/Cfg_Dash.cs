@@ -1671,7 +1671,8 @@ namespace Interface_UI
                         }
                         if (chkl == null)
                         {
-                            chkl = string.Empty;
+                            // chkl = string.Empty;
+                            chkl = "P";
                         }
                        
                         //Testa se os campos estão vazios

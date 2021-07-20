@@ -27,11 +27,12 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("INSERT INTO Acesso (Usuario,Senha,Nivel)" +
-                                                      " VALUES(@user,@pass,@nivel) ",conexao);
+                SqlCommand qrComando = new SqlCommand("INSERT INTO Acesso (Usuario,Senha,Nivel,DataCriacao)" +
+                                                      " VALUES(@user,@pass,@nivel,@data) ",conexao);
                 qrComando.Parameters.AddWithValue("@user", modelo.Nome);
                 qrComando.Parameters.AddWithValue("@pass", modelo.Senha);
                 qrComando.Parameters.AddWithValue("@nivel", modelo.Nivel);
+                qrComando.Parameters.AddWithValue("@data", DateTime.Now);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
                 conexao.Close();
@@ -48,7 +49,7 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT 'Usuario' FROM Acesso WHERE Usuario = @user", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT 'Usuario' FROM Acesso WHERE Usuario = @user AND EstaAtivo = 1", conexao);
                 qrComando.Parameters.AddWithValue("@user", s);
                 conexao.Open();
                 SqlDataReader dados = qrComando.ExecuteReader();
@@ -118,7 +119,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso Order By " +
+                SqlCommand qrComando = new SqlCommand("SELECT Usuario FROM Acesso WHERE EstaAtivo = 1 Order By " +
                     "CASE WHEN Nivel = 'A' THEN 1 WHEN Nivel = 'T' THEN 2 WHEN Nivel = 'P' THEN 3 END", conexao); //WHERE Nivel = 'P'
                 SqlDataAdapter dados = new SqlDataAdapter();
                 conexao.Open();
@@ -139,7 +140,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("DELETE FROM Acesso WHERE Usuario = @user", conexao);
+                // SqlCommand qrComando = new SqlCommand("DELETE FROM Acesso WHERE Usuario = @user", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Acesso SET EstaAtivo = 0 WHERE Usuario = @user", conexao);
                 qrComando.Parameters.AddWithValue("@user", s);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
@@ -159,7 +161,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT s.ID as 'Cód.', s.Servico as 'Serviço', s.Valor, c.Categoria " +
-                    "FROM Servicos s, Categoria c WHERE c.ID = s.CategoriaID", conexao);
+                    "FROM Servicos s, Categoria c WHERE c.ID = s.CategoriaID AND s.EstaAtivo = 1", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -267,7 +269,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("DELETE FROM Servicos WHERE ID = @id ", conexao);
+                //SqlCommand qrComando = new SqlCommand("DELETE FROM Servicos WHERE ID = @id ", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Servicos SET EstaAtivo = 0 WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
@@ -279,7 +282,7 @@ namespace Interface_UI
                 throw erro;
             }
         }        
-        // Serviços
+        // Peças
         public DataTable Encher_Tabela_Itens()
         {
             try
@@ -287,7 +290,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT i.ID as 'Cód.', i.Item as 'Peça', i.Marca, i.Modelo, i.Valor, c.Categoria " +
-                    "FROM Itens i, Categoria c WHERE c.ID = i.CategoriaID", conexao);
+                    "FROM Itens i, Categoria c WHERE c.ID = i.CategoriaID AND i.EstaAtivo = 1", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -399,7 +402,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("DELETE FROM Itens WHERE ID = @id ", conexao);
+                //SqlCommand qrComando = new SqlCommand("DELETE FROM Itens WHERE ID = @id ", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Itens SET EstaAtivo = 0 WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
@@ -442,7 +446,7 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT ID as 'Cód.', Categoria, ChkList as 'CheckList' FROM Categoria " +
-                    "WHERE ID > 0", conexao);
+                    "WHERE ID > 0 AND EstaAtivo = 1", conexao);
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 dados.SelectCommand = qrComando;
@@ -501,7 +505,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("DELETE FROM Categoria WHERE ID = @id ", conexao);
+                // SqlCommand qrComando = new SqlCommand("DELETE FROM Categoria WHERE ID = @id ", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Categoria SET EstaAtivo = 0 WHERE ID = @id ", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();

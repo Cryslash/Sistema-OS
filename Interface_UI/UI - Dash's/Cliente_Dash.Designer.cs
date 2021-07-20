@@ -143,10 +143,10 @@
             this.tbCpf.Enabled = false;
             this.tbCpf.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbCpf.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbCpf.Location = new System.Drawing.Point(290, 131);
+            this.tbCpf.Location = new System.Drawing.Point(293, 131);
             this.tbCpf.Name = "tbCpf";
             this.tbCpf.ResetOnSpace = false;
-            this.tbCpf.Size = new System.Drawing.Size(192, 24);
+            this.tbCpf.Size = new System.Drawing.Size(197, 24);
             this.tbCpf.TabIndex = 17;
             this.tbCpf.Text = " cpf/cnpj";
             this.toolTip1.SetToolTip(this.tbCpf, "cpf/cnpj");
@@ -305,7 +305,7 @@
             this.tabControl1.Controls.Add(this.pageOS);
             this.tabControl1.Controls.Add(this.pageDesc);
             this.tabControl1.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tabControl1.Font = new System.Drawing.Font("Helvetica", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.tabControl1.Font = new System.Drawing.Font("Arial", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tabControl1.Location = new System.Drawing.Point(0, 60);
             this.tabControl1.Name = "tabControl1";
             this.tabControl1.SelectedIndex = 0;
@@ -337,10 +337,10 @@
             this.pageClientes.Controls.Add(this.tbNome);
             this.pageClientes.Controls.Add(this.tbId);
             this.pageClientes.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pageClientes.Location = new System.Drawing.Point(4, 31);
+            this.pageClientes.Location = new System.Drawing.Point(4, 30);
             this.pageClientes.Name = "pageClientes";
             this.pageClientes.Padding = new System.Windows.Forms.Padding(3);
-            this.pageClientes.Size = new System.Drawing.Size(1169, 673);
+            this.pageClientes.Size = new System.Drawing.Size(1169, 674);
             this.pageClientes.TabIndex = 0;
             this.pageClientes.Text = "Cadastrar/Editar";
             this.pageClientes.MouseClick += new System.Windows.Forms.MouseEventHandler(this.tabPage1_MouseClick);
@@ -366,9 +366,9 @@
             this.tbFone2.Enabled = false;
             this.tbFone2.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbFone2.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbFone2.Location = new System.Drawing.Point(264, 196);
+            this.tbFone2.Location = new System.Drawing.Point(269, 196);
             this.tbFone2.Name = "tbFone2";
-            this.tbFone2.Size = new System.Drawing.Size(218, 24);
+            this.tbFone2.Size = new System.Drawing.Size(219, 24);
             this.tbFone2.TabIndex = 20;
             this.tbFone2.Text = " fone 2";
             this.tbFone2.Enter += new System.EventHandler(this.TbFone2_Enter);
@@ -383,7 +383,7 @@
             this.tbFone.ForeColor = System.Drawing.SystemColors.InactiveCaption;
             this.tbFone.Location = new System.Drawing.Point(38, 196);
             this.tbFone.Name = "tbFone";
-            this.tbFone.Size = new System.Drawing.Size(218, 24);
+            this.tbFone.Size = new System.Drawing.Size(220, 24);
             this.tbFone.TabIndex = 19;
             this.tbFone.Text = " fone*";
             this.tbFone.Enter += new System.EventHandler(this.TbFone_Enter);
@@ -540,7 +540,7 @@
             this.tbCidade.Location = new System.Drawing.Point(518, 227);
             this.tbCidade.MaxLength = 50;
             this.tbCidade.Name = "tbCidade";
-            this.tbCidade.Size = new System.Drawing.Size(291, 24);
+            this.tbCidade.Size = new System.Drawing.Size(286, 24);
             this.tbCidade.TabIndex = 26;
             this.tbCidade.Text = " cidade";
             this.tbCidade.Enter += new System.EventHandler(this.TbCidade_Enter);
@@ -554,10 +554,10 @@
             this.tbBairro.Enabled = false;
             this.tbBairro.Font = new System.Drawing.Font("Century Gothic", 14.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.tbBairro.ForeColor = System.Drawing.SystemColors.InactiveCaption;
-            this.tbBairro.Location = new System.Drawing.Point(524, 196);
+            this.tbBairro.Location = new System.Drawing.Point(518, 196);
             this.tbBairro.MaxLength = 50;
             this.tbBairro.Name = "tbBairro";
-            this.tbBairro.Size = new System.Drawing.Size(395, 24);
+            this.tbBairro.Size = new System.Drawing.Size(401, 24);
             this.tbBairro.TabIndex = 25;
             this.tbBairro.Text = " bairro";
             this.tbBairro.Enter += new System.EventHandler(this.TbBairro_Enter);
@@ -622,10 +622,10 @@
             this.pageOS.Controls.Add(this.dtOS);
             this.pageOS.Controls.Add(this.lbNomeCliente);
             this.pageOS.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pageOS.Location = new System.Drawing.Point(4, 31);
+            this.pageOS.Location = new System.Drawing.Point(4, 30);
             this.pageOS.Name = "pageOS";
             this.pageOS.Padding = new System.Windows.Forms.Padding(3);
-            this.pageOS.Size = new System.Drawing.Size(1163, 673);
+            this.pageOS.Size = new System.Drawing.Size(1169, 674);
             this.pageOS.TabIndex = 1;
             this.pageOS.Text = "OS/Cliente";
             this.pageOS.MouseClick += new System.Windows.Forms.MouseEventHandler(this.tabPage2_MouseClick);
@@ -726,10 +726,10 @@
             this.pageDesc.Controls.Add(this.label2);
             this.pageDesc.Controls.Add(this.dtDescricaoOS);
             this.pageDesc.Font = new System.Drawing.Font("Century Gothic", 12F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.pageDesc.Location = new System.Drawing.Point(4, 31);
+            this.pageDesc.Location = new System.Drawing.Point(4, 30);
             this.pageDesc.Name = "pageDesc";
             this.pageDesc.Padding = new System.Windows.Forms.Padding(3);
-            this.pageDesc.Size = new System.Drawing.Size(1163, 673);
+            this.pageDesc.Size = new System.Drawing.Size(1169, 674);
             this.pageDesc.TabIndex = 2;
             this.pageDesc.Text = "Descrição/OS";
             // 

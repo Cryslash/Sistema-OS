@@ -80,7 +80,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, Data, Nome, CPF, Endereco, Bairro, Cidade, Cep, Estado," +
+                    " Telefone1, Telefone2, Email FROM Clientes WHERE EstaAtivo = 1", conexao);
                 SqlDataAdapter data = new SqlDataAdapter();
                 DataTable dtClientes = new DataTable();
                 data.SelectCommand = qrComando;
@@ -100,7 +101,8 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable dtCliente = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes WHERE Nome LIKE '%'+@nome+'%'", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, Data, Nome, CPF, Endereco, Bairro, Cidade, Cep, Estado," +
+                    " Telefone1, Telefone2, Email FROM Clientes WHERE Nome LIKE '%'+@nome+'%' AND EstaAtivo = 1", conexao);
                 qrComando.Parameters.AddWithValue("@nome", nome);
                 SqlDataAdapter data = new SqlDataAdapter();
                 data.SelectCommand = qrComando;
@@ -120,7 +122,8 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable dtCliente = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes WHERE CPF = @cpf", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, Data, Nome, CPF, Endereco, Bairro, Cidade, Cep, Estado," +
+                    " Telefone1, Telefone2, Email FROM Clientes WHERE CPF = @cpf AND EstaAtivo = 1", conexao);
                 qrComando.Parameters.AddWithValue("@cpf", cpf);                            
                 SqlDataAdapter data = new SqlDataAdapter();
                 data.SelectCommand = qrComando;
@@ -140,7 +143,8 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 DataTable tabela = new DataTable();
-                SqlCommand qrComando = new SqlCommand("SELECT * FROM Clientes WHERE ID = @id", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, Data, Nome, CPF, Endereco, Bairro, Cidade, Cep, Estado," +
+                    " Telefone1, Telefone2, Email FROM Clientes WHERE ID = @id AND EstaAtivo = 1", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
                 SqlDataAdapter data = new SqlDataAdapter();
                 data.SelectCommand = qrComando;
@@ -159,7 +163,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("DELETE FROM Clientes WHERE ID = @id", conexao);
+                //SqlCommand qrComando = new SqlCommand("DELETE FROM Clientes WHERE ID = @id", conexao);
+                SqlCommand qrComando = new SqlCommand("UPDATE Clientes SET EstaAtivo = 0 WHERE ID= @id", conexao);
                 qrComando.Parameters.AddWithValue("@id", id);
                 conexao.Open();
                 qrComando.ExecuteNonQuery();
