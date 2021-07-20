@@ -283,9 +283,14 @@ namespace Interface_UI
             Atualizar_Paineis();
             //Preenche a datatable Resumo com as informações do banco de dados.
             dtResumo.DataSource = hdBLL.Encher_Tabela_Resumo_DAL();
-            dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+            //dtResumo.AutoResizeColumns(DataGridViewAutoSizeColumnsMode.AllCells);
+            dtResumo.Columns[0].Width = 75; // id
+            dtResumo.Columns[1].Width = 130; // data/hora            
+            dtResumo.Columns[2].Width = 210; // nome
+            dtResumo.Columns[3].Width = 130; // equipamento
+            dtResumo.Columns[4].Width = 375; // observações
+            dtResumo.Columns[5].Width = 165; // situação
             dtResumo.ClearSelection();
-            dtResumo.Columns[4].Width = 300;
 
             if (fprincipal.lblNivel.Text == "padrão")
             {
@@ -398,6 +403,7 @@ namespace Interface_UI
                 instancia_servico.dtClientes.DataSource = osBLL.Mostrar_NomeCliente_PorIDDAL(orcamento.ClienteId);
                 //Mudando o estilo do dropdown da combobox categoria.
                 instancia_servico.cbCategoria.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDown;
+
                 instancia_servico.cbCategoria.Text = orcamento.Equipamento.ToString();
                 instancia_servico.tbMarca.Text = orcamento.Marca.ToString();
                 instancia_servico.tbModelo.Text = orcamento.Modelo.ToString();
