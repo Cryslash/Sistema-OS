@@ -756,7 +756,7 @@
             this.mtbUltimosSeisMeses.Margin = new System.Windows.Forms.Padding(3, 300, 3, 3);
             this.mtbUltimosSeisMeses.Name = "mtbUltimosSeisMeses";
             this.mtbUltimosSeisMeses.Padding = new System.Windows.Forms.Padding(3);
-            this.mtbUltimosSeisMeses.Size = new System.Drawing.Size(1163, 682);
+            this.mtbUltimosSeisMeses.Size = new System.Drawing.Size(1169, 682);
             this.mtbUltimosSeisMeses.TabIndex = 1;
             this.mtbUltimosSeisMeses.Text = "Ultimos Seis Mêses";
             // 

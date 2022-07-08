@@ -123,7 +123,8 @@ namespace Interface_UI
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 string[] s = new string[7];
-                SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS WHERE DataAbertura >= DATEADD(m,-6,CURRENT_TIMESTAMP)", conexao);
+                //SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS", conexao);
                 dados.SelectCommand = qrComando;
                 conexao.Open();             
                 dados.Fill(tabela);
@@ -135,7 +136,7 @@ namespace Interface_UI
                     {
                         if (data.Month == DateTime.Now.AddMonths(-i).Month)
                         {
-                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 1);                            
+                            s[i] = Convert.ToString(Convert.ToInt32(s[i]) + 1);
                         }
                         else
                         {
@@ -161,14 +162,16 @@ namespace Interface_UI
                 DataTable tabela = new DataTable();
                 SqlDataAdapter dados = new SqlDataAdapter();
                 string[] s = new string[7];
-                SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS WHERE Situacao = 'Concluído' ", conexao);
+                //SqlCommand qrComando = new SqlCommand("SELECT ID, DataAbertura FROM OS WHERE Situacao = 'Concluído' ", conexao);        //UltimaAlteracao
+                //SqlCommand qrComando = new SqlCommand("SELECT ID, UltimaAlteracao FROM OS WHERE Situacao = 'Concluído' AND CAST(UltimaAlteracao as date) BETWEEN CAST(DATEADD(MONTH,-6,GETDATE()) as date) AND CAST(GETDATE() as date) ", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT ID, UltimaAlteracao FROM OS WHERE Situacao = 'Concluído' AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) ", conexao);
                 dados.SelectCommand = qrComando;
                 conexao.Open();
                 dados.Fill(tabela);
                 int n = 0;
                 foreach (DataRow row in tabela.Rows)
                 {
-                    DateTime data = Convert.ToDateTime(tabela.Rows[n]["DataAbertura"]);
+                    DateTime data = Convert.ToDateTime(tabela.Rows[n]["UltimaAlteracao"]);
                     for (int i = 0; i <= 5; i++)
                     {
                         if (data.Month == DateTime.Now.AddMonths(-i).Month)
@@ -198,9 +201,11 @@ namespace Interface_UI
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, sos.Valor FROM ServicoOS sos, Servicos s, OS os "+
                                                       "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' "+
-                                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
-                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' ",conexao);
-                
+                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) " +
+                                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+
+                                                      "os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) AND " +
+                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' ", conexao);
+
                 //SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, os.Desconto, sos.Valor FROM ServicoOS sos, Servicos s, OS os " +
                 //                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' " +
                 //                                      "UNION ALL SELECT os.UltimaAlteracao, os.Desconto, ios.Valor FROM OS os, ItemOS ios WHERE " +
@@ -250,7 +255,8 @@ namespace Interface_UI
                 //                                      "UNION ALL SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
                 //                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' ",conexao);
                 SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, sos.Valor FROM ServicoOS sos, Servicos s, OS os " +
-                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído'", conexao);
+                                                      "WHERE sos.ServicoID = s.ID AND os.ID = sos.OSID AND os.Situacao = 'Concluído' "+
+                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP)", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 DataTable tabela = new DataTable();
                 dados.SelectCommand = qrComando;
@@ -291,7 +297,8 @@ namespace Interface_UI
                 string server = string_server();
                 conexao = new SqlConnection(server);
                 SqlCommand qrComando = new SqlCommand("SELECT os.UltimaAlteracao, ios.Valor FROM OS os, ItemOS ios WHERE "+ 
-                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' ", conexao);
+                                                      "ios.OSID = os.ID AND os.Situacao = 'Concluído' "+
+                                                      "AND os.UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) ", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 DataTable tabela = new DataTable();
                 dados.SelectCommand = qrComando;
@@ -317,6 +324,11 @@ namespace Interface_UI
                     }
                     n++;
                 }
+                if (tabela.Rows.Count == 0)
+                {
+                    for (int i = 0; i <= 5; i++)
+                        s[i] = Convert.ToString(Convert.ToDecimal(0));
+                }
                 conexao.Close();
                 return s;
             }
@@ -331,7 +343,8 @@ namespace Interface_UI
             {
                 string server = string_server();
                 conexao = new SqlConnection(server);
-                SqlCommand qrComando = new SqlCommand("SELECT UltimaAlteracao, Desconto FROM OS WHERE Situacao = 'Concluído' ", conexao);
+                SqlCommand qrComando = new SqlCommand("SELECT UltimaAlteracao, Desconto FROM OS WHERE Situacao = 'Concluído' "+
+                    "AND UltimaAlteracao >= DATEADD(m,-6,CURRENT_TIMESTAMP) ", conexao);
                 SqlDataAdapter dados = new SqlDataAdapter();
                 DataTable tabela = new DataTable();
                 dados.SelectCommand = qrComando;

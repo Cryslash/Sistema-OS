@@ -1427,7 +1427,7 @@ namespace Interface_UI
             string name = p.Name.Remove(0, 1);
 
             p.BackColor = Color.Transparent;
-
+            
             var Buttons = p.Controls.OfType<Button>();
             foreach (Button btn in Buttons)
             {
@@ -1512,7 +1512,7 @@ namespace Interface_UI
             foreach (Panel p in users_area.Controls)
             {
                 if (p.Name == "p" + name)
-                    p.BackColor = Color.Transparent;                
+                    p.BackColor = Color.Transparent;                        
             }
         }
         //Função do Botão Delete.
