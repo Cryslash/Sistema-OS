@@ -1,1 +1,8 @@
-/Interface_UI/bin/
+# Visual Studio / .NET
+.vs/
+**/.vs/
+**/bin/
+**/obj/
+*.user
+*.suo
+*.cache
